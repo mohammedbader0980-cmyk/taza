@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Assemble /home/claude/taza/index.html from the source pieces in this folder."""
+import re, pathlib
+
+SRC = pathlib.Path(__file__).resolve().parent
+OUT = SRC.parent / 'index.html'
+
+def read(name):
+    return (SRC / name).read_text(encoding='utf-8')
+
+# data: base block plus the new categories, each group's additions placed after that group
+data = read('data_base.js')
+more = read('data_more.js')
+blocks = {}
+for part in re.split(r'^//@@', more, flags=re.M):
+    part = part.strip()
+    if not part:
+        continue
+    key, body = part.split('\n', 1)
+    blocks[key.strip()] = body.strip()
+
+data = data.replace("{k:'an',n:'أنمي',s:''}", "{k:'an',n:'أنمي وكرتون',s:'كل أنمي فئة بروحه'}")
+data = data.replace("{k:'fresh',n:'أخبار 2026',s:'تتحدّث مع الأخبار'},", "{k:'fresh',n:'أخبار 2026',s:'تتحدّث مع الأخبار'},{k:'media',n:'صوت ومقاطع',s:'فئات تسمعونها وتشوفونها على الشاشة'},")
+assert "k:'media'" in data
+for key, anchor in (('gs', "{id:'paper',"), ('ws', "{id:'conan',"), ('an', "{id:'om',")):
+    assert data.count(anchor) == 1, anchor
+    data = data.replace(anchor, blocks[key].rstrip() + '\n' + anchor)
+tail = ']]}\n];'
+assert data.rstrip().endswith(tail), data[-40:]
+data = data.rstrip()[:-len(tail)] + ']]},\n' + blocks['gen'].rstrip().rstrip(',') + '\n];'
+
+# question pools: extra questions per category, appended after each category's original six
+pool_files = sorted(SRC.glob('data_pool_*.js'))
+data = data + '\nconst ADDQ={};\n' + '\n'.join(f.read_text(encoding='utf-8').strip() for f in pool_files) + '\nCATS.forEach(c=>{const a=ADDQ[c.id];if(a)c.q=c.q.concat(a);});\n'
+# v10: new sections and categories (each file pushes whole categories into CATS)
+cat_files = sorted(SRC.glob('data_cats_*.js'))
+data = data + '\n'.join(f.read_text(encoding='utf-8').strip() for f in cat_files) + '\n'
+
+# icons: base set plus the new ones
+icons = read('icons_base.js').rstrip()
+assert icons.endswith("'};"), icons[-20:]
+icons = icons[:-2] + ',\n' + read('icons_more.js').strip().rstrip(',') + '};'
+
+css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css')
+js = read('app.js').replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
+assert '/*__' not in js
+
+head = '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة طازة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+'''
+html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
+OUT.write_text(html, encoding='utf-8')
+(SRC / 'check.js').write_text(js, encoding='utf-8')
+print('wrote', OUT, len(html.encode('utf-8')), 'bytes')

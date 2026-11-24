@@ -1,0 +1,61 @@
+/* v7: video categories from the players' own clips. The editor is a row of paper crates, one per clip; on the board the stage becomes a small cinema screen */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vbox{background:linear-gradient(160deg,#16455c 0,#081b24 72%);box-shadow:inset 0 0 0 2px rgba(92,200,255,.6),0 12px 30px rgba(0,0,0,.25)}
+.vbox .aihead h3{color:#8edcff}
+.vbox .aihead .ic{--cc:#5cc8ff}
+.vlab{color:var(--muted);font-weight:600;margin-inline-start:6px}
+.vbox .chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:6px;vertical-align:-4px}
+
+/* editor */
+.vname{max-width:520px;margin-top:18px;color:var(--muted);--tc:var(--mango)}
+.vslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.vslot{position:relative;display:grid;gap:12px;align-content:start;background:var(--paper);color:var(--ink);border-radius:20px;padding:0 16px 16px;box-shadow:0 6px 0 rgba(0,0,0,.3);overflow:hidden}
+.vslot.over{outline:4px dashed var(--mango);outline-offset:4px}
+.vtop{display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:var(--cc)}
+.vtop b{font:400 24px/1 Lalezar,sans-serif;white-space:nowrap}
+.vpts{font:400 22px/1 Lalezar,sans-serif;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 10px 3px}
+.vtop .fn{flex:1;font-size:13px;font-weight:600;color:rgba(20,40,31,.75);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end}
+.vdrop{display:grid;place-items:center;align-content:center;gap:6px;min-height:200px;border-radius:16px;border:3px dashed color-mix(in srgb,var(--cc) 75%,#14281f);background:color-mix(in srgb,var(--cc) 16%,#fff);cursor:pointer;text-align:center;padding:16px}
+.vdrop svg{width:46px;height:46px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vdrop b{font-size:19px}
+.vdrop small{color:var(--ink2);font-weight:600;font-size:14px}
+.vdrop:hover,.vslot.over .vdrop{background:color-mix(in srgb,var(--cc) 30%,#fff)}
+.vdrop:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.vbusy{display:grid;place-items:center;min-height:200px;margin:0;font-weight:700;color:var(--ink2)}
+.vprev{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vprev video{display:block;width:100%;height:100%;object-fit:contain}
+.vtime{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.75);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px}
+.vslot .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px rgba(20,40,31,.3)}
+.vchg{display:inline-flex;align-items:center;cursor:pointer}
+.vchg:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.vslot .seg span{min-height:40px;padding:0 14px}
+.vferr{margin-top:14px;color:#ffb3b8}
+
+/* clip cutter */
+.card.vcut{width:min(880px,100%)}
+.vcut video{display:block;width:100%;max-height:min(52vh,480px);background:#000;border-radius:16px}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.times>div{display:grid;gap:6px;justify-items:start;background:#fff;border-radius:16px;padding:12px 14px}
+.times span{color:var(--ink2);font-weight:600;font-size:15px}
+.times b{font:400 clamp(30px,3vw,40px)/1 Lalezar,sans-serif}
+.times .btn{width:100%}
+@media(max-width:520px){.times{grid-template-columns:minmax(0,1fr)}}
+
+/* the cinema screen on the question card */
+.stage.vid{padding:0;min-height:0;width:100%;aspect-ratio:16/9;max-height:min(46vh,520px);background:#000;place-items:stretch}
+.stage.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .7s ease,opacity .7s ease,transform .7s ease}
+.stage.vid.vm-blur:not(.rv) video{filter:blur(24px) saturate(1.25);transform:scale(1.12)}
+.stage.vid.vm-audio:not(.rv) video{opacity:0}
+.vaud{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}
+.stage.vid.rv .vaud{opacity:0;pointer-events:none}
+.vctl{position:absolute;inset:0;z-index:1;display:grid;place-items:center;align-content:center;gap:12px;background:rgba(4,16,11,.5)}
+.stage.vid.vdone .vctl,.stage.vid.rv .vctl{inset:auto;bottom:14px;left:14px;background:none;grid-auto-flow:column;gap:10px}
+.stage.vid.vdone .playb,.stage.vid.rv .playb{width:64px;box-shadow:0 4px 0 #a86b00}
+.stage.vid.vdone .stl,.stage.vid.rv .stl{background:rgba(0,0,0,.72);padding:6px 12px;border-radius:99px;font-size:15px}
+.vnote{position:absolute;top:12px;left:12px;right:12px;z-index:2;margin:0;background:rgba(0,0,0,.8);color:#fff;padding:8px 14px;border-radius:12px;font-weight:700;text-align:center}
+.vnote.big{top:50%;translate:0 -50%;padding:16px 18px;font-size:clamp(16px,1.6vw,20px)}
+@media(prefers-reduced-motion:reduce){.stage.vid video{transition:none}}
+.nudge{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.nudge .btn{min-width:72px}
+.stage.vmiss .vctl{display:none}
+@media(hover:none){.vdrop small{display:none}}

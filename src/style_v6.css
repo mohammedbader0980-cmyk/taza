@@ -1,0 +1,61 @@
+/* v6: sound and clip categories. The stage is a dark screen set into the question card */
+.stage{position:relative;display:grid;place-items:center;align-content:center;gap:12px;min-height:clamp(200px,30vh,340px);border-radius:24px;padding:18px;overflow:hidden;background:radial-gradient(90% 90% at 50% 30%,color-mix(in srgb,var(--cc) 30%,#163c2f) 0,#0a1d16 80%);color:var(--paper);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--cc) 55%,transparent),inset 0 10px 30px rgba(0,0,0,.35)}
+.playb{width:clamp(88px,9vw,124px);aspect-ratio:1;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--mango);color:var(--ink);box-shadow:0 6px 0 #a86b00,0 0 0 12px rgba(255,176,32,.16)}
+.playb svg{width:44%;height:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.playb:disabled{cursor:default}
+.stage.playing .playb{animation:pulse 1s ease-in-out infinite}
+.waves{display:flex;align-items:center;gap:5px;height:60px}
+.waves i{width:6px;height:10px;border-radius:3px;background:var(--mango);opacity:.3}
+.stage.playing .waves i{opacity:1;animation:wv .9s ease-in-out infinite}
+/* the delays need the same weight as the playing rule above, or its shorthand resets them and every bar moves together */
+.stage.playing .waves i:nth-child(3n){animation-delay:-.15s}
+.stage.playing .waves i:nth-child(3n+1){animation-delay:-.3s}
+.stage.playing .waves i:nth-child(4n){animation-delay:-.45s}
+.stage.playing .waves i:nth-child(5n){animation-delay:-.6s}
+.stage.playing .waves i:nth-child(7n){animation-duration:.7s}
+@keyframes wv{50%{height:56px}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.stl{margin:0;font-weight:700;font-size:clamp(16px,1.6vw,22px)}
+.stage .btn.ghost{color:var(--paper);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.ecnt{font:400 clamp(96px,13vw,170px)/1 Lalezar,sans-serif;color:var(--mango);animation:cnt .55s cubic-bezier(.2,1.2,.4,1) both}
+.qm{font:400 clamp(96px,12vw,160px)/1 Lalezar,sans-serif;color:var(--mango)}
+.egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);font-size:clamp(42px,5.2vw,78px);line-height:1.1}
+.egrid.sm{grid-template-columns:repeat(8,minmax(0,1fr));font-size:clamp(26px,3vw,44px)}
+.egrid span,.erow span{display:grid;place-items:center;transition:opacity .3s}
+.egrid.rv span:not(.hl),.erow.rv span:not(.hl){opacity:.22}
+.egrid .hl,.erow .hl{filter:drop-shadow(0 0 12px rgba(255,176,32,.9))}
+.erow{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.8vw,26px);font-size:clamp(44px,5.6vw,84px);line-height:1.1}
+.erow.rv .hl{outline:4px solid var(--mango);outline-offset:8px;border-radius:14px}
+.ebig{font-size:clamp(110px,15vw,200px);line-height:1;animation:pop .18s ease-out}
+.csq{width:clamp(130px,16vw,220px);aspect-ratio:1;border-radius:24px;background:var(--sq);box-shadow:0 0 50px var(--sq);animation:pop .2s ease-out}
+.cdots{display:flex;gap:10px}
+.cdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)}
+.cdots i.on{background:var(--paper)}
+.crow{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.6vw,20px)}
+.crow div{display:grid;justify-items:center;gap:8px;font:400 26px/1 Lalezar,sans-serif}
+.crow span{width:clamp(70px,8vw,112px);aspect-ratio:1;border-radius:18px;background:var(--sq)}
+.crow div.hl span{outline:4px solid var(--paper);outline-offset:5px}
+.cups{position:relative;width:min(600px,94%);height:clamp(160px,22vh,230px)}
+.cups::after{content:"";position:absolute;inset:auto 2% 4px;height:12px;border-radius:10px;background:rgba(0,0,0,.4)}
+.cup,.ball{position:absolute;left:calc(var(--s) * 33.33% + 16.66%);translate:-50% 0}
+.cup{bottom:12px;width:25%;height:74%;z-index:2;background:linear-gradient(90deg,#b32a30,#ff6166 42%,#c83238);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);transition:left var(--sp) ease-in-out,transform .35s ease}
+.cup::before{content:"";position:absolute;inset:auto 0 0;height:14%;background:rgba(0,0,0,.18)}
+.cup.up{transform:translateY(-40%)}
+.cup.hop{animation:hop var(--sp) ease-in-out}
+.cup.dip{animation:dip var(--sp) ease-in-out}
+@keyframes hop{50%{transform:translateY(-26px)}}
+@keyframes dip{50%{transform:translateY(12px)}}
+.ball{bottom:16px;width:11%;aspect-ratio:1;border-radius:50%;z-index:1;background:radial-gradient(circle at 35% 30%,#fff 0,#ffe08a 28%,#ffb020 70%)}
+.flagst{background:#0a1d16}
+.fframe{width:min(640px,94%);overflow:hidden;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.14)}
+.fz{transition:transform .35s linear}
+.fz.full{transition:transform 1.2s cubic-bezier(.2,.9,.25,1)}
+.fz svg{display:block;width:100%;height:auto}
+.rflag{width:120px;margin:6px 0 2px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
+.rflag svg{display:block;width:100%;height:auto}
+@media(max-width:640px){.stage{min-height:200px;padding:12px}.egrid.sm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.cat.media:not(.sel){background:linear-gradient(160deg,#164a3a,#0b261d);color:var(--paper);box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 0 0 3px var(--mango)}
+.cat.media:not(.sel) .meta{color:var(--mango)}
+.cat.media:not(.sel)::before{background:var(--mango);box-shadow:none}
+.cat.media .ic{box-shadow:0 0 0 4px rgba(255,176,32,.25)}
