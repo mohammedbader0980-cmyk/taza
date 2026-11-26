@@ -150,3 +150,11 @@
 .ntbar a{color:var(--gold-hi,#F2C35B);font-weight:700}.ntbar .btn{color:#fff;border-color:rgba(255,255,255,.4)}
 .evmsg.ok{color:var(--deep,#0E5C55)}
 .qrep{margin-inline-start:auto;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+/* v32 */
+.aup{display:inline-flex!important;align-items:center;gap:8px;font-weight:600}.aup input{font-size:13px}
+.aupv img{max-height:90px;max-width:100%;border-radius:10px;border:1px solid var(--hair,rgba(127,127,127,.2))}
+.acolor{display:flex!important;align-items:center;gap:10px}.acolor input{width:56px;height:36px;padding:0;border:0;background:none}
+.qimg{display:block;max-width:min(100%,640px);max-height:38vh;margin:6px auto 10px;border-radius:16px;object-fit:contain}
+.ic.cimg{overflow:hidden;padding:0}.ic.cimg img{width:100%;height:100%;object-fit:cover}
+.evbar{border-color:var(--evc,var(--gold,#C99A2E))!important;background:color-mix(in srgb,var(--evc,var(--gold,#C99A2E)) 16%,var(--paper,#fff))!important}.evbar img{height:44px;width:auto;max-width:140px;object-fit:contain}
+@media print{body.printing .ahead,body.printing .anav,body.printing .afilters,body.printing .aacts,body.printing .atoast{display:none!important}body.printing .agrid{display:block}body.printing,body.printing .adm{background:#fff!important;color:#000}body.printing .astat,body.printing .atr{break-inside:avoid}}
