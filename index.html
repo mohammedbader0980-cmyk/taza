@@ -1203,6 +1203,22 @@ button.tile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,2
 /* v30 */
 .adays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:120px;margin:4px 0 16px}
 .adays span{position:relative;height:100%;display:flex;align-items:flex-end}.adays i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--deep,#0E5C55)}.adays em{position:absolute;top:-2px;inset-inline:0;text-align:center;font-style:normal;font-size:11px;font-weight:700}
+/* v31 */
+.arole{margin:0 0 6px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold,#C99A2E) 16%,transparent);font-weight:700;font-size:13px;text-align:center}
+.afinline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.afinline .ain{flex:1 1 240px}
+.arolehelp{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px;color:var(--muted,#6b7a78)}
+.arow3{cursor:default;flex-wrap:wrap}.arow3 .asel{min-height:36px}
+.ah2{margin:18px 0 8px;font:700 17px/1.3 inherit}
+.adays.hrs{grid-template-columns:repeat(24,1fr)}
+.atable{display:grid;gap:4px}.atr{display:grid;grid-template-columns:110px 60px minmax(0,1fr) 120px;gap:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--fg) 4%,transparent);font-size:14px;align-items:center}
+@media (max-width:640px){.atr{grid-template-columns:1fr 1fr}}
+.acats{max-height:260px;overflow:auto}.acats .achk{flex:1 1 220px}
+.spbar{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px auto 0;max-width:min(900px,calc(100% - 24px));padding:10px 14px;border-radius:16px;background:var(--paper,#fff);border:1px solid var(--hair,rgba(127,127,127,.2))}
+.spbar img{height:40px;width:auto;max-width:120px;object-fit:contain}.spbar span{display:grid;gap:2px}.spbar small{font-size:11px;color:var(--muted,#6b7a78)}.spbar em{font-style:normal;font-size:14px}.spbar a{font-weight:700;color:var(--deep,#0E5C55)}
+.ntbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 14px;max-width:640px;padding:12px 14px;border-radius:16px;background:var(--deep,#0E5C55);color:#fff}
+.ntbar a{color:var(--gold-hi,#F2C35B);font-weight:700}.ntbar .btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.evmsg.ok{color:var(--deep,#0E5C55)}
+.qrep{margin-inline-start:auto;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -6040,7 +6056,7 @@ function qcard(){
  const pl=!bz&&cu.phase==='main'&&cu.pl?' ('+esc(cu.pl)+')':'';
  const lab=fdOn(cu)?(cu.phase==='face'?'المواجهة':cu.phase==='steal'?'فرصة السرقة':'الجولة مع'):cu.phase==='face'?'المواجهة':bz?(cu.buzz>=0?'الجرس':cu.phase==='main'?'اختيار':'فرصة الرد'):(cu.phase==='main'?'الدور على':'فرصة الرد');
  const ptsFor=i=>(isFeud()?fdBank(cu):q[0]*g)*(i===S.turn&&cu.dbl?2:1);
- const band=`<div class="band"><span class="qcat"><span class="ic">${icon(c.ic)}</span>${c.n}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>${isFeud()?`<span class="pts" dir="ltr">×${fdMult(q)}</span><span class="lvl">الجولة ${cu.i+1} من 6</span>`:`<span class="pts">${q[0]*g}</span><span class="lvl l${TIER(q[0])}">${LVL[TIER(q[0])]}</span>`}<span class="who2" style="${tcs(at)}">${lab}: ${esc(t[at].name)}${pl}</span>${cu.dbl?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">دبل النقاط</span>':''}${cu.two?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">جوابين</span>':''}${cu.sp&&!cu.intro?`<span class="who2 spc ${cu.sp}">${SPN[cu.sp].n}</span>`:''}${cu.rev||cu.intro||(cu.phase==='face'&&!(fdOn(cu)&&cu.fq>=0))?'':ring(total)}</div>`;
+ const band=`<div class="band"><span class="qcat"><span class="ic">${icon(c.ic)}</span>${c.n}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>${isFeud()?`<span class="pts" dir="ltr">×${fdMult(q)}</span><span class="lvl">الجولة ${cu.i+1} من 6</span>`:`<span class="pts">${q[0]*g}</span><span class="lvl l${TIER(q[0])}">${LVL[TIER(q[0])]}</span>`}<span class="who2" style="${tcs(at)}">${lab}: ${esc(t[at].name)}${pl}</span>${cu.dbl?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">دبل النقاط</span>':''}${cu.two?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">جوابين</span>':''}${cu.sp&&!cu.intro?`<span class="who2 spc ${cu.sp}">${SPN[cu.sp].n}</span>`:''}${cu.rev||cu.intro||(cu.phase==='face'&&!(fdOn(cu)&&cu.fq>=0))?'':ring(total)}${cu.rev&&WEB&&!fdOn(cu)?'<button type="button" class="qrep" data-act="qreport">بلّغ عن السؤال</button>':''}</div>`;
  const hint=cu.hint?`<p class="hint">تلميح: ${hintOf(cu.gen?[q[0],q[1],esc(cu.gen.a)]:q)}</p>`:'';
  let body;
  if(fdOn(cu)){body=cu.rev?feudEnd(cu):cu.phase==='face'?(AJ&&AJ.key===cu.c+':'+cu.i?`<div class="aj"><span class="spin"></span>نشوف «${esc(AJ.said)}»…</div>`:faceBox(cu,q)):feudBox(cu);}
@@ -6132,7 +6148,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.ev&&S.screen==='home'?evBanner():'')+v()+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -6676,7 +6692,7 @@ async function autoSubmit(raw){
  const c=byId[cu.c],q=c.q[cu.i],k=qk(q),key=cu.c+':'+cu.i,t=autoAt(cu);aDraft='';
  if(k==='feud'&&fdOn(cu)){if(cu.wait||cu.phase==='face')return;const L=fdAns(q);let i=fdMatch(said,L);
   if(i<0&&CAP.sample){stopTimer();AJ={key,said};render();i=await feudAI(q[1],L,said);AJ=null;const x=S.cur;if(!x||x.c+':'+x.i!==key||x.rev){render();return;}}
-  const x=S.cur,r=x.fd||[];
+  const x=S.cur,r=x.fd||[];try{sbJudgeLog('feud',x.c,q[1],L.map(y=>y[0]).join(' | '),said,i>=0?'yes':'no');}catch(e){}
   if(x.phase==='steal'){if(i>=0&&!r.includes(i)){x.fd=r.concat([i]);x.fdt=Date.now();x.fb='';fdEnd(x,1-S.turn,'steal');}else{x.fb=i>=0?`«${esc(said)}» انقالت من قبل`:`«${esc(said)}» مو على اللوحة`;fdEnd(x,S.turn,'steal-fail');}return;}
   if(i>=0&&r.includes(i)){fdStrike(x,`«${esc(said)}» انقالت من قبل`);return;}
   if(i>=0){fdHit(x,i);return;}
@@ -6690,7 +6706,7 @@ async function autoSubmit(raw){
   if(i>=0){x.fb='';ACT.fdo({i:String(i)});if(S.cur&&S.cur.rev){S.cur.win=t;autoAward(key,t);}else{render();startTimer();}return;}
   x.fb=`«${esc(said)}» مو على اللوحة`;ACT.fdx();render();if(!(x.fx>=3))startTimer();return;}
  const a=cu.gen&&cu.gen.a!=null?cu.gen.a:q[2];
- let v=judgeLocal(said,a+(q[5]&&q[5].alt?' / '+q[5].alt:''));
+ let v=judgeLocal(said,a+(q[5]&&q[5].alt?' / '+q[5].alt:''));try{sbJudgeLog('taza',cu.c,q[1],a,said,v);}catch(e){}
  if(v!=='yes'&&CAP.sample){stopTimer();AJ={key,said};render();const r=await judgeAI(qText(cu,q),a,said);AJ=null;const x=S.cur;if(!x||x.c+':'+x.i!==key||x.rev){render();return;}
   if(r===true)v='yes';else if(r===false)v='no';}
  const x=S.cur;if(!x||x.c+':'+x.i!==key||x.rev)return;
@@ -6710,7 +6726,7 @@ const fdMult=q=>FDM[TIER(+q[0]||200)]||1;
 const fdBank=cu=>{const q=byId[cu.c]&&byId[cu.c].q[cu.i];if(!q)return 0;const L=fdAns(q);return (cu.fd||[]).reduce((t,j)=>t+(L[j]?+L[j][1]||0:0),0)*fdMult(q);};
 function launcher(){
  const nFeud=(byId.fdg&&byId.fdg.q.length)||0;
- return `<main class="launch" aria-labelledby="lh"><div class="lhead"><div class="brand"><h1 class="logo" id="lh">طازة</h1>${LEAF}</div><p class="tag">${esc(BRAND.tag)}</p></div>
+ return `<main class="launch" aria-labelledby="lh">${ntBanner()}${spBanner('launch')}<div class="lhead"><div class="brand"><h1 class="logo" id="lh">طازة</h1>${LEAF}</div><p class="tag">${esc(BRAND.tag)}</p></div>
  <div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة مثل سين جيم: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
@@ -6894,8 +6910,8 @@ function cmsApply(){
  cmsCounts();cmsStamp++;}
 async function cmsInit(){const W=window.claude;let db=null;if(WEB)db=sbDB();else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
  if(DBX){const tm=setTimeout(()=>{if(!cmsOn){cmsErr='slow';cmsRender();}},10000);
-  try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
- if(WEB){isOwn=SBS?await sbIsAdmin():false;}else{try{const u=await W.use('user');if(u&&typeof u.isOwner==='function'){const v=await u.isOwner();isOwn=v===true?true:v===false?false:null;}}catch(e){isOwn=null;}}
+  try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={},sp={},nt={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(/^sp_/.test(d.id))sp[d.id.slice(3)]=d.data();else if(/^nt_/.test(d.id))nt[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;SPD=sp;NTD=nt;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
+ if(WEB){isOwn=SBS?await sbIsAdmin():false;if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}}else{try{const u=await W.use('user');if(u&&typeof u.isOwner==='function'){const v=await u.isOwner();isOwn=v===true?true:v===false?false:null;}}catch(e){isOwn=null;}}
  cmsRender();}
 function cmsRender(){if(MODE()==='admin'){if(!ADM.ed)renderAdmin();}else if(MODE()==='tv'&&S&&!S.cur&&!S.menu&&['home','pick','board'].includes(S.screen))render();}
 let cmsQ=Promise.resolve();
@@ -6943,9 +6959,10 @@ function adminView(){
  if(isOwn===false)return box('هذي الصفحة لصاحب اللعبة بس','تقدرون تلعبون عادي، بس التعديل على الأسئلة لصاحب اللعبة.');
  if(!cmsOn)return box(cmsErr?'القاعدة ما ترد':'لحظة…',cmsErr?'ما قدرنا نوصل لقاعدة البيانات للحين. تأكدوا من الاتصال، والصفحة بتكمل لحالها لما ترد.':'نحمّل التعديلات المحفوظة.');
  const iss=admIssues();
- const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','صراع العائلات','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
- const side=`<aside class="anav" aria-label="أقسام مركز التحكم">${nav.map(([t,n,ic])=>`<button type="button" class="anb${ADM.tab===t?' on':''}" data-act="adm" data-do="tab" data-t="${t}"${ADM.tab===t?' aria-current="page"':''}>${icon(ic)}<span>${n}</span>${t==='review'&&iss.length?`<em>${iss.length}</em>`:''}</button>`).join('')}<p class="anote">قاعدة بيانات مبدئية داخل Claude. الإحصائيات والمستخدمين والدفع تجي في المراحل الجاية.</p></aside>`;
- const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools():ADM.tab==='events'?admEvents():admHome(iss);
+ const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','صراع العائلات','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
+ const navOk=nav.filter(n=>tabOk(n[0]));if(!tabOk(ADM.tab))ADM.tab=navOk[0]?navOk[0][0]:'home';
+ const side=`<aside class="anav" aria-label="أقسام مركز التحكم">${WEB&&AROLE?`<p class="arole">${esc(ROLES[AROLE]||'')}</p>`:''}${navOk.map(([t,n,ic])=>`<button type="button" class="anb${ADM.tab===t?' on':''}" data-act="adm" data-do="tab" data-t="${t}"${ADM.tab===t?' aria-current="page"':''}>${icon(ic)}<span>${n}</span>${t==='review'&&iss.length?`<em>${iss.length}</em>`:''}</button>`).join('')}<p class="anote">قاعدة بيانات مبدئية داخل Claude. الإحصائيات والمستخدمين والدفع تجي في المراحل الجاية.</p></aside>`;
+ const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():admHome(iss);
  return `<main class="adm">${head}<div class="agrid">${side}<section class="amain">${body}</section></div>${ADM.ed?admEditor():''}${ADM.toast?`<p class="atoast${ADM.bad?' bad':''}" id="admtoast" role="status">${esc(ADM.toast)}</p>`:''}</main>`;}
 function admHome(iss){const it=admItems(),vis=CATS.filter(c=>!c.hidden&&c.id!=='fdg'),hidC=CATS.filter(c=>c.hidden&&c.id!=='fdg').length;
  const nEd=it.filter(x=>x.st==='edit').length,nNew=it.filter(x=>x.st==='new').length,nHid=it.filter(x=>x.hid).length,nFd=byId.fdg?byId.fdg.pool.length:0;
@@ -6995,6 +7012,7 @@ function admLogView(){const f=ADM.lq?nrmQ(ADM.lq).trim():'';const L=ADMLOG.filte
 function admFind(c,k){return admItems().find(x=>x.c===c&&x.k===k)||null;}
 function admEditor(){const E=ADM.ed;let inner='';
  if(E.kind==='ev'){inner=admEvEditor();}
+ else if(E.kind==='sp'||E.kind==='nt'){inner=admDocEditor();}
  else if(E.kind==='cat'){const c=E.c?byId[E.c]:null,isNew=!c;
   inner=`<h2>${isNew?'فئة جديدة':'تعديل الفئة'}</h2><form id="admcf" class="aform" autocomplete="off">
   <label>اسم الفئة<input name="n" class="ain" maxlength="40" required value="${c?esc(unesc(c.n)):''}"></label>
@@ -7002,7 +7020,7 @@ function admEditor(){const E=ADM.ed;let inner='';
   ${c&&fdCat(c.id)?'':`<label>القسم<select name="g" class="asel">${admGroupOpts(c?c.g:(ADM.g||'know'))}</select></label>`}
   <fieldset class="aicons"><legend>الأيقونة</legend>${CMS_ICONS.map(ic=>`<label class="aicn"><input type="radio" name="ic" value="${ic}"${(c?c.ic:'spark')===ic?' checked':''}><span>${icon(ic)}</span></label>`).join('')}</fieldset>
   ${c?`<label class="achk"><input type="checkbox" name="hidden"${(CMSD[c.id]&&CMSD[c.id].cat&&CMSD[c.id].cat.hidden)||(CMS0[c.id]&&CMS0[c.id].hidden&&!(CMSD[c.id]&&CMSD[c.id].cat&&CMSD[c.id].cat.hidden===false))?' checked':''}> مخفية: ما تطلع للاعبين في شاشة اختيار الفئات</label>`:''}
-  ${(()=>{const m=c&&CMSD[c.id]&&CMSD[c.id].cat||{};return `<label class="achk"><input type="checkbox" name="feat"${m.feat?' checked':''}> مميزة: تطلع أول قسمها</label><div class="anums"><label>ترتيبها في القسم (رقم أصغر = أول)<input name="o" type="number" min="0" max="999" class="ain ltr" value="${m.o!=null&&m.o!==''?esc(String(m.o)):''}"></label><label>تظهر من تاريخ (موسمية)<input name="from" type="date" class="ain ltr" value="${esc(m.from||'')}"></label><label>لين تاريخ<input name="until" type="date" class="ain ltr" value="${esc(m.until||'')}"></label></div>`;})()}
+  ${(()=>{const m=c&&CMSD[c.id]&&CMSD[c.id].cat||{};return `<label class="achk"><input type="checkbox" name="feat"${m.feat?' checked':''}> مميزة: تطلع أول قسمها</label><label class="achk"><input type="checkbox" name="lock"${m.lock?' checked':''}> مدفوعة: مقفلة وتنفتح بكود (من صفحة أكواد الفئات)</label><div class="anums"><label>ترتيبها في القسم (رقم أصغر = أول)<input name="o" type="number" min="0" max="999" class="ain ltr" value="${m.o!=null&&m.o!==''?esc(String(m.o)):''}"></label><label>تظهر من تاريخ (موسمية)<input name="from" type="date" class="ain ltr" value="${esc(m.from||'')}"></label><label>لين تاريخ<input name="until" type="date" class="ain ltr" value="${esc(m.until||'')}"></label></div>`;})()}
   ${isNew?'<p class="anote">بعد ما تسويها، ضيف لها أسئلة: سؤالين على الأقل من كل مستوى (200 و400 و600) عشان اللعبة تقدر تسحب منها.</p>':''}
   <div class="aacts"><button type="submit" class="btn go"${ADM.busy?' disabled':''}>${isNew?'سوّ الفئة':'احفظ'}</button>${c&&!fdCat(c.id)?'<button type="button" class="btn ghost" data-act="adm" data-do="copycat">انسخ الفئة</button>':''}${c&&/^u_/.test(c.id)?'<button type="button" class="btn ghost danger" data-act="adm" data-do="delcat">احذف الفئة</button>':''}<button type="button" class="btn ghost" data-act="adm" data-do="close">إلغاء</button></div></form>`;}
  else{const x=E.k?admFind(E.c,E.k):null,c=byId[E.c],feud=E.kind==='feud',r=x?x.row:null;
@@ -7044,11 +7062,16 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
   Object.assign(nc,{games:{taza:{n:cmsTxt(g('gn_taza'),30),d:cmsTxt(g('gd_taza'),200),off:ck('goff_taza')},feud:{n:cmsTxt(g('gn_feud'),30),d:cmsTxt(g('gd_feud'),200),off:ck('goff_feud')}},startT:+g('startT'),stealOn:ck('stealOn'),sound0:ck('sound0'),survey:+g('survey'),brand:{tag:cmsTxt(g('btag'),60),sup:g('bsup').trim(),links:lk}});
   cfgSave(d=>Object.assign(d,nc),'إعدادات اللعب');return;}
  if(f.id==='admef'){admEvSubmit(f);return;}
+ if(f.id==='admspf'||f.id==='admntf'){admDocSubmit(f);return;}
+ if(f.id==='admaddf'){admRpc('admin_upsert',{p_email:g('email').trim(),p_role:g('role'),p_disabled:false},'انضاف المدير','adm').then(ok=>{if(ok)f.reset();});return;}
+ if(f.id==='admcodef'){const cats=[...f.querySelectorAll('input[name=cat]:checked')].map(x=>x.value);if(!cats.length){admToast('اختر فئة وحدة على الأقل',1);return;}const n=clampN(g('n'),1,200,1),mx=g('max')?clampN(g('max'),1,1000000,null):null,until=/^\d{4}-\d{2}-\d{2}$/.test(g('until'))?g('until'):null;
+  const rows=[...Array(n)].map(()=>({code:evCode()+evCode().slice(0,3),cats,max_uses:mx,until,note:cmsTxt(g('note'),120)||null}));
+  sbFetch('/rest/v1/codes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(rows)}).then(()=>{admToast('انسوت '+n+' أكواد');admQuery('codes','/rest/v1/codes?select=*&order=created_at.desc',true);cmsLog({a:'code',n:n+' كود'}).catch(()=>{});}).catch(e=>admToast(e&&e.code==='invalid_argument'?'ما عندك صلاحية':'ما انسوت',1));return;}
  if(f.id==='admgf'){const groups=Object.assign({},CFGD.groups||{});GROUPS.forEach(x=>{const n=cmsTxt(g('gn_'+x.k),40);if(n)groups[x.k]={n,s:cmsTxt(g('gs_'+x.k),120)};});cfgSave(d=>{d.groups=groups;return d;},'الأقسام');return;}
  const E=ADM.ed;if(!E||ADM.busy)return;
  if(f.id==='admcf'){const n=cmsTxt(g('n'),40);if(!n){admToast('اكتب اسم الفئة',1);return;}
   const m={n,t:cmsTxt(g('t'),90),ic:(f.querySelector('input[name=ic]:checked')||{}).value||'spark'};if(f.elements.g)m.g=g('g');
-  if(f.elements.feat){m.feat=!!f.elements.feat.checked;const o=g('o');m.o=o===''?null:clampN(o,0,999,null);const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';m.from=dt(g('from'));m.until=dt(g('until'));if(m.from&&m.until&&m.from>m.until){admToast('تاريخ البداية بعد النهاية',1);return;}}
+  if(f.elements.feat){m.feat=!!f.elements.feat.checked;m.lock=!!(f.elements.lock&&f.elements.lock.checked);const o=g('o');m.o=o===''?null:clampN(o,0,999,null);const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';m.from=dt(g('from'));m.until=dt(g('until'));if(m.from&&m.until&&m.from>m.until){admToast('تاريخ البداية بعد النهاية',1);return;}}
   if(E.c){const c=byId[E.c];m.hidden=!!(f.elements.hidden&&f.elements.hidden.checked);const before=unesc(c.n);
    cmsSave(E.c,d=>{d.cat=Object.assign({},d.cat||{},m);return d;},{a:'cat',c:E.c,b:before,n:n+(m.hidden?' (مخفية)':'')}).then(ok=>{if(ok){ADM.ed=null;renderAdmin();}});}
   else{const id='u_'+Math.random().toString(36).slice(2,9).replace(/[^a-z0-9]/g,'x');m.isNew=true;m.hidden=false;
@@ -7073,7 +7096,7 @@ async function admDoLogin(kind,f){const email=String(f.elements.email.value||'')
  ADM.login={email,busy:1};renderAdmin();const r=await sbAuth(kind,email,pw);
  if(r.err){ADM.login={email,msg:r.err,bad:1};renderAdmin();return;}
  if(r.confirm){ADM.login={email,msg:'وصلك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع هني وسجّل دخول.'};renderAdmin();return;}
- ADM.login=null;isOwn=await sbIsAdmin();admStatAt=0;ADMSTAT=null;if(isOwn){admLogSub=null;admLogSub2();}renderAdmin();}
+ ADM.login=null;isOwn=await sbIsAdmin();if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}admStatAt=0;ADMSTAT=null;if(isOwn){admLogSub=null;admLogSub2();}renderAdmin();}
 function admAct(d){const t=d.do;
  if(t==='signup'){const f=document.getElementById('admlogin');if(f)admDoLogin('up',f);return;}
  if(t==='logout'){sbLogout().then(()=>{ADM.login=null;renderAdmin();});return;}
@@ -7098,6 +7121,16 @@ function admAct(d){const t=d.do;
  if(t==='openq'){ADM.ed={kind:fdCat(d.c)?'feud':'q',c:d.c,k:d.k};renderAdmin();return;}
  if(t==='newq'){ADM.ed={kind:'q',c:ADM.c&&!fdCat(ADM.c)?ADM.c:'',k:null};renderAdmin();return;}
  if(t==='newfd'){ADM.ed={kind:'feud',c:ADM.c&&fdCat(ADM.c)?ADM.c:'fd1',k:null};renderAdmin();return;}
+ if(t==='spnew'||t==='ntnew'){ADM.ed={kind:t.slice(0,2),id:null};renderAdmin();return;}
+ if(t==='spopen'||t==='ntopen'){ADM.ed={kind:t.slice(0,2),id:d.id};renderAdmin();return;}
+ if(t==='docdel'&&ADM.ed&&ADM.ed.id){const E=ADM.ed,sp=E.kind==='sp';docSave((sp?'sp_':'nt_')+E.id,null,sp?SPD:NTD,E.id,{a:sp?'sp':'nt',b:'حذف'});return;}
+ if(t==='admdis'){admRpc('admin_upsert',{p_email:d.email,p_role:d.role,p_disabled:d.v==='1'},d.v==='1'?'انوقف':'انفعّل','adm');return;}
+ if(t==='admrm'){admRpc('admin_remove',{p_user:d.u},'انشال','adm');return;}
+ if(t==='codetog'||t==='codedel'){const q='/rest/v1/codes?code=eq.'+encodeURIComponent(d.c);(t==='codedel'?sbFetch(q,{method:'DELETE'}):sbFetch(q,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({active:d.v==='1'})})).then(()=>admQuery('codes','/rest/v1/codes?select=*&order=created_at.desc',true)).catch(()=>admToast('ما زبط',1));return;}
+ if(t==='repdone'){sbFetch('/rest/v1/reports?id=eq.'+(+d.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'done'})}).then(()=>admQuery('rp'+(ADM.rst||'open'),'/rest/v1/reports?select=*&order=created_at.desc&limit=500&status=eq.'+(ADM.rst||'open'),true)).catch(()=>admToast('ما زبط',1));return;}
+ if(t==='jaccept'){const key='jl'+(ADM.jv||'no'),L=ADMQ[key]&&Array.isArray(ADMQ[key].data)?ADMQ[key].data:[],r=L.find(x=>String(x.id)===String(d.id));if(!r)return;const x=admItems().find(y=>y.c===r.cat&&unesc(y.row[1])===r.qtext);if(!x){admToast('ما لقيت السؤال، يمكن انحذف أو تغيّر',1);return;}
+  if(fdCat(x.c)){ADM.ed={kind:'feud',c:x.c,k:x.k};renderAdmin();admToast('ضيف «'+r.given+'» كبديل للجواب المناسب، واحفظ');return;}
+  const e=admEOf(x);e.alt=(e.alt?e.alt+' / ':'')+cmsTxt(r.given,60);cmsSave(x.c,dd=>{if(x.st==='new'||x.st==='draft')dd.add=(dd.add||[]).map(y=>y&&'a:'+y.id===x.k?Object.assign({},y,{e}):y);else{dd.ed=Object.assign({},dd.ed||{});dd.ed[x.k]=e;}return dd;},{a:'edit',c:x.c,k:x.k,n:'قبول «'+r.given+'»'}).then(ok=>{if(ok)sbFetch('/rest/v1/judge_logs?id=eq.'+(+r.id),{method:'DELETE'}).then(()=>admQuery(key,'/rest/v1/judge_logs?select=*&order=created_at.desc&limit=300'+((ADM.jv||'no')==='all'?'':'&verdict=eq.'+(ADM.jv||'no')),true)).catch(()=>{});});return;}
  if(t==='pv'){const f=document.querySelector('.aed form'),o=document.getElementById('admpv');if(f&&o)o.innerHTML=admPreview(f);return;}
  if(t==='evnew'){ADM.ed={kind:'ev',e:null};renderAdmin();return;}
  if(t==='evopen'){ADM.ed={kind:'ev',e:d.e};renderAdmin();return;}
@@ -7124,6 +7157,11 @@ function admAct(d){const t=d.do;
  if(t==='del'&&(x.st==='new'||x.st==='draft')){cmsSave(E.c,dd=>{dd.add=(dd.add||[]).filter(y=>!(y&&'a:'+y.id===E.k));return dd;},{a:'del',c:E.c,b:txt}).then(ok=>{if(ok){ADM.ed=null;renderAdmin();}});}}
 function admInput(el){
  if(el.classList&&el.classList.contains('acb')){if(el.checked)ADM.sel.add(el.dataset.sk);else ADM.sel.delete(el.dataset.sk);renderAdmin();return true;}
+ if(el.dataset&&el.dataset.role&&el.tagName==='SELECT'){admRpc('admin_upsert',{p_email:el.dataset.email,p_role:el.value,p_disabled:false},'تغيّر الدور','adm');return true;}
+ if(el.id==='admper'){ADM.per=el.value;renderAdmin();return true;}
+ if(el.id==='admpf'||el.id==='admpt'){ADM[el.id==='admpf'?'pf':'pt']=el.value;renderAdmin();return true;}
+ if(el.id==='admrst'){ADM.rst=el.value;renderAdmin();return true;}
+ if(el.id==='admjv'){ADM.jv=el.value;renderAdmin();return true;}
  if(el.id==='admlq'){ADM.lq=el.value.slice(0,60);clearTimeout(admInput.t);admInput.t=setTimeout(renderAdmin,180);return true;}
  if(el.id==='admla'){ADM.la=el.value;renderAdmin();return true;}
  if(el.id==='admcs'){ADM.cs=el.value;renderAdmin();return true;}
@@ -7237,11 +7275,12 @@ const dayStr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMont
 function seasonOut(m){const t=dayStr(Date.now());return (m.from&&t<m.from)||(m.until&&t>m.until);}
 function cmsOrder(){const pos=c=>{const d=CMSD[c.id],m=d&&d.cat||{};return [m.feat?0:1,Number.isFinite(+m.o)&&m.o!==''&&m.o!=null?+m.o:9999,IDX0[c.id]!=null?IDX0[c.id]:9000+CATS.indexOf(c)];};
  const arr=CATS.slice().sort((a,b)=>{const x=pos(a),y=pos(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];});CATS.length=0;arr.forEach(c=>CATS.push(c));
- CATS.forEach(c=>{const m=(CMSD[c.id]&&CMSD[c.id].cat)||{};c.feat=!!m.feat;if((m.from||m.until)&&seasonOut(m))c.hidden=1;});}
+ CATS.forEach(c=>{const m=(CMSD[c.id]&&CMSD[c.id].cat)||{};c.feat=!!m.feat;c.lock=!!m.lock;if((m.from||m.until)&&seasonOut(m))c.hidden=1;if(m.lock&&!unlocked().includes(c.id))c.hidden=1;});}
 // الفعاليات في اللعبة
 function evFind(code){code=String(code||'').trim().toUpperCase();if(!code)return null;const t=dayStr(Date.now());
  return Object.keys(EVD).map(id=>Object.assign({id},EVD[id])).find(e=>e&&e.on!==false&&String(e.code||'').toUpperCase()===code&&(!e.until||t<=e.until))||null;}
-function evJoin(code){const e=evFind(code);const msg=document.getElementById('evmsg');
+async function evJoin(code){const e=evFind(code);
+ if(!e&&WEB&&String(code||'').trim().length>=4){const cats=await codeRedeem(code);const msg=document.getElementById('evmsg');if(cats&&cats.length){const u=unlocked();cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e2){}cmsApply();if(msg){msg.textContent='انفتحت لكم '+cats.length+' فئة. تلقونها في شاشة اختيار الفئات.';msg.className='evmsg ok';msg.hidden=false;}return;}}const msg=document.getElementById('evmsg');
  if(!e){if(msg){msg.textContent=DBX?'الرمز مب صحيح أو الفعالية خلصت.':'رموز الفعاليات تشتغل لما تكونون مسجّلين دخول في Claude.';msg.hidden=false;}return;}
  S.game=e.game==='feud'?'feud':'taza';const tn=Array.isArray(e.teams)?e.teams:[];[0,1].forEach(i=>{if(tn[i])S.teams[i].name=cmsTxt(tn[i],30);});
  if(S.game==='taza'){const cs=(Array.isArray(e.cats)?e.cats:[]).filter(id=>byId[id]&&id!=='fdg'&&!fdCat(id)&&byId[id].pool.length);S.picks=cs.slice(0,6);}else S.picks=[];
@@ -7323,7 +7362,7 @@ async function sbAuth(kind,email,pw){const url=kind==='up'?'/auth/v1/signup':'/a
 async function sbLogout(){try{if(SBS)await fetch(SUPA_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SBS.access_token}});}catch(e){}sbSetSession(null);isOwn=false;}
 // تسجيل الألعاب (للإحصائيات الحقيقية). برا Claude بس، ومن غير أي بيانات شخصية
 function sbLogGame(fin){if(!WEB||!S||!S.t0)return;const t=S.teams,w=t[0].score===t[1].score?-1:t[0].score>t[1].score?0:1;
- const row={game:isFeud()?'feud':'taza',event_code:S.ev&&S.ev.id?String((EVD[S.ev.id]||{}).code||'').slice(0,12):null,cats:(S.picks||[]).slice(0,8),score0:Math.round(t[0].score)||0,score1:Math.round(t[1].score)||0,winner:w,duration_s:Math.max(0,Math.min(86400,Math.round((Date.now()-S.t0)/1000))),finished:!!fin};
+ const row={game:isFeud()?'feud':'taza',event_code:S.ev&&S.ev.id?String((EVD[S.ev.id]||{}).code||'').slice(0,12):null,cats:(S.picks||[]).slice(0,8),score0:Math.round(t[0].score)||0,score1:Math.round(t[1].score)||0,winner:w,duration_s:Math.max(0,Math.min(86400,Math.round((Date.now()-S.t0)/1000))),finished:!!fin,team0:String(t[0].name).slice(0,30),team1:String(t[1].name).slice(0,30),questions:Math.min(200,Object.keys(S.played||{}).length)};
  S.t0=0;save();fetch(SUPA_URL+'/rest/v1/game_sessions',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),keepalive:true}).catch(()=>{});}
 let ADMSTAT=null,admStatAt=0;
 async function admLoadStats(){if(!WEB||!isOwn||Date.now()-admStatAt<30000)return;admStatAt=Date.now();
@@ -7344,8 +7383,102 @@ function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div cla
  :`<form id="admlogin" class="aform" autocomplete="on"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email" value="${esc(L.email||'')}"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="current-password"></label>
  <div class="aacts" style="justify-content:center"><button type="submit" class="btn go"${L.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="adm" data-do="signup"${L.busy?' disabled':''}>سوّ حساب جديد</button></div>${L.msg?`<p class="${L.bad?'timeup':'anote'}" role="alert">${esc(L.msg)}</p>`:''}</form>`}</div></div></main>`;}
 
+// v31: الصلاحيات، التقارير، الرعايات، الإشعارات، أكواد فتح الفئات، البلاغات، سجل التحكيم (النسخة المستقلة)
+let SPD={},NTD={},AROLE=null,ADMX={};
+const ROLES={super:'مدير عام',content:'مدير محتوى',game:'مدير ألعاب',event:'مدير فعاليات',marketing:'مدير تسويق',support:'دعم'};
+const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','log'],game:['home','set','log'],event:['home','events','codes','log'],marketing:['home','sponsors','notes','codes','log'],support:['home','support','reports','log']};
+const tabOk=t=>!WEB||AROLE==='super'||!AROLE||(ROLE_TABS[AROLE]||[]).includes(t);
+const UNK='taza-unlock';const unlocked=()=>{try{const a=JSON.parse(localStorage.getItem(UNK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
+const live=m=>m&&m.on!==false&&!seasonOut(m);
+function sbEvent(kind,ref){if(!WEB)return;fetch(SUPA_URL+'/rest/v1/ad_events',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,ref:String(ref).slice(0,60)}),keepalive:true}).catch(()=>{});}
+const seenOnce=new Set();function viewOnce(kind,ref){const k=kind+ref;if(seenOnce.has(k))return;seenOnce.add(k);sbEvent(kind,ref);}
+function sbJudgeLog(game,c,q,expected,given,verdict){if(!WEB)return;fetch(SUPA_URL+'/rest/v1/judge_logs',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({game,cat:String(c||'').slice(0,40),qtext:unesc(String(q||'')).slice(0,300),expected:unesc(String(expected||'')).slice(0,300),given:String(given||'').slice(0,80),verdict}),keepalive:true}).catch(()=>{});}
+// العرض في اللعبة
+function spFor(place){return Object.keys(SPD).map(id=>Object.assign({id},SPD[id])).filter(s=>s.place===place&&live(s)&&(!s.game||s.game==='all'||s.game===(isFeud()?'feud':'taza')));}
+function spBanner(place){const s=spFor(place)[0];if(!s)return '';viewOnce('ad_view',s.id);
+ return `<div class="spbar">${s.logo&&httpsOk(s.logo)?`<img src="${esc(s.logo)}" alt="" loading="lazy">`:''}<span><small>برعاية</small><b>${esc(s.name||'')}</b>${s.text?`<em>${esc(s.text)}</em>`:''}</span>${s.link&&httpsOk(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener sponsored" data-sp="${esc(s.id)}">زوروهم</a>`:''}</div>`;}
+function ntBanner(){let gone=[];try{gone=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}const n=Object.keys(NTD).map(id=>Object.assign({id},NTD[id])).filter(x=>live(x)&&!gone.includes(x.id)).sort((a,b)=>(+b.at||0)-(+a.at||0))[0];if(!n)return '';viewOnce('note_view',n.id);
+ return `<div class="ntbar" role="status"><b>${esc(n.title||'')}</b>${n.body?`<span>${esc(n.body)}</span>`:''}${n.link&&httpsOk(n.link)?`<a href="${esc(n.link)}" target="_blank" rel="noopener" data-nt="${esc(n.id)}">التفاصيل</a>`:''}<button type="button" class="btn ghost sm" data-act="ntx" data-id="${esc(n.id)}" aria-label="سكّر الإشعار">✕</button></div>`;}
+async function codeRedeem(code){if(!WEB)return null;try{const r=await sbFetch('/rest/v1/rpc/redeem_code',{method:'POST',body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});return Array.isArray(r)?r:null;}catch(e){return null;}}
+// بلاغ عن سؤال
+function qReportView(){const cu=S.cur;if(!cu||!ADMX.rep)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="بلّغ عن السؤال"><div class="card aed"><h2>بلّغ عن السؤال</h2><form id="qrepf" class="aform"><label>وش المشكلة؟<select name="reason" class="asel"><option value="wrong">الجواب غلط</option><option value="typo">خطأ إملائي</option><option value="old">المعلومة قديمة</option><option value="other">شي ثاني</option></select></label><label>ملاحظة (اختياري)<input name="note" class="ain" maxlength="300"></label><div class="aacts"><button type="submit" class="btn go">أرسل</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form></div></div>`;}
+async function qReportSend(f){const cu=S.cur;if(!cu)return;const q=byId[cu.c]&&byId[cu.c].q[cu.i];ADMX.rep=0;render();if(!q)return;
+ try{await sbFetch('/rest/v1/reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({cat:cu.c,qtext:unesc(q[1]).slice(0,300),answer:unesc(q[2]).slice(0,200),reason:f.elements.reason.value,note:cmsTxt(f.elements.note.value,300)})});say([{text:'وصل البلاغ، شكراً',mine:true}]);}catch(e){say([{text:'ما وصل البلاغ',mine:true}]);}}
+// صفحات الإدارة
+const ADMQ={};async function admQuery(key,path,force){const o=ADMQ[key];if(!force&&o&&(o.busy||Date.now()-o.at<20000))return o.data;ADMQ[key]={busy:1,at:Date.now(),data:o?o.data:null};
+ try{const d=await sbFetch(path);ADMQ[key]={at:Date.now(),data:d};}catch(e){ADMQ[key]={at:Date.now(),data:{err:e&&e.message||1}};}if(MODE()==='admin'&&!ADM.ed)renderAdmin();return ADMQ[key].data;}
+const webOnly=t=>`<h1 class="atitle">${t}</h1><p class="aempty">هذا القسم يشتغل في النسخة المستقلة (برا Claude)، لأنه يحتاج سيرفر وقاعدة بيانات خاصة. افتح مركز التحكم من رابط اللعبة على GitHub.</p>`;
+const loading='<p class="aempty">نحمّل…</p>',qerr='<p class="aempty">ما قدرنا نجيب البيانات. جرّب بعد شوي.</p>';
+function csvLink(name,rows){const txt='﻿'+rows.map(r=>r.map(v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\n');
+ if(WEB){try{return `<a class="btn ghost sm" download="${name}" href="${URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}))}">نزّل CSV</a>`;}catch(e){}}return '';}
+function admAdmins(){if(!WEB)return webOnly('المديرين والصلاحيات');if(AROLE!=='super')return '<p class="aempty">هذا القسم للمدير العام بس.</p>';
+ const d=ADMQ.adm?ADMQ.adm.data:null;if(!d||!ADMQ.adm||Date.now()-ADMQ.adm.at>20000)admQuery('adm','/rest/v1/rpc/admin_list');
+ return `<h1 class="atitle">المديرين والصلاحيات</h1><p class="asub">كل مدير يشوف ويعدّل الأقسام اللي يسمح فيها دوره بس، والقاعدة نفسها تمنع الباقي. الشخص لازم يسوي حساب من صفحة الدخول أول، بعدها تضيفه هني بإيميله.</p>
+ <form id="admaddf" class="aform afinline" autocomplete="off"><input name="email" type="email" class="ain ltr" required placeholder="الإيميل" aria-label="الإيميل"><select name="role" class="asel" aria-label="الدور">${Object.keys(ROLES).map(k=>`<option value="${k}"${k==='content'?' selected':''}>${ROLES[k]}</option>`).join('')}</select><button type="submit" class="btn go">أضف</button></form>
+ <div class="arolehelp">${Object.keys(ROLES).map(k=>`<span><b>${ROLES[k]}</b>: ${k==='super'?'كل شي':(ROLE_TABS[k]||[]).length+' أقسام'}${k==='support'?'، قراءة بس':''}</span>`).join('')}</div>
+ ${!d?loading:d.err?qerr:`<div class="alist">${d.map(a=>`<div class="aitem arow3"><span class="am"><b class="ltr">${esc(a.email||'')}</b><small>${a.last_sign_in?'آخر دخول '+esc(admTime(Date.parse(a.last_sign_in))):'ما دخل للحين'}${a.disabled?'، موقوف':''}</small></span><select class="asel" data-role="${esc(a.user_id)}" data-email="${esc(a.email||'')}" aria-label="الدور">${Object.keys(ROLES).map(k=>`<option value="${k}"${k===a.role?' selected':''}>${ROLES[k]}</option>`).join('')}</select><button type="button" class="btn ghost sm" data-act="adm" data-do="admdis" data-email="${esc(a.email||'')}" data-role="${esc(a.role)}" data-v="${a.disabled?0:1}">${a.disabled?'فعّله':'أوقفه'}</button><button type="button" class="btn ghost sm danger" data-act="adm" data-do="admrm" data-u="${esc(a.user_id)}">شيله</button></div>`).join('')}</div>`}`;}
+function periodQ(){const p=ADM.per||'month',now=Date.now(),day=864e5;let from=null,to=null;
+ if(p==='today'){const d=new Date();d.setHours(0,0,0,0);from=d.toISOString();}else if(p==='week')from=new Date(now-7*day).toISOString();else if(p==='month')from=new Date(now-30*day).toISOString();else if(p==='year')from=new Date(now-365*day).toISOString();
+ else if(p==='custom'){if(/^\d{4}-\d{2}-\d{2}$/.test(ADM.pf||''))from=ADM.pf+'T00:00:00Z';if(/^\d{4}-\d{2}-\d{2}$/.test(ADM.pt||''))to=ADM.pt+'T23:59:59Z';}
+ return (from?'&created_at=gte.'+encodeURIComponent(from):'')+(to?'&created_at=lte.'+encodeURIComponent(to):'');}
+function perSel(){return `<div class="afilters"><select id="admper" class="asel" aria-label="الفترة">${[['today','اليوم'],['week','آخر أسبوع'],['month','آخر شهر'],['year','آخر سنة'],['custom','فترة مخصصة'],['all','كل الوقت']].map(([v,n])=>`<option value="${v}"${(ADM.per||'month')===v?' selected':''}>${n}</option>`).join('')}</select>${ADM.per==='custom'?`<input id="admpf" type="date" class="ain ltr" value="${esc(ADM.pf||'')}" aria-label="من"><input id="admpt" type="date" class="ain ltr" value="${esc(ADM.pt||'')}" aria-label="لين">`:''}</div>`;}
+function admReports(){if(!WEB)return webOnly('التقارير');const key='rep'+(ADM.per||'month')+(ADM.pf||'')+(ADM.pt||'');const d=ADMQ[key]?ADMQ[key].data:null;if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/game_sessions?select=*&order=created_at.desc&limit=5000'+periodQ());
+ let body=loading;if(d&&d.err)body=qerr;else if(d){const n=d.length,fin=d.filter(x=>x.finished).length,avg=n?Math.round(d.reduce((s,x)=>s+(+x.duration_s||0),0)/n/60):0;
+  const hours=Array(24).fill(0);d.forEach(x=>{hours[new Date(x.created_at).getHours()]++;});const hm=Math.max(1,...hours);
+  const cat={};d.forEach(x=>(x.cats||[]).forEach(c=>{cat[c]=(cat[c]||0)+1;}));const tops=Object.keys(cat).filter(c=>c!=='fdg').sort((a,b)=>cat[b]-cat[a]).slice(0,10);
+  const ev={};d.forEach(x=>{if(x.event_code)ev[x.event_code]=(ev[x.event_code]||0)+1;});
+  const rows=[['التاريخ','اللعبة','الفريق الأول','الفريق الثاني','النتيجة','الفائز','المدة (دقيقة)','كمّلوا','الفئات','رمز الفعالية']].concat(d.map(x=>[x.created_at,x.game==='feud'?'صراع العائلات':'طازة',x.team0||'',x.team1||'',(x.score0||0)+' - '+(x.score1||0),x.winner===0?(x.team0||'الأول'):x.winner===1?(x.team1||'الثاني'):'تعادل',Math.round((+x.duration_s||0)/60),x.finished?'نعم':'لا',(x.cats||[]).join(' '),x.event_code||'']));
+  body=`<div class="astats"><div class="astat"><b class="ltr">${n}</b><span>لعبة</span></div><div class="astat"><b class="ltr">${n?Math.round(fin/n*100):0}%</b><span>كمّلوا للنهاية</span></div><div class="astat"><b class="ltr">${avg} د</b><span>متوسط المدة</span></div><div class="astat"><b class="ltr">${d.filter(x=>x.game==='feud').length}</b><span>صراع العائلات</span></div></div>
+  <div class="aacts">${csvLink('taza-games.csv',rows)}</div>
+  <h2 class="ah2">أوقات الذروة</h2><div class="adays hrs" role="img" aria-label="الألعاب حسب الساعة">${hours.map((v,h)=>`<span title="${h}:00 (${v})"><i style="height:${Math.max(2,v/hm*100)}%"></i><em>${h%3===0?h:''}</em></span>`).join('')}</div>
+  ${tops.length?`<h2 class="ah2">أداء الفئات</h2><div class="achart">${tops.map(k=>`<div class="acr"><span class="acn">${byId[k]?unesc(byId[k].n):esc(k)}</span><span class="acb2"><i style="width:${(cat[k]/cat[tops[0]]*100).toFixed(1)}%"></i></span><b class="ltr">${cat[k]}</b></div>`).join('')}</div>`:''}
+  ${Object.keys(ev).length?`<h2 class="ah2">الفعاليات</h2><div class="achart">${Object.keys(ev).map(k=>`<div class="acr"><span class="acn ltr">${esc(k)}</span><span class="acb2"><i style="width:100%"></i></span><b class="ltr">${ev[k]}</b></div>`).join('')}</div>`:''}
+  <h2 class="ah2">آخر المباريات</h2><div class="atable" role="table">${d.slice(0,60).map(x=>`<div class="atr" role="row"><span>${esc(admTime(Date.parse(x.created_at)))}</span><span>${x.game==='feud'?'صراع':'طازة'}</span><span>${esc(x.team0||'الأول')} <b class="ltr">${x.score0||0}</b> - <b class="ltr">${x.score1||0}</b> ${esc(x.team1||'الثاني')}</span><span>${Math.round((+x.duration_s||0)/60)} د${x.finished?'':' (ما كمّلوا)'}</span></div>`).join('')||'<p class="aempty">ما فيه ألعاب في هذي الفترة.</p>'}</div>`;}
+ return `<h1 class="atitle">التقارير</h1><p class="asub">كل لعبة تنلعب في النسخة المستقلة تنحفظ هني بدون أي بيانات شخصية: اللعبة، والفريقين، والنتيجة، والمدة، والفئات.</p>${perSel()}${body}`;}
+function admDocList(kind){const D=kind==='sp'?SPD:NTD;return Object.keys(D).map(id=>Object.assign({id},D[id])).sort((a,b)=>(+b.at||0)-(+a.at||0));}
+function admEvCounts(kinds){const key='ae';const d=ADMQ[key]?ADMQ[key].data:null;if(WEB&&(!ADMQ[key]||Date.now()-ADMQ[key].at>30000))admQuery(key,'/rest/v1/ad_events?select=kind,ref&order=created_at.desc&limit=20000');const c={};(Array.isArray(d)?d:[]).forEach(x=>{if(kinds.includes(x.kind)){c[x.ref]=c[x.ref]||{};c[x.ref][x.kind]=(c[x.ref][x.kind]||0)+1;}});return c;}
+function admSponsors(){const L=admDocList('sp'),c=admEvCounts(['ad_view','ad_click']);const PL={start:'قبل بداية اللعبة',end:'شاشة النتائج',launch:'الشاشة الأولى'};
+ return `<div class="atop"><h1 class="atitle">الرعايات والإعلانات</h1><button type="button" class="btn go" data-act="adm" data-do="spnew">رعاية جديدة</button></div><p class="asub">شعار الراعي ونصه يطلعون للاعبين في المكان اللي تختاره، وتنحسب مرات الظهور والضغط في النسخة المستقلة.</p>
+ ${L.length?`<div class="alist">${L.map(s=>`<button type="button" class="aitem" data-act="adm" data-do="spopen" data-id="${esc(s.id)}"><span class="am"><b>${esc(s.name||'')}</b><small>${esc(PL[s.place]||'')}${s.until?'، لين '+esc(s.until):''}${s.value?'، القيمة '+esc(s.value):''}</small></span><small class="ltr">${(c[s.id]&&c[s.id].ad_view)||0} ظهور، ${(c[s.id]&&c[s.id].ad_click)||0} ضغطة</small>${live(s)?'<em class="chip new">شغّالة</em>':'<em class="chip off">موقفة</em>'}</button>`).join('')}</div>`:'<p class="aempty">ما فيه رعايات للحين.</p>'}`;}
+function admNotes(){const L=admDocList('nt'),c=admEvCounts(['note_view','note_click']);
+ return `<div class="atop"><h1 class="atitle">الإشعارات</h1><button type="button" class="btn go" data-act="adm" data-do="ntnew">إشعار جديد</button></div><p class="asub">رسالة تطلع للاعبين في الشاشة الأولى لما يفتحون اللعبة، مثل «نزلت حزمة رمضان». كل لاعب يقدر يسكّرها، وتنحسب مرات الظهور والضغط.</p>
+ ${L.length?`<div class="alist">${L.map(n=>`<button type="button" class="aitem" data-act="adm" data-do="ntopen" data-id="${esc(n.id)}"><span class="am"><b>${esc(n.title||'')}</b><small>${esc(n.body||'')}</small></span><small class="ltr">${(c[n.id]&&c[n.id].note_view)||0} شافوه، ${(c[n.id]&&c[n.id].note_click)||0} ضغطوا</small>${live(n)?'<em class="chip new">شغّال</em>':'<em class="chip off">موقف</em>'}</button>`).join('')}</div>`:'<p class="aempty">ما فيه إشعارات للحين.</p>'}`;}
+function admDocEditor(){const E=ADM.ed,sp=E.kind==='sp',D=sp?SPD:NTD,x=E.id?Object.assign({},D[E.id]||{}):{on:true,place:'start',game:'all'};
+ const dates=`<div class="anums"><label>من تاريخ<input name="from" type="date" class="ain ltr" value="${esc(x.from||'')}"></label><label>لين تاريخ<input name="until" type="date" class="ain ltr" value="${esc(x.until||'')}"></label></div><label class="achk"><input type="checkbox" name="on"${x.on!==false?' checked':''}> شغّال</label>`;
+ return `<h2>${sp?(E.id?'تعديل الرعاية':'رعاية جديدة'):(E.id?'تعديل الإشعار':'إشعار جديد')}</h2><form id="${sp?'admspf':'admntf'}" class="aform" autocomplete="off">${sp?`
+ <label>اسم الشركة<input name="name" class="ain" maxlength="40" required value="${esc(x.name||'')}"></label><label>نص قصير (اختياري)<input name="text" class="ain" maxlength="80" value="${esc(x.text||'')}"></label>
+ <label>رابط الشعار (صورة تبدأ بـ https)<input name="logo" class="ain ltr" maxlength="300" value="${esc(x.logo||'')}" placeholder="https://"></label><label>رابط الموقع (اختياري)<input name="link" class="ain ltr" maxlength="300" value="${esc(x.link||'')}" placeholder="https://"></label>
+ <div class="anums"><label>مكان الظهور<select name="place" class="asel">${[['start','قبل بداية اللعبة'],['end','شاشة النتائج'],['launch','الشاشة الأولى']].map(([v,n])=>`<option value="${v}"${x.place===v?' selected':''}>${n}</option>`).join('')}</select></label><label>اللعبة<select name="game" class="asel">${[['all','الكل'],['taza','طازة'],['feud','صراع العائلات']].map(([v,n])=>`<option value="${v}"${(x.game||'all')===v?' selected':''}>${n}</option>`).join('')}</select></label><label>قيمة الرعاية (للسجل)<input name="value" class="ain" maxlength="20" value="${esc(x.value||'')}"></label></div>`
+ :`<label>العنوان<input name="title" class="ain" maxlength="60" required value="${esc(x.title||'')}"></label><label>النص<input name="body" class="ain" maxlength="160" value="${esc(x.body||'')}"></label><label>رابط (اختياري، يبدأ بـ https)<input name="link" class="ain ltr" maxlength="300" value="${esc(x.link||'')}"></label>`}
+ ${dates}<div class="aacts"><button type="submit" class="btn go">احفظ</button>${E.id?'<button type="button" class="btn ghost danger" data-act="adm" data-do="docdel">احذف</button>':''}<button type="button" class="btn ghost" data-act="adm" data-do="close">إلغاء</button></div></form>`;}
+function admDocSubmit(f){const E=ADM.ed,sp=E.kind==='sp',g=n=>f.elements[n]?String(f.elements[n].value).trim():'';const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+ const urls=sp?[g('logo'),g('link')]:[g('link')];if(urls.some(u=>u&&!httpsOk(u))){admToast('الروابط لازم تبدأ بـ https://',1);return;}
+ const doc=sp?{name:cmsTxt(g('name'),40),text:cmsTxt(g('text'),80),logo:g('logo'),link:g('link'),place:['start','end','launch'].includes(g('place'))?g('place'):'start',game:['all','taza','feud'].includes(g('game'))?g('game'):'all',value:cmsTxt(g('value'),20)}:{title:cmsTxt(g('title'),60),body:cmsTxt(g('body'),160),link:g('link')};
+ if(!(doc.name||doc.title)){admToast('اكتب الاسم أو العنوان',1);return;}Object.assign(doc,{from:dt(g('from')),until:dt(g('until')),on:!!(f.elements.on&&f.elements.on.checked),at:Date.now()});
+ const id=E.id||((sp?'s':'n')+Date.now().toString(36));docSave((sp?'sp_':'nt_')+id,doc,sp?SPD:NTD,id,{a:sp?'sp':'nt',n:doc.name||doc.title});}
+function docSave(path,doc,M,id,log){if(!DBX)return;ADM.busy=true;cmsQ=cmsQ.then(async()=>{if(doc)await DBX.collection('cms').doc(path).set(doc);else await DBX.collection('cms').doc(path).delete();if(doc)M[id]=doc;else delete M[id];try{await cmsLog(log);}catch(e){}ADM.busy=false;ADM.ed=null;renderAdmin();admToast(doc?'انحفظ':'انحذف');}).catch(e=>{ADM.busy=false;admToast(e&&e.code==='invalid_argument'?'ما عندك صلاحية':'ما انحفظ',1);});}
+function admCodes(){if(!WEB)return webOnly('أكواد فتح الفئات');const d=ADMQ.codes?ADMQ.codes.data:null;if(!ADMQ.codes||Date.now()-ADMQ.codes.at>20000)admQuery('codes','/rest/v1/codes?select=*&order=created_at.desc');
+ const locked=CATS.filter(c=>{const m=CMSD[c.id]&&CMSD[c.id].cat;return m&&m.lock;});
+ return `<div class="atop"><h1 class="atitle">أكواد فتح الفئات</h1></div><p class="asub">قفّل فئات (من صفحة الفئات: «مدفوعة، تنفتح بكود»)، وبعدها سوّ أكواد تفتحها. اللاعب يكتب الكود في الشاشة الأولى، والسيرفر يتأكد منه ويعدّ كم مرة انستخدم. ${locked.length?`الفئات المقفلة الحين: ${locked.map(c=>c.n).join('، ')}.`:'ما فيه فئات مقفلة للحين.'}</p>
+ <form id="admcodef" class="aform" autocomplete="off"><fieldset class="aicons acats"><legend>الفئات اللي يفتحها الكود</legend>${(locked.length?locked:CATS.filter(c=>c.id!=='fdg'&&!fdCat(c.id))).slice(0,80).map(c=>`<label class="achk"><input type="checkbox" name="cat" value="${esc(c.id)}"${locked.includes(c)?' checked':''}> ${c.n}</label>`).join('')}</fieldset>
+ <div class="anums"><label>كم كود<input name="n" type="number" min="1" max="200" value="1" class="ain ltr"></label><label>حد الاستخدام لكل كود (فاضي = بدون حد)<input name="max" type="number" min="1" class="ain ltr"></label><label>ينتهي في (اختياري)<input name="until" type="date" class="ain ltr"></label><label>ملاحظة (مثلاً اسم الزبون)<input name="note" class="ain" maxlength="120"></label></div>
+ <div class="aacts"><button type="submit" class="btn go">سوّ الأكواد</button></div></form>
+ ${!d?loading:d.err?qerr:`<div class="aacts">${csvLink('taza-codes.csv',[['الكود','الفئات','الاستخدام','الحد','ينتهي','شغّال','ملاحظة']].concat(d.map(x=>[x.code,(x.cats||[]).join(' '),x.uses,x.max_uses||'',x.until||'',x.active?'نعم':'لا',x.note||''])))}</div><div class="alist">${d.map(x=>`<div class="aitem arow3"><em class="chip ltr evcode">${esc(x.code)}</em><span class="am"><b>${(x.cats||[]).map(c=>byId[c]?byId[c].n:esc(c)).join('، ')}</b><small>انستخدم ${x.uses}${x.max_uses?' من '+x.max_uses:''}${x.until?'، ينتهي '+esc(x.until):''}${x.note?'، '+esc(x.note):''}</small></span><button type="button" class="btn ghost sm" data-act="adm" data-do="codetog" data-c="${esc(x.code)}" data-v="${x.active?0:1}">${x.active?'أوقفه':'فعّله'}</button><button type="button" class="btn ghost sm danger" data-act="adm" data-do="codedel" data-c="${esc(x.code)}">احذفه</button></div>`).join('')||'<p class="aempty">ما فيه أكواد للحين.</p>'}</div>`}`;}
+function admSupport(){if(!WEB)return webOnly('البلاغات');const st=ADM.rst||'open',key='rp'+st;const d=ADMQ[key]?ADMQ[key].data:null;if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/reports?select=*&order=created_at.desc&limit=500&status=eq.'+st);
+ const R={wrong:'الجواب غلط',typo:'خطأ إملائي',old:'معلومة قديمة',other:'شي ثاني'};
+ return `<h1 class="atitle">البلاغات والملاحظات</h1><p class="asub">اللاعبين يبلّغون عن أي سؤال بعد ما ينكشف جوابه. افتح السؤال وصلّحه، وبعدها علّم البلاغ إنه انحل.</p><div class="afilters"><select id="admrst" class="asel" aria-label="الحالة"><option value="open"${st==='open'?' selected':''}>مفتوحة</option><option value="done"${st==='done'?' selected':''}>انحلّت</option></select></div>
+ ${!d?loading:d.err?qerr:`<div class="alist">${d.map(r=>{const it=admItems().find(x=>x.c===r.cat&&unesc(x.row[1])===r.qtext);return `<div class="aitem arow3 warn"><span class="am"><b>${esc(R[r.reason]||'')}: ${esc(r.qtext||'')}</b><small>الجواب: ${esc(r.answer||'')}${r.note?'، الملاحظة: '+esc(r.note):''}</small><small class="ac">${byId[r.cat]?byId[r.cat].n:esc(r.cat||'')}، ${esc(admTime(Date.parse(r.created_at)))}</small></span>${it?`<button type="button" class="btn ghost sm" data-act="adm" data-do="openq" data-c="${esc(it.c)}" data-k="${esc(it.k)}">افتح السؤال</button>`:''}${r.status==='open'?`<button type="button" class="btn ghost sm" data-act="adm" data-do="repdone" data-id="${r.id}">انحل</button>`:''}</div>`;}).join('')||'<p class="aempty">ما فيه بلاغات.</p>'}</div>`}`;}
+function admJudge(){if(!WEB)return webOnly('سجل التحكيم');const v=ADM.jv||'no',key='jl'+v;const d=ADMQ[key]?ADMQ[key].data:null;if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/judge_logs?select=*&order=created_at.desc&limit=300'+(v==='all'?'':'&verdict=eq.'+v));
+ return `<h1 class="atitle">سجل التحكيم</h1><p class="asub">كل جواب حكمت عليه اللعبة في النسخة المستقلة. لو رفضت جواب صحيح، اضغط «اقبله»، وينضاف للأجوبة المقبولة للسؤال، وتقبله اللعبة بعدين.</p>
+ <div class="afilters"><select id="admjv" class="asel" aria-label="القرار"><option value="no"${v==='no'?' selected':''}>المرفوضة</option><option value="yes"${v==='yes'?' selected':''}>المقبولة</option><option value="all"${v==='all'?' selected':''}>الكل</option></select></div>
+ ${!d?loading:d.err?qerr:`<div class="alist">${d.map(r=>`<div class="aitem arow3"><span class="am"><b>«${esc(r.given||'')}» ${r.verdict==='yes'?'انقبل':'انرفض'}</b><small>${esc(r.qtext||'')}</small><small class="ac">الجواب: ${esc(r.expected||'')}، ${r.game==='feud'?'صراع العائلات':'طازة'}، ${esc(admTime(Date.parse(r.created_at)))}</small></span>${r.verdict!=='yes'?`<button type="button" class="btn ghost sm" data-act="adm" data-do="jaccept" data-id="${r.id}">اقبله</button>`:''}</div>`).join('')||'<p class="aempty">ما فيه شي هني.</p>'}</div>`}`;}
+async function admRpc(fn,body,okMsg,refresh){try{const r=await sbFetch('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(body)});const M={no_user:'ما لقيت حساب بهذا الإيميل. خلّه يسوي حساب من صفحة الدخول أول.',self:'ما تقدر تغيّر دورك أو توقف نفسك.',bad_role:'الدور غلط.'};if(typeof r==='string'&&r!=='ok'){admToast(M[r]||r,1);return false;}admToast(okMsg);if(refresh)admQuery(refresh,refresh==='adm'?'/rest/v1/rpc/admin_list':'',true);return true;}catch(e){admToast('ما زبط: '+(e&&e.message||''),1);return false;}}
+
 const ACT={
  adm(d){admAct(d);},
+ ntx(d){let g=[];try{g=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}if(!g.includes(d.id))g.push(d.id);try{localStorage.setItem('taza-nt',JSON.stringify(g.slice(-50)));}catch(e){}render();},
+ qreport(){if(!WEB||!S.cur)return;ADMX.rep=1;render();},
+ qrepx(){ADMX.rep=0;render();},
  evleave(){S.ev=null;save();render();},
  admexit(){location.hash='';},
  toadmin(){location.hash='admin';},
@@ -7521,6 +7654,7 @@ const ACT={
  home(){S.tb=null;S.screen='home';render();window.scrollTo(0,0);}};
 app.addEventListener('click',e=>{
  unlock();actx();const el=e.target;
+ {const sl=el.closest&&el.closest('a[data-sp],a[data-nt]');if(sl)sbEvent(sl.dataset.sp?'ad_click':'note_click',sl.dataset.sp||sl.dataset.nt);}
  if(MODE()==='admin'&&el.classList&&el.classList.contains('adm-ov'))return;
  if(el.classList&&el.classList.contains('sheet')){if(el.classList.contains('tour'))ACT.tskip();else ACT.close();return;}
  const b=el.closest?el.closest('[data-act]'):null;
@@ -7532,6 +7666,7 @@ window.addEventListener('drop',e=>{if(!VE||S.screen!=='vedit')return;e.preventDe
 app.addEventListener('submit',e=>{
  e.preventDefault();unlock();const f=e.target;
  if(f.id&&/^adm/.test(f.id)){admSubmit(f);return;}
+ if(f.id==='qrepf'){qReportSend(f);return;}
  if(f.id==='evf'){const el=document.getElementById('evcode');evJoin(el?el.value:'');return;}
  if(f.id==='aif'){const el=document.getElementById('aiin');aiMake(el?el.value:'');}
  else if(f.id==='faf'){const el=document.getElementById('fain'),cu=S.cur;if(cu&&cu.fq>=0)autoFace(cu.fq,el?el.value:'');}
