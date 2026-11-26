@@ -158,3 +158,8 @@
 .ic.cimg{overflow:hidden;padding:0}.ic.cimg img{width:100%;height:100%;object-fit:cover}
 .evbar{border-color:var(--evc,var(--gold,#C99A2E))!important;background:color-mix(in srgb,var(--evc,var(--gold,#C99A2E)) 16%,var(--paper,#fff))!important}.evbar img{height:44px;width:auto;max-width:140px;object-fit:contain}
 @media print{body.printing .ahead,body.printing .anav,body.printing .afilters,body.printing .aacts,body.printing .atoast{display:none!important}body.printing .agrid{display:block}body.printing,body.printing .adm{background:#fff!important;color:#000}body.printing .astat,body.printing .atr{break-inside:avoid}}
+/* v33 */
+.lacc{display:flex;justify-content:center;margin:8px 0 0}
+.aufull{flex-basis:100%;margin-top:8px}
+.apvf{display:flex;justify-content:center;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--fg) 5%,transparent);overflow:auto}
+.apvf iframe{max-width:100%;border:1px solid var(--hair,rgba(127,127,127,.25));border-radius:14px;background:#fff}

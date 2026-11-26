@@ -1227,6 +1227,11 @@ button.tile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,2
 .ic.cimg{overflow:hidden;padding:0}.ic.cimg img{width:100%;height:100%;object-fit:cover}
 .evbar{border-color:var(--evc,var(--gold,#C99A2E))!important;background:color-mix(in srgb,var(--evc,var(--gold,#C99A2E)) 16%,var(--paper,#fff))!important}.evbar img{height:44px;width:auto;max-width:140px;object-fit:contain}
 @media print{body.printing .ahead,body.printing .anav,body.printing .afilters,body.printing .aacts,body.printing .atoast{display:none!important}body.printing .agrid{display:block}body.printing,body.printing .adm{background:#fff!important;color:#000}body.printing .astat,body.printing .atr{break-inside:avoid}}
+/* v33 */
+.lacc{display:flex;justify-content:center;margin:8px 0 0}
+.aufull{flex-basis:100%;margin-top:8px}
+.apvf{display:flex;justify-content:center;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--fg) 5%,transparent);overflow:auto}
+.apvf iframe{max-width:100%;border:1px solid var(--hair,rgba(127,127,127,.25));border-radius:14px;background:#fff}
 </style>
 </head>
 <body>
@@ -1234,7 +1239,8 @@ button.tile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,2
 <script>
 {
 let STEAL=20,SECS=[30,60,90],SDEF=60,SURP0=true,FINAL0=true,FDM=[1,2,3],FM_ON=true;
-const UPD='22 نوفمبر 2026', KEY='taza-v1', SEEN='taza-seen', RCK='taza-rc';
+const PREVIEW=/[?&]preview=1/.test(location.search);
+const UPD='22 نوفمبر 2026', KEY=PREVIEW?'taza-preview':'taza-v1', SEEN='taza-seen', RCK='taza-rc';
 // كل فئة: g = القسم، f = شهر التحديث للفئات الإخبارية، t = بلد المسلسل وسنته
 // كل سؤال: [نقاط، السؤال، الجواب، معلومة بعد الجواب، تلميح خاص]
 const GROUPS=[
@@ -6156,7 +6162,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+(ACC.open?accView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -6738,7 +6744,7 @@ function launcher(){
  <div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة مثل سين جيم: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
- </div><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز فعالية؟</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${BRAND.sup||BRAND.links.length?`<p class="llinks">${BRAND.sup?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${BRAND.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}</p>`:''}${isOwn===true?'<p class="ladm"><button type="button" class="btn ghost sm" data-act="toadmin">مركز التحكم</button></p>':WEB?'<p class="ladm"><a class="alink" href="#admin">دخول الإدارة</a></p>':''}<p class="note lfoot">${NQ} سؤال، منها ${nFeud} سؤال لصراع العائلات. أجوبة صراع العائلات ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p></main>`;}
+ </div><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز فعالية؟</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${BRAND.sup||BRAND.links.length?`<p class="llinks">${BRAND.sup?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${BRAND.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}</p>`:''}${isOwn===true?'<p class="ladm"><button type="button" class="btn ghost sm" data-act="toadmin">مركز التحكم</button></p>':WEB&&!PREVIEW?'<p class="ladm"><a class="alink" href="#admin">دخول الإدارة</a></p>':''}${WEB&&!PREVIEW?`<p class="lacc"><button type="button" class="btn ghost sm" data-act="acc">${SBS?'حسابي':'دخول أو حساب جديد'}</button></p>`:''}<p class="note lfoot">${NQ} سؤال، منها ${nFeud} سؤال لصراع العائلات. أجوبة صراع العائلات ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p></main>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
  return `<div class="fdrounds">${c.q.map((q,i)=>{const w=S.played[id+':'+i],m=fdMult(q),lab=`الجولة ${i+1}`;
   if(w===undefined)return `<button type="button" class="fdr" data-act="open" data-id="${id}" data-i="${i}" style="--i:${i}" aria-label="${lab}، النقاط ×${m}"><span class="fdrn">${lab}</span><b dir="ltr">×${m}</b><span class="fdrs">${m===1?'نقاط عادية':m===2?'دبل':'تربل'}</span></button>`;
@@ -6969,10 +6975,10 @@ function adminView(){
  if(isOwn===false)return box('هذي الصفحة لصاحب اللعبة بس','تقدرون تلعبون عادي، بس التعديل على الأسئلة لصاحب اللعبة.');
  if(!cmsOn)return box(cmsErr?'القاعدة ما ترد':'لحظة…',cmsErr?'ما قدرنا نوصل لقاعدة البيانات للحين. تأكدوا من الاتصال، والصفحة بتكمل لحالها لما ترد.':'نحمّل التعديلات المحفوظة.');
  const iss=admIssues();
- const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','صراع العائلات','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
+ const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','صراع العائلات','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['users','المستخدمين','smile'],['preview','معاينة اللعبة','eye'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
  const navOk=nav.filter(n=>tabOk(n[0]));if(!tabOk(ADM.tab))ADM.tab=navOk[0]?navOk[0][0]:'home';
  const side=`<aside class="anav" aria-label="أقسام مركز التحكم">${WEB&&AROLE?`<p class="arole">${esc(ROLES[AROLE]||'')}</p>`:''}${navOk.map(([t,n,ic])=>`<button type="button" class="anb${ADM.tab===t?' on':''}" data-act="adm" data-do="tab" data-t="${t}"${ADM.tab===t?' aria-current="page"':''}>${icon(ic)}<span>${n}</span>${t==='review'&&iss.length?`<em>${iss.length}</em>`:''}</button>`).join('')}<p class="anote">قاعدة بيانات مبدئية داخل Claude. الإحصائيات والمستخدمين والدفع تجي في المراحل الجاية.</p></aside>`;
- const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():admHome(iss);
+ const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():ADM.tab==='users'?admUsers():ADM.tab==='preview'?admPreviewPage():admHome(iss);
  return `<main class="adm">${head}<div class="agrid">${side}<section class="amain">${body}</section></div>${ADM.ed?admEditor():''}${ADM.toast?`<p class="atoast${ADM.bad?' bad':''}" id="admtoast" role="status">${esc(ADM.toast)}</p>`:''}</main>`;}
 function admHome(iss){const it=admItems(),vis=CATS.filter(c=>!c.hidden&&c.id!=='fdg'),hidC=CATS.filter(c=>c.hidden&&c.id!=='fdg').length;
  const nEd=it.filter(x=>x.st==='edit').length,nNew=it.filter(x=>x.st==='new').length,nHid=it.filter(x=>x.hid).length,nFd=byId.fdg?byId.fdg.pool.length:0;
@@ -7143,6 +7149,9 @@ function admAct(d){const t=d.do;
   if(fdCat(x.c)){ADM.ed={kind:'feud',c:x.c,k:x.k};renderAdmin();admToast('ضيف «'+r.given+'» كبديل للجواب المناسب، واحفظ');return;}
   const e=admEOf(x);e.alt=(e.alt?e.alt+' / ':'')+cmsTxt(r.given,60);cmsSave(x.c,dd=>{if(x.st==='new'||x.st==='draft')dd.add=(dd.add||[]).map(y=>y&&'a:'+y.id===x.k?Object.assign({},y,{e}):y);else{dd.ed=Object.assign({},dd.ed||{});dd.ed[x.k]=e;}return dd;},{a:'edit',c:x.c,k:x.k,n:'قبول «'+r.given+'»'}).then(ok=>{if(ok)sbFetch('/rest/v1/judge_logs?id=eq.'+(+r.id),{method:'DELETE'}).then(()=>admQuery(key,'/rest/v1/judge_logs?select=*&order=created_at.desc&limit=300'+((ADM.jv||'no')==='all'?'':'&verdict=eq.'+(ADM.jv||'no')),true)).catch(()=>{});});return;}
  if(t==='print'){printReport();return;}
+ if(t==='ugames'){ADM.uid=ADM.uid===d.u?null:d.u;if(ADM.uid)admQuery('ug'+d.u,'/rest/v1/rpc/admin_user_games?p_user='+encodeURIComponent(d.u),true);renderAdmin();return;}
+ if(t==='uban'){admRpc('admin_set_ban',{p_user:d.u,p_banned:d.v==='1'},d.v==='1'?'انوقف الحساب':'انرفع الإيقاف').then(()=>admQuery('usr'+(ADM.uq||''),'/rest/v1/rpc/admin_users?p_q='+encodeURIComponent(ADM.uq||''),true));return;}
+ if(t==='pvreset'){try{localStorage.removeItem('taza-preview');}catch(e){}const fr=document.getElementById('admpvf');if(fr)fr.src=fr.src;return;}
  if(t==='pv'){const f=document.querySelector('.aed form'),o=document.getElementById('admpv');if(f&&o)o.innerHTML=admPreview(f);return;}
  if(t==='evnew'){ADM.ed={kind:'ev',e:null};renderAdmin();return;}
  if(t==='evopen'){ADM.ed={kind:'ev',e:d.e};renderAdmin();return;}
@@ -7170,6 +7179,9 @@ function admAct(d){const t=d.do;
 function admInput(el){
  if(el.classList&&el.classList.contains('acb')){if(el.checked)ADM.sel.add(el.dataset.sk);else ADM.sel.delete(el.dataset.sk);renderAdmin();return true;}
  if(el.dataset&&el.dataset.role&&el.tagName==='SELECT'){admRpc('admin_upsert',{p_email:el.dataset.email,p_role:el.value,p_disabled:false},'تغيّر الدور','adm');return true;}
+ if(el.id==='admuq'){ADM.uq=el.value.slice(0,60);clearTimeout(admInput.t);admInput.t=setTimeout(renderAdmin,350);return true;}
+ if(el.id==='admpvs'){ADM.pvs=el.value;renderAdmin();return true;}
+ if(el.id==='admpvg'){ADM.pvg=el.value;try{localStorage.removeItem('taza-preview');}catch(e){}renderAdmin();return true;}
  if(el.id==='admper'){ADM.per=el.value;renderAdmin();return true;}
  if(el.id==='admpf'||el.id==='admpt'){ADM[el.id==='admpf'?'pf':'pt']=el.value;renderAdmin();return true;}
  if(el.id==='admrst'){ADM.rst=el.value;renderAdmin();return true;}
@@ -7376,9 +7388,9 @@ async function sbAuth(kind,email,pw){const url=kind==='up'?'/auth/v1/signup':'/a
  return {ok:1,confirm:1};}
 async function sbLogout(){try{if(SBS)await fetch(SUPA_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SBS.access_token}});}catch(e){}sbSetSession(null);isOwn=false;}
 // تسجيل الألعاب (للإحصائيات الحقيقية). برا Claude بس، ومن غير أي بيانات شخصية
-function sbLogGame(fin){if(!WEB||!S||!S.t0)return;const t=S.teams,w=t[0].score===t[1].score?-1:t[0].score>t[1].score?0:1;
+function sbLogGame(fin){if(!WEB||PREVIEW||!S||!S.t0)return;const t=S.teams,w=t[0].score===t[1].score?-1:t[0].score>t[1].score?0:1;
  const row={game:isFeud()?'feud':'taza',event_code:S.ev&&S.ev.id?String((EVD[S.ev.id]||{}).code||'').slice(0,12):null,cats:(S.picks||[]).slice(0,8),score0:Math.round(t[0].score)||0,score1:Math.round(t[1].score)||0,winner:w,duration_s:Math.max(0,Math.min(86400,Math.round((Date.now()-S.t0)/1000))),finished:!!fin,team0:String(t[0].name).slice(0,30),team1:String(t[1].name).slice(0,30),questions:Math.min(200,Object.keys(S.played||{}).length)};
- S.t0=0;save();fetch(SUPA_URL+'/rest/v1/game_sessions',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),keepalive:true}).catch(()=>{});}
+ S.t0=0;save();sbFetch('/rest/v1/game_sessions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(()=>{});}
 let ADMSTAT=null,admStatAt=0;
 async function admLoadStats(){if(!WEB||!isOwn||Date.now()-admStatAt<30000)return;admStatAt=Date.now();
  try{const r=await sbFetch('/rest/v1/game_sessions?select=game,cats,created_at,finished,winner,duration_s&order=created_at.desc&limit=5000');ADMSTAT=r||[];}catch(e){ADMSTAT={err:1};}if(MODE()==='admin'&&ADM.tab==='home'&&!ADM.ed)renderAdmin();}
@@ -7401,13 +7413,13 @@ function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div cla
 // v31: الصلاحيات، التقارير، الرعايات، الإشعارات، أكواد فتح الفئات، البلاغات، سجل التحكيم (النسخة المستقلة)
 let SPD={},NTD={},AROLE=null,ADMX={};
 const ROLES={super:'مدير عام',content:'مدير محتوى',game:'مدير ألعاب',event:'مدير فعاليات',marketing:'مدير تسويق',support:'دعم'};
-const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','log'],game:['home','set','log'],event:['home','events','codes','log'],marketing:['home','sponsors','notes','codes','log'],support:['home','support','reports','log']};
+const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','preview','log'],game:['home','set','preview','log'],event:['home','events','codes','preview','log'],marketing:['home','sponsors','notes','codes','preview','log'],support:['home','support','reports','users','log']};
 const tabOk=t=>!WEB||AROLE==='super'||!AROLE||(ROLE_TABS[AROLE]||[]).includes(t);
 const UNK='taza-unlock';const unlocked=()=>{try{const a=JSON.parse(localStorage.getItem(UNK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
 const live=m=>m&&m.on!==false&&!seasonOut(m);
-function sbEvent(kind,ref){if(!WEB)return;fetch(SUPA_URL+'/rest/v1/ad_events',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,ref:String(ref).slice(0,60)}),keepalive:true}).catch(()=>{});}
+function sbEvent(kind,ref){if(!WEB||PREVIEW)return;fetch(SUPA_URL+'/rest/v1/ad_events',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,ref:String(ref).slice(0,60)}),keepalive:true}).catch(()=>{});}
 const seenOnce=new Set();function viewOnce(kind,ref){const k=kind+ref;if(seenOnce.has(k))return;seenOnce.add(k);sbEvent(kind,ref);}
-function sbJudgeLog(game,c,q,expected,given,verdict){if(!WEB)return;fetch(SUPA_URL+'/rest/v1/judge_logs',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({game,cat:String(c||'').slice(0,40),qtext:unesc(String(q||'')).slice(0,300),expected:unesc(String(expected||'')).slice(0,300),given:String(given||'').slice(0,80),verdict}),keepalive:true}).catch(()=>{});}
+function sbJudgeLog(game,c,q,expected,given,verdict){if(!WEB||PREVIEW)return;fetch(SUPA_URL+'/rest/v1/judge_logs',{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({game,cat:String(c||'').slice(0,40),qtext:unesc(String(q||'')).slice(0,300),expected:unesc(String(expected||'')).slice(0,300),given:String(given||'').slice(0,80),verdict}),keepalive:true}).catch(()=>{});}
 // العرض في اللعبة
 function spFor(place){return Object.keys(SPD).map(id=>Object.assign({id},SPD[id])).filter(s=>s.place===place&&live(s)&&(!s.game||s.game==='all'||s.game===(isFeud()?'feud':'taza')));}
 function spBanner(place){const s=spFor(place)[0];if(!s)return '';viewOnce('ad_view',s.id);
@@ -7502,8 +7514,48 @@ async function admUpload(inp){const tgt=document.querySelector(`[name="${inp.dat
 function imgField(name,label,val){return `<label>${label} (رابط https أو ارفع)<input name="${name}" class="ain ltr" maxlength="400" value="${esc(val||'')}" placeholder="https://"></label>${WEB?`<label class="aup">ارفع صورة من جهازك<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${name}"></label>`:''}<span class="aupv" id="upv_${name}">${val&&imgOk(val)?`<img src="${esc(val)}" alt="">`:''}</span>`;}
 function printReport(){document.body.classList.add('printing');setTimeout(()=>{try{window.print();}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),500);},50);}
 
+// v33: حسابات اللاعبين، صفحة المستخدمين، ومعاينة اللعبة كاملة من مركز التحكم
+const ACC={open:0,msg:'',bad:0,games:null,prof:null,busy:0};
+async function accLoad(){if(!WEB||!SBS)return;try{const p=await sbFetch('/rest/v1/profiles?select=*');ACC.prof=p&&p[0]||null;if(!ACC.prof){await sbFetch('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:'{}'}).catch(()=>{});ACC.prof={banned:false};}
+ else sbFetch('/rest/v1/profiles?user_id=eq.'+encodeURIComponent(ACC.prof.user_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({last_seen:new Date().toISOString()})}).catch(()=>{});
+ if(ACC.prof&&ACC.prof.banned){await sbLogout();ACC.msg='هذا الحساب موقوف. تواصل مع صاحب اللعبة.';ACC.bad=1;}
+ ACC.games=await sbFetch('/rest/v1/game_sessions?select=game,team0,team1,score0,score1,winner,created_at,finished,duration_s&order=created_at.desc&limit=30')||[];}catch(e){}}
+function accView(){if(!ACC.open||!WEB)return '';const g=ACC.games;
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="حسابي"><div class="card aed"><h2>${SBS?'حسابي':'سجّل دخول'}</h2>${SBS?`
+ <p class="anote">داخل بإيميل <b class="ltr">${esc(SBS.email||'')}</b>. ألعابك تنحفظ في حسابك وتقدر تشوفها من أي جهاز.</p>
+ <form id="accnamef" class="aform afinline"><input name="dn" class="ain" maxlength="30" value="${esc(ACC.prof&&ACC.prof.display_name||'')}" placeholder="اسمك في اللعبة" aria-label="اسمك"><button type="submit" class="btn ghost sm">احفظ الاسم</button></form>
+ <h3 class="ah2">ألعابي</h3>${!g?'<p class="aempty">نحمّل…</p>':g.length?`<div class="atable">${g.map(x=>`<div class="atr"><span>${esc(admTime(Date.parse(x.created_at)))}</span><span>${x.game==='feud'?'صراع':'طازة'}</span><span>${esc(x.team0||'')} <b class="ltr">${x.score0||0}</b> - <b class="ltr">${x.score1||0}</b> ${esc(x.team1||'')}</span><span>${Math.round((+x.duration_s||0)/60)} د</span></div>`).join('')}</div>`:'<p class="aempty">ما لعبت وانت داخل للحين.</p>'}
+ <div class="aacts"><button type="button" class="btn ghost" data-act="accout">طلّع من الحساب</button><button type="button" class="btn go" data-act="accx">تم</button></div>`
+ :`<p class="anote">الحساب اختياري. تقدرون تلعبون بدونه، بس مع الحساب تنحفظ ألعابكم.</p><form id="accf" class="aform"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="current-password"></label>
+ <div class="aacts"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="accup"${ACC.busy?' disabled':''}>سوّ حساب جديد</button><button type="button" class="btn ghost" data-act="accx">إلغاء</button></div></form>`}
+ ${ACC.msg?`<p class="${ACC.bad?'timeup':'anote'}" role="alert">${esc(ACC.msg)}</p>`:''}</div></div>`;}
+async function accAuth(kind){const f=document.getElementById('accf');if(!f)return;const email=String(f.elements.email.value||'').trim(),pw=String(f.elements.pw.value||'');if(!email||pw.length<6){ACC.msg='اكتب الإيميل وكلمة مرور 6 أحرف أو أكثر';ACC.bad=1;render();return;}
+ ACC.busy=1;render();const r=await sbAuth(kind,email,pw);ACC.busy=0;if(r.err){ACC.msg=r.err;ACC.bad=1;render();return;}
+ if(r.confirm){ACC.msg='وصلك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها سجّل دخول.';ACC.bad=0;render();return;}
+ ACC.msg='';ACC.games=null;render();await accLoad();isOwn=await sbIsAdmin();render();}
+// صفحة المستخدمين
+function admUsers(){if(!WEB)return webOnly('المستخدمين');const key='usr'+(ADM.uq||'');const d=ADMQ[key]?ADMQ[key].data:null;
+ if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/rpc/admin_users?p_q='+encodeURIComponent(ADM.uq||''));
+ const det=ADM.uid&&ADMQ['ug'+ADM.uid]?ADMQ['ug'+ADM.uid].data:null;
+ return `<h1 class="atitle">المستخدمين</h1><p class="asub">اللي سوّوا حساب في اللعبة. الحساب اختياري، فأغلب اللعب يكون بدون حساب، وينحسب في التقارير بدون اسم.</p>
+ <div class="afilters"><input id="admuq" class="ain" type="search" value="${esc(ADM.uq||'')}" placeholder="ابحث بالإيميل أو الاسم" aria-label="بحث"></div>
+ ${!d?loading:d.err?qerr:`<p class="acount">${d.length} مستخدم</p><div class="alist">${d.map(u=>`<div class="aitem arow3${u.banned?' warn':''}"><span class="am"><b class="ltr">${esc(u.email||'')}</b><small>${u.display_name?esc(u.display_name)+'، ':''}سجّل ${esc(admTime(Date.parse(u.created_at)))}${u.last_sign_in?'، آخر دخول '+esc(admTime(Date.parse(u.last_sign_in))):''}، ${u.games} لعبة${u.is_admin?'، مدير':''}${u.banned?'، موقوف':''}</small></span>
+ <button type="button" class="btn ghost sm" data-act="adm" data-do="ugames" data-u="${esc(u.user_id)}">ألعابه</button>${AROLE==='super'&&!u.is_admin?`<button type="button" class="btn ghost sm${u.banned?'':' danger'}" data-act="adm" data-do="uban" data-u="${esc(u.user_id)}" data-v="${u.banned?0:1}">${u.banned?'ارفع الإيقاف':'أوقفه'}</button>`:''}
+ ${ADM.uid===u.user_id?`<div class="aufull">${!det?loading:det.err?qerr:det.length?`<div class="atable">${det.map(x=>`<div class="atr"><span>${esc(admTime(Date.parse(x.created_at)))}</span><span>${x.game==='feud'?'صراع':'طازة'}</span><span>${esc(x.team0||'')} <b class="ltr">${x.score0||0}</b> - <b class="ltr">${x.score1||0}</b> ${esc(x.team1||'')}</span><span>${Math.round((+x.duration_s||0)/60)} د</span></div>`).join('')}</div>`:'<p class="aempty">ما لعب للحين.</p>'}</div>`:''}</div>`).join('')}</div>`}`;}
+// المعاينة الكاملة: نسخة من اللعبة داخل إطار، بحفظ منفصل وبدون تسجيل إحصائيات
+function admPreviewPage(){const sz=ADM.pvs||'tv',W={tv:'100%',tab:'820px',ph:'390px'}[sz],H={tv:'720px',tab:'1000px',ph:'780px'}[sz];
+ const src=location.pathname+'?preview=1'+(ADM.pvg?'&pg='+ADM.pvg:'');
+ return `<h1 class="atitle">معاينة اللعبة</h1><p class="asub">نسخة كاملة من اللعبة تقدر تلعب فيها وتشوف كل الشاشات بتعديلاتك. لعبها هني ما يأثر على الألعاب الحقيقية ولا ينحسب في الإحصائيات.</p>
+ <div class="afilters"><select id="admpvs" class="asel" aria-label="المقاس"><option value="tv"${sz==='tv'?' selected':''}>شاشة كبيرة</option><option value="tab"${sz==='tab'?' selected':''}>آيباد</option><option value="ph"${sz==='ph'?' selected':''}>جوال</option></select>
+ <select id="admpvg" class="asel" aria-label="ابدأ من"><option value="">الشاشة الأولى</option><option value="taza"${ADM.pvg==='taza'?' selected':''}>طازة</option><option value="feud"${ADM.pvg==='feud'?' selected':''}>صراع العائلات</option></select><button type="button" class="btn ghost sm" data-act="adm" data-do="pvreset">من البداية</button></div>
+ <div class="apvf"><iframe id="admpvf" title="معاينة اللعبة" src="${esc(src)}" style="width:${W};height:${H}" loading="lazy"></iframe></div>`;}
+
 const ACT={
  adm(d){admAct(d);},
+ acc(){ACC.open=1;ACC.msg='';ACC.bad=0;render();if(SBS)accLoad().then(()=>render());},
+ accx(){ACC.open=0;ACC.msg='';render();},
+ accout(){sbLogout().then(()=>{ACC.games=null;ACC.prof=null;render();});},
+ accup(){accAuth('up');},
  ntx(d){let g=[];try{g=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}if(!g.includes(d.id))g.push(d.id);try{localStorage.setItem('taza-nt',JSON.stringify(g.slice(-50)));}catch(e){}render();},
  qreport(){if(!WEB||!S.cur)return;ADMX.rep=1;render();},
  qrepx(){ADMX.rep=0;render();},
@@ -7695,6 +7747,8 @@ app.addEventListener('submit',e=>{
  e.preventDefault();unlock();const f=e.target;
  if(f.id&&/^adm/.test(f.id)){admSubmit(f);return;}
  if(f.id==='qrepf'){qReportSend(f);return;}
+ if(f.id==='accf'){accAuth('in');return;}
+ if(f.id==='accnamef'){const dn=cmsTxt(f.elements.dn.value,30);sbFetch('/rest/v1/profiles?user_id=eq.'+encodeURIComponent((ACC.prof&&ACC.prof.user_id)||''),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({display_name:dn})}).then(()=>{if(ACC.prof)ACC.prof.display_name=dn;ACC.msg='انحفظ الاسم';ACC.bad=0;render();}).catch(()=>{ACC.msg='ما انحفظ';ACC.bad=1;render();});return;}
  if(f.id==='evf'){const el=document.getElementById('evcode');evJoin(el?el.value:'');return;}
  if(f.id==='aif'){const el=document.getElementById('aiin');aiMake(el?el.value:'');}
  else if(f.id==='faf'){const el=document.getElementById('fain'),cu=S.cur;if(cu&&cu.fq>=0)autoFace(cu.fq,el?el.value:'');}
@@ -7756,7 +7810,9 @@ setInterval(()=>{
  else if(RJ){if(rStatus!=='live'||Date.now()-rLastAt>9000)rHello();if(rStatus==='live'&&Date.now()-rLastAt>16000)rSetStatus('wait');}},4000);
 const H=window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.cur.rem=Math.max(0,(S.cur.endAt-Date.now())/1000);if(S&&S.fin&&S.fin.endAt)S.fin.rem=Math.max(0,(S.fin.endAt-Date.now())/1000);return S;});
-const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='طازة: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: طازة';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);};
+const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='طازة: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: طازة';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
+ if(PREVIEW){TOUR=-1;const pg=(location.search.match(/pg=(taza|feud)/)||[])[1];if(pg&&S.screen==='home'&&!GSEL)setTimeout(()=>{ACT.pickgame({g:pg});TOUR=-1;render();},300);}
+ if(WEB&&SBS&&!PREVIEW)accLoad().then(()=>{if(ACC.bad)render();});};
 if(H&&typeof H.ready==='function')H.ready(boot);else boot((H&&H.data)||{});
 app.addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('fmin')||e.key!=='Enter')return;e.preventDefault();const k=+el.dataset.k,nx=document.getElementById('fmi'+(k+1));if(nx)nx.focus();else{const f=S.fm;if(f&&(f.step==='p1'||f.step==='p2'))ACT.fmdone({p:f.step==='p1'?'0':'1'});}});
 }
