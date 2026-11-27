@@ -167,3 +167,5 @@
 .lby{font-size:12px;color:var(--muted,#6b7a78);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
 .aupbtn{position:relative;cursor:pointer}
 .aconfirm{display:grid;gap:8px;margin-top:10px;padding:14px;border-radius:14px;border:1.5px solid var(--red,#c0392b);background:color-mix(in srgb,var(--red,#c0392b) 8%,transparent)}
+/* v35 */
+.dcf{margin-top:14px}.dccur{margin:0;font-size:14px}.dccur:empty{display:none}.dcok b{letter-spacing:.08em}
