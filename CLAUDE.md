@@ -39,6 +39,7 @@ cd src && python3 build.py && node --check check.js && node validate.js && rm ch
 pip install playwright && python -m playwright install chromium
 python3 tests/test_store_account.py
 python3 tests/test_packs_share.py
+python3 tests/test_fullscreen.py
 ```
 Each prints `FAILS: none` when green. Add a test for anything new.
 
