@@ -1,7 +1,10 @@
 """حزمة رمضان: القسم يطلع في اختيار الفئات بفئاته الثمان، ولعبة كاملة من فئات رمضان تبدأ وتفتح أسئلتها بدون أخطاء."""
-import asyncio, subprocess, sys, time, os
+import asyncio, subprocess, sys, time, os, re
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# كل أسئلة «أجواء رمضان»: اللوحة تسحب منها عشوائياً، فنقارن مع الكل
+_src=open(os.path.join(ROOT,'src','data_cats_y8_ramadan.js'),encoding='utf-8').read()
+RMD1_Q=re.findall(r"\[[246]00,'([^']+)'",_src[_src.index("{id:'rmd1'"):_src.index("{id:'rmd2'")])
 LAUNCH={'executable_path':os.environ['CHROME'],'args':['--no-sandbox']} if os.environ.get('CHROME') else {}
 BASE='http://127.0.0.1:8805/index.html'
 RMD=['rmd1','rmd2','rmd3','rmd4','rmd5','rmda','rmdt','rmdf']
@@ -36,7 +39,7 @@ async def run():
                 check(await tiles.count()==36,f'@{w}: board has 36 Ramadan tiles')
                 await pg.locator('[data-act="open"][data-id="rmd1"]').first.click(); await pg.wait_for_timeout(400)
                 t=await pg.inner_text('#app')
-                check('المسحراتي' in t or 'المدفع' in t or 'التمر' in t or 'شعبان' in t or 'شوال' in t or 'الهلال' in t or 'الحارة' in t or 'الإفطار' in t or 'الصايم' in t or 'رؤية' in t,f'@{w}: a Ramadan question opens')
+                check(len(RMD1_Q)==18 and any(q in t for q in RMD1_Q),f'@{w}: a Ramadan question opens')
                 await c.close()
             await b.close()
     finally:
