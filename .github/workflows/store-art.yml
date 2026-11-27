@@ -3,6 +3,9 @@ name: صور المتجر
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   art:
     runs-on: ubuntu-latest
@@ -23,3 +26,9 @@ jobs:
           name: taza-store-art
           path: |
             store-art/*.png
+      - name: حفظ الصور في فرع store-art
+        run: |
+          mkdir -p /tmp/out && cp store-art/*.png /tmp/out/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan store-art-tmp && git rm -rq --cached . && git clean -fdq -e node_modules
+          cp /tmp/out/*.png . && git add *.png && git commit -qm "صور المتجر" && git push -f origin HEAD:store-art
