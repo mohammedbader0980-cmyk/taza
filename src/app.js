@@ -232,7 +232,7 @@ function home(){
  const t=S.teams,np=Object.keys(S.played).length,resume=S.picks.length===6&&np&&np<36,top=hallTop();
  const on=k=>k==='voice'?!!S.voice:!!S[k];
  const opt=(k,n,d,act,c)=>`<button type="button" class="opt${on(k)?' on':''}" data-act="${act||'opt'}" data-k="${k}" role="switch" aria-checked="${on(k)}"${c||''}><span class="tgl sm" aria-hidden="true"><span class="knob"></span></span><span><b>${n}</b><small>${d}</small></span></button>`;
- return `${awning(true)}<main class="home">
+ return `${awning(true)}${qnav('home')}<main class="home qsite">
  <div class="ht"><div class="brand"><h1 class="logo qwm" aria-label="QAtch"><span>QA</span>tch</h1></div>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، 6 جولات في كل لعبة، وجولة سريعة في النهاية. اللعبة هي الحكم، فما تحتاجون مقدّم.</p>`:`<p class="tag">لعبة أسئلة للجمعات. أسئلتها طازة من أخبار الشهر، ومسلسلات تختارونها بالاسم.</p><p class="sub">${NC} فئة، منها ${NF} تحدّي تمثيل ورسم وتخمين، و${NS} من المسلسلات والمسرحيات والأنمي، و${NM} فئات بالصوت. فيها ${NQ} سؤالًا. آخر تحديث للأسئلة ${UPD}.</p><p class="sub"${cap('sample')}>وأي مسلسل ما لقيتوه، Claude يكتب له فئة في ثواني.</p><p class="sub">وتقدرون تسوّون فئة من مقاطع فيديو في جهازكم.</p>`}</div>
  <div class="hp">${demo()}${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}</div>
  <div class="hc"><div class="paper">
@@ -248,7 +248,7 @@ function home(){
  </div></div></main>`;}
 function catCard(c,sn,p,t){
  const k=p.indexOf(c.id),o=k<0?-1:k<3?0:1;
- return `<button type="button" class="cat${k>=0?' sel':''}${c.ai?' ai':''}${c.media?' media':''}" data-act="pick" data-id="${c.id}" data-name="${esc(unesc(c.n)+' '+(c.t||''))}" aria-pressed="${k>=0}" style="${o>=0?tcs(o):''}">${o>=0?`<span class="own" aria-label="اختيار ${esc(t[o].name)}">${esc(ini(t[o].name))}</span>`:''}${c.img?`<span class="ic cimg" style="--cc:${c.cc}"><img src="${esc(c.img)}" alt=""></span>`:`<span class="ic" style="--cc:${c.cc}">${icon(c.ic)}</span>`}<b>${c.n}</b><span class="meta">${c.f?`<span class="new">محدّثة ${c.f}</span>`:c.t?`<span>${c.t}</span>`:''}${(()=>{const pl=c.pool||c.q,fr=pl.filter(q=>!QSC[qh(q)]).length;return `<span class="qc${fr<pl.length?' part':''}">${fr===pl.length?nQ(pl.length):fr?'باقي '+fr+' جديدة':'لعبتوها كلها'}</span>`;})()}</span></button>`;}
+ return `<button type="button" class="cat${k>=0?' sel':''}${c.ai?' ai':''}${c.media?' media':''}" data-act="pick" data-id="${c.id}" data-name="${esc(unesc(c.n)+' '+(c.t||''))}" aria-pressed="${k>=0}" style="${o>=0?tcs(o):''}">${o>=0?`<span class="own" aria-label="اختيار ${esc(t[o].name)}">${esc(ini(t[o].name))}</span>`:''}<span class="cinfo" aria-hidden="true" title="${esc((c.t||'')+(c.t?'، ':'')+nQ((c.pool||c.q).length))}">i</span>${c.img?`<span class="ic cimg" style="--cc:${c.cc}"><img src="${esc(c.img)}" alt=""></span>`:`<span class="ic" style="--cc:${c.cc}">${icon(c.ic)}</span>`}<b>${c.n}</b><span class="meta">${c.f?`<span class="new">محدّثة ${c.f}</span>`:c.t?`<span>${c.t}</span>`:''}${(()=>{const pl=c.pool||c.q,fr=pl.filter(q=>!QSC[qh(q)]).length;return `<span class="qc${fr<pl.length?' part':''}">${fr===pl.length?nQ(pl.length):fr?'باقي '+fr+' جديدة':'لعبتوها كلها'}</span>`;})()}</span></button>`;}
 const aiTiles=()=>PTS.map((p,i)=>`<span class="${i<aiProg?'on':i===aiProg?'next':''}">${p}</span>`).join('');
 function aiBox(){
  return `<section class="aibox" id="aibox"${cap('sample')} aria-label="فئة جديدة من Claude"><div class="aihead"><span class="ic">${icon('wand')}</span><div><h3>ما لقيتوا مسلسلكم؟</h3><p class="sub">اكتبوا اسم أي مسلسل أو أنمي أو موضوع، وClaude يكتب له 6 أسئلة جديدة.</p></div></div>
@@ -268,9 +268,10 @@ function pick(){
  const status=who<0?'<span class="who">جاهزين، يلا نبدأ</span>':`<span class="who" style="${tcs(who)}"><span class="dot"></span><span>دور <b>${esc(t[who].name)}</b>: ${need}</span></span>`;
  const gs=(S.custom.length?[AIG]:[]).concat(S.vcats.length?[VG]:[]).concat(GROUPS);
  const listOf=g=>g.k==='ai'?S.custom.map(x=>byId[x.id]).filter(Boolean):g.k==='vid'?S.vcats.map(x=>byId[x.id]).filter(Boolean):CATS.filter(c=>c.g===g.k&&!c.hidden);
- const groups=gs.map(g=>`<section class="grp" id="g-${g.k}"><h3>${g.n}${g.s?`<small>${g.s}</small>`:''}</h3><div class="cats">${listOf(g).map(c=>catCard(c,sn,p,t)).join('')}</div></section>`).join('');
- return `${awning(false)}<main class="wrap pick"><div class="ph"><h2>اختاروا 6 فئات</h2><p class="sub">كل فريق يختار 3. كل مسلسل فئة بروحه، فاختاروا المسلسل اللي تابعتوه.</p></div>
- <div class="tools"><input class="find" id="find" type="search" placeholder="دوّروا على مسلسل أو فئة" value="${esc(S.find)}" autocomplete="off" aria-label="بحث في الفئات"><div class="chips">${gs.map(g=>`<button type="button" class="chip" data-act="jump" data-id="${g.k}">${g.n}</button>`).join('')}</div></div>
+ const groups=gs.map(g=>{const shut=GCOL.has(g.k);return `<section class="grp qgrp${shut?' shut':''}" id="g-${g.k}"><h3 class="qpill">${g.n}</h3><button type="button" class="qcol" data-act="gcol" data-id="${g.k}" aria-expanded="${!shut}" aria-label="${shut?'افتحوا':'سكّروا'} قسم ${esc(g.n)}">${shut?'+':'−'}</button>${g.s?`<p class="qgs">${g.s}</p>`:''}<div class="cats"${shut?' hidden':''}>${listOf(g).map(c=>catCard(c,sn,p,t)).join('')}</div></section>`;}).join('');
+ return `${awning(false)}<main class="wrap pick qsite">${qnav('pick')}<div class="ph qph"><h2>اختاروا الفئات</h2><p class="sub">3 فئات لفريقكم و3 للفريق الثاني، يعني 36 سؤال مختلف. اختاروها بعناية عشان تكون فرصتكم أكبر للفوز.</p></div>
+ <div class="qtools"><div class="chips qchips" role="group" aria-label="روحوا لقسم"><button type="button" class="chip on" data-act="evtop">الكل</button>${gs.map(g=>`<button type="button" class="chip" data-act="jump" data-id="${g.k}">${g.n}</button>`).join('')}</div>
+ <div class="qtrow"><button type="button" class="btn go qrnd" data-act="rnd"${n>=6?' disabled':''}>${icon('dice')}اختاروا فئات عشوائية</button><label class="qfind">${icon('zoom')}<input class="find" id="find" type="search" placeholder="البحث باسم الفئة" value="${esc(S.find)}" autocomplete="off" aria-label="البحث باسم الفئة"></label></div></div>
  <div class="makes">${aiBox()}${vidBox()}</div>
  ${groups}<p class="none" id="none" hidden></p>
  <div class="dock pdock">${tray}<div class="drow">${status}<div class="row"><button type="button" class="btn ghost" data-act="back">رجوع</button>${n?'<button type="button" class="btn ghost" data-act="clr">مسح الاختيار</button>':''}${n<6?`<button type="button" class="btn ghost" data-act="rnd">${icon('dice')}${n<3?'عشوائي':'عشوائي للباقي'}</button>`:''}<button type="button" class="btn go" data-act="start"${n===6?'':' disabled'}>ابدأ اللعب</button></div></div></div></main>`;}
@@ -1017,11 +1018,32 @@ const fdMult=q=>FDM[TIER(+q[0]||200)]||1;
 const fdBank=cu=>{const q=byId[cu.c]&&byId[cu.c].q[cu.i];if(!q)return 0;const L=fdAns(q);return (cu.fd||[]).reduce((t,j)=>t+(L[j]?+L[j][1]||0:0),0)*fdMult(q);};
 function launcher(){
  const nFeud=(byId.fdg&&byId.fdg.q.length)||0;
- return `<main class="launch" aria-labelledby="lh">${ntBanner()}${spBanner('launch')}<div class="lhead"><div class="brand qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="lh" aria-label="QAtch"><span>QA</span>tch</h1></div><p class="tag">${esc(BRAND.tag)}</p></div>
- <div class="lcards">
-  ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة مثل سين جيم: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
+ const tabs=[
+  !GCFG.taza.off&&{k:'new',act:'pickgame',g:'taza',ic:'spark',t:'لعبة جديدة',s:esc(GCFG.taza.n)},
+  !GCFG.feud.off&&{k:'feud',act:'pickgame',g:'feud',ic:'chat',t:esc(GCFG.feud.n),s:'6 جولات'},
+  WEB&&!PREVIEW&&{k:'mine',act:'acc',ic:'list',t:'ألعابي',s:SBS?'سجل ألعابكم':'سجّلوا دخول'},
+  WEB&&!PREVIEW&&{k:'plans',act:'pwopen',ic:'crown',t:'الباقات',s:paid()?'شغّالة':'سهرة أو شهر'},
+  {k:'ev',act:'evfocus',ic:'tag',t:'رمز فعالية',s:'للمسابقات والمناسبات'}].filter(Boolean);
+ return `<main class="launch qsite" aria-labelledby="lh">${qnav('launch')}${ntBanner()}${spBanner('launch')}
+ <section class="qhero"><div class="qhin"><div class="brand qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="lh" aria-label="QAtch"><span>QA</span>tch</h1></div>
+  <h2 class="qht">إنشاء لعبة</h2><p class="qhs">${esc(BRAND.tag&&BRAND.tag!=='وش تلعبون الليلة؟'?BRAND.tag:'لعبة جماعية تختبرون فيها معرفتكم وتتحدّون بعض.')} ابدأوا لعبة جديدة، أو ارجعوا لألعابكم السابقة من «ألعابي».</p></div>
+  <svg class="qwave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 1080 0 1440 70 L1440 120 L0 120 Z"/></svg>
+  <nav class="qtabs" aria-label="ابدأوا">${tabs.map((x,i)=>`<button type="button" class="qtab t-${x.k}" style="--i:${i}" data-act="${x.act}"${x.g?` data-g="${x.g}"`:''}><span class="qti">${icon(x.ic)}</span><b>${x.t}</b><small>${x.s}</small></button>`).join('')}</nav></section>
+ <section class="qsec" aria-labelledby="lgames"><h2 class="qpill" id="lgames">ألعابنا</h2><div class="lcards">
+  ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
- </div><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز فعالية؟</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${WEB&&!STORE?discForm():''}${BRAND.sup||(!STORE&&BRAND.links.length)?`<p class="llinks">${BRAND.sup?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${(STORE?[]:BRAND.links).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}</p>`:''}${isOwn===true&&!STORE?'<p class="ladm"><button type="button" class="btn ghost sm" data-act="toadmin">مركز التحكم</button></p>':WEB&&!PREVIEW&&!STORE?'<p class="ladm"><a class="alink" href="#admin">دخول الإدارة</a></p>':''}${STORE&&packs().length?'<p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p>':''}${WEB&&!PREVIEW?`<p class="lacc"><button type="button" class="btn ghost sm" data-act="acc">${SBS?'حسابي':'دخول أو حساب جديد'}</button></p>`:''}${WEB&&!PREVIEW?'<p class="llinks"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>':''}<p class="note lfoot">${NQ} سؤال، منها ${nFeud} سؤال لـ«وش قالوا الناس». أجوبة وش قالوا الناس ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p></main>`;}
+ </div></section>
+ <section class="qsec" aria-labelledby="levh"><h2 class="qpill" id="levh">رمز فعالية</h2><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز من مسابقة أو مناسبة؟ اكتبوه هني.</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${WEB&&!STORE?discForm():''}${STORE&&packs().length?'<p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p>':''}</section>
+ ${qfoot(nFeud)}</main>`;}
+function qnav(where){const sup=BRAND.sup&&!STORE?BRAND.sup:'';
+ return `<header class="qnav"><button type="button" class="qnb" data-act="${where==='launch'?'evtop':'tolaunch'}" aria-label="QAtch، الصفحة الأولى"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></button>
+ <nav class="qnl" aria-label="القائمة">${where!=='launch'?'<button type="button" class="qlk" data-act="tolaunch">العب</button>':'<button type="button" class="qlk on" data-act="evtop">العب</button>'}${WEB&&!PREVIEW?'<button type="button" class="qlk" data-act="pwopen">الباقات</button>':''}${sup?`<a class="qlk" href="${esc(sup)}" target="_blank" rel="noopener">تواصل معنا</a>`:''}</nav>
+ ${WEB&&!PREVIEW?`<button type="button" class="qacc${SBS?' in':''}" data-act="acc">${SBS?`<span class="qav" aria-hidden="true">${icon('smile')}</span>حسابي`:'تسجيل الدخول'}</button>`:'<span></span>'}</header>`;}
+function qfoot(nFeud){const L=STORE?[]:BRAND.links;
+ return `<footer class="qfoot"><div class="qfr"><div class="qfb"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></div>
+ <nav class="qfl" aria-label="روابط">${BRAND.sup&&!STORE?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>':''}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':WEB&&!PREVIEW&&!STORE?'<a href="#admin">دخول الإدارة</a>':''}</nav>
+ ${!STORE?'<p class="qstores"><span>'+icon('phone')+'قريباً على App Store وGoogle Play</span></p>':''}</div>
+ <p class="note lfoot">${NQ} سؤال، منها ${nFeud||0} سؤال لـ«وش قالوا الناس». أجوبة وش قالوا الناس ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p><p class="qcopy">© 2026 QAtch</p></footer>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
  return `<div class="fdrounds">${c.q.map((q,i)=>{const w=S.played[id+':'+i],m=fdMult(q),lab=`الجولة ${i+1}`;
   if(w===undefined)return `<button type="button" class="fdr" data-act="open" data-id="${id}" data-i="${i}" style="--i:${i}" aria-label="${lab}، النقاط ×${m}"><span class="fdrn">${lab}</span><b dir="ltr">×${m}</b><span class="fdrs">${m===1?'نقاط عادية':m===2?'دبل':'تربل'}</span></button>`;
@@ -2020,6 +2042,7 @@ function admPackSubmit(f){const E=ADM.ed,g=n=>f.elements[n]?String(f.elements[n]
  const o=g('o'),doc={n:cmsTxt(g('n'),40),d:cmsTxt(g('d'),140),pid,cats,o:o===''?null:clampN(o,0,999,null),on:!!(f.elements.on&&f.elements.on.checked),at:Date.now()};if(!doc.n){admToast('اكتب اسم الحزمة',1);return;}
  const id=E.id||('p'+Date.now().toString(36));docSave('pk_'+id,doc,PKD,id,{a:'pk',n:doc.n});}
 // v39: شاشة دخول أول ما تنفتح اللعبة: Apple، وGoogle، ورقم الجوال (رمز SMS). وفيها «العب بدون حساب» لأن Apple ما تقبل تطبيق يجبر على الدخول وهو ما يحتاجه.
+const GCOL=new Set();
 const AUTH_SEEN='qatch-auth-seen',AUTH_SCHEME='com.qatchgame.app://auth';
 const GATE={on:false,step:'start',phone:'',cc:'+968',busy:0,msg:'',bad:0,cfg:null};
 const NATIVE=()=>!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
@@ -2132,6 +2155,9 @@ const ACT={
  gback(){GATE.step='start';GATE.msg='';render();},
  gresend(){phoneSend(null);},
  gskip(){gateDone();render();},
+ gcol(d){if(GCOL.has(d.id))GCOL.delete(d.id);else GCOL.add(d.id);render();},
+ evtop(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
+ evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
  pwopen(){PW.open=1;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
  pwx(){PW.open=0;PW.msg='';render();},
  pwbuy(d){const st=iapSt();if(!st||PW.busy||!PLAN[d.k])return;const pr=st.get(PLAN[d.k]),off=pr&&pr.getOffer&&pr.getOffer();if(!off){PW.msg='الباقة مب متوفرة في المتجر الحين.';PW.bad=1;render();return;}PW.busy=d.k;PW.msg='';render();
@@ -2406,8 +2432,8 @@ if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.
 ['pick','rnd','clr','vnew','vedit'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!paid()&&!isFeud()){PW.open=1;PW.msg='تختارون فئاتكم مع الباقة. فئات لعبة التجربة ثابتة.';PW.bad=0;iapSetup();render();return;}return f.apply(this,arguments);};});
 {const g0=ACT.go;ACT.go=function(){const r=g0.apply(this,arguments);if(!paid()&&!isFeud()){S.picks=trialCats();render();}return r;};}
 {const s0=ACT.start;ACT.start=function(){if(!paid()&&!isFeud())S.picks=trialCats();return s0.apply(this,arguments);};}
-pick=(p0=>function(){return p0().replace('<main class="wrap pick">','<main class="wrap pick">'+trialNote());})(pick);
-home=(h0=>function(){return h0().replace('<main class="home">','<main class="home">'+(paid()?passChip():trialNote()));})(home);
+pick=(p0=>function(){return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>m+trialNote());})(pick);
+home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
 const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: QAtch';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
  if(PREVIEW){TOUR=-1;const pg=(location.search.match(/pg=(taza|feud)/)||[])[1];if(pg&&S.screen==='home'&&!GSEL)setTimeout(()=>{ACT.pickgame({g:pg});TOUR=-1;render();},300);}
  if(WEB&&SBS&&!PREVIEW)accLoad().then(()=>{if(ACC.bad)render();});};
