@@ -41,7 +41,7 @@ async def run():
         async with async_playwright() as pw:
             b=await pw.chromium.launch(**LAUNCH)
             async def page(url,w=1440,h=900,mock=False,touch=False):
-                c=await b.new_context(viewport={'width':w,'height':h},has_touch=touch); await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1')}catch(e){}"+(MOCK if mock else ''))
+                c=await b.new_context(viewport={'width':w,'height':h},has_touch=touch); await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('taza-tour-feud','1')}catch(e){}"+(MOCK if mock else ''))
                 await c.route('**/fonts.googleapis.com/**',lambda r:r.abort()); await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',handler)
                 pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(url); await pg.wait_for_timeout(1300); return pg
             web=await page(BASE)

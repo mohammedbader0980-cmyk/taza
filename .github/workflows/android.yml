@@ -31,6 +31,9 @@ jobs:
           npx cap add android
           npm run assets -- --android
           npx cap sync android
+          # رابط الرجوع بعد الدخول بـ Google وApple
+          sed -i 's#</activity>#<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="com.qatchgame.app" android:host="auth"/></intent-filter></activity>#' android/app/src/main/AndroidManifest.xml
+          grep -c 'com.qatchgame.app' android/app/src/main/AndroidManifest.xml
       - name: رقم النسخة
         run: |
           VN=$(node -p "require('./package.json').version")

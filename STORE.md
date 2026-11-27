@@ -52,6 +52,19 @@
    - `ASC_KEY_P8_B64`: ناتج `base64 -i AuthKey_XXXX.p8`
 4. Actions ← «تطبيق آيفون» ← Run workflow. النسخة توصل TestFlight بعد ربع ساعة تقريباً.
 
+## تفعيل تسجيل الدخول (Apple وGoogle ورقم الجوال)
+
+اللعبة تعرض شاشة الدخول أول مرة تنفتح، وفيها «العب بدون حساب». Apple ترفض التطبيق اللي يجبر على الدخول وهو ما يحتاجه (القانون 5.1.1)، فلا تشيل هذا الزر. وأي طريقة مب مفعّلة، اللعبة تقول للاعب إنها مب مفعّلة بدل ما تخرب.
+
+كل الإعدادات في Supabase ← Authentication:
+
+1. **URL Configuration ← Redirect URLs:** أضف رابط الموقع، و`com.qatchgame.app://auth` (عشان التطبيق يرجع بعد الدخول).
+2. **رقم الجوال:** Sign In / Providers ← Phone ← فعّله، واختار مزوّد رسائل (Twilio أو MessageBird أو Vonage أو Textlocal) وحط مفاتيحه. الرسائل عليها تكلفة من المزوّد. تأكد إن المزوّد يرسل لعُمان والخليج.
+3. **Google:** في Google Cloud Console سوّ OAuth Client من نوع Web application، وحط في Authorized redirect URIs: `https://dvquegdnwtwatfvvbtlj.supabase.co/auth/v1/callback`. انسخ Client ID وClient Secret إلى Supabase ← Providers ← Google.
+4. **Apple:** في Apple Developer: Identifiers ← سوّ Services ID (مثلاً `com.qatchgame.app.signin`) وفعّل Sign in with Apple، وحط Return URL نفس رابط callback اللي فوق. وKeys ← سوّ مفتاح Sign in with Apple ونزّل ملف .p8. وفي Supabase ← Providers ← Apple حط Services ID، وTeam ID، وKey ID، والمفتاح. ولازم تفعّل Sign in with Apple لمعرّف التطبيق `com.qatchgame.app` بعد.
+
+Apple تطلب (القانون 4.8): إذا فيه دخول بـ Google، لازم يكون فيه دخول بـ Apple. وهذا موجود.
+
 ## نص المتجر
 
 **الاسم:** QAtch: أسئلة الجمعات
@@ -81,7 +94,7 @@ QAtch لعبة أسئلة تجمع العائلة والربع على شاشة �
 ## أسئلة الخصوصية في المتاجر
 
 **Apple (App Privacy):**
-- Contact Info ← Email Address: مرتبط بالمستخدم، لوظيفة التطبيق، بدون تتبّع.
+- Contact Info ← Phone Number وEmail Address وName: مرتبطة بالمستخدم، لوظيفة التطبيق (الحساب)، بدون تتبّع.
 - User Content ← Other User Content (اسم اللاعب، أسماء الفرق، البلاغات): لوظيفة التطبيق.
 - Usage Data ← Product Interaction (إحصائيات الألعاب): Analytics، غير مرتبط بالمستخدم إذا ما عنده حساب.
 - Tracking: **لا**.
@@ -90,7 +103,7 @@ QAtch لعبة أسئلة تجمع العائلة والربع على شاشة �
 - البيانات تُجمع: نعم. تُشارك مع طرف ثالث: لا.
 - مشفّرة أثناء النقل: نعم.
 - المستخدم يقدر يطلب حذفها: نعم، ورابط الحذف `privacy.html#delete`.
-- الأنواع: Email address، User IDs، App interactions، Other user-generated content.
+- الأنواع: Phone number، Email address، Name، User IDs، App interactions، Other user-generated content.
 
 **التصنيف العمري:** ما فيه عنف ولا قمار ولا محتوى للكبار. الأسئلة عامة، وفيه دخول إنترنت اختياري. المتوقع: Apple 4+ أو 9+، وGoogle «Everyone».
 

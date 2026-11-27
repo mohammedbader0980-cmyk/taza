@@ -58,6 +58,7 @@ Each prints `FAILS: none` when green. Add a test for anything new.
 - CMS overlay: base content lives in code; admin edits are docs in collection `cms` (`c_<catId>`, `cfg`, `ev_*` events, `sp_*` sponsors, `nt_*` notices, `pk_*` store packs). `cmsApply()` merges them. Logs in `log/d_yyyymmdd`.
 - `DBX` adapter: Claude db or `sbDB()` (PostgREST wrapper with the same doc/collection API).
 - Locked (paid) categories are hidden until unlocked (`taza-unlock` in localStorage): via `redeem_code` on web, or owned packs (cordova-plugin-purchase, `CdvPurchase`) in store builds.
+- Sign-in gate (v39): first open in WEB/store shows `gateView()` (Apple, Google via Supabase OAuth implicit flow, phone OTP via /auth/v1/otp + /verify, and «العب بدون حساب», required by Apple 5.1.1). Flag `qatch-auth-seen` in localStorage. Native OAuth returns via deep link `com.qatchgame.app://auth` (@capacitor/browser + App appUrlOpen). Tests must set `qatch-auth-seen` to skip it.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase

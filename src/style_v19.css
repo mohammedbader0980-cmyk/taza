@@ -48,3 +48,33 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .arole{background:rgba(41,227,255,.14);color:#29E3FF}
 .aempty{color:#BDB6E0}
 .aibox,.vbox,.aibox.vbox{background:linear-gradient(160deg,#221B44 0,#14102E 75%);box-shadow:inset 0 0 0 1px rgba(41,227,255,.35),0 12px 30px rgba(0,0,0,.4)}
+
+/* v39: شاشة الدخول */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
+.gcard{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch;gap:16px;text-align:center}
+.gcard .qbrand{margin-bottom:4px}
+.gate .logo.qwm{font-size:clamp(48px,12vw,68px);line-height:1;margin:0}
+.gsub{margin:0 0 6px;color:#BDB6E0;font-size:17px;line-height:1.6}
+.gopts{display:flex;flex-direction:column;gap:12px}
+.gbtn{min-height:54px;width:100%;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 17px/1 var(--fd);cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .15s}
+.gbtn:active{transform:scale(.98)}
+.gbtn svg{flex-shrink:0}
+.gapple{background:#fff;color:#000}
+.ggoogle{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1px #DADCE0}
+.gphonebtn{background:rgba(41,227,255,.12);color:#29E3FF;box-shadow:inset 0 0 0 1px rgba(41,227,255,.45)}
+.gform{display:flex;flex-direction:column;gap:12px;text-align:start}
+.glab{font-weight:700;color:#fff}
+.gphone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.gphone select{min-width:0;max-width:150px}
+.gphone input,.gotp{min-height:52px;font-size:20px!important;letter-spacing:.04em}
+.gotp{text-align:center;letter-spacing:.5em}
+.gnote{margin:0;color:#A49CCB;font-size:14px}
+.gform .btn.go{min-height:54px;font-size:18px;justify-content:center}
+.gback{align-self:center}
+.grow{margin:0;text-align:center;font-size:15px;color:#A49CCB}
+.gmsg{margin:0}
+.gskip{align-self:center;margin-top:4px;min-height:44px;padding:0 16px;border:0;background:none;color:#fff;font:600 16px/1 var(--fd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.gfoot{margin:0;color:#8F87BD;font-size:13px}
+.gfoot a{color:#29E3FF}
+.gor{margin:14px 0 4px;text-align:center;color:#A49CCB;font-size:14px}
+.aed .gopts{margin:12px 0}
