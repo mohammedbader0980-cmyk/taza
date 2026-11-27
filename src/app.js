@@ -233,7 +233,7 @@ function home(){
  const on=k=>k==='voice'?!!S.voice:!!S[k];
  const opt=(k,n,d,act,c)=>`<button type="button" class="opt${on(k)?' on':''}" data-act="${act||'opt'}" data-k="${k}" role="switch" aria-checked="${on(k)}"${c||''}><span class="tgl sm" aria-hidden="true"><span class="knob"></span></span><span><b>${n}</b><small>${d}</small></span></button>`;
  return `${awning(true)}<main class="home">
- <div class="ht"><div class="brand"><h1 class="logo">طازة</h1>${LEAF}</div>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، 6 جولات في كل لعبة، وجولة سريعة في النهاية. اللعبة هي الحكم، فما تحتاجون مقدّم.</p>`:`<p class="tag">لعبة أسئلة للجمعات. أسئلتها طازة من أخبار الشهر، ومسلسلات تختارونها بالاسم.</p><p class="sub">${NC} فئة، منها ${NF} تحدّي تمثيل ورسم وتخمين، و${NS} من المسلسلات والمسرحيات والأنمي، و${NM} فئات بالصوت. فيها ${NQ} سؤالًا. آخر تحديث للأسئلة ${UPD}.</p><p class="sub"${cap('sample')}>وأي مسلسل ما لقيتوه، Claude يكتب له فئة في ثواني.</p><p class="sub">وتقدرون تسوّون فئة من مقاطع فيديو في جهازكم.</p>`}</div>
+ <div class="ht"><div class="brand"><h1 class="logo qwm" aria-label="QAtch"><span>QA</span>tch</h1></div>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، 6 جولات في كل لعبة، وجولة سريعة في النهاية. اللعبة هي الحكم، فما تحتاجون مقدّم.</p>`:`<p class="tag">لعبة أسئلة للجمعات. أسئلتها طازة من أخبار الشهر، ومسلسلات تختارونها بالاسم.</p><p class="sub">${NC} فئة، منها ${NF} تحدّي تمثيل ورسم وتخمين، و${NS} من المسلسلات والمسرحيات والأنمي، و${NM} فئات بالصوت. فيها ${NQ} سؤالًا. آخر تحديث للأسئلة ${UPD}.</p><p class="sub"${cap('sample')}>وأي مسلسل ما لقيتوه، Claude يكتب له فئة في ثواني.</p><p class="sub">وتقدرون تسوّون فئة من مقاطع فيديو في جهازكم.</p>`}</div>
  <div class="hp">${demo()}${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}</div>
  <div class="hc"><div class="paper">
   <h2 class="psec">الفريقين</h2>
@@ -338,7 +338,7 @@ function board(){
  const t=S.teams,done=Object.keys(S.played).length;
  const tm=i=>`<div class="tm${i?' b':''}${S.turn===i?' on':''}" data-t="${i}" style="grid-area:${i?'b':'a'};${tcs(i)}"><span class="badge">${esc(ini(t[i].name))}</span><div class="tmi"><div class="nm">${esc(t[i].name)}</div>${curPl(i)?`<div class="pl">${S.turn===i?'يجاوب':'التالي'}: ${esc(curPl(i))}</div>`:''}<div class="lf">${lifeOf(i).map(l=>`<i class="${t[i].used[l.k]?'x':''}" title="${l.b}">${icon(l.k)}</i>`).join('')}</div></div><div class="sc">${t[i].score}</div>${S.stk.t===i&&S.stk.n>=2?`<span class="fire${S.stk.n>=3?' hot':''}" title="${nQ(S.stk.n)} ورا بعض">${icon('flame')}<b class="ltr">${S.stk.n}</b></span>`:''}</div>`;
  const crates=S.picks.map((id,k)=>{const c=byId[id];return crateHTML(c,BC[k%BC.length],c.q.map((q,i)=>{const w=S.played[id+':'+i];if(w===undefined)return `<button type="button" class="tile" style="--i:${i}" data-act="open" data-id="${id}" data-i="${i}" aria-label="${c.n}، ${q[0]} نقطة">${q[0]}</button>`;const sp=S.sp[id+':'+i],spl=sp?`<em class="spl">${sp==='gold'?'ذهبية':'سرقة'}</em>`:'';return w<0?`<span class="tile lost" style="--i:${i}">${q[0]}${spl}</span>`:`<span class="tile won" style="--i:${i};${tcs(w)}"><i class="tst" aria-hidden="true">${esc(ini(t[w].name))}</i><small>${esc(t[w].name)}</small>${spl}</span>`;}).join(''),false,k);}).join('');
- return `${awning(false)}<div class="game"><header class="bar">${tm(0)}<div class="mid"><span class="mlogo">${isFeud()?'وش قالوا الناس':'طازة'}</span><span class="turn" style="${tcs(S.turn)}">الدور على: ${esc(t[S.turn].name)}</span><div class="row" style="justify-content:center"><button type="button" class="btn ghost sm" data-act="menu">القائمة</button><button type="button" class="btn ghost sm icon-btn" data-act="fs" aria-label="ملء الشاشة">${icon('fs')}</button></div><span class="prog">${done} من ${S.picks.length*6}</span><button type="button" class="rmchip${rmPeers?' on':''}" id="rmchip" data-act="rminfo"${cap('room')}>${rmChip()}</button></div>${tm(1)}</header><main class="board${isFeud()?' fdboard':''}${dealMode===1?' pre':dealMode===2?' deal':''}">${isFeud()?feudRounds():crates}</main></div>`;}
+ return `${awning(false)}<div class="game"><header class="bar">${tm(0)}<div class="mid"><span class="mlogo qwm" aria-label="QAtch"><span>QA</span>tch</span><span class="turn" style="${tcs(S.turn)}">الدور على: ${esc(t[S.turn].name)}</span><div class="row" style="justify-content:center"><button type="button" class="btn ghost sm" data-act="menu">القائمة</button><button type="button" class="btn ghost sm icon-btn" data-act="fs" aria-label="ملء الشاشة">${icon('fs')}</button></div><span class="prog">${done} من ${S.picks.length*6}</span><button type="button" class="rmchip${rmPeers?' on':''}" id="rmchip" data-act="rminfo"${cap('room')}>${rmChip()}</button></div>${tm(1)}</header><main class="board${isFeud()?' fdboard':''}${dealMode===1?' pre':dealMode===2?' deal':''}">${isFeud()?feudRounds():crates}</main></div>`;}
 function qcard(){
  const cu=S.cur,c=byId[cu.c],q=c.q[cu.i],t=S.teams,o=1-S.turn,col=colOf(cu.c),bz=S.mode==='buzz',g=cu.sp==='gold'?2:1;
  const at=bz?(cu.buzz>=0?cu.buzz:cu.lock[0]?1:cu.lock[1]?0:S.turn):fdOn(cu)&&cu.phase==='face'?(cu.fq>=0?cu.fq:cu.fw===0||cu.fw===1?cu.fw:S.turn):(cu.phase==='main'?S.turn:1-S.turn);
@@ -413,7 +413,7 @@ function end(){
 function rollFin(){
  app.querySelectorAll('.fin b[data-from]').forEach(el=>{const from=+el.dataset.from,to=+el.textContent;if(from===to||reduced())return;const t0=performance.now(),d=1300;
   const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f);};el.textContent=from;setTimeout(()=>requestAnimationFrame(f),500);});}
-function shareText(){const t=S.teams,w=winner(),m=mvp();return `نتيجة «طازة»: ${t[0].name} ${t[0].score}، و${t[1].name} ${t[1].score}. ${w<0?'تعادل!':'الفايز '+t[w].name+' 🏆'}${m?' ونجم اللعبة '+m.n+'.':''}`;}
+function shareText(){const t=S.teams,w=winner(),m=mvp();return `نتيجة QAtch: ${t[0].name} ${t[0].score}، و${t[1].name} ${t[1].score}. ${w<0?'تعادل!':'الفايز '+t[w].name+' 🏆'}${m?' ونجم اللعبة '+m.n+'.':''}`;}
 function stamp(big,small,color,isNum,hot){
  const el=document.createElement('div');el.className='stamp'+(hot?' hot':'');el.style.setProperty('--tc',color);el.setAttribute('aria-hidden','true');
  el.innerHTML=`${hot?`<i class="sfl">${icon('flame')}</i>`:''}<b${isNum?' class="ltr"':''}>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;
@@ -856,7 +856,7 @@ function renderRemote(){
  if(typing){const el=document.getElementById('rcode');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n);}catch(e){}}}
  else if(k){const f=[...app.querySelectorAll('[data-act]')].find(e=>sig(e)===k);if(f)f.focus({preventScroll:true});}}
 function remoteView(){
- const head=`${awning(false)}<header class="rhead"><span class="mlogo">طازة</span><span class="rstat ${rStatus}" id="rstat">${rStatus==='live'?'متصل بالشاشة':rStatus==='wait'?'يدوّر على الشاشة':'غير متصل'}</span></header>`;
+ const head=`${awning(false)}<header class="rhead"><span class="mlogo qwm" aria-label="QAtch"><span>QA</span>tch</span><span class="rstat ${rStatus}" id="rstat">${rStatus==='live'?'متصل بالشاشة':rStatus==='wait'?'يدوّر على الشاشة':'غير متصل'}</span></header>`;
  const back='<button type="button" class="btn ghost" data-act="tvmode">رجوع: شغّلوا اللعبة على هذا الجهاز</button>';
  if(!CAP.room)return head+`<main class="rwrap"><div class="paper"><h2 class="rtitle">جوال المقدّم</h2><p style="margin:0">${CAPD.room?'التحكّم من الجوال يشتغل لما تفتحون رابط اللعبة وانتم مسجّلين دخول بنفس حساب الشاشة.':'لحظة، نجهّز الاتصال…'}</p>${back}</div></main>`;
  if(!RJ&&rStatus!=='wait')return head+`<main class="rwrap"><div class="paper"><h2 class="rtitle">جوال المقدّم</h2><p class="note">اكتبوا الرمز اللي يطلع فوق لوحة اللعبة على الشاشة. بعدها تشوفون الجواب قبل الكل، وتفتحون الأسئلة وتوزّعون النقاط من هنا.</p>
@@ -1016,7 +1016,7 @@ const fdMult=q=>FDM[TIER(+q[0]||200)]||1;
 const fdBank=cu=>{const q=byId[cu.c]&&byId[cu.c].q[cu.i];if(!q)return 0;const L=fdAns(q);return (cu.fd||[]).reduce((t,j)=>t+(L[j]?+L[j][1]||0:0),0)*fdMult(q);};
 function launcher(){
  const nFeud=(byId.fdg&&byId.fdg.q.length)||0;
- return `<main class="launch" aria-labelledby="lh">${ntBanner()}${spBanner('launch')}<div class="lhead"><div class="brand"><h1 class="logo" id="lh">طازة</h1>${LEAF}</div><p class="tag">${esc(BRAND.tag)}</p></div>
+ return `<main class="launch" aria-labelledby="lh">${ntBanner()}${spBanner('launch')}<div class="lhead"><div class="brand qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="lh" aria-label="QAtch"><span>QA</span>tch</h1></div><p class="tag">${esc(BRAND.tag)}</p></div>
  <div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة مثل سين جيم: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
@@ -1243,7 +1243,7 @@ function renderAdmin(){const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.
  if(id){const n=document.getElementById(id);if(n){n.focus({preventScroll:true});if(ss!=null)try{n.setSelectionRange(ss,ss);}catch(e){}}}
  else if(ADM.ed&&!had){const f=app.querySelector('.aed input:not([type=radio]):not([type=checkbox]),.aed textarea,.aed select');if(f)f.focus({preventScroll:true});}}
 function adminView(){
- const W=window.claude,head=`<header class="ahead"><div class="abrand"><b>مركز التحكم</b><span>طازة</span></div><button type="button" class="btn ghost sm" data-act="admexit">رجوع للعبة</button></header>`;
+ const W=window.claude,head=`<header class="ahead"><div class="abrand"><b>مركز التحكم</b><span dir="ltr">QAtch</span></div><button type="button" class="btn ghost sm" data-act="admexit">رجوع للعبة</button></header>`;
  const box=(t,p,more)=>`<main class="adm"><div class="aonly">${head}<div class="apanel"><h2>${t}</h2><p>${p}</p>${more||''}</div></div></main>`;
  if(!CAPD.db)return box('لحظة…','نتصل بقاعدة البيانات.');
  if(WEB){if(!SBS||isOwn===false)return admLoginView();if(isOwn==null)return box('لحظة…','نتأكد من حسابك.');}
@@ -1692,7 +1692,7 @@ function admStatsBlock(){if(!WEB)return '<div class="ablock"><h2>إحصائيا�
  return `<div class="ablock"><h2>إحصائيات اللعب</h2><div class="astats">${st(R.length,'لعبة انلعبت')}${st(cnt(day),'اليوم')}${st(cnt(7*day),'هالأسبوع')}${st(cnt(30*day),'هالشهر')}${st(R.length?Math.round(fin/R.length*100)+'%':'0%','كمّلوا للنهاية')}${st(R.length-fd+' / '+fd,'طازة / وش قالوا الناس')}${st(avg+' د','متوسط مدة اللعبة')}</div>
  <h2>الألعاب آخر 14 يوم</h2><div class="adays" role="img" aria-label="عدد الألعاب كل يوم">${days.map(d=>`<span title="${d.k}: ${d.v}"><i style="height:${Math.max(2,d.v/dm*100)}%"></i><em>${d.v||''}</em></span>`).join('')}</div>
  ${tops.length?`<h2>أكثر الفئات لعباً</h2><div class="achart">${tops.map(k=>`<div class="acr"><span class="acn">${byId[k]?unesc(byId[k].n):esc(k)}</span><span class="acb2"><i style="width:${(top[k]/mx*100).toFixed(1)}%"></i></span><b class="ltr">${top[k]}</b></div>`).join('')}</div>`:''}</div>`;}
-function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div class="aonly"><header class="ahead"><div class="abrand"><b>مركز التحكم</b><span>طازة</span></div><button type="button" class="btn ghost sm" data-act="admexit">رجوع للعبة</button></header>
+function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div class="aonly"><header class="ahead"><div class="abrand"><b>مركز التحكم</b><span dir="ltr">QAtch</span></div><button type="button" class="btn ghost sm" data-act="admexit">رجوع للعبة</button></header>
  <div class="apanel"><h2>${SBS?'حسابك مب مدير':'دخول الإدارة'}</h2>${SBS?`<p>انت داخل بإيميل <b class="ltr">${esc(SBS.email||'')}</b>، بس هذا الحساب ما عنده صلاحية الإدارة. صاحب اللعبة يضيفه من قاعدة البيانات.</p><div class="aacts" style="justify-content:center"><button type="button" class="btn ghost" data-act="adm" data-do="logout">طلّع من الحساب</button></div>`
  :`<form id="admlogin" class="aform" autocomplete="on"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email" value="${esc(L.email||'')}"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="current-password"></label>
  <div class="aacts" style="justify-content:center"><button type="submit" class="btn go"${L.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="adm" data-do="signup"${L.busy?' disabled':''}>سوّ حساب جديد</button></div>${L.msg?`<p class="${L.bad?'timeup':'anote'}" role="alert">${esc(L.msg)}</p>`:''}</form>`}</div></div></main>`;}
@@ -1937,22 +1937,27 @@ function fitTxt(c,t,max,w,font){let s=max;c.font=font.replace('#',s);while(s>28&
 async function resultCard(){const t=S.teams,w=winner(),m=mvp(),W=1080,H=1920;
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const FD="800 #px Changa, 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif",FB="600 #px 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif";
- try{await Promise.all(['800 90px Changa','600 40px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)));}catch(e){}
- const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0F3A36');g.addColorStop(1,'#061514');c.fillStyle=g;c.fillRect(0,0,W,H);
- const col=[cssVar('--t0','#ff5468'),cssVar('--t1','#dff24a')],gold='#FFC233';
- // شبكة الصناديق
- const gx=W/2-96,gy=150,sz=56,gp=12;for(let i=0;i<3;i++)for(let j=0;j<3;j++){const hot=i===1&&j===1;c.fillStyle=hot?'#FFE9A8':gold;const x=gx+j*(sz+gp),y=gy+i*(sz+gp);c.beginPath();c.roundRect?c.roundRect(x,y,sz,sz,13):c.rect(x,y,sz,sz);c.fill();}
+ try{await Promise.all(['800 90px Changa','600 40px "IBM Plex Sans Arabic"','400 90px Righteous'].map(f=>document.fonts.load(f)));}catch(e){}
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0E0B1F');g.addColorStop(1,'#17123A');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const rg=(x,y,r,col)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=q;c.fillRect(0,0,W,H);};rg(W,0,900,'rgba(255,63,164,.22)');rg(0,H,900,'rgba(41,227,255,.18)');
+ const col=[cssVar('--t0','#29E3FF'),cssVar('--t1','#FF3FA4')],gold='#FFD23F';
+ // لوجو QAtch: مربع وردي مضيء وحروف QA زرقاء
+ const ix=W/2-90,iy=120,isz=180;const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);};
+ c.fillStyle='#17123A';rr(ix,iy,isz,isz,40);c.fill();
+ c.save();c.shadowColor='#FF3FA4';c.shadowBlur=22;c.strokeStyle='#FF3FA4';c.lineWidth=5;rr(ix+18,iy+18,isz-36,isz-36,28);c.stroke();c.restore();
+ c.save();c.direction='ltr';c.textAlign='center';c.textBaseline='middle';c.font="400 78px Righteous, 'Readex Pro', sans-serif";c.shadowColor='#29E3FF';c.shadowBlur=24;c.fillStyle='#29E3FF';c.fillText('QA',W/2,iy+isz/2+4);c.restore();
  c.direction='rtl';c.textAlign='center';c.textBaseline='alphabetic';
- c.fillStyle='#EAF4F1';c.font=FD.replace('#',64);c.fillText(isFeud()?(GCFG.feud.n||'وش قالوا الناس؟'):(GCFG.taza.n||'طازة'),W/2,470);
- c.fillStyle='rgba(234,244,241,.6)';c.font=FB.replace('#',40);c.fillText(w<0?'تعادل!':'الفايز',W/2,640);
- const wn=w<0?'تعادل':t[w].name;c.fillStyle=w<0?gold:col[w];fitTxt(c,wn,150,W-140,FD);c.fillText(wn,W/2,800);
+ c.save();c.direction='ltr';c.font="400 92px Righteous, 'Readex Pro', sans-serif";const wa=c.measureText('QA').width,wb=c.measureText('tch').width,wx=W/2-(wa+wb)/2;c.textAlign='left';c.shadowBlur=26;c.shadowColor='#29E3FF';c.fillStyle='#29E3FF';c.fillText('QA',wx,430);c.shadowColor='rgba(255,255,255,.4)';c.fillStyle='#FFFFFF';c.fillText('tch',wx+wa,430);c.restore();
+ c.fillStyle='rgba(234,244,241,.75)';c.font=FB.replace('#',40);c.fillText(isFeud()?(GCFG.feud.n||'وش قالوا الناس؟'):(GCFG.taza.n||'طازة'),W/2,500);
+ c.fillStyle='rgba(189,182,224,.85)';c.font=FB.replace('#',40);c.fillText(w<0?'تعادل!':'الفايز',W/2,640);
+ const wn=w<0?'تعادل':t[w].name;c.save();c.fillStyle=w<0?gold:col[w];c.shadowColor=w<0?gold:col[w];c.shadowBlur=30;fitTxt(c,wn,150,W-140,FD);c.fillText(wn,W/2,800);c.restore();
  // النتيجتين
  [0,1].forEach(i=>{const y=1000+i*230;c.fillStyle='rgba(255,255,255,.07)';c.beginPath();c.roundRect?c.roundRect(110,y,W-220,190,40):c.rect(110,y,W-220,190);c.fill();
   c.fillStyle=col[i];c.beginPath();c.arc(W-180,y+95,22,0,Math.PI*2);c.fill();
   c.textAlign='right';c.fillStyle='#EAF4F1';fitTxt(c,t[i].name,58,W-560,FD);c.fillText(t[i].name,W-230,y+116);
   c.textAlign='left';c.direction='ltr';c.fillStyle=i===w?col[i]:'#EAF4F1';c.font=FD.replace('#',84);c.fillText(String(t[i].score),170,y+124);c.direction='rtl';c.textAlign='center';});
  if(m&&t[m.t]){c.fillStyle=gold;c.font=FB.replace('#',42);const s='نجم اللعبة: '+m.n+'، '+m.p+' نقطة';fitTxt(c,s,42,W-160,FB);c.fillText(s,W/2,1560);}
- c.fillStyle='rgba(234,244,241,.55)';c.font=FB.replace('#',38);c.fillText(STORE?'حمّلوا «طازة» من المتجر وتحدّونا':'العبوها مع ربعكم: '+location.host+(location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')),W/2,1790);
+ c.fillStyle='rgba(234,244,241,.55)';c.font=FB.replace('#',38);c.fillText(STORE?'حمّلوا QAtch من المتجر وتحدّونا':'العبوها مع ربعكم: '+location.host+(location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')),W/2,1790);
  return await new Promise(r=>cv.toBlob(b=>r(b),'image/png'));}
 function blobB64(b){return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b);});}
 async function shareImg(){if(SHR.busy)return;SHR.busy=1;const btn=document.getElementById('shimg');if(btn)btn.disabled=true;
@@ -2276,15 +2281,15 @@ window.addEventListener('hashchange',()=>{
  const m=MODE();if(m===curMode)return;curMode=m;window.scrollTo(0,0);
  if(m!=='tv'){stopTimer();hush();if(S&&S.cur&&!S.cur.rev){S.cur.paused=true;S.cur.hold=false;}if(introSkip)introSkip();if(RMr){const x=RMr;RMr=null;rmPeers=0;x.leave().catch(()=>{});}}
  if(m!=='remote'&&RJ){const x=RJ;RJ=null;x.leave().catch(()=>{});R=null;rStatus='off';rErr='';}
- if(m==='remote'){document.title='طازة: جوال المقدّم';renderRemote();if(CAP.room)rAuto();}
- else if(m==='admin'){document.title='مركز التحكم: طازة';ADM.ed=null;renderAdmin();admLogSub2();}
- else{document.title='لعبة طازة';render();if(CAP.room)tvJoin();}});
+ if(m==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();if(CAP.room)rAuto();}
+ else if(m==='admin'){document.title='مركز التحكم: QAtch';ADM.ed=null;renderAdmin();admLogSub2();}
+ else{document.title='QAtch';render();if(CAP.room)tvJoin();}});
 setInterval(()=>{
  if(MODE()==='tv'){if(RMr&&rmPeers)bcast(true);}
  else if(RJ){if(rStatus!=='live'||Date.now()-rLastAt>9000)rHello();if(rStatus==='live'&&Date.now()-rLastAt>16000)rSetStatus('wait');}},4000);
 const H=window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.cur.rem=Math.max(0,(S.cur.endAt-Date.now())/1000);if(S&&S.fin&&S.fin.endAt)S.fin.rem=Math.max(0,(S.fin.endAt-Date.now())/1000);return S;});
-const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='طازة: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: طازة';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
+const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: QAtch';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
  if(PREVIEW){TOUR=-1;const pg=(location.search.match(/pg=(taza|feud)/)||[])[1];if(pg&&S.screen==='home'&&!GSEL)setTimeout(()=>{ACT.pickgame({g:pg});TOUR=-1;render();},300);}
  if(WEB&&SBS&&!PREVIEW)accLoad().then(()=>{if(ACC.bad)render();});};
 if(H&&typeof H.ready==='function')H.ready(boot);else boot((H&&H.data)||{});

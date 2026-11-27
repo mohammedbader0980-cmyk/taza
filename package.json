@@ -1,14 +1,14 @@
 {
-  "name": "taza",
+  "name": "qatch",
   "version": "1.0.0",
   "private": true,
-  "description": "طازة: لعبة أسئلة للجمعات",
+  "description": "QAtch: لعبة أسئلة للجمعات",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build:web": "node scripts/build-www.mjs",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#0F3A36' --iconBackgroundColorDark '#061514' --splashBackgroundColor '#0F3A36' --splashBackgroundColorDark '#061514'",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#17123A' --iconBackgroundColorDark '#17123A' --splashBackgroundColor '#0E0B1F' --splashBackgroundColorDark '#0E0B1F'",
     "sync": "npm run build:web && cap sync"
   },
   "dependencies": {

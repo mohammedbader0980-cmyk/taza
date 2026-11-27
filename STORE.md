@@ -1,4 +1,4 @@
-# نشر طازة على App Store وGoogle Play
+# نشر QAtch على App Store وGoogle Play
 
 ## وش تغيّر في اللعبة عشان قوانين المتاجر
 
@@ -19,7 +19,7 @@
 ## قبل أول رفع: املأ هذي
 
 1. **إيميل الدعم:** في `privacy.html` بدّل كل `SUPPORT_EMAIL` بإيميلك.
-2. **معرّف التطبيق:** في `capacitor.config.json` القيمة `com.tazagame.app`. غيّرها قبل أول رفع لو تبي، لأنها ما تتغيّر بعد النشر.
+2. **معرّف التطبيق:** في `capacitor.config.json` القيمة `com.qatchgame.app`. غيّرها قبل أول رفع لو تبي، لأنها ما تتغيّر بعد النشر.
 3. **إعدادات Supabase:** Authentication ← URL Configuration ← Site URL يكون رابط الموقع.
 
 ## بناء أندرويد (بدون كمبيوتر)
@@ -44,7 +44,7 @@
 
 يحتاج حساب Apple Developer شغّال. وبعدها:
 
-1. في App Store Connect: Apps ← + ← New App، واختر نفس معرّف التطبيق (`com.tazagame.app`).
+1. في App Store Connect: Apps ← + ← New App، واختر نفس معرّف التطبيق (`com.qatchgame.app`).
 2. Users and Access ← Integrations ← App Store Connect API ← سوّ مفتاح بصلاحية **Admin**، ونزّل ملف `.p8`.
 3. حط هذي في أسرار GitHub:
    - `APPLE_TEAM_ID`: من Membership details
@@ -54,7 +54,7 @@
 
 ## نص المتجر
 
-**الاسم:** طازة: أسئلة الجمعات
+**الاسم:** QAtch: أسئلة الجمعات
 
 **العنوان الفرعي (Apple، 30 حرف):** تحدّوا بعض في جمعتكم
 
@@ -62,7 +62,7 @@
 
 **الوصف:**
 
-طازة لعبة أسئلة تجمع العائلة والربع على شاشة وحدة.
+QAtch لعبة أسئلة تجمع العائلة والربع على شاشة وحدة.
 
 انقسموا فريقين، واختاروا فئاتكم، وتحدّوا بعض على لوحة الأسئلة. كل ما كان السؤال أصعب، كانت نقاطه أكثر.
 
@@ -100,7 +100,7 @@
 - `iphone-6.9-*.png` (1320×2868) لآيفون، و`ipad-13-*.png` (2064×2752) لآيباد.
 - `android-*.png` (1080×2160) لـ Google Play.
 - `google-feature-1024x500.png`: الصورة الكبيرة في Google Play.
-- `icon-named-1024.png`: الأيقونة بالاسم، وهي نفسها `assets/icon-only.png`.
+- `icon-1024.png`: الأيقونة، وهي نفسها `assets/icon-only.png`. ومعها ملفات أيقونة أندرويد وشاشة البداية.
 
 ## البيع داخل التطبيق (الحزم)
 

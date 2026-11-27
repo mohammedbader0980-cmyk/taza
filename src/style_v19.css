@@ -1,0 +1,49 @@
+/* v19 «QAtch نيون»: كحلي غامق، أزرق فاتح مضيء للأزرار والفريق الأول، ووردي للفريق الثاني. داكن دايماً. */
+:root,:root:not(.x){color-scheme:dark;
+ --ink:#F2F0FF;--tint-shape:#29E3FF;--tint:#29E3FF;--gold:#29E3FF;--gold-hi:#9AF4FF;
+ --paid:#3EE6A0;--warn:#FFB23F;--danger:#FF6B6B;--credit:#B69CFF;
+ --bg:#0E0B1F;--fg:#FFFFFF;--fg2:#BDB6E0;--fg3:#A49CCB;
+ --glass:rgba(26,21,51,.80);--glass-strong:rgba(26,21,51,.95);--ink-glass:rgba(9,7,22,.90);--on-ink:#FFFFFF;
+ --w-top:#0E0B1F;--w-aqua:#120E2A;--w-mid:#151033;--w-deep:#1A1442;--w-glow:#FF3FA4;--w-gold:#29E3FF;
+ --k1:#FF8A3D;--k2:#29E3FF;--k3:#FF3FA4;--k4:#3EE6A0;--k5:#FFD23F;--k6:#A78BFA;--on-cc:#0E0B1F;
+ --rim:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.08);
+ --lift:0 12px 34px rgba(0,0,0,.5);
+ --deep:#17123A;--paper:#1A1533;--ink2:#BDB6E0;--muted:#A49CCB;--mango:#FFD23F;--red:#FF6B6B;
+ --line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.08);
+ --t0:#29E3FF;--t1:#FF3FA4;
+ --neon:#29E3FF;--neon2:#FF3FA4;--trophy:#FFD23F;--surface:#1A1533;--surface2:#221B44}
+html{background-color:#0E0B1F}
+body{color:#fff;background-color:#0E0B1F;background-image:
+  radial-gradient(42% 52% at 100% 0,rgba(255,63,164,.16),transparent 70%),
+  radial-gradient(42% 52% at 0 100%,rgba(41,227,255,.13),transparent 70%),
+  linear-gradient(180deg,#0E0B1F 0,#120E2A 55%,#17123A 100%)}
+::selection{background:rgba(41,227,255,.35)}
+
+/* اللوجو */
+.qwm,.qwm *,.qicon b{font-family:'Righteous',var(--fd)!important}
+.qwm{direction:ltr;unicode-bidi:isolate;color:#fff!important;-webkit-text-fill-color:currentColor;font-weight:400!important;letter-spacing:-.01em;text-shadow:0 0 18px rgba(255,255,255,.22)}
+.qwm span{color:#29E3FF;text-shadow:0 0 16px rgba(41,227,255,.75)}
+.qbrand{display:flex;flex-direction:column;align-items:center;gap:14px}
+.qicon{position:relative;flex-shrink:0;width:96px;height:96px;border-radius:22px;background:#17123A;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.qicon::before{content:"";position:absolute;inset:10%;border:2px solid #FF3FA4;border-radius:15px;box-shadow:0 0 7px #FF3FA4,inset 0 0 7px rgba(255,63,164,.45)}
+.qicon b{position:relative;font-size:41px;line-height:1;font-weight:400;letter-spacing:-.5px;color:#29E3FF;text-shadow:0 0 8px #29E3FF}
+.launch .logo.qwm{font-size:clamp(52px,8vw,84px);line-height:1;margin:0}
+.ht .logo.qwm{font-size:clamp(44px,6vw,72px);line-height:1;margin:0}
+.mlogo.qwm{font-size:1.25em}
+
+/* أزرار ثانوية واضحة على الخلفية الغامقة */
+.btn.ghost{background:rgba(255,255,255,.07);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.go{background:linear-gradient(180deg,#9AF4FF,#29E3FF 70%);color:#0E0B1F;box-shadow:0 0 0 1px rgba(41,227,255,.4),0 8px 26px rgba(41,227,255,.35)}
+.btn.dark{background:#3A3270;color:#fff}
+.paper{background:rgba(26,21,51,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.45)}
+.card{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)}
+.fld input,.ain,.codein{background:#221B44;color:#fff;border-color:rgba(255,255,255,.16)}
+.fld input::placeholder,.ain::placeholder,.codein::placeholder{color:#8F87BD}
+.abrand b{color:#fff}
+.abrand span{color:#29E3FF;font-family:'Righteous',var(--fd)!important}
+/* مركز التحكم: النصوص اللي كانت بلون غامق */
+.astat b,.aempty.ok,.aitem .aic,.chip.new,.alog .lc,.aicn input:checked+span,.afdsum.ok,.alink,.llinks a,.spbar a,.evmsg.ok{color:#29E3FF}
+.astat{background:rgba(255,255,255,.05)}
+.arole{background:rgba(41,227,255,.14);color:#29E3FF}
+.aempty{color:#BDB6E0}

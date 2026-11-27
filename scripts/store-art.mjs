@@ -15,16 +15,14 @@ const srv = createServer((req, res) => {
 }).listen(8899);
 const BASE = 'http://127.0.0.1:8899/index.html?store=1';
 
-const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">`;
-const BG = 'linear-gradient(160deg,#0F3A36 0%,#061514 100%)';
-function crates(px, gapR = .14) {
-  const w = px, cell = w / (3 + 2 * gapR), gap = cell * gapR, r = cell * .24; let h = '';
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
-    const hot = i === 1 && j === 1;
-    h += `<rect x="${j * (cell + gap)}" y="${i * (cell + gap)}" width="${cell}" height="${cell}" rx="${r}" fill="${hot ? 'url(#h)' : 'url(#c)'}"/>`;
-  }
-  return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#FFD978"/></linearGradient></defs>${h}</svg>`;
+const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=Righteous&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">`;
+const BG = 'radial-gradient(60% 45% at 100% 0,rgba(255,63,164,.22),transparent 70%),radial-gradient(60% 45% at 0 100%,rgba(41,227,255,.18),transparent 70%),linear-gradient(180deg,#0E0B1F 0%,#17123A 100%)';
+// لوجو QAtch: مربع كحلي، إطار وردي مضيء، وQA زرقاء مضيئة (مقاس px)
+function qicon(px, { bg = true } = {}) {
+  const k = px / 300;
+  return `<div style="position:relative;width:${px}px;height:${px}px;${bg ? 'background:#17123A;' : ''}"><div style="position:absolute;left:${30 * k}px;top:${30 * k}px;width:${240 * k}px;height:${240 * k}px;box-sizing:border-box;border:${6 * k}px solid #FF3FA4;border-radius:${46 * k}px;box-shadow:0 0 ${18 * k}px #FF3FA4,inset 0 0 ${18 * k}px rgba(255,63,164,.45)"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 ${128 * k}px/1 'Righteous',sans-serif;letter-spacing:${-2 * k}px;color:#29E3FF;text-shadow:0 0 ${22 * k}px #29E3FF">QA</div></div>`;
 }
+const WM = (px) => `<b dir="ltr" style="font:400 ${px}px/1 'Righteous',sans-serif;letter-spacing:-.01em"><span style="color:#29E3FF;text-shadow:0 0 ${px * .25}px rgba(41,227,255,.75)">QA</span><span style="color:#fff;text-shadow:0 0 ${px * .2}px rgba(255,255,255,.3)">tch</span></b>`;
 
 // الشاشات: [اسم، عنوان، دالة توصل للشاشة]
 const SHOTS = [
@@ -66,7 +64,7 @@ for (const [dev, w, h, dpr, [W, H]] of DEVICES) {
     await cp.setContent(`<!doctype html><html dir="rtl"><head>${FONTS}<style>
       *{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:${BG};display:flex;flex-direction:column;align-items:center;font-family:Changa,sans-serif;overflow:hidden}
       h1{margin:0;height:${top}px;display:flex;align-items:center;justify-content:center;padding:0 ${pad}px;color:#EAF4F1;font-weight:800;font-size:${fs}px;line-height:1.2;text-align:center}
-      .f{width:${fw}px;height:${fh}px;border-radius:${Math.round(W * .05)}px;overflow:hidden;box-shadow:0 ${Math.round(W * .02)}px ${Math.round(W * .06)}px rgba(0,0,0,.45),0 0 0 ${Math.max(4, Math.round(W * .008))}px rgba(255,194,51,.35)}
+      .f{width:${fw}px;height:${fh}px;border-radius:${Math.round(W * .05)}px;overflow:hidden;box-shadow:0 ${Math.round(W * .02)}px ${Math.round(W * .06)}px rgba(0,0,0,.5),0 0 0 ${Math.max(4, Math.round(W * .008))}px rgba(255,63,164,.55),0 0 ${Math.round(W * .03)}px rgba(255,63,164,.35)}
       .f img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
     </style></head><body><h1>${title}</h1><div class="f"><img src="data:image/png;base64,${img}"></div></body></html>`);
     await cp.waitForLoadState('networkidle'); await cp.evaluate(() => document.fonts.ready); await cp.waitForTimeout(300);
@@ -75,14 +73,18 @@ for (const [dev, w, h, dpr, [W, H]] of DEVICES) {
   await comp.close();
 }
 
-// الأيقونة بالاسم، وصورة Google Play الكبيرة
+// الأيقونة، وملفات أيقونة أندرويد، وشاشة البداية، وصورة Google Play الكبيرة
 const art = await browser.newPage({ viewport: { width: 1024, height: 1024 } });
-await art.setContent(`<!doctype html><html><head>${FONTS}<style>body{margin:0;width:1024px;height:1024px;background:${BG};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}b{font:800 250px/0.9 Changa,sans-serif;color:#FFC233;letter-spacing:-.01em}</style></head><body>${crates(330)}<b>طازة</b></body></html>`);
-await art.waitForLoadState('networkidle'); await art.evaluate(() => document.fonts.ready); await art.waitForTimeout(300);
-await art.screenshot({ path: `${OUT}/icon-named-1024.png` });
-await art.setViewportSize({ width: 1024, height: 500 });
-await art.setContent(`<!doctype html><html dir="rtl"><head>${FONTS}<style>body{margin:0;width:1024px;height:500px;background:${BG};display:flex;align-items:center;justify-content:center;gap:64px;font-family:Changa,sans-serif}div{display:flex;flex-direction:column;gap:6px}b{font:800 150px/1 Changa;color:#FFC233}span{font:600 40px/1.3 'IBM Plex Sans Arabic';color:#EAF4F1}</style></head><body><div><b>طازة</b><span>لعبة أسئلة لجمعات العائلة والربع</span></div>${crates(250)}</body></html>`);
-await art.waitForLoadState('networkidle'); await art.evaluate(() => document.fonts.ready); await art.waitForTimeout(300);
-await art.screenshot({ path: `${OUT}/google-feature-1024x500.png` });
+async function draw(w, h, html, path, transparent = false) {
+  await art.setViewportSize({ width: w, height: h });
+  await art.setContent(`<!doctype html><html><head>${FONTS}<style>html,body{margin:0;width:${w}px;height:${h}px;${transparent ? 'background:transparent' : ''}}</style></head><body>${html}</body></html>`);
+  await art.waitForLoadState('networkidle'); await art.evaluate(() => document.fonts.ready); await art.waitForTimeout(300);
+  await art.screenshot({ path, omitBackground: transparent });
+}
+await draw(1024, 1024, qicon(1024), `${OUT}/icon-1024.png`);
+await draw(1024, 1024, `<div style="width:1024px;height:1024px;display:flex;align-items:center;justify-content:center">${qicon(680, { bg: false })}</div>`, `${OUT}/icon-foreground.png`, true);
+await draw(1024, 1024, `<div style="width:1024px;height:1024px;background:#17123A"></div>`, `${OUT}/icon-background.png`);
+await draw(2732, 2732, `<div style="width:2732px;height:2732px;background:${BG};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:90px"><div style="border-radius:150px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)">${qicon(640)}</div>${WM(300)}</div>`, `${OUT}/splash.png`);
+await draw(1024, 500, `<div dir="rtl" style="width:1024px;height:500px;background:${BG};display:flex;align-items:center;justify-content:center;gap:64px;font-family:Changa,sans-serif"><div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">${WM(140)}<span style="font:600 38px/1.3 'IBM Plex Sans Arabic';color:#EAE7FF">لعبة أسئلة لجمعات العائلة والربع</span></div><div style="border-radius:56px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)">${qicon(260)}</div></div>`, `${OUT}/google-feature-1024x500.png`);
 await browser.close(); srv.close();
 console.log('done');

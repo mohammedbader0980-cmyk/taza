@@ -1,8 +1,12 @@
 {
-  "appId": "com.tazagame.app",
-  "appName": "طازة",
+  "appId": "com.qatchgame.app",
+  "appName": "QAtch",
   "webDir": "www",
-  "backgroundColor": "#061514",
-  "ios": { "contentInset": "never" },
-  "android": { "allowMixedContent": false }
+  "backgroundColor": "#0E0B1F",
+  "ios": {
+    "contentInset": "never"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
 }

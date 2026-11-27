@@ -41,7 +41,7 @@ icons = read('icons_base.js').rstrip()
 assert icons.endswith("'};"), icons[-20:]
 icons = icons[:-2] + ',\n' + read('icons_more.js').strip().rstrip(',') + '};'
 
-css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css')
+css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css')
 js = read('app.js').replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
 assert '/*__' not in js
 
@@ -50,11 +50,11 @@ head = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#061514">
-<title>لعبة طازة</title>
+<meta name="theme-color" content="#0E0B1F">
+<title>QAtch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Righteous&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
 '''
 html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
