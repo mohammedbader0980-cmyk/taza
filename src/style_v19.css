@@ -78,3 +78,23 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .gfoot a{color:#29E3FF}
 .gor{margin:14px 0 4px;text-align:center;color:#A49CCB;font-size:14px}
 .aed .gopts{margin:12px 0}
+
+/* v40: لعبة التجربة والباقات */
+.trialbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:14px 16px;border-radius:18px;background:linear-gradient(90deg,rgba(255,63,164,.16),rgba(41,227,255,.12));box-shadow:inset 0 0 0 1px rgba(255,63,164,.4)}
+.trialbar div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.trialbar b{color:#FF7BC2;font-size:17px}
+.trialbar span{color:#D8D3F0;font-size:14px;line-height:1.5}
+.trialbar .btn{flex-shrink:0}
+@media(max-width:560px){.trialbar{flex-direction:column;align-items:stretch;text-align:start}}
+.passchip{margin:0 0 14px;padding:8px 14px;border-radius:999px;background:rgba(62,230,160,.14);color:#3EE6A0;font-weight:700;font-size:14px;text-align:center}
+.pwcard{max-width:620px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.plan{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.plan.hot{box-shadow:inset 0 0 0 2px #29E3FF,0 0 26px rgba(41,227,255,.18)}
+.plh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plh b{font-size:19px}
+.plh em{font-style:normal;font-size:12px;font-weight:700;color:#0E0B1F;background:#29E3FF;border-radius:999px;padding:3px 9px;flex-shrink:0}
+.plan p{margin:0;color:#BDB6E0;line-height:1.6}
+.plan ul{margin:0;padding-inline-start:18px;color:#fff;line-height:1.8}
+.plan .btn{margin-top:auto;justify-content:center}
+.pwfine{margin:12px 0 0;font-size:12px;color:#8F87BD;line-height:1.6}

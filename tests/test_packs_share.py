@@ -41,7 +41,7 @@ async def run():
         async with async_playwright() as pw:
             b=await pw.chromium.launch(**LAUNCH)
             async def page(url,w=1440,h=900,mock=False,touch=False):
-                c=await b.new_context(viewport={'width':w,'height':h},has_touch=touch); await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('taza-tour-feud','1')}catch(e){}"+(MOCK if mock else ''))
+                c=await b.new_context(viewport={'width':w,'height':h},has_touch=touch); await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}));localStorage.setItem('taza-tour-feud','1')}catch(e){}"+(MOCK if mock else ''))
                 await c.route('**/fonts.googleapis.com/**',lambda r:r.abort()); await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',handler)
                 pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(url); await pg.wait_for_timeout(1300); return pg
             web=await page(BASE)
@@ -50,7 +50,7 @@ async def run():
             check(await st.locator('[data-act=pkopen]').count()==1,'store: packs button')
             await st.click('[data-act=pkopen]'); await st.wait_for_timeout(300)
             txt=await st.inner_text('.pkcard'); check('حزمة المسلسلات' in txt and '1.990' in txt,'pack listed with store price')
-            check(await st.evaluate('window.__reg')==['pack_tv'],'product registered')
+            check('pack_tv' in (await st.evaluate('window.__reg')),'product registered')
             await st.screenshot(path=os.path.join(ROOT,'tests','out_packs.png'))
             # cancel
             await st.evaluate('window.__cancel=1'); await st.click('[data-act=pkbuy]'); await st.wait_for_timeout(300)

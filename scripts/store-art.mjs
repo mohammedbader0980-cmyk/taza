@@ -44,7 +44,7 @@ const { chromium } = await import(process.env.PW_MODULE || 'playwright');
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ['--no-sandbox'] } : {});
 for (const [dev, w, h, dpr, [W, H]] of DEVICES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: dev !== 'ipad-13', locale: 'ar' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('taza-tour', '1'); localStorage.setItem('qatch-auth-seen', '1'); localStorage.setItem('taza-tour-feud', '1'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('taza-tour', '1'); localStorage.setItem('qatch-auth-seen', '1'); localStorage.setItem('qatch-pass', '{"until":9999999999999}'); localStorage.setItem('taza-tour-feud', '1'); } catch (e) {} });
   await ctx.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   const p = await ctx.newPage();
   await p.goto(BASE); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
