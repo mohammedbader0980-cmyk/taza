@@ -1573,7 +1573,7 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .pwfine{margin:12px 0 0;font-size:12px;color:#8F87BD;line-height:1.6}
 
 /* v41: واجهة الموقع بهوية QAtch: شريط علوي، واجهة «إنشاء لعبة» بموجة وبطاقات أوضاع، وأقسام بعناوين على شكل كبسولة */
-.qnav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(14,11,31,.78);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.qnav{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(14,11,31,.78);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .qnb{display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px;cursor:pointer;color:#fff}
 .qicon.sm{width:38px;height:38px;border-radius:10px;box-shadow:none}
 .qicon.sm::before{border-width:1.5px;border-radius:7px;inset:12%}
@@ -1680,6 +1680,48 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 @media(max-width:640px){.qfr{flex-direction:column}}
 .qti svg,.qav svg,.qstores svg,.qfind svg,.qrnd svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qrnd svg{width:22px;height:22px}
+
+/* v42: رصيد الألعاب ومتجر الباقات */
+.qend{display:flex;align-items:center;gap:8px;justify-self:end}
+.qbal{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 6px 6px 12px;background:rgba(255,255,255,.06);color:#fff;font:700 14px/1 var(--fd);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.qbal svg{width:18px;height:18px;fill:none;stroke:#FFD23F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qbal b{font-size:16px}
+.qbal span{color:#BDB6E0;font-weight:600}
+.qbal em{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#FF3FA4;color:#fff;font-size:17px}
+.qbal.on{box-shadow:inset 0 0 0 1px rgba(255,210,63,.5)}
+@media(max-width:640px){.qbal span{display:none}}
+.shop{max-width:440px}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shh h2{margin:0}
+.bundles{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bund{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 18px;border:0;border-radius:999px;color:#fff;cursor:pointer;text-align:start;transition:transform .12s,box-shadow .15s}
+.bund::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 140% at 20% -20%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.bund:active{transform:scale(.98)}
+.bund .bn{display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}
+.bund .bn b{font:800 18px/1.1 var(--fd)}
+.bund .bn small{font-size:12px;opacity:.85}
+.bund .bp{position:relative;z-index:1;font:800 17px/1 var(--fd);white-space:nowrap}
+.bund em{position:relative;z-index:1;margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#0E0B1F;color:#FFD23F}
+.bund.b10{background:linear-gradient(110deg,#FF3FA4,#C2185B)}
+.bund.b5{background:linear-gradient(110deg,#8B5CF6,#5B21B6)}
+.bund.b2{background:linear-gradient(110deg,#22C58B,#0E7A5A)}
+.bund.b1{background:linear-gradient(110deg,#FF7BC2,#E04899)}
+.bund.bnt{background:linear-gradient(110deg,#1EA7C8,#155E91)}
+.bund.on{box-shadow:0 0 0 3px #fff,0 0 26px rgba(255,255,255,.35)}
+.bund:not(.on){opacity:.82}
+.shcode{display:flex;gap:0;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.shcode .ain{flex:1;min-width:0;border:0!important;border-radius:0!important;background:rgba(255,255,255,.05)!important;box-shadow:none!important;padding:0 18px;height:50px}
+.shcode .btn{border-radius:0!important;min-width:84px;background:#FF3FA4!important;color:#fff!important;box-shadow:none!important}
+.shdisc{margin:8px 0 0;color:#3EE6A0;font-size:14px}
+.shpay{margin-top:14px;width:100%;min-height:58px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:linear-gradient(90deg,#9AF4FF,#29E3FF);color:#0E0B1F;font:800 19px/1 var(--fd);cursor:pointer;box-shadow:0 0 26px rgba(41,227,255,.4)}
+.shpay:disabled{filter:saturate(.3);opacity:.6;cursor:default}
+.shpay s{opacity:.55;font-size:14px;margin-inline-end:4px}
+.shfoot{margin:12px 0 0;font-size:12.5px;color:#A49CCB;text-align:center;line-height:1.6}
+.ov{z-index:60}
+.shcode .ain{resize:none}
+.qsplit{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0 4px}
+.qsplit .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qsplit .sub{font-size:13px}
 </style>
 </head>
 <body>
@@ -6412,6 +6454,7 @@ function home(){
  <div class="hc"><div class="paper">
   <h2 class="psec">الفريقين</h2>
   <div class="teams">${t.map((x,i)=>`<div class="tcol"><label class="fld" style="${tcs(i)}">اسم الفريق ${i?'الثاني':'الأول'}<input id="n${i}" data-team="${i}" maxlength="22" value="${esc(x.name)}" autocomplete="off"></label><input class="pin" data-players="${i}" maxlength="140" value="${esc(S.players[i].join('، '))}" placeholder="${isFeud()?'أسماء اللاعبين: فهد، سارة، علي':'اللاعبين، اختياري: فهد، سارة'}" autocomplete="off" aria-label="لاعبين الفريق ${i?'الثاني':'الأول'}">${isFeud()?'':`<div class="lpick" role="group" aria-label="وسائل مساعدة ${esc(x.name)}"><span class="lpl">وسائل المساعدة: ${x.life.filter(k=>!LOFF[k]).length>=3?'اخترتوا 3':'اختاروا '+(3-x.life.filter(k=>!LOFF[k]).length)+' بعد'}</span>${LIFE.filter(l=>!LOFF[l.k]).map(l=>`<button type="button" class="lch${x.life.includes(l.k)?' on':''}" style="${tcs(i)}" data-act="lpick" data-t="${i}" data-k="${l.k}" aria-pressed="${x.life.includes(l.k)}" title="${LD[l.k]}">${icon(l.k)}<span>${l.b}</span></button>`).join('')}</div>`}</div>`).join('')}</div>
+  <div class="qsplit"><button type="button" class="btn ghost sm" data-act="split">${icon('swap')}قسّملي الفرق</button><span id="splitmsg" class="sub" role="status">اكتبوا أسماء الكل في أي خانة، واللعبة تقسّمهم بالقرعة.</span></div>
   <h2 class="psec">طريقة اللعب</h2>${isFeud()?fdRules():`
   <div class="fld" role="radiogroup" aria-label="وقت السؤال">وقت كل سؤال<div class="seg">${SECS.map(s=>`<label><input type="radio" name="secs" value="${s}"${S.secs===s?' checked':''}><span>${s} ثانية</span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="المقدّم">المقدّم<div class="seg">${[['human','مقدّم من عندكم'],['auto','اللعبة تدير نفسها']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${S.host===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note" id="hostnote">${hostNote()}</span></div>
@@ -7212,7 +7255,7 @@ function launcher(){
 function qnav(where){const sup=BRAND.sup&&!STORE?BRAND.sup:'';
  return `<header class="qnav"><button type="button" class="qnb" data-act="${where==='launch'?'evtop':'tolaunch'}" aria-label="QAtch، الصفحة الأولى"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></button>
  <nav class="qnl" aria-label="القائمة">${where!=='launch'?'<button type="button" class="qlk" data-act="tolaunch">العب</button>':'<button type="button" class="qlk on" data-act="evtop">العب</button>'}${WEB&&!PREVIEW?'<button type="button" class="qlk" data-act="pwopen">الباقات</button>':''}${sup?`<a class="qlk" href="${esc(sup)}" target="_blank" rel="noopener">تواصل معنا</a>`:''}</nav>
- ${WEB&&!PREVIEW?`<button type="button" class="qacc${SBS?' in':''}" data-act="acc">${SBS?`<span class="qav" aria-hidden="true">${icon('smile')}</span>حسابي`:'تسجيل الدخول'}</button>`:'<span></span>'}</header>`;}
+ <span class="qend">${balChip()}${WEB&&!PREVIEW?`<button type="button" class="qacc${SBS?' in':''}" data-act="acc">${SBS?`<span class="qav" aria-hidden="true">${icon('smile')}</span>حسابي`:'تسجيل الدخول'}</button>`:''}</span></header>`;}
 function qfoot(nFeud){const L=STORE?[]:BRAND.links;
  return `<footer class="qfoot"><div class="qfr"><div class="qfb"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></div>
  <nav class="qfl" aria-label="روابط">${BRAND.sup&&!STORE?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>':''}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':WEB&&!PREVIEW&&!STORE?'<a href="#admin">دخول الإدارة</a>':''}</nav>
@@ -7304,7 +7347,7 @@ async function autoFace(t,raw){const cu=S.cur;if(!cu||cu.phase!=='face'||AJ||cu.
 // الجولة السريعة
 function fmStart(){if(!FM_ON){goEnd();return;}const t=S.teams,w=t[0].score===t[1].score?-1:t[0].score>t[1].score?0:1;if(w<0){goEnd();return;}
  const c=byId.fdg,used=new Set((S.deal&&S.deal.fdg)||[]),seen=qsGet();
- const cand=c.pool.map((q,i)=>({i,s:paid()?(seen[qh(q)]||0):0,r:paid()?Math.random():i})).filter(x=>!used.has(qh(c.pool[x.i]))).sort((a,b)=>a.s-b.s||a.r-b.r).slice(0,5).map(x=>x.i);
+ const cand=c.pool.map((q,i)=>({i,s:(paid()||S.pg)?(seen[qh(q)]||0):0,r:(paid()||S.pg)?Math.random():i})).filter(x=>!used.has(qh(c.pool[x.i]))).sort((a,b)=>a.s-b.s||a.r-b.r).slice(0,5).map(x=>x.i);
  if(cand.length<5){goEnd();return;}
  cand.forEach(i=>qsMark(c.pool[i]));S.fm={t:w,qs:cand,step:'intro',a:[[null,null,null,null,null],[null,null,null,null,null]],tx:[['','','','',''],['','','','','']],rem:0,shown:0,done:false};S.screen='fm';render();snd('deal');say([{text:'الجولة السريعة لـ'+t[w].name,mine:true}]);}
 let fmTimer=null;
@@ -7549,7 +7592,8 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
  if(f.id==='admsf'){if(ADM.busy)return;const secs=String(g('secs')).split(/[^\d]+/).map(Number).filter(v=>v>=10&&v<=300);if(!secs.length){admToast('اكتب وقت واحد على الأقل بين 10 و300 ثانية',1);return;}
   const life={};LIFE0.forEach(l=>{life[l.k]={on:ck('lon_'+l.k),b:cmsTxt(g('lb_'+l.k),24)};});if(LIFE0.filter(l=>life[l.k].on).length<3){admToast('خلّ 3 وسائل مساعدة مفعّلة على الأقل، لأن كل فريق يختار 3',1);return;}
   const trial=[0,1,2,3,4,5].map(i=>g('tr'+i)).filter((x,i,a)=>x&&byId[x]&&a.indexOf(x)===i);if(trial.length!==6){admToast('اختر 6 فئات مختلفة للعبة التجربة',1);return;}
-  const nc={trial,secs,sdef:+g('sdef'),steal:+g('steal'),surp:ck('surp'),final:ck('final'),life,fdT:+g('fdT'),faceT:+g('faceT'),fdSteal:+g('fdSteal'),fdm:[+g('fdm0'),+g('fdm1'),+g('fdm2')],fmOn:ck('fmOn'),fmGoal:+g('fmGoal'),fmPrize:+g('fmPrize'),fmT:[+g('fmT0'),+g('fmT1')]};
+  const prices={};['g1','g2','g5','g10','night'].forEach(k=>{const v=+g('pr_'+k);if(v>0&&v<1000)prices[k]=Math.round(v*1000)/1000;});
+  const nc={prices,trial,secs,sdef:+g('sdef'),steal:+g('steal'),surp:ck('surp'),final:ck('final'),life,fdT:+g('fdT'),faceT:+g('faceT'),fdSteal:+g('fdSteal'),fdm:[+g('fdm0'),+g('fdm1'),+g('fdm2')],fmOn:ck('fmOn'),fmGoal:+g('fmGoal'),fmPrize:+g('fmPrize'),fmT:[+g('fmT0'),+g('fmT1')]};
   if(ck('goff_taza')&&ck('goff_feud')){admToast('لازم لعبة وحدة على الأقل تظهر',1);return;}
   const lk=[0,1,2].map(i=>({n:cmsTxt(g('bln'+i),20),u:String(g('blu'+i)).trim()})).filter(x=>x.u);if(lk.some(x=>!httpsOk(x.u))||(g('bsup').trim()&&!httpsOk(g('bsup')))){admToast('الروابط لازم تبدأ بـ https://',1);return;}
   Object.assign(nc,{games:{taza:{n:cmsTxt(g('gn_taza'),30),d:cmsTxt(g('gd_taza'),200),off:ck('goff_taza')},feud:{n:cmsTxt(g('gn_feud'),30),d:cmsTxt(g('gd_feud'),200),off:ck('goff_feud')}},startT:+g('startT'),stealOn:ck('stealOn'),sound0:ck('sound0'),survey:+g('survey'),brand:{tag:cmsTxt(g('btag'),60),sup:g('bsup').trim(),links:lk}});
@@ -7559,8 +7603,8 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
  if(f.id==='admpkf'){admPackSubmit(f);return;}
  if(f.id==='admdcf'){admDiscSubmit(f);return;}
  if(f.id==='admaddf'){admRpc('admin_upsert',{p_email:g('email').trim(),p_role:g('role'),p_disabled:false},'انضاف المدير','adm').then(ok=>{if(ok)f.reset();});return;}
- if(f.id==='admcodef'){const cats=[...f.querySelectorAll('input[name=cat]:checked')].map(x=>x.value),ph=clampN(g('pass'),0,8784,0);if(!cats.length&&!ph){admToast('اختر فئة أو باقة',1);return;}const n=clampN(g('n'),1,200,1),mx=g('max')?clampN(g('max'),1,1000000,null):null,until=/^\d{4}-\d{2}-\d{2}$/.test(g('until'))?g('until'):null;
-  const rows=[...Array(n)].map(()=>({code:evCode()+evCode().slice(0,3),cats,pass_hours:ph,max_uses:mx,until,note:cmsTxt(g('note'),120)||null}));
+ if(f.id==='admcodef'){const cats=[...f.querySelectorAll('input[name=cat]:checked')].map(x=>x.value),ph=clampN(g('pass'),0,8784,0),gm=clampN(g('games'),0,1000,0);if(!cats.length&&!ph&&!gm){admToast('اختر فئة، أو ألعاب، أو باقة',1);return;}const n=clampN(g('n'),1,200,1),mx=g('max')?clampN(g('max'),1,1000000,null):null,until=/^\d{4}-\d{2}-\d{2}$/.test(g('until'))?g('until'):null;
+  const rows=[...Array(n)].map(()=>({code:evCode()+evCode().slice(0,3),cats,pass_hours:ph,games:gm,max_uses:mx,until,note:cmsTxt(g('note'),120)||null}));
   sbFetch('/rest/v1/codes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(rows)}).then(()=>{admToast('انسوت '+n+' أكواد');admQuery('codes','/rest/v1/codes?select=*&order=created_at.desc',true);cmsLog({a:'code',n:n+' كود'}).catch(()=>{});}).catch(e=>admToast(e&&e.code==='invalid_argument'?'ما عندك صلاحية':'ما انسوت',1));return;}
  if(f.id==='admgf'){const groups=Object.assign({},CFGD.groups||{});GROUPS.forEach(x=>{const n=cmsTxt(g('gn_'+x.k),40);if(n)groups[x.k]={n,s:cmsTxt(g('gs_'+x.k),120)};});cfgSave(d=>{d.groups=groups;return d;},'الأقسام');return;}
  const E=ADM.ed;if(!E||ADM.busy)return;
@@ -7741,6 +7785,7 @@ function admSettings(){const c=CFGD||{},num=(n,v,a,b,l,u)=>`<label class="anum">
   ${num('sdef',SDEF,10,300,'الوقت الافتراضي','ثانية')}${num('steal',STEAL,5,120,'وقت السرقة','ثانية')}
   <label class="achk"><input type="checkbox" name="surp"${SURP0?' checked':''}> أسئلة المفاجأة مفعّلة في اللعبة الجديدة</label>
   <label class="achk"><input type="checkbox" name="final"${FINAL0?' checked':''}> الجولة الأخيرة مفعّلة في اللعبة الجديدة</label></fieldset>
+ <fieldset><legend>أسعار الألعاب في الموقع (ر.ع.)</legend><p class="asub">أسعار التطبيق تنحط في App Store وGoogle Play.</p><div class="anums">${[['g1','لعبة واحدة'],['g2','لعبتين'],['g5','5 ألعاب'],['g10','10 ألعاب'],['night','سهرة بدون حد']].map(([k,l])=>`<label>${l}<input name="pr_${k}" type="number" step="0.1" min="0.1" max="999" class="ain ltr" value="${PRICES[k]}"></label>`).join('')}</div></fieldset>
  <fieldset><legend>لعبة التجربة</legend><p class="asub">اللي ما عنده باقة يلعب هذي الفئات الست بس، وبنفس الأسئلة عند الكل. أول 3 للفريق الأول، والباقي للثاني.</p><div class="anums">${trialCats().map((id,i)=>`<label>الفئة ${i+1}<select name="tr${i}" class="asel">${CATS.filter(c=>!c.hidden&&!fdCat(c.id)&&c.id!=='fdg').map(c=>`<option value="${esc(c.id)}"${c.id===id?' selected':''}>${esc(unesc(c.n))}</option>`).join('')}</select></label>`).join('')}</div></fieldset>
  <fieldset><legend>وسائل المساعدة</legend>${LIFE0.map(l=>{const cur=LIFE.find(x=>x.k===l.k);return `<div class="alife"><label class="achk"><input type="checkbox" name="lon_${l.k}"${LOFF[l.k]?'':' checked'}> مفعّلة</label><input name="lb_${l.k}" class="ain" maxlength="24" value="${esc(unesc(cur?cur.b:l.b))}" aria-label="اسم الوسيلة"><small>${esc(LD[l.k]||'')}</small></div>`;}).join('')}</fieldset>
  <fieldset><legend>وش قالوا الناس</legend>${num('fdT',FD_T,5,120,'وقت كل جواب','ثانية')}${num('faceT',FACE_T,3,60,'وقت المواجهة','ثانية')}${num('fdSteal',FD_STEAL,5,120,'وقت التشاور للسرقة','ثانية')}
@@ -7772,7 +7817,7 @@ function admTools(){const P=ADM.imp;
  ${ADM.exp?`<textarea id="admexp" class="ain atxt" rows="6" readonly>${esc(ADM.expTxt)}</textarea>`:''}</div>`;}
 
 // v29: الفعاليات والأكواد، المعاينة، ترتيب الفئات والمواسم، المسودات، الحذف، بدائل وش قالوا الناس، الإعدادات العامة، والرسم البياني
-let TRIAL_CFG=null;let EVD={},GCFG={taza:{n:'طازة',d:'',off:false},feud:{n:'وش قالوا الناس؟',d:'',off:false}},START_T=0,STEAL_ON=true,SOUND0=true,SURVEY=100,BRAND={tag:'وش تلعبون الليلة؟',sup:'',links:[]};
+let TRIAL_CFG=null,PRICES={g1:2.5,g2:4.5,g5:10,g10:18,night:6};let EVD={},GCFG={taza:{n:'طازة',d:'',off:false},feud:{n:'وش قالوا الناس؟',d:'',off:false}},START_T=0,STEAL_ON=true,SOUND0=true,SURVEY=100,BRAND={tag:'وش تلعبون الليلة؟',sup:'',links:[]};
 const IDX0={};CATS.forEach((c,i)=>{IDX0[c.id]=i;});
 const EV_TYPES=['عرس','خطوبة','عيد ميلاد','تخرج','رمضان','العيد','اليوم الوطني','فعالية شركة','جمعة عائلية','مسابقة مدرسة','فعالية عامة'];
 const httpsOk=u=>/^https:\/\/[^\s<>"']{3,300}$/.test(String(u||'').trim());
@@ -7780,7 +7825,7 @@ function cfgApply2(c){const g=c.games&&typeof c.games==='object'?c.games:{};
  ['taza','feud'].forEach(k=>{const o=g[k]||{};GCFG[k]={n:typeof o.n==='string'&&o.n.trim()&&o.n.trim()!=='صراع العائلات'?cmsTxt(o.n,30):(k==='taza'?'طازة':'وش قالوا الناس؟'),d:typeof o.d==='string'?cmsTxt(o.d,200):'',off:o.off===true};});
  if(GCFG.taza.off&&GCFG.feud.off)GCFG.taza.off=false;
  START_T=[0,1,2].includes(+c.startT)?+c.startT:0;STEAL_ON=c.stealOn!==false;SOUND0=c.sound0!==false;SURVEY=clampN(c.survey,10,10000,100);
- TRIAL_CFG=Array.isArray(c.trial)?c.trial.filter(x=>typeof x==='string').slice(0,6):null;const b=c.brand&&typeof c.brand==='object'?c.brand:{};BRAND={tag:typeof b.tag==='string'&&b.tag.trim()?cmsTxt(b.tag,60):'وش تلعبون الليلة؟',sup:httpsOk(b.sup)?String(b.sup).trim():'',links:(Array.isArray(b.links)?b.links:[]).filter(x=>x&&httpsOk(x.u)).slice(0,4).map(x=>({u:String(x.u).trim(),n:cmsTxt(x.n,20)||'رابط'}))};}
+ if(c.prices&&typeof c.prices==='object')Object.keys(PRICES).forEach(k=>{const v=+c.prices[k];if(v>0&&v<1000)PRICES[k]=v;});TRIAL_CFG=Array.isArray(c.trial)?c.trial.filter(x=>typeof x==='string').slice(0,6):null;const b=c.brand&&typeof c.brand==='object'?c.brand:{};BRAND={tag:typeof b.tag==='string'&&b.tag.trim()?cmsTxt(b.tag,60):'وش تلعبون الليلة؟',sup:httpsOk(b.sup)?String(b.sup).trim():'',links:(Array.isArray(b.links)?b.links:[]).filter(x=>x&&httpsOk(x.u)).slice(0,4).map(x=>({u:String(x.u).trim(),n:cmsTxt(x.n,20)||'رابط'}))};}
 const dayStr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 function seasonOut(m){const t=dayStr(Date.now());return (m.from&&t<m.from)||(m.until&&t>m.until);}
 function cmsOrder(){const pos=c=>{const d=CMSD[c.id],m=d&&d.cat||{};return [m.feat?0:1,Number.isFinite(+m.o)&&m.o!==''&&m.o!=null?+m.o:9999,IDX0[c.id]!=null?IDX0[c.id]:9000+CATS.indexOf(c)];};
@@ -7912,7 +7957,7 @@ function spBanner(place){const s=spFor(place)[0];if(!s)return '';viewOnce('ad_vi
  return `<div class="spbar">${s.logo&&httpsOk(s.logo)?`<img src="${esc(s.logo)}" alt="" loading="lazy">`:''}<span><small>برعاية</small><b>${esc(s.name||'')}</b>${s.text?`<em>${esc(s.text)}</em>`:''}</span>${s.link&&httpsOk(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener sponsored" data-sp="${esc(s.id)}">زوروهم</a>`:''}</div>`;}
 function ntBanner(){let gone=[];try{gone=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}const n=Object.keys(NTD).map(id=>Object.assign({id},NTD[id])).filter(x=>live(x)&&!gone.includes(x.id)).sort((a,b)=>(+b.at||0)-(+a.at||0))[0];if(!n)return '';viewOnce('note_view',n.id);
  return `<div class="ntbar" role="status"><b>${esc(n.title||'')}</b>${n.body?`<span>${esc(n.body)}</span>`:''}${n.link&&httpsOk(n.link)?`<a href="${esc(n.link)}" target="_blank" rel="noopener" data-nt="${esc(n.id)}">التفاصيل</a>`:''}<button type="button" class="btn ghost sm" data-act="ntx" data-id="${esc(n.id)}" aria-label="سكّر الإشعار">✕</button></div>`;}
-async function codeRedeem(code){if(!WEB||STORE)return null;try{const r=await sbFetch('/rest/v1/rpc/redeem_code_v2',{method:'POST',body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});return r&&typeof r==='object'?r:null;}catch(e){return null;}}
+async function codeRedeem(code){if(!WEB||STORE)return null;try{const r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});return r&&typeof r==='object'?r:null;}catch(e){return null;}}
 // بلاغ عن سؤال
 function qReportView(){const cu=S.cur;if(!cu||!ADMX.rep)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="بلّغ عن السؤال"><div class="card aed"><h2>بلّغ عن السؤال</h2><form id="qrepf" class="aform"><label>وش المشكلة؟<select name="reason" class="asel"><option value="wrong">الجواب غلط</option><option value="typo">خطأ إملائي</option><option value="old">المعلومة قديمة</option><option value="other">شي ثاني</option></select></label><label>ملاحظة (اختياري)<input name="note" class="ain" maxlength="300"></label><div class="aacts"><button type="submit" class="btn go">أرسل</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form></div></div>`;}
 async function qReportSend(f){const cu=S.cur;if(!cu)return;const q=byId[cu.c]&&byId[cu.c].q[cu.i];ADMX.rep=0;render();if(!q)return;
@@ -7974,9 +8019,9 @@ function admCodes(){if(!WEB)return webOnly('أكواد فتح الفئات');con
  const locked=CATS.filter(c=>{const m=CMSD[c.id]&&CMSD[c.id].cat;return m&&m.lock;});
  return `<div class="atop"><h1 class="atitle">أكواد الفئات والباقات</h1></div><p class="asub">قفّل فئات (من صفحة الفئات: «مدفوعة، تنفتح بكود»)، وبعدها سوّ أكواد تفتحها. اللاعب يكتب الكود في الشاشة الأولى، والسيرفر يتأكد منه ويعدّ كم مرة انستخدم. ${locked.length?`الفئات المقفلة الحين: ${locked.map(c=>c.n).join('، ')}.`:'ما فيه فئات مقفلة للحين.'}</p>
  <form id="admcodef" class="aform" autocomplete="off"><fieldset class="aicons acats"><legend>الفئات اللي يفتحها الكود</legend>${(locked.length?locked:CATS.filter(c=>c.id!=='fdg'&&!fdCat(c.id))).slice(0,80).map(c=>`<label class="achk"><input type="checkbox" name="cat" value="${esc(c.id)}"${locked.includes(c)?' checked':''}> ${c.n}</label>`).join('')}</fieldset>
- <div class="anums"><label>يفتح باقة<select name="pass" class="asel"><option value="0">لا، فئات بس</option><option value="24">باقة السهرة (24 ساعة)</option><option value="168">أسبوع</option><option value="720">شهر (30 يوم)</option></select></label><label>كم كود<input name="n" type="number" min="1" max="200" value="1" class="ain ltr"></label><label>حد الاستخدام لكل كود (فاضي = بدون حد)<input name="max" type="number" min="1" class="ain ltr"></label><label>ينتهي في (اختياري)<input name="until" type="date" class="ain ltr"></label><label>ملاحظة (مثلاً اسم الزبون)<input name="note" class="ain" maxlength="120"></label></div>
+ <div class="anums"><label>كم لعبة يضيف للرصيد<input name="games" type="number" min="0" max="1000" value="0" class="ain ltr"></label><label>يفتح سهرة أو مدة<select name="pass" class="asel"><option value="0">لا، فئات بس</option><option value="24">باقة السهرة (24 ساعة)</option><option value="168">أسبوع</option><option value="720">شهر (30 يوم)</option></select></label><label>كم كود<input name="n" type="number" min="1" max="200" value="1" class="ain ltr"></label><label>حد الاستخدام لكل كود (فاضي = بدون حد)<input name="max" type="number" min="1" class="ain ltr"></label><label>ينتهي في (اختياري)<input name="until" type="date" class="ain ltr"></label><label>ملاحظة (مثلاً اسم الزبون)<input name="note" class="ain" maxlength="120"></label></div>
  <div class="aacts"><button type="submit" class="btn go">سوّ الأكواد</button></div></form>
- ${!d?loading:d.err?qerr:`<div class="aacts">${csvLink('taza-codes.csv',[['الكود','الفئات','الاستخدام','الحد','ينتهي','شغّال','ملاحظة']].concat(d.map(x=>[x.code,(x.cats||[]).join(' '),x.uses,x.max_uses||'',x.until||'',x.active?'نعم':'لا',x.note||''])))}</div><div class="alist">${d.map(x=>`<div class="aitem arow3"><em class="chip ltr evcode">${esc(x.code)}</em><span class="am"><b>${x.pass_hours?'باقة '+(x.pass_hours===24?'السهرة':x.pass_hours===168?'أسبوع':x.pass_hours===720?'شهر':x.pass_hours+' ساعة')+((x.cats||[]).length?' + ':''):''}${(x.cats||[]).map(c=>byId[c]?byId[c].n:esc(c)).join('، ')}</b><small>انستخدم ${x.uses}${x.max_uses?' من '+x.max_uses:''}${x.until?'، ينتهي '+esc(x.until):''}${x.note?'، '+esc(x.note):''}</small></span><button type="button" class="btn ghost sm" data-act="adm" data-do="codetog" data-c="${esc(x.code)}" data-v="${x.active?0:1}">${x.active?'أوقفه':'فعّله'}</button><button type="button" class="btn ghost sm danger" data-act="adm" data-do="codedel" data-c="${esc(x.code)}">احذفه</button></div>`).join('')||'<p class="aempty">ما فيه أكواد للحين.</p>'}</div>`}`;}
+ ${!d?loading:d.err?qerr:`<div class="aacts">${csvLink('taza-codes.csv',[['الكود','الفئات','الاستخدام','الحد','ينتهي','شغّال','ملاحظة']].concat(d.map(x=>[x.code,(x.cats||[]).join(' '),x.uses,x.max_uses||'',x.until||'',x.active?'نعم':'لا',x.note||''])))}</div><div class="alist">${d.map(x=>`<div class="aitem arow3"><em class="chip ltr evcode">${esc(x.code)}</em><span class="am"><b>${x.games?x.games+(x.games==1?' لعبة':' ألعاب')+(x.pass_hours||(x.cats||[]).length?' + ':''):''}${x.pass_hours?'باقة '+(x.pass_hours===24?'السهرة':x.pass_hours===168?'أسبوع':x.pass_hours===720?'شهر':x.pass_hours+' ساعة')+((x.cats||[]).length?' + ':''):''}${(x.cats||[]).map(c=>byId[c]?byId[c].n:esc(c)).join('، ')}</b><small>انستخدم ${x.uses}${x.max_uses?' من '+x.max_uses:''}${x.until?'، ينتهي '+esc(x.until):''}${x.note?'، '+esc(x.note):''}</small></span><button type="button" class="btn ghost sm" data-act="adm" data-do="codetog" data-c="${esc(x.code)}" data-v="${x.active?0:1}">${x.active?'أوقفه':'فعّله'}</button><button type="button" class="btn ghost sm danger" data-act="adm" data-do="codedel" data-c="${esc(x.code)}">احذفه</button></div>`).join('')||'<p class="aempty">ما فيه أكواد للحين.</p>'}</div>`}`;}
 function admSupport(){if(!WEB)return webOnly('البلاغات');const st=ADM.rst||'open',key='rp'+st;const d=ADMQ[key]?ADMQ[key].data:null;if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/reports?select=*&order=created_at.desc&limit=500&status=eq.'+st);
  const R={wrong:'الجواب غلط',typo:'خطأ إملائي',old:'معلومة قديمة',other:'شي ثاني'};
  return `<h1 class="atitle">البلاغات والملاحظات</h1><p class="asub">اللاعبين يبلّغون عن أي سؤال بعد ما ينكشف جوابه. افتح السؤال وصلّحه، وبعدها علّم البلاغ إنه انحل.</p><div class="afilters"><select id="admrst" class="asel" aria-label="الحالة"><option value="open"${st==='open'?' selected':''}>مفتوحة</option><option value="done"${st==='done'?' selected':''}>انحلّت</option></select></div>
@@ -8002,7 +8047,7 @@ function printReport(){document.body.classList.add('printing');setTimeout(()=>{t
 
 // v33: حسابات اللاعبين، صفحة المستخدمين، ومعاينة اللعبة كاملة من مركز التحكم
 const ACC={open:0,msg:'',bad:0,games:null,prof:null,busy:0,del:0};
-async function accLoad(){if(!WEB||!SBS)return;try{const p=await sbFetch('/rest/v1/profiles?select=*');ACC.prof=p&&p[0]||null;if(ACC.prof&&ACC.prof.pass_until){const t=Date.parse(ACC.prof.pass_until)||0;if(t>(+passGet().srv||0))passSet({srv:t});}if(!ACC.prof){await sbFetch('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:'{}'}).catch(()=>{});ACC.prof={banned:false};}
+async function accLoad(){if(!WEB||!SBS)return;try{const p=await sbFetch('/rest/v1/profiles?select=*');ACC.prof=p&&p[0]||null;SRVC=ACC.prof&&+ACC.prof.credits||0;if(ACC.prof&&ACC.prof.pass_until){const t=Date.parse(ACC.prof.pass_until)||0;if(t>(+passGet().srv||0))passSet({srv:t});}if(!ACC.prof){await sbFetch('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:'{}'}).catch(()=>{});ACC.prof={banned:false};}
  else sbFetch('/rest/v1/profiles?user_id=eq.'+encodeURIComponent(ACC.prof.user_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({last_seen:new Date().toISOString()})}).catch(()=>{});
  if(ACC.prof&&ACC.prof.banned){await sbLogout();ACC.msg='هذا الحساب موقوف. تواصل مع صاحب اللعبة.';ACC.bad=1;}
  ACC.games=await sbFetch('/rest/v1/game_sessions?select=game,team0,team1,score0,score1,winner,created_at,finished,duration_s&order=created_at.desc&limit=30')||[];}catch(e){}}
@@ -8176,14 +8221,14 @@ const iapSt=()=>window.CdvPurchase&&window.CdvPurchase.store||null;
 function iapPlat(){const C=window.CdvPurchase;const ios=window.Capacitor&&typeof window.Capacitor.getPlatform==='function'?window.Capacitor.getPlatform()==='ios':/iPhone|iPad|iPod/.test(navigator.userAgent);return ios?C.Platform.APPLE_APPSTORE:C.Platform.GOOGLE_PLAY;}
 let iapStarted=false;
 function iapSetup(){if(!STORE)return;const st=iapSt();if(!st)return;const L=packs();const C=window.CdvPurchase,pl=iapPlat();
- const pp=[[PLAN.night,C.ProductType.CONSUMABLE],[PLAN.month,C.ProductType.PAID_SUBSCRIPTION]].filter(x=>!IAP.reg[x[0]]);if(pp.length){st.register(pp.map(x=>({id:x[0],type:x[1],platform:pl})));pp.forEach(x=>IAP.reg[x[0]]=1);}
+ const pp=BUNDLES.map(b=>[b.pid,C.ProductType.CONSUMABLE]).concat([[PLAN.month,C.ProductType.PAID_SUBSCRIPTION]]).filter(x=>!IAP.reg[x[0]]);if(pp.length){st.register(pp.map(x=>({id:x[0],type:x[1],platform:pl})));pp.forEach(x=>IAP.reg[x[0]]=1);}
  const nw=L.filter(p=>!IAP.reg[p.pid]);if(nw.length){st.register(nw.map(p=>({id:p.pid,type:C.ProductType.NON_CONSUMABLE,platform:pl})));nw.forEach(p=>IAP.reg[p.pid]=1);}
  if(iapStarted){if(nw.length&&st.update)st.update();return;}iapStarted=true;
- st.when().productUpdated(()=>iapSync()).approved(t=>{try{(t.products||[]).forEach(p=>{if(p.id===PLAN.night&&grantNight(t.transactionId)){PW.busy='';PW.msg='باقة السهرة شغّالة لين '+passTxt(passUntil())+'.';PW.bad=0;}});}catch(e){}t.verify();}).verified(r=>r.finish()).finished(()=>iapSync());
+ st.when().productUpdated(()=>iapSync()).approved(t=>{try{(t.products||[]).forEach(p=>{const b=BUNDLES.find(x=>x.pid===p.id);if(!b)return;if(b.k==='night'?grantNight(t.transactionId):grantGames(b.n,t.transactionId)){PW.busy='';PW.msg=b.k==='night'?'السهرة شغّالة لين '+passTxt(passUntil())+'.':'انضاف لرصيدكم '+bName(b)+'.';PW.bad=0;}});}catch(e){}t.verify();}).verified(r=>r.finish()).finished(()=>iapSync());
  if(st.error)st.error(e=>{if(PW.busy){PW.busy='';PW.msg='صار خطأ في المتجر. ما انخصم منكم شي.';PW.bad=1;render();return;}if(!IAP.busy)return;IAP.busy='';IAP.msg='صار خطأ في المتجر. جرّبوا مرة ثانية.';IAP.bad=1;render();});
  Promise.resolve(st.initialize([pl])).then(()=>{IAP.ready=true;iapSync();}).catch(()=>{IAP.msg='ما قدرنا نتصل بالمتجر الحين.';IAP.bad=1;render();});}
 function iapSync(){const st=iapSt();if(!st)return;const u=unlocked();let ch=false;
- [PLAN.night,PLAN.month].forEach(id=>{const pr=st.get(id);if(pr)IAP.prods[id]={price:(pr.pricing&&pr.pricing.price)||'',ok:!!(pr.canPurchase||pr.getOffer&&pr.getOffer())};});
+ BUNDLES.map(b=>b.pid).concat([PLAN.month]).forEach(id=>{const pr=st.get(id);if(pr)IAP.prods[id]={price:(pr.pricing&&pr.pricing.price)||'',ok:!!(pr.canPurchase||pr.getOffer&&pr.getOffer())};});
  if(PW.busy==='month'&&subOn()){PW.busy='';PW.msg='باقة الشهر شغّالة.';PW.bad=0;}
  packs().forEach(p=>{const pr=st.get(p.pid);if(pr)IAP.prods[p.pid]={price:(pr.pricing&&pr.pricing.price)||'',ok:!!(pr.canPurchase||pr.getOffer&&pr.getOffer())};
   if(st.owned(p.pid)){IAP.prods[p.pid]=Object.assign(IAP.prods[p.pid]||{},{own:true});p.cats.forEach(c=>{if(byId[c]&&!u.includes(c)){u.push(c);ch=true;}});
@@ -8276,38 +8321,69 @@ function gateView(){return `<main class="gate" aria-labelledby="gth"><div class=
 // v40: لعبة التجربة (نفس الفئات ونفس الأسئلة عند الكل) والباقات (تختارون فئاتكم، والأسئلة جديدة كل مرة وما تتكرر)
 const PASSK='qatch-pass',HOUR=3600e3;
 const TRIAL0=['om','foot','food','geo','sci','riddle'];
-const PLAN={night:'qatch_night',month:'qatch_monthly'};
-const PW={open:0,msg:'',bad:0,busy:''};
 function passGet(){try{const o=JSON.parse(localStorage.getItem(PASSK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
 function passSet(o){try{localStorage.setItem(PASSK,JSON.stringify(Object.assign(passGet(),o)));}catch(e){}}
 function passUntil(){const p=passGet();return Math.max(+p.until||0,+p.srv||0);}
-function subOn(){const st=iapSt();try{return !!(STORE&&st&&IAP.reg[PLAN.month]&&st.owned(PLAN.month));}catch(e){return false;}}
-function paid(){return !WEB||PREVIEW||isOwn===true||passUntil()>Date.now()||subOn();}
 function trialCats(){const ok=id=>byId[id]&&!byId[id].hidden&&!fdCat(id)&&id!=='fdg';const pref=(Array.isArray(TRIAL_CFG)?TRIAL_CFG:[]).concat(TRIAL0).filter((id,i,a)=>ok(id)&&a.indexOf(id)===i);
  return pref.concat(CATS.filter(c=>ok(c.id)&&!c.emo&&!c.media&&!pref.includes(c.id)).map(c=>c.id)).slice(0,6);}
 function passTxt(t){const d=new Date(t);return d.toLocaleDateString('ar-OM',{day:'numeric',month:'long'})+'، الساعة '+d.toLocaleTimeString('ar-OM',{hour:'numeric',minute:'2-digit'});}
 // باقة السهرة: رصيد يُستهلك؛ كل شراء يضيف 24 ساعة لعب بدون حد
+const PLAN={night:'qatch_night',month:'qatch_monthly'};
+// v42: متجر الألعاب: باقات بعدد الألعاب (1، 2، 5، 10) وسهرة بدون حد، وخانة كود (خصم أو ألعاب)، و«ادفع الآن»
+const PW={open:0,msg:'',bad:0,busy:'',sel:'g5',disc:null};
+const CREDK='qatch-credits';let SRVC=0;
+const BUNDLES=[{k:'g10',n:10,pid:'qatch_games_10',c:'b10'},{k:'g5',n:5,pid:'qatch_games_5',c:'b5',best:1},{k:'g2',n:2,pid:'qatch_games_2',c:'b2'},{k:'g1',n:1,pid:'qatch_games_1',c:'b1'},{k:'night',n:0,pid:PLAN.night,c:'bnt'}];
+function credGet(){try{const o=JSON.parse(localStorage.getItem(CREDK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function credSet(o){try{localStorage.setItem(CREDK,JSON.stringify(Object.assign(credGet(),o)));}catch(e){}}
+function credits(){return Math.max(0,+credGet().n||0)+(SBS?Math.max(0,SRVC):0);}
+function passOn(){return passUntil()>Date.now()||subOn();}
+function subOn(){const st=iapSt();try{return !!(STORE&&st&&IAP.reg[PLAN.month]&&st.owned(PLAN.month));}catch(e){return false;}}
+function freeAll(){return !WEB||PREVIEW||isOwn===true;}
+function paid(){return freeAll()||passOn()||credits()>0;}
+function grantGames(n,tx){const c=credGet(),seen=Array.isArray(c.tx)?c.tx:[];if(tx&&seen.includes(tx))return false;credSet({n:Math.max(0,+c.n||0)+n,tx:seen.concat(tx?[tx]:[]).slice(-40)});return true;}
 function grantNight(tx){const p=passGet(),seen=Array.isArray(p.tx)?p.tx:[];if(tx&&seen.includes(tx))return false;passSet({until:Math.max(Date.now(),passUntil())+24*HOUR,tx:seen.concat(tx?[tx]:[]).slice(-30)});return true;}
-function trialNote(){if(paid())return '';return `<div class="trialbar" role="note"><div><b>لعبة التجربة</b><span>نفس الفئات ونفس الأسئلة عند الكل. مع الباقة تختارون فئاتكم، وكل لعبة أسئلتها جديدة.</span></div><button type="button" class="btn go sm" data-act="pwopen">شوفوا الباقات</button></div>`;}
-function passChip(){const u=passUntil();if(!WEB||u<=Date.now())return subOn()?'<p class="passchip">باقة الشهر شغّالة</p>':'';return `<p class="passchip">الباقة شغّالة لين ${esc(passTxt(u))}</p>`;}
-function pwView(){if(!PW.open)return '';const st=iapSt(),on=paid()&&WEB&&!isOwn,u=passUntil(),pr=k=>{const p=IAP.prods[PLAN[k]];return p&&p.price?p.price:'';};
- const plan=(k,name,desc,feat)=>`<section class="plan${k==='night'?' hot':''}"><div class="plh"><b>${name}</b>${k==='night'?'<em>الأنسب للجمعات</em>':''}</div><p>${desc}</p><ul>${feat.map(f=>`<li>${f}</li>`).join('')}</ul>${STORE?`<button type="button" class="btn ${k==='night'?'go':'ghost'}" data-act="pwbuy" data-k="${k}"${!st||!IAP.ready||PW.busy?' disabled':''}>${PW.busy===k?'لحظة…':pr(k)?'اشترِ بـ '+esc(pr(k)):st?'نحمّل السعر…':'اشترِ'}</button>`:''}</section>`;
- return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="الباقات"><div class="card aed pwcard"><h2>الباقات</h2>
- <p class="anote">لعبة التجربة مجانية دايماً، وأسئلتها نفسها عند الكل. مع الباقة تختارون من ${CATS.filter(c=>!c.hidden).length} فئة، وكل لعبة أسئلتها جديدة ما تتكرر عليكم.</p>
- ${on&&u>Date.now()?`<p class="passchip">الباقة شغّالة لين ${esc(passTxt(u))}</p>`:''}
- <div class="plans">${plan('night','باقة السهرة','24 ساعة لعب بدون حد، تبدأ من وقت الشراء. على قد جمعة الليلة.',['ألعاب بدون حد طول السهرة','كل الفئات','أسئلة جديدة كل لعبة'])}${plan('month','باقة الشهر','شهر كامل بدون حد، وتتجدد كل شهر لين تلغيها.',['ألعاب بدون حد طول الشهر','كل الفئات','ما يتكرر عليكم سؤال'])}</div>
- ${!STORE&&WEB?`<form id="pwcodef" class="aform afinline" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="عندكم كود باقة؟" aria-label="كود الباقة" autocapitalize="characters"><button type="submit" class="btn ghost sm"${PW.busy?' disabled':''}>فعّل</button></form>${BRAND.sup?`<p class="anote"><a class="alink" href="${esc(BRAND.sup)}" target="_blank" rel="noopener">اطلبوا كود باقة</a></p>`:''}`:''}
- ${STORE&&!st?'<p class="timeup">الشراء يشتغل في تطبيق QAtch من App Store أو Google Play.</p>':''}
+// تبدأ لعبة مدفوعة: لو ما فيه سهرة شغّالة نخصم لعبة من الرصيد (رصيد الجهاز أول، وبعدها رصيد الحساب)
+function spendGame(){if(freeAll()||passOn())return true;const c=credGet();if((+c.n||0)>0){credSet({n:c.n-1});return true;}
+ if(SBS&&SRVC>0){SRVC--;sbFetch('/rest/v1/rpc/use_credit',{method:'POST',body:'{}'}).then(v=>{if(typeof v==='number'&&v>=0)SRVC=v;}).catch(()=>{});return true;}return false;}
+const fmtOMR=v=>(Math.round(v*1000)/1000).toLocaleString('en',{maximumFractionDigits:3});
+function bName(b){return b.k==='night'?'سهرة بدون حد':b.n===1?'لعبة واحدة':b.n===2?'لعبتين':b.n+' ألعاب';}
+function bSub(b){return b.k==='night'?'24 ساعة، العبوا قد ما تبون':b.n>1?fmtOMR(PRICES[b.k]/b.n)+' ريال للعبة':'جرّبوا الباقة';}
+function bPrice(b){if(STORE){const p=IAP.prods[b.pid];return p&&p.price?p.price:'';}return fmtOMR(PRICES[b.k]||0)+' ر.ع.';}
+function bTotal(b){let v=PRICES[b.k]||0;const d=PW.disc;if(d&&!STORE)v=d.kind==='percent'?v*(1-d.value/100):Math.max(0,v-d.value);return v;}
+function trialNote(){if(paid())return '';return `<div class="trialbar" role="note"><div><b>لعبة التجربة</b><span>نفس الفئات ونفس الأسئلة عند الكل. اشتروا ألعاب عشان تختارون فئاتكم، وكل لعبة أسئلتها جديدة.</span></div><button type="button" class="btn go sm" data-act="pwopen">اشتروا ألعاب</button></div>`;}
+function passChip(){if(!WEB||freeAll())return '';const u=passUntil();if(u>Date.now())return `<p class="passchip">السهرة شغّالة لين ${esc(passTxt(u))}</p>`;const n=credits();return n?`<p class="passchip">رصيدكم ${n===1?'لعبة وحدة':n===2?'لعبتين':n+' ألعاب'}. كل لعبة تبدأونها تنخصم من الرصيد.</p>`:'';}
+function balChip(){if(!WEB||PREVIEW||freeAll())return '';const u=passUntil(),n=credits();
+ return `<button type="button" class="qbal${n||u>Date.now()?' on':''}" data-act="pwopen" aria-label="رصيد الألعاب، اشتروا ألعاب">${icon('game')}<b>${u>Date.now()?'سهرة':n}</b><span>${u>Date.now()?'شغّالة':n===1?'لعبة':'ألعاب'}</span><em>+</em></button>`;}
+function pwView(){if(!PW.open)return '';const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">تم</button></div>
+ <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'مع كل لعبة تختارون فئاتكم، وأسئلتها جديدة ما تتكرر عليكم.'}</p>
+ <div class="bundles" role="radiogroup" aria-label="الباقات">${BUNDLES.map(x=>`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
+ ${STORE?'':`<form id="pwcodef" class="shcode" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="كود خصم أو كود ألعاب" aria-label="كود خصم أو كود ألعاب" autocapitalize="characters" value="${PW.disc?esc(PW.disc.code):''}"><button type="submit" class="btn ghost"${PW.busy?' disabled':''}>${PW.busy==='code'?'لحظة…':'أضف'}</button></form>${PW.disc?`<p class="shdisc">كود <b dir="ltr">${esc(PW.disc.code)}</b>: خصم ${PW.disc.kind==='percent'?fmtOMR(PW.disc.value)+'%':fmtOMR(PW.disc.value)+' ر.ع.'} <button type="button" class="alink" data-act="pwnodisc">شيلوه</button></p>`:''}`}
  ${PW.msg?`<p class="${PW.bad?'timeup':'anote'}" role="alert">${esc(PW.msg)}</p>`:''}
- <div class="aacts">${STORE&&st?`<button type="button" class="btn ghost" data-act="pwrestore"${PW.busy?' disabled':''}>استرجعوا مشترياتكم</button>`:''}<button type="button" class="btn ghost" data-act="pwx">تم</button></div>
- ${STORE?'<p class="pwfine">باقة الشهر تتجدد تلقائياً بنفس السعر، وتقدرون تلغونها من إعدادات حسابكم في المتجر قبل التجديد بـ 24 ساعة على الأقل. <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a class="alink" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">شروط الاستخدام</a></p>':''}</div></div>`;}
-async function pwRedeem(code){code=String(code||'').trim().toUpperCase();if(code.length<4){PW.msg='اكتبوا الكود كامل.';PW.bad=1;render();return;}
- PW.busy='code';PW.msg='';render();let r=null;try{r=await sbFetch('/rest/v1/rpc/redeem_code_v2',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){r=undefined;}PW.busy='';
- if(r===undefined){PW.msg='ما فيه اتصال الحين. جرّبوا بعدين.';PW.bad=1;render();return;}
- if(!r){PW.msg='الكود مب صحيح أو انتهى.';PW.bad=1;render();return;}
- const out=codeApply(r);PW.msg=out||'تم.';PW.bad=0;render();}
+ <button type="button" class="shpay" data-act="pwpay"${PW.busy||(STORE&&(!st||!IAP.ready))?' disabled':''}><span>${PW.busy==='pay'?'لحظة…':'ادفع الآن'}</span><b dir="rtl">${STORE?esc(bPrice(b)||'…'):(PW.disc&&tot<(PRICES[b.k]||0)?`<s>${fmtOMR(PRICES[b.k])}</s> `:'')+fmtOMR(tot)+' ر.ع.'}</b></button>
+ ${STORE&&!st?'<p class="timeup">الشراء يشتغل في تطبيق QAtch من App Store أو Google Play.</p>':''}
+ ${STORE&&st?`<p class="shfoot"><button type="button" class="alink" data-act="pwrestore"${PW.busy?' disabled':''}>استرجعوا مشترياتكم</button> · <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a class="alink" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">شروط الاستخدام</a></p>`:''}
+ ${!STORE&&WEB?'<p class="shfoot">الألعاب اللي تشترونها تنحفظ في حسابكم لو كنتوا داخلين، وتقدرون تلعبونها من أي جهاز.</p>':''}</div></div>`;}
+async function pwRedeem(code){code=String(code||'').trim().toUpperCase();if(code.length<3){PW.msg='اكتبوا الكود كامل.';PW.bad=1;render();return;}
+ PW.busy='code';PW.msg='';render();let d=null;
+ try{d=await sbFetch('/rest/v1/rpc/check_discount',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){d=undefined;}
+ if(d&&d.ok){PW.busy='';PW.disc={code:d.code,kind:d.kind,value:+d.value};PW.msg='';PW.bad=0;render();return;}
+ let r=null;try{r=code.length>=4?await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:code})}):null;}catch(e){r=undefined;}PW.busy='';
+ if(d===undefined&&r===undefined){PW.msg='ما فيه اتصال الحين. جرّبوا بعدين.';PW.bad=1;render();return;}
+ if(!r){PW.msg=d&&d.why==='expired'?'الكود انتهى.':d&&d.why==='used'?'الكود خلص عدد استخدامه.':d&&d.why==='early'?'الكود للحين ما بدأ.':'الكود مب صحيح.';PW.bad=1;render();return;}
+ PW.msg=codeApply(r)||'تم.';PW.bad=0;render();}
 function codeApply(r){let m='';if(Array.isArray(r.cats)&&r.cats.length){const u=unlocked();r.cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e){}cmsApply();m='انفتحت لكم '+r.cats.length+' فئة. ';}
+ if(+r.games>0){if(r.saved&&typeof r.credits==='number')SRVC=r.credits;else grantGames(+r.games);m+='انضاف لرصيدكم '+(r.games==1?'لعبة وحدة':r.games==2?'لعبتين':r.games+' ألعاب')+'. ';}
  if(+r.pass_hours>0){const t=r.until?Date.parse(r.until):Date.now()+r.pass_hours*HOUR;passSet({srv:Math.max(+passGet().srv||0,t)});m+='الباقة شغّالة لين '+passTxt(passUntil())+'.';}return m.trim();}
+function pwPay(){const b=BUNDLES.find(x=>x.k===PW.sel);if(!b||PW.busy)return;
+ if(STORE){const st=iapSt();if(!st)return;const pr=st.get(b.pid),off=pr&&pr.getOffer&&pr.getOffer();if(!off){PW.msg='الباقة مب متوفرة في المتجر الحين.';PW.bad=1;render();return;}PW.busy='pay';PW.msg='';render();
+  Promise.resolve(off.order()).then(err=>{if(!err)return;const C=window.CdvPurchase;PW.busy='';if(!(C&&C.ErrorCode&&err.code===C.ErrorCode.PAYMENT_CANCELLED)){PW.msg='ما كمل الشراء. ما انخصم منكم شي.';PW.bad=1;}render();}).catch(()=>{PW.busy='';render();});return;}
+ // الموقع: ما فيه بوابة دفع للحين، فنرسل الطلب للدعم (واتساب لو الرابط واتساب)
+ const tot=fmtOMR(bTotal(b)),txt=`السلام عليكم، أبي أشتري «${bName(b)}» في QAtch بـ ${tot} ر.ع.${PW.disc?' (كود الخصم '+PW.disc.code+')':''}${SBS&&SBS.email?'. حسابي: '+SBS.email:''}`;
+ const sup=String(BRAND.sup||'');if(/^https:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//.test(sup)){const u=new URL(sup);u.searchParams.set('text',txt);window.open(u.toString(),'_blank','noopener');PW.msg='فتحنا لكم الواتساب برسالة الطلب. بنرسل لكم كود الألعاب بعد الدفع، وتكتبونه هني.';PW.bad=0;render();return;}
+ if(sup){window.open(sup,'_blank','noopener');PW.msg='تواصلوا معنا وبنرسل لكم كود الألعاب بعد الدفع. اكتبوه في خانة الكود.';PW.bad=0;render();return;}
+ PW.msg='الدفع الإلكتروني يتفعّل قريباً. للحين تقدرون تشترون كود ألعاب من صاحب اللعبة وتكتبونه هني.';PW.bad=0;render();}
+
 
 render=(r0=>function(){r0.apply(this,arguments);try{wakeSync();}catch(e){}})(render);
 
@@ -8334,6 +8410,12 @@ const ACT={
  evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
  pwopen(){PW.open=1;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
  pwx(){PW.open=0;PW.msg='';render();},
+ split(){const all=[...document.querySelectorAll('[data-players]')].flatMap(i=>String(i.value||'').split(/[،,\n]+/)).map(x=>x.trim().slice(0,22)).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);const m=document.getElementById('splitmsg');
+  if(all.length<2){if(m)m.textContent='اكتبوا اسمين على الأقل، مفصولة بفاصلة.';const i=document.querySelector('[data-players]');if(i)i.focus();return;}
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}S.players=[all.filter((x,i)=>i%2===0),all.filter((x,i)=>i%2===1)];if(S.pi)S.pi=[0,0];save();render();const m2=document.getElementById('splitmsg');if(m2)m2.textContent='تقسّموا: '+S.players[0].length+' ضد '+S.players[1].length+'. اضغطوا مرة ثانية لقرعة جديدة.';snd('deal');},
+ pwsel(d){if(BUNDLES.some(b=>b.k===d.k)){PW.sel=d.k;PW.msg='';render();}},
+ pwpay(){pwPay();},
+ pwnodisc(){PW.disc=null;render();},
  pwbuy(d){const st=iapSt();if(!st||PW.busy||!PLAN[d.k])return;const pr=st.get(PLAN[d.k]),off=pr&&pr.getOffer&&pr.getOffer();if(!off){PW.msg='الباقة مب متوفرة في المتجر الحين.';PW.bad=1;render();return;}PW.busy=d.k;PW.msg='';render();
   Promise.resolve(off.order()).then(err=>{if(!err)return;const C=window.CdvPurchase;PW.busy='';if(!(C&&C.ErrorCode&&err.code===C.ErrorCode.PAYMENT_CANCELLED)){PW.msg='ما كمل الشراء. ما انخصم منكم شي.';PW.bad=1;}render();}).catch(()=>{PW.busy='';render();});},
  pwrestore(){const st=iapSt();if(!st||PW.busy)return;PW.busy='restore';PW.msg='';render();Promise.resolve(st.restorePurchases()).then(()=>{PW.busy='';iapSync();PW.msg=paid()?'رجّعنا باقتكم.':'ما لقينا باقة شغّالة على هذا الحساب.';PW.bad=!paid();render();}).catch(()=>{PW.busy='';PW.msg='ما قدرنا نرجّع المشتريات الحين.';PW.bad=1;render();});},
@@ -8605,7 +8687,7 @@ if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.
 // v40: لعبة التجربة: فئاتها ثابتة، واختيار الفئات يحتاج باقة
 ['pick','rnd','clr','vnew','vedit'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!paid()&&!isFeud()){PW.open=1;PW.msg='تختارون فئاتكم مع الباقة. فئات لعبة التجربة ثابتة.';PW.bad=0;iapSetup();render();return;}return f.apply(this,arguments);};});
 {const g0=ACT.go;ACT.go=function(){const r=g0.apply(this,arguments);if(!paid()&&!isFeud()){S.picks=trialCats();render();}return r;};}
-{const s0=ACT.start;ACT.start=function(){if(!paid()&&!isFeud())S.picks=trialCats();return s0.apply(this,arguments);};}
+{const s0=ACT.start;ACT.start=function(){const pd=paid();if(!pd&&!isFeud())S.picks=trialCats();const t0=S.t0,r=s0.apply(this,arguments);if(S.t0!==t0){S.pg=pd;if(pd)spendGame();}return r;};}
 pick=(p0=>function(){return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>m+trialNote());})(pick);
 home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
 const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: QAtch';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
