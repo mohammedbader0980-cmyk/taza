@@ -1,0 +1,86 @@
+# طازة (Taza): دليل المشروع لـ Claude Code
+
+The owner speaks Gulf Arabic (Oman). Reply to him in Gulf Arabic, keep UI copy in Gulf Arabic, RTL.
+
+## What this is
+
+An Arabic party trivia game for family gatherings, played on one shared screen (TV, iPad, laptop or phone) by two teams. Two games:
+
+- **طازة**: Jeopardy-style board. Each team picks 3 categories; questions worth 200/400/600; lifelines (hint, extra time, double points), steal, surprise question, final wager.
+- **وش قالوا الناس؟** (renamed from «صراع العائلات» for store trademark reasons, never bring the old name back): Family-Feud-style. 6 rounds with multipliers ×1/×1/×2/×2/×3/×3, buzzer face-off (keys L and A), 3 strikes then steal, built-in answer matching with Gulf-dialect stemming and synonym groups, "fast money" bonus.
+
+Content: 186 categories, 3,899 questions (validated by `src/validate.js`).
+
+## Layout
+
+```
+index.html            BUILT single-file app (do not edit by hand)
+src/build.py          concatenates src/* into index.html (+ check.js for syntax check)
+src/app.js            all game + admin logic (~2,100 long lines)
+src/data_*.js         categories and questions (data_cats_zz_order.js sets order)
+src/icons_*.js        inline SVG icons used via icon('name')
+src/style_v*.css      CSS layers, included in build.py order; v18 = admin + latest fixes
+privacy.html          privacy policy (AR + EN), #delete = account deletion steps
+supabase/migrations/  full DB schema (already applied to the live project)
+capacitor.config.json, package.json, assets/   iOS/Android wrapper (Capacitor 8)
+.github/workflows/    android.yml, ios.yml (TestFlight), store-art.yml (store screenshots)
+scripts/              build-www.mjs (copies web files to www/ for Capacitor), store-art.mjs
+tests/                Playwright (Python) browser tests with Supabase mocked
+STORE.md              store submission guide, listing text, privacy answers
+```
+
+## Build and check (run after every change)
+
+```
+cd src && python3 build.py && node --check check.js && node validate.js && rm check.js
+```
+`validate.js` must print `problems 0`. Then run the tests:
+```
+pip install playwright && python -m playwright install chromium
+python3 tests/test_store_account.py
+python3 tests/test_packs_share.py
+```
+Each prints `FAILS: none` when green. Add a test for anything new.
+
+## Runtime modes (all from the same index.html)
+
+- `WEB` = `window.claude` absent (GitHub Pages / app). Data via Supabase.
+- Claude artifact mode = `window.claude` present; uses the artifact's own db. Keep both working.
+- `STORE` = running inside Capacitor (`Capacitor.isNativePlatform()`) or `?store=1`. Store rules: no unlock codes, no discount codes, no external purchase links, no admin (#admin falls back to tv). Paid content only via in-app purchase packs.
+- `MODE()`: `#admin` control center, `#remote` phone remote, else TV.
+- `?preview=1` uses a separate localStorage key.
+
+## Architecture notes
+
+- Global state `S`, `render()` rebuilds `#app` innerHTML; actions are `data-act="name"` mapped to `ACT.name(dataset)`. Watch for duplicate keys in `ACT` (a later key silently wins; this already caused a bug).
+- CMS overlay: base content lives in code; admin edits are docs in collection `cms` (`c_<catId>`, `cfg`, `ev_*` events, `sp_*` sponsors, `nt_*` notices, `pk_*` store packs). `cmsApply()` merges them. Logs in `log/d_yyyymmdd`.
+- `DBX` adapter: Claude db or `sbDB()` (PostgREST wrapper with the same doc/collection API).
+- Locked (paid) categories are hidden until unlocked (`taza-unlock` in localStorage): via `redeem_code` on web, or owned packs (cordova-plugin-purchase, `CdvPurchase`) in store builds.
+- Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
+
+## Supabase
+
+- Project ref `dvquegdnwtwatfvvbtlj`, URL `https://dvquegdnwtwatfvvbtlj.supabase.co`, publishable key is in `src/app.js` (safe to ship; RLS protects data).
+- Roles: super, content, game, event, marketing, support. Enforced in SQL (`admin_role()`, `can_write()`), not just the UI. Security-definer RPCs check roles inside; advisor warnings about them are expected.
+- Schema changes: add a new file in `supabase/migrations/`, never edit applied ones.
+- To make the first admin, after he signs up: `insert into public.admins(user_id, role) select id,'super' from auth.users where email='...';`
+
+## Hosting and release
+
+- Repo `mohammedbader0980-cmyk/taza`. GitHub Pages serves `index.html` from main (root). Supabase Auth Site URL must be the Pages URL.
+- App id `com.tazagame.app` (do not change after first store upload).
+- `privacy.html` still has `SUPPORT_EMAIL` placeholders to replace with the owner's email.
+
+## Status and next ideas
+
+Done: both games, admin control center, Supabase backend, accounts + in-app deletion, codes and discounts (web), store packs (IAP), share card, haptics/back button/wake lock, store compliance, store art.
+
+Not yet verified on real infrastructure: live Supabase from the site, Capacitor builds, real purchases.
+
+Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation and hiding Feud answers server-side, Ramadan pack, AI-assisted question drafting in admin, English version.
+
+## Conventions
+
+- UI text: Gulf Arabic, short, plain, sentence-style; no English in the UI except product IDs.
+- Mobile first: check 320px, 360px, 440px widths; no horizontal overflow (html has overflow-x clip).
+- Never put secrets (keystores, Apple keys) in the repo; they go in GitHub Actions secrets (see STORE.md).

@@ -5,3 +5,4 @@ www/
 android/
 ios/
 store-art/
+tests/out_*.png
