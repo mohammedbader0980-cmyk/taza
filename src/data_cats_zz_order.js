@@ -11,7 +11,7 @@
  const G=[
   ['fresh','أخبار 2026','تتحدّث مع الأخبار',['now','y26','gulf','stars','wc']],
   ['omn','عُمان','ولايات وتاريخ وتراث وأكل وأمثال، والكرة والدراما العُمانية',['om','wly','otr','oth','okl','omth','omf','omd']],
-  ['feud','صراع العائلات','سألنا 100 شخص… وانتو خمّنوا وش قالوا',['fd1','fd2','fd3']],
+  ['feud','وش قالوا الناس','سألنا 100 شخص… وانتو خمّنوا وش قالوا',['fd1','fd2','fd3']],
   ['perf','تمثيل ورسم','واحد يمثّل أو يرسم، والباقي يخمّنون',['act1','act2','act3','act4','act5','act6','act7','drw1','drw2','drw3']],
   ['puz','ألغاز وحروف','مين أنا، حروف، بدون نقاط، وإيموجي',['who1','who2','who3','who4','who5','let1','let2','let3','let4','let5','und1','und2','und3','und4','und5','rev1','emop','emos','emof']],
   ['fast','تخمين وسرعة','صح ولا غلط، الأقرب، رتّبها، والصور المقرّبة',['tf1','near1','lst1','ord1','zom1','blr1']],
@@ -35,6 +35,6 @@
  CATS.length=0;order.forEach(c=>CATS.push(c));
  GROUPS.length=0;G.forEach(([k,n,s])=>GROUPS.push({k,n,s}));
 })();
-// لعبة «صراع العائلات» الكاملة: فئة مخفية تجمع أسئلة الفئات الثلاث، وتنسحب منها 6 جولات (×1 ×1 ×2 ×2 ×3 ×3)
+// لعبة «وش قالوا الناس» الكاملة: فئة مخفية تجمع أسئلة الفئات الثلاث، وتنسحب منها 6 جولات (×1 ×1 ×2 ×2 ×3 ×3)
 (()=>{const src=['fd1','fd2','fd3'].map(id=>CATS.find(c=>c.id===id)).filter(Boolean);
- if(src.length)CATS.push({id:'fdg',g:'_feud',fmt:'feud',media:1,hidden:1,n:'صراع العائلات',ic:'chat',t:'سألنا 100 شخص…',q:[].concat(...src.map(c=>c.q))});})();
+ if(src.length)CATS.push({id:'fdg',g:'_feud',fmt:'feud',media:1,hidden:1,n:'وش قالوا الناس',ic:'chat',t:'سألنا 100 شخص…',q:[].concat(...src.map(c=>c.q))});})();

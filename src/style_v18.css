@@ -95,7 +95,7 @@
  .anav{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
  .anav::-webkit-scrollbar{display:none}
  .anb{width:auto;flex-shrink:0;padding:8px 12px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
- .anote{display:none}
+ .adm .anote{display:none}
  .arow2{grid-template-columns:1fr}
  .astats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -169,3 +169,8 @@
 .aconfirm{display:grid;gap:8px;margin-top:10px;padding:14px;border-radius:14px;border:1.5px solid var(--red,#c0392b);background:color-mix(in srgb,var(--red,#c0392b) 8%,transparent)}
 /* v35 */
 .dcf{margin-top:14px}.dccur{margin:0;font-size:14px}.dccur:empty{display:none}.dcok b{letter-spacing:.08em}
+/* v36: حذف الحساب */
+.adelbox{margin:14px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(220,60,60,.35);background:rgba(220,60,60,.07)}
+.adelbox p{margin:6px 0 10px;line-height:1.6}
+.adelrow{margin:14px 0 0;text-align:center;font-size:.9em;opacity:.85}
+.adelrow .adel{color:#c23b3b;background:none;border:0;padding:4px;font:inherit;cursor:pointer;text-decoration:underline}

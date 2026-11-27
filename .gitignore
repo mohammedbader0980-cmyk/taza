@@ -1,2 +1,6 @@
 src/check.js
 __pycache__/
+node_modules/
+www/
+android/
+ios/

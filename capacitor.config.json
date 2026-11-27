@@ -1,0 +1,8 @@
+{
+  "appId": "com.tazagame.app",
+  "appName": "طازة",
+  "webDir": "www",
+  "backgroundColor": "#061514",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}
