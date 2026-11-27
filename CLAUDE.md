@@ -40,8 +40,12 @@ pip install playwright && python -m playwright install chromium
 python3 tests/test_store_account.py
 python3 tests/test_packs_share.py
 python3 tests/test_fullscreen.py
+python3 tests/test_feud_match.py
 ```
 Each prints `FAILS: none` when green. Add a test for anything new.
+
+`test_feud_match.py` checks every Feud answer and alternative matches its own slot; run it after any Feud content change.
+Longer optional check before a release: `python3 tests/test_explore.py` (random clicks, typing and keys through every area at 320–1280px, about 15 minutes; `python3 tests/test_explore.py 60 feud` for a quick run of one area).
 
 ## Runtime modes (all from the same index.html)
 
