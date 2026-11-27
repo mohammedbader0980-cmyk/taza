@@ -9,7 +9,7 @@ An Arabic party trivia game for family gatherings, played on one shared screen (
 - **طازة**: Jeopardy-style board. Each team picks 3 categories; questions worth 200/400/600; lifelines (hint, extra time, double points), steal, surprise question, final wager.
 - **وش قالوا الناس؟** (renamed from «صراع العائلات» for store trademark reasons, never bring the old name back): Family-Feud-style. 6 rounds with multipliers ×1/×1/×2/×2/×3/×3, buzzer face-off (keys L and A), 3 strikes then steal, built-in answer matching with Gulf-dialect stemming and synonym groups, "fast money" bonus.
 
-Content: 186 categories, 3,899 questions (validated by `src/validate.js`).
+Content: 194 categories, 4,007 questions (validated by `src/validate.js`).
 
 ## Layout
 
@@ -41,6 +41,7 @@ python3 tests/test_store_account.py
 python3 tests/test_packs_share.py
 python3 tests/test_fullscreen.py
 python3 tests/test_feud_match.py
+python3 tests/test_ramadan.py
 ```
 Each prints `FAILS: none` when green. Add a test for anything new.
 
@@ -82,7 +83,9 @@ Done: both games, admin control center, Supabase backend, accounts + in-app dele
 
 Not yet verified on real infrastructure: live Supabase from the site, Capacitor builds, real purchases.
 
-Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation and hiding Feud answers server-side, Ramadan pack, AI-assisted question drafting in admin, English version.
+Ramadan pack (`src/data_cats_y8_ramadan.js`, section `rmd`, 8 categories incl. act, true/false and Feud): free by default; the owner makes it paid (lock + store pack) or seasonal (from/until) per category in the control center, and can move the section first and set a «رمضان كريم» tagline there.
+
+Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation and hiding Feud answers server-side, AI-assisted question drafting in admin, English version.
 
 ## Conventions
 
