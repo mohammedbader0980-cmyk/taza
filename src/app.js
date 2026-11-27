@@ -409,7 +409,7 @@ function end(){
  return `${awning(false)}<main class="end${endIn?' in':''}" style="--tc:${w<0?'var(--mango)':TC[w]}">${w<0||!endIn?'':conf()}${TROPHY}<p class="tag">${w<0?'تعادل! يحسمها سؤال واحد':'الفايز'}</p><h2>${w<0?'تعادل':esc(t[w].name)}</h2>
  <div class="fin">${t.map((x,i)=>`<div style="${tcs(i)}">${esc(x.name)}<b class="ltr"${lf&&lf[i]&&endIn?` data-from="${+lf[i].before||0}"`:''}>${x.score}</b>${lf&&lf[i]?`<small>راهن بـ${+lf[i].bet||0} وجاوب ${lf[i].ok?'صح':'غلط'}</small>`:''}</div>`).join('')}</div>
  ${m&&t[m.t]?`<p class="mvp">${icon('crown')}<span>نجم اللعبة: <b>${esc(m.n)}</b> من ${esc(t[m.t].name)}، ${m.p} نقطة</span></p>`:''}${hl?`<p class="sub">${hl}</p>`:''}${S.bst.n>=3&&t[S.bst.t]?`<p class="mvp bst">${icon('flame')}<span>أطول سلسلة: <b>${esc(t[S.bst.t].name)}</b>، ${nQ(S.bst.n)} ورا بعض</span></p>`:''}
- <div class="acts">${w<0?'<button type="button" class="btn go" data-act="tb">سؤال الحسم</button>':''}<button type="button" class="btn ${w<0?'ghost':'go'}" data-act="again">لعبة ثانية بنفس الفرق</button><button type="button" class="btn ghost" data-act="home">الصفحة الأولى</button><button type="button" class="btn ghost" id="share" data-act="share">${icon('copy')}انسخوا النتيجة</button></div></main>`;}
+ <div class="acts">${w<0?'<button type="button" class="btn go" data-act="tb">سؤال الحسم</button>':''}<button type="button" class="btn ${w<0?'ghost':'go'}" data-act="again">لعبة ثانية بنفس الفرق</button><button type="button" class="btn ghost" data-act="home">الصفحة الأولى</button><button type="button" class="btn ghost" id="shimg" data-act="shimg">${icon('medal')}شاركوا صورة النتيجة</button><button type="button" class="btn ghost" id="share" data-act="shres">${icon('copy')}انسخوا النتيجة</button></div></main>`;}
 function rollFin(){
  app.querySelectorAll('.fin b[data-from]').forEach(el=>{const from=+el.dataset.from,to=+el.textContent;if(from===to||reduced())return;const t0=performance.now(),d=1300;
   const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f);};el.textContent=from;setTimeout(()=>requestAnimationFrame(f),500);});}
@@ -438,7 +438,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+(ACC.open?accView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -671,7 +671,7 @@ function noise(d,v,at,o){o=o||{};const b=bus(),t0=ac.currentTime+(at||0),len=Mat
  src.connect(bp);bp.connect(g);g.connect(b);if(rvb){const s=ac.createGain();s.gain.value=.5;g.connect(s);s.connect(rvb);}src.start(t0);src.stop(t0+d+.05);}
 const brass=(f,d,v,at)=>{tone(f,d,'sawtooth',v,at,{lp:f*3.2,a:.03,hold:d*.55,det:-6});tone(f,d,'sawtooth',v*.7,at,{lp:f*3.2,a:.03,hold:d*.55,det:7});};
 const bellT=(f,d,v,at)=>{tone(f,d,'sine',v,at,{a:.003});tone(f*2.76,d*.5,'sine',v*.25,at,{a:.003});tone(f*5.4,d*.25,'sine',v*.1,at,{a:.002});};
-function snd(k){if(!S||!S.sound||!ac)return;try{
+function snd(k){hapK(k);if(!S||!S.sound||!ac)return;try{
  if(k==='tick'){tone(1250,.05,'square',.035,0,{lp:3000,rv:0});noise(.03,.05,0,{f:4000,a:.002});}
  else if(k==='tock'){tone(900,.05,'square',.035,0,{lp:2400,rv:0});noise(.03,.04,0,{f:2500,a:.002});}
  else if(k==='tick3'){tone(1480,.11,'square',.07,0,{lp:4000});tone(740,.11,'square',.04,0,{lp:2000});}
@@ -1020,7 +1020,7 @@ function launcher(){
  <div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة مثل سين جيم: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
- </div><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز فعالية؟</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${WEB&&!STORE?discForm():''}${BRAND.sup||(!STORE&&BRAND.links.length)?`<p class="llinks">${BRAND.sup?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${(STORE?[]:BRAND.links).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}</p>`:''}${isOwn===true&&!STORE?'<p class="ladm"><button type="button" class="btn ghost sm" data-act="toadmin">مركز التحكم</button></p>':WEB&&!PREVIEW&&!STORE?'<p class="ladm"><a class="alink" href="#admin">دخول الإدارة</a></p>':''}${WEB&&!PREVIEW?`<p class="lacc"><button type="button" class="btn ghost sm" data-act="acc">${SBS?'حسابي':'دخول أو حساب جديد'}</button></p>`:''}${WEB&&!PREVIEW?'<p class="llinks"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>':''}<p class="note lfoot">${NQ} سؤال، منها ${nFeud} سؤال لـ«وش قالوا الناس». أجوبة وش قالوا الناس ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p></main>`;}
+ </div><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز فعالية؟</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${WEB&&!STORE?discForm():''}${BRAND.sup||(!STORE&&BRAND.links.length)?`<p class="llinks">${BRAND.sup?`<a href="${esc(BRAND.sup)}" target="_blank" rel="noopener">الدعم والتواصل</a>`:''}${(STORE?[]:BRAND.links).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}</p>`:''}${isOwn===true&&!STORE?'<p class="ladm"><button type="button" class="btn ghost sm" data-act="toadmin">مركز التحكم</button></p>':WEB&&!PREVIEW&&!STORE?'<p class="ladm"><a class="alink" href="#admin">دخول الإدارة</a></p>':''}${STORE&&packs().length?'<p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p>':''}${WEB&&!PREVIEW?`<p class="lacc"><button type="button" class="btn ghost sm" data-act="acc">${SBS?'حسابي':'دخول أو حساب جديد'}</button></p>`:''}${WEB&&!PREVIEW?'<p class="llinks"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>':''}<p class="note lfoot">${NQ} سؤال، منها ${nFeud} سؤال لـ«وش قالوا الناس». أجوبة وش قالوا الناس ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p></main>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
  return `<div class="fdrounds">${c.q.map((q,i)=>{const w=S.played[id+':'+i],m=fdMult(q),lab=`الجولة ${i+1}`;
   if(w===undefined)return `<button type="button" class="fdr" data-act="open" data-id="${id}" data-i="${i}" style="--i:${i}" aria-label="${lab}، النقاط ×${m}"><span class="fdrn">${lab}</span><b dir="ltr">×${m}</b><span class="fdrs">${m===1?'نقاط عادية':m===2?'دبل':'تربل'}</span></button>`;
@@ -1202,7 +1202,7 @@ function cmsApply(){
  cmsCounts();cmsStamp++;}
 async function cmsInit(){const W=window.claude;let db=null;if(WEB)db=sbDB();else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
  if(DBX){const tm=setTimeout(()=>{if(!cmsOn){cmsErr='slow';cmsRender();}},10000);
-  try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={},sp={},nt={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(/^sp_/.test(d.id))sp[d.id.slice(3)]=d.data();else if(/^nt_/.test(d.id))nt[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;SPD=sp;NTD=nt;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
+  try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={},sp={},nt={},pk={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(/^sp_/.test(d.id))sp[d.id.slice(3)]=d.data();else if(/^nt_/.test(d.id))nt[d.id.slice(3)]=d.data();else if(/^pk_/.test(d.id))pk[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;SPD=sp;NTD=nt;PKD=pk;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();try{iapSetup();}catch(e2){}cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
  if(WEB){isOwn=SBS?await sbIsAdmin():false;if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}}else{try{const u=await W.use('user');if(u&&typeof u.isOwner==='function'){const v=await u.isOwner();isOwn=v===true?true:v===false?false:null;}}catch(e){isOwn=null;}}
  cmsRender();}
 function cmsRender(){if(MODE()==='admin'){if(!ADM.ed)renderAdmin();}else if(MODE()==='tv'&&S&&!S.cur&&!S.menu&&['home','pick','board'].includes(S.screen))render();}
@@ -1251,10 +1251,10 @@ function adminView(){
  if(isOwn===false)return box('هذي الصفحة لصاحب اللعبة بس','تقدرون تلعبون عادي، بس التعديل على الأسئلة لصاحب اللعبة.');
  if(!cmsOn)return box(cmsErr?'القاعدة ما ترد':'لحظة…',cmsErr?'ما قدرنا نوصل لقاعدة البيانات للحين. تأكدوا من الاتصال، والصفحة بتكمل لحالها لما ترد.':'نحمّل التعديلات المحفوظة.');
  const iss=admIssues();
- const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','وش قالوا الناس','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['discounts','أكواد الخصم','coin'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['users','المستخدمين','smile'],['preview','معاينة اللعبة','eye'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
+ const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','وش قالوا الناس','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['discounts','أكواد الخصم','coin'],['packs','حزم المتجر','medal'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['users','المستخدمين','smile'],['preview','معاينة اللعبة','eye'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
  const navOk=nav.filter(n=>tabOk(n[0]));if(!tabOk(ADM.tab))ADM.tab=navOk[0]?navOk[0][0]:'home';
  const side=`<aside class="anav" aria-label="أقسام مركز التحكم">${WEB&&AROLE?`<p class="arole">${esc(ROLES[AROLE]||'')}</p>`:''}${navOk.map(([t,n,ic])=>`<button type="button" class="anb${ADM.tab===t?' on':''}" data-act="adm" data-do="tab" data-t="${t}"${ADM.tab===t?' aria-current="page"':''}>${icon(ic)}<span>${n}</span>${t==='review'&&iss.length?`<em>${iss.length}</em>`:''}</button>`).join('')}<p class="anote">قاعدة بيانات مبدئية داخل Claude. الإحصائيات والمستخدمين والدفع تجي في المراحل الجاية.</p></aside>`;
- const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools()+admBackupBlock():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='discounts'?admDiscounts():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():ADM.tab==='users'?admUsers():ADM.tab==='preview'?admPreviewPage():admHome(iss);
+ const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools()+admBackupBlock():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='discounts'?admDiscounts():ADM.tab==='packs'?admPacks():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():ADM.tab==='users'?admUsers():ADM.tab==='preview'?admPreviewPage():admHome(iss);
  return `<main class="adm">${head}<div class="agrid">${side}<section class="amain">${body}</section></div>${ADM.ed?admEditor():''}${ADM.toast?`<p class="atoast${ADM.bad?' bad':''}" id="admtoast" role="status">${esc(ADM.toast)}</p>`:''}</main>`;}
 function admHome(iss){const it=admItems(),vis=CATS.filter(c=>!c.hidden&&c.id!=='fdg'),hidC=CATS.filter(c=>c.hidden&&c.id!=='fdg').length;
  const nEd=it.filter(x=>x.st==='edit').length,nNew=it.filter(x=>x.st==='new').length,nHid=it.filter(x=>x.hid).length,nFd=byId.fdg?byId.fdg.pool.length:0;
@@ -1297,7 +1297,7 @@ function admQs(feud){const f=ADM.q?nrmQ(ADM.q).trim():'';
 function admReview(iss){return `<h1 class="atitle">المراجعة</h1><p class="asub">فحص تلقائي للمحتوى بعد تعديلاتك: أسئلة بدون جواب، أسئلة مكررة، مجموع نقاط وش قالوا الناس، وفئات ناقصة ما تقدر اللعبة تسحب منها.</p>
  ${(()=>{const old=admItems().filter(x=>!x.hid&&!x.del&&byId[x.c]&&!byId[x.c].hidden&&(byId[x.c].g==='fresh'||OLDRX.test(unesc(x.row[1])+' '+unesc(x.row[2])))).slice(0,80);return old.length?`<details class="ablock aold"><summary>${old.length>=80?'80+':old.length} سؤال ممكن معلومته تتغيّر مع الوقت (أخبار، أو فيه «حالياً» أو سنة). تأكد منها كل فترة.</summary><div class="alist">${old.map(x=>`<button type="button" class="aitem q" data-act="adm" data-do="openq" data-c="${esc(x.c)}" data-k="${esc(x.k)}"><span class="am"><b>${x.row[1]}</b><small>الجواب: ${x.row[2]}</small><small class="ac">${byId[x.c].n}</small></span></button>`).join('')}</div></details>`:'';})()}
  ${iss.length?`<div class="alist">${iss.map(i=>i.x?`<button type="button" class="aitem warn" data-act="adm" data-do="openq" data-c="${esc(i.x.c)}" data-k="${esc(i.x.k)}"><span class="am"><b>${esc(i.m)}</b><small>${i.x.row[1]}</small><small class="ac">${byId[i.x.c]?byId[i.x.c].n:''}</small></span></button>`:`<button type="button" class="aitem warn" data-act="adm" data-do="opencat" data-c="${esc(i.cat)}"><span class="am"><b>${esc(i.m)}</b><small class="ac">${byId[i.cat]?byId[i.cat].n:esc(i.cat)}</small></span></button>`).join('')}</div>`:'<p class="aempty ok">كل شي سليم. ما فيه شي يحتاج مراجعة.</p>'}`;}
-const ADM_ACT={disc:'كود خصم',backup:'نسخة احتياطية',restore:'استرجاع نسخة',sp:'رعاية',nt:'إشعار',code:'أكواد',cfg:'غيّر',ev:'حفظ فعالية',evdel:'حذف فعالية',draft:'حفظ مسودة',del2:'حذف سؤال أصلي',delcat:'حذف فئة',edit:'عدّل سؤال',add:'أضاف سؤال',hide:'أخفى سؤال',show:'أظهر سؤال',restore:'رجّع سؤال لأصله',del:'حذف سؤال جديد',cat:'عدّل فئة',newcat:'سوّى فئة'};
+const ADM_ACT={pk:'حزمة متجر',disc:'كود خصم',backup:'نسخة احتياطية',restore:'استرجاع نسخة',sp:'رعاية',nt:'إشعار',code:'أكواد',cfg:'غيّر',ev:'حفظ فعالية',evdel:'حذف فعالية',draft:'حفظ مسودة',del2:'حذف سؤال أصلي',delcat:'حذف فئة',edit:'عدّل سؤال',add:'أضاف سؤال',hide:'أخفى سؤال',show:'أظهر سؤال',restore:'رجّع سؤال لأصله',del:'حذف سؤال جديد',cat:'عدّل فئة',newcat:'سوّى فئة'};
 function admLogLi(e){const c=byId[e.c];return `<li><span class="lt">${esc(admTime(e.t))}</span><b>${esc(ADM_ACT[e.a]||String(e.a||''))}</b>${e.by?`<span class="lby ltr">${esc(e.by)}</span>`:''}${c?`<span class="lc">${c.n}</span>`:''}${e.b||e.n?`<span class="ld">${e.b?`<s>${esc(String(e.b).slice(0,120))}</s>`:''}${e.n?`<span>${esc(String(e.n).slice(0,120))}</span>`:''}</span>`:''}</li>`;}
 function admLogView(){const f=ADM.lq?nrmQ(ADM.lq).trim():'';const L=ADMLOG.filter(e=>(!ADM.la||e.a===ADM.la)&&(!f||nrmQ([e.b,e.n,e.by,byId[e.c]?unesc(byId[e.c].n):'',ADM_ACT[e.a]].join(' ')).includes(f)));
  return `<h1 class="atitle">سجل العمليات</h1><p class="asub">كل تعديل على المحتوى، مع القيمة القديمة والجديدة. يحتفظ بآخر 14 يوم.</p><div class="afilters"><input id="admlq" class="ain" type="search" value="${esc(ADM.lq||'')}" placeholder="ابحث في السجل" aria-label="ابحث في السجل"><select id="admla" class="asel" aria-label="نوع العملية"><option value="">كل العمليات</option>${Object.keys(ADM_ACT).map(k=>`<option value="${k}"${ADM.la===k?' selected':''}>${esc(ADM_ACT[k])}</option>`).join('')}</select></div>${L.length?`<ul class="alog big">${L.map(admLogLi).join('')}</ul>`:'<p class="aempty">ما فيه عمليات بهذا البحث.</p>'}`;}
@@ -1306,6 +1306,7 @@ function admFind(c,k){return admItems().find(x=>x.c===c&&x.k===k)||null;}
 function admEditor(){const E=ADM.ed;let inner='';
  if(E.kind==='ev'){inner=admEvEditor();}
  else if(E.kind==='sp'||E.kind==='nt'){inner=admDocEditor();}
+ else if(E.kind==='pk'){inner=admPackEditor();}
  else if(E.kind==='cat'){const c=E.c?byId[E.c]:null,isNew=!c;
   inner=`<h2>${isNew?'فئة جديدة':'تعديل الفئة'}</h2><form id="admcf" class="aform" autocomplete="off">
   <label>اسم الفئة<input name="n" class="ain" maxlength="40" required value="${c?esc(unesc(c.n)):''}"></label>
@@ -1357,6 +1358,7 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
   cfgSave(d=>Object.assign(d,nc),'إعدادات اللعب');return;}
  if(f.id==='admef'){admEvSubmit(f);return;}
  if(f.id==='admspf'||f.id==='admntf'){admDocSubmit(f);return;}
+ if(f.id==='admpkf'){admPackSubmit(f);return;}
  if(f.id==='admdcf'){admDiscSubmit(f);return;}
  if(f.id==='admaddf'){admRpc('admin_upsert',{p_email:g('email').trim(),p_role:g('role'),p_disabled:false},'انضاف المدير','adm').then(ok=>{if(ok)f.reset();});return;}
  if(f.id==='admcodef'){const cats=[...f.querySelectorAll('input[name=cat]:checked')].map(x=>x.value);if(!cats.length){admToast('اختر فئة وحدة على الأقل',1);return;}const n=clampN(g('n'),1,200,1),mx=g('max')?clampN(g('max'),1,1000000,null):null,until=/^\d{4}-\d{2}-\d{2}$/.test(g('until'))?g('until'):null;
@@ -1417,6 +1419,9 @@ function admAct(d){const t=d.do;
  if(t==='newq'){ADM.ed={kind:'q',c:ADM.c&&!fdCat(ADM.c)?ADM.c:'',k:null};renderAdmin();return;}
  if(t==='newfd'){ADM.ed={kind:'feud',c:ADM.c&&fdCat(ADM.c)?ADM.c:'fd1',k:null};renderAdmin();return;}
  if(t==='spnew'||t==='ntnew'){ADM.ed={kind:t.slice(0,2),id:null};renderAdmin();return;}
+ if(t==='pknew'){ADM.ed={kind:'pk',id:null};renderAdmin();return;}
+ if(t==='pkopen'){ADM.ed={kind:'pk',id:d.id};renderAdmin();return;}
+ if(t==='pkdel'&&ADM.ed&&ADM.ed.id){docSave('pk_'+ADM.ed.id,null,PKD,ADM.ed.id,{a:'pk',b:'حذف'});return;}
  if(t==='spopen'||t==='ntopen'){ADM.ed={kind:t.slice(0,2),id:d.id};renderAdmin();return;}
  if(t==='docdel'&&ADM.ed&&ADM.ed.id){const E=ADM.ed,sp=E.kind==='sp';docSave((sp?'sp_':'nt_')+E.id,null,sp?SPD:NTD,E.id,{a:sp?'sp':'nt',b:'حذف'});return;}
  if(t==='admdis'){admRpc('admin_upsert',{p_email:d.email,p_role:d.role,p_disabled:d.v==='1'},d.v==='1'?'انوقف':'انفعّل','adm');return;}
@@ -1695,7 +1700,7 @@ function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div cla
 // v31: الصلاحيات، التقارير، الرعايات، الإشعارات، أكواد فتح الفئات، البلاغات، سجل التحكيم (النسخة المستقلة)
 let SPD={},NTD={},AROLE=null,ADMX={};
 const ROLES={super:'مدير عام',content:'مدير محتوى',game:'مدير ألعاب',event:'مدير فعاليات',marketing:'مدير تسويق',support:'دعم'};
-const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','preview','log'],game:['home','set','preview','log'],event:['home','events','codes','preview','log'],marketing:['home','sponsors','notes','codes','discounts','preview','log'],support:['home','support','reports','users','log']};
+const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','preview','log'],game:['home','set','preview','log'],event:['home','events','codes','preview','log'],marketing:['home','sponsors','notes','codes','discounts','packs','preview','log'],support:['home','support','reports','users','log']};
 const tabOk=t=>!WEB||AROLE==='super'||!AROLE||(ROLE_TABS[AROLE]||[]).includes(t);
 const UNK='taza-unlock';const unlocked=()=>{try{const a=JSON.parse(localStorage.getItem(UNK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
 const live=m=>m&&m.on!==false&&!seasonOut(m);
@@ -1897,10 +1902,125 @@ function admDiscSubmit(f){const g=n=>f.elements[n]?String(f.elements[n].value).t
  sbFetch('/rest/v1/discounts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(rows)}).then(()=>{admToast(n>1?'انسوت '+n+' أكواد':'انسوى الكود');f.reset();admQuery('disc','/rest/v1/discounts?select=*&order=created_at.desc',true);cmsLog({a:'disc',n:(code||n+' كود')+'، '+discTxt({kind,value})}).catch(()=>{});})
  .catch(e=>admToast(e&&e.status===409?'الكود موجود من قبل':e&&e.code==='invalid_argument'?'ما عندك صلاحية':'ما انسوى',1));}
 
+// v37: إحساس التطبيق (اهتزاز، زر الرجوع، الشاشة ما تطفي)، صورة النتيجة للمشاركة، وحزم المتجر والشراء داخل التطبيق
+const CAPN=()=>(window.Capacitor&&window.Capacitor.Plugins)||{};
+const COARSE=(()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}})();
+const HAPK={ding:'ok',fire:'ok',gold:'ok',fan:'ok',buzz:'bad',none:'bad',bell:'heavy',steal:'heavy',lock:'light',pop:'light',tick3:'light',go:'light',deal:'light'};
+function hap(k){try{const H=CAPN().Haptics;
+  if(H){if(k==='ok')H.notification({type:'SUCCESS'});else if(k==='bad')H.notification({type:'ERROR'});else H.impact({style:k==='heavy'?'HEAVY':'LIGHT'});return;}
+  if(COARSE&&navigator.vibrate)navigator.vibrate(k==='bad'?[35,45,35]:k==='ok'?[18,40,18]:k==='heavy'?40:12);}catch(e){}}
+function hapK(k){if(MODE()==='admin')return;const h=HAPK[k];if(h)hap(h);}
+
+// الشاشة ما تطفي وانتو تلعبون
+let WL=null;
+function wakeSync(){const want=MODE()==='tv'&&S&&(S.screen==='board'||S.screen==='final')&&!document.hidden;
+ try{if(want&&!WL&&navigator.wakeLock){WL='p';navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{if(WL===l)WL=null;});},()=>{WL=null;});}
+  else if(!want&&WL&&WL!=='p'){const l=WL;WL=null;l.release().catch(()=>{});}}catch(e){WL=null;}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&WL&&WL!=='p')WL=null;wakeSync();});
+
+// زر الرجوع في أندرويد: يسكّر اللي مفتوح، أو يرجع خطوة، وما يطلع من اللعبة فجأة
+function hwBack(){
+ if(SHR.open){ACT.shrx();return;}if(IAP.open){ACT.pkx();return;}if(ACC.open){ACT.accx();return;}if(ADMX.rep){ACT.qrepx();return;}
+ const k=()=>JSON.stringify([S.screen,S.menu,!!S.cur,S.cur&&S.cur.phase,TOUR,GSEL,!!S.tb,!!(VE&&VE.sel>=0)]),b=k();
+ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+ if(k()!==b)return;
+ if(S.screen==='board'&&!S.cur){ACT.menu();return;}
+ if(S.screen==='pick'||S.screen==='end'){ACT.home();return;}
+ if(S.screen==='home'&&GSEL){ACT.tolaunch();return;}
+ const A=CAPN().App;if(A&&A.minimizeApp)A.minimizeApp();}
+try{const A=CAPN().App;if(A&&A.addListener)A.addListener('backButton',hwBack);}catch(e){}
+
+// صورة النتيجة للستوري والواتساب
+const SHR={open:0,url:'',busy:0,msg:''};
+function cssVar(n,f){try{return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f;}catch(e){return f;}}
+function fitTxt(c,t,max,w,font){let s=max;c.font=font.replace('#',s);while(s>28&&c.measureText(t).width>w){s-=4;c.font=font.replace('#',s);}return s;}
+async function resultCard(){const t=S.teams,w=winner(),m=mvp(),W=1080,H=1920;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const FD="800 #px Changa, 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif",FB="600 #px 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif";
+ try{await Promise.all(['800 90px Changa','600 40px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)));}catch(e){}
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0F3A36');g.addColorStop(1,'#061514');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const col=[cssVar('--t0','#ff5468'),cssVar('--t1','#dff24a')],gold='#FFC233';
+ // شبكة الصناديق
+ const gx=W/2-96,gy=150,sz=56,gp=12;for(let i=0;i<3;i++)for(let j=0;j<3;j++){const hot=i===1&&j===1;c.fillStyle=hot?'#FFE9A8':gold;const x=gx+j*(sz+gp),y=gy+i*(sz+gp);c.beginPath();c.roundRect?c.roundRect(x,y,sz,sz,13):c.rect(x,y,sz,sz);c.fill();}
+ c.direction='rtl';c.textAlign='center';c.textBaseline='alphabetic';
+ c.fillStyle='#EAF4F1';c.font=FD.replace('#',64);c.fillText(isFeud()?(GCFG.feud.n||'وش قالوا الناس؟'):(GCFG.taza.n||'طازة'),W/2,470);
+ c.fillStyle='rgba(234,244,241,.6)';c.font=FB.replace('#',40);c.fillText(w<0?'تعادل!':'الفايز',W/2,640);
+ const wn=w<0?'تعادل':t[w].name;c.fillStyle=w<0?gold:col[w];fitTxt(c,wn,150,W-140,FD);c.fillText(wn,W/2,800);
+ // النتيجتين
+ [0,1].forEach(i=>{const y=1000+i*230;c.fillStyle='rgba(255,255,255,.07)';c.beginPath();c.roundRect?c.roundRect(110,y,W-220,190,40):c.rect(110,y,W-220,190);c.fill();
+  c.fillStyle=col[i];c.beginPath();c.arc(W-180,y+95,22,0,Math.PI*2);c.fill();
+  c.textAlign='right';c.fillStyle='#EAF4F1';fitTxt(c,t[i].name,58,W-560,FD);c.fillText(t[i].name,W-230,y+116);
+  c.textAlign='left';c.direction='ltr';c.fillStyle=i===w?col[i]:'#EAF4F1';c.font=FD.replace('#',84);c.fillText(String(t[i].score),170,y+124);c.direction='rtl';c.textAlign='center';});
+ if(m&&t[m.t]){c.fillStyle=gold;c.font=FB.replace('#',42);const s='نجم اللعبة: '+m.n+'، '+m.p+' نقطة';fitTxt(c,s,42,W-160,FB);c.fillText(s,W/2,1560);}
+ c.fillStyle='rgba(234,244,241,.55)';c.font=FB.replace('#',38);c.fillText(STORE?'حمّلوا «طازة» من المتجر وتحدّونا':'العبوها مع ربعكم: '+location.host+(location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')),W/2,1790);
+ return await new Promise(r=>cv.toBlob(b=>r(b),'image/png'));}
+function blobB64(b){return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b);});}
+async function shareImg(){if(SHR.busy)return;SHR.busy=1;const btn=document.getElementById('shimg');if(btn)btn.disabled=true;
+ try{const blob=await resultCard(),name='taza-result.png',txt=shareText();const C=CAPN();
+  if(C.Share&&C.Filesystem){const r=await C.Filesystem.writeFile({path:name,data:await blobB64(blob),directory:'CACHE'});await C.Share.share({title:'نتيجة طازة',text:txt,files:[r.uri]});return;}
+  let f=null;try{f=new File([blob],name,{type:'image/png'});}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(SHR.url)URL.revokeObjectURL(SHR.url);SHR.url=URL.createObjectURL(blob);SHR.open=1;render();}
+ catch(e){}finally{SHR.busy=0;const b2=document.getElementById('shimg');if(b2)b2.disabled=false;}}
+function shrView(){if(!SHR.open)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="صورة النتيجة"><div class="card aed shrcard"><h2>صورة النتيجة</h2><img class="shrimg" src="${SHR.url}" alt="صورة فيها نتيجة اللعبة"><p class="anote">${WEB?'نزّلوها وشاركوها في الستوري أو الواتساب.':'اضغطوا على الصورة مطوّل واحفظوها، أو صوّروا الشاشة.'}</p><div class="aacts">${WEB?`<a class="btn go" href="${SHR.url}" download="taza-result.png">نزّل الصورة</a>`:''}<button type="button" class="btn ghost" data-act="shrx">تم</button></div></div></div>`;}
+
+// حزم المتجر: الفئات المدفوعة تنباع بالشراء من داخل التطبيق (Apple وGoogle). الموقع يظل يستخدم الأكواد.
+let PKD={};
+const IAP={open:0,ready:false,prods:{},busy:'',msg:'',bad:0,reg:{}};
+function packs(){return Object.keys(PKD).map(id=>Object.assign({id},PKD[id])).filter(p=>p&&p.on!==false&&/^[a-z0-9_.]{3,100}$/.test(p.pid||'')&&Array.isArray(p.cats)&&p.cats.some(c=>byId[c])).sort((a,b)=>(+a.o||0)-(+b.o||0));}
+const iapSt=()=>window.CdvPurchase&&window.CdvPurchase.store||null;
+function iapPlat(){const C=window.CdvPurchase;const ios=window.Capacitor&&typeof window.Capacitor.getPlatform==='function'?window.Capacitor.getPlatform()==='ios':/iPhone|iPad|iPod/.test(navigator.userAgent);return ios?C.Platform.APPLE_APPSTORE:C.Platform.GOOGLE_PLAY;}
+let iapStarted=false;
+function iapSetup(){if(!STORE)return;const st=iapSt();if(!st)return;const L=packs();if(!L.length)return;const C=window.CdvPurchase,pl=iapPlat();
+ const nw=L.filter(p=>!IAP.reg[p.pid]);if(nw.length){st.register(nw.map(p=>({id:p.pid,type:C.ProductType.NON_CONSUMABLE,platform:pl})));nw.forEach(p=>IAP.reg[p.pid]=1);}
+ if(iapStarted){if(nw.length&&st.update)st.update();return;}iapStarted=true;
+ st.when().productUpdated(()=>iapSync()).approved(t=>t.verify()).verified(r=>r.finish()).finished(()=>iapSync());
+ if(st.error)st.error(e=>{if(!IAP.busy)return;IAP.busy='';IAP.msg='صار خطأ في المتجر. جرّبوا مرة ثانية.';IAP.bad=1;render();});
+ Promise.resolve(st.initialize([pl])).then(()=>{IAP.ready=true;iapSync();}).catch(()=>{IAP.msg='ما قدرنا نتصل بالمتجر الحين.';IAP.bad=1;render();});}
+function iapSync(){const st=iapSt();if(!st)return;const u=unlocked();let ch=false;
+ packs().forEach(p=>{const pr=st.get(p.pid);if(pr)IAP.prods[p.pid]={price:(pr.pricing&&pr.pricing.price)||'',ok:!!(pr.canPurchase||pr.getOffer&&pr.getOffer())};
+  if(st.owned(p.pid)){IAP.prods[p.pid]=Object.assign(IAP.prods[p.pid]||{},{own:true});p.cats.forEach(c=>{if(byId[c]&&!u.includes(c)){u.push(c);ch=true;}});
+   if(IAP.busy===p.pid){IAP.busy='';IAP.msg='انفتحت «'+p.n+'». تلقون فئاتها في شاشة اختيار الفئات.';IAP.bad=0;}}});
+ if(ch){try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e){}cmsApply();}render();}
+document.addEventListener('deviceready',()=>iapSetup(),false);
+function pkView(){if(!IAP.open)return '';const L=packs(),st=iapSt();
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="الحزم"><div class="card aed pkcard"><h2>الحزم</h2><p class="anote">كل حزمة تفتح فئات جديدة للأبد على هذا الحساب في المتجر.</p>
+ ${!st?'<p class="timeup">الشراء يشتغل في تطبيق طازة من App Store أو Google Play.</p>':''}
+ <div class="pklist">${L.map(p=>{const pr=IAP.prods[p.pid]||{},own=pr.own||p.cats.every(c=>unlocked().includes(c));return `<section class="pkitem${own?' own':''}"><div class="pkh"><b>${esc(p.n||'')}</b><small>${p.cats.filter(c=>byId[c]).length} فئة</small></div>${p.d?`<p>${esc(p.d)}</p>`:''}<p class="pkcats">${p.cats.filter(c=>byId[c]).slice(0,8).map(c=>esc(unesc(byId[c].n))).join('، ')}</p>
+  ${own?'<p class="pkown">'+icon('check')+'مفتوحة</p>':`<button type="button" class="btn go" data-act="pkbuy" data-id="${esc(p.pid)}"${!st||!IAP.ready||!pr.ok||IAP.busy?' disabled':''}>${IAP.busy===p.pid?'لحظة…':pr.price?'اشترِ بـ '+esc(pr.price):st?'نحمّل السعر…':'اشترِ'}</button>`}</section>`;}).join('')||'<p class="aempty">ما فيه حزم للحين.</p>'}</div>
+ ${IAP.msg?`<p class="${IAP.bad?'timeup':'anote'}" role="alert">${esc(IAP.msg)}</p>`:''}
+ <div class="aacts">${st?`<button type="button" class="btn ghost" data-act="pkrestore"${IAP.busy?' disabled':''}>استرجعوا مشترياتكم</button>`:''}<button type="button" class="btn ghost" data-act="pkx">تم</button></div></div></div>`;}
+
+// مركز التحكم: حزم المتجر
+function admPacks(){const L=Object.keys(PKD).map(id=>Object.assign({id},PKD[id])).sort((a,b)=>(+a.o||0)-(+b.o||0));
+ return `<div class="atop"><h1 class="atitle">حزم المتجر</h1><button type="button" class="btn go" data-act="adm" data-do="pknew">حزمة جديدة</button></div><p class="asub">الحزم تنباع داخل تطبيق الآيفون والأندرويد. سوّ المنتج أول في App Store Connect وGoogle Play Console كمنتج يُشترى مرة وحدة (Non-Consumable)، وحط نفس رقم المنتج هني. الفئات اللي في الحزمة لازم تكون «مدفوعة» من صفحة الفئات. في الموقع تظل الأكواد هي طريقة الفتح.</p>
+ ${L.length?`<div class="alist">${L.map(p=>`<button type="button" class="aitem" data-act="adm" data-do="pkopen" data-id="${esc(p.id)}"><span class="am"><b>${esc(p.n||'')}</b><small class="ltr">${esc(p.pid||'')}</small></span><small>${(p.cats||[]).length} فئة</small>${p.on!==false?'<em class="chip new">شغّالة</em>':'<em class="chip off">موقفة</em>'}</button>`).join('')}</div>`:'<p class="aempty">ما فيه حزم للحين.</p>'}`;}
+function admPackEditor(){const E=ADM.ed,x=E.id?Object.assign({},PKD[E.id]||{}):{on:true,cats:[]};
+ const locked=CATS.filter(c=>{const m=CMSD[c.id]&&CMSD[c.id].cat;return m&&m.lock;}),sel=new Set(x.cats||[]);
+ return `<h2>${E.id?'تعديل الحزمة':'حزمة جديدة'}</h2><form id="admpkf" class="aform" autocomplete="off"><label>اسم الحزمة<input name="n" class="ain" maxlength="40" required value="${esc(x.n||'')}"></label><label>وصف قصير (اختياري)<input name="d" class="ain" maxlength="140" value="${esc(x.d||'')}"></label>
+ <div class="anums"><label>رقم المنتج في المتجر<input name="pid" class="ain ltr" maxlength="100" required pattern="[a-z0-9_.]{3,100}" value="${esc(x.pid||'')}" placeholder="pack_ramadan"></label><label>الترتيب<input name="o" type="number" min="0" max="999" class="ain ltr" value="${x.o!=null?esc(String(x.o)):''}"></label></div>
+ <fieldset><legend>الفئات (المدفوعة بس)</legend>${locked.length?locked.map(c=>`<label class="achk"><input type="checkbox" name="cat" value="${esc(c.id)}"${sel.has(c.id)?' checked':''}> ${esc(unesc(c.n))}</label>`).join(''):'<p class="aempty">ما فيه فئات مدفوعة. علّم فئة «مدفوعة» من صفحة الفئات أول.</p>'}</fieldset>
+ <label class="achk"><input type="checkbox" name="on"${x.on!==false?' checked':''}> شغّالة</label>
+ <div class="aacts"><button type="submit" class="btn go">احفظ</button>${E.id?'<button type="button" class="btn ghost danger" data-act="adm" data-do="pkdel">احذف</button>':''}<button type="button" class="btn ghost" data-act="adm" data-do="close">إلغاء</button></div></form>`;}
+function admPackSubmit(f){const E=ADM.ed,g=n=>f.elements[n]?String(f.elements[n].value).trim():'';const pid=g('pid').toLowerCase();
+ if(!/^[a-z0-9_.]{3,100}$/.test(pid)){admToast('رقم المنتج: حروف إنجليزية صغيرة وأرقام و_ و. بس',1);return;}
+ if(Object.keys(PKD).some(k=>k!==E.id&&PKD[k].pid===pid)){admToast('رقم المنتج مستخدم في حزمة ثانية',1);return;}
+ const cats=[...f.querySelectorAll('input[name=cat]:checked')].map(i=>i.value).filter(c=>byId[c]);if(!cats.length){admToast('اختر فئة وحدة على الأقل',1);return;}
+ const o=g('o'),doc={n:cmsTxt(g('n'),40),d:cmsTxt(g('d'),140),pid,cats,o:o===''?null:clampN(o,0,999,null),on:!!(f.elements.on&&f.elements.on.checked),at:Date.now()};if(!doc.n){admToast('اكتب اسم الحزمة',1);return;}
+ const id=E.id||('p'+Date.now().toString(36));docSave('pk_'+id,doc,PKD,id,{a:'pk',n:doc.n});}
+render=(r0=>function(){r0.apply(this,arguments);try{wakeSync();}catch(e){}})(render);
+
 const ACT={
  adm(d){admAct(d);},
  dcclear(){try{localStorage.removeItem(DSK);}catch(e){}const el=document.getElementById('dccur');if(el)el.innerHTML='';const m=document.getElementById('dcmsg');if(m)m.hidden=true;},
  acc(){ACC.open=1;ACC.msg='';ACC.bad=0;render();if(SBS)accLoad().then(()=>render());},
+ shimg(){shareImg();},
+ shrx(){SHR.open=0;render();},
+ pkopen(){IAP.open=1;IAP.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
+ pkx(){IAP.open=0;IAP.msg='';render();},
+ pkbuy(d){const st=iapSt();if(!st||IAP.busy)return;const pr=st.get(d.id),off=pr&&pr.getOffer&&pr.getOffer();if(!off){IAP.msg='الحزمة مب متوفرة في المتجر الحين.';IAP.bad=1;render();return;}IAP.busy=d.id;IAP.msg='';render();
+  Promise.resolve(off.order()).then(err=>{if(!err)return;const C=window.CdvPurchase;IAP.busy='';if(!(C&&C.ErrorCode&&err.code===C.ErrorCode.PAYMENT_CANCELLED)){IAP.msg='ما كمل الشراء. ما انخصم منكم شي.';IAP.bad=1;}render();}).catch(()=>{IAP.busy='';render();});},
+ pkrestore(){const st=iapSt();if(!st||IAP.busy)return;IAP.busy='restore';IAP.msg='';render();Promise.resolve(st.restorePurchases()).then(()=>{IAP.busy='';IAP.msg='رجّعنا مشترياتكم.';IAP.bad=0;iapSync();}).catch(()=>{IAP.busy='';IAP.msg='ما قدرنا نرجّع المشتريات الحين.';IAP.bad=1;render();});},
  accx(){ACC.open=0;ACC.msg='';ACC.del=0;render();},
  accdel(){ACC.del=1;ACC.msg='';render();},
  accdelno(){ACC.del=0;render();},
@@ -2033,7 +2153,7 @@ const ACT={
  fdone(){const f=S.fin;if(!f||f.ph!=='rev'||f.ok[0]==null||f.ok[1]==null)return;
   S.lastFin=[0,1].map(i=>{const b=+f.bets[i]||0,before=S.teams[i].score;S.teams[i].score=Math.max(0,before+(f.ok[i]?b:-b));return {bet:b,ok:!!f.ok[i],before:before};});
   S.fin=null;goEnd();render();rollFin();snd('drum');setTimeout(()=>{snd('fan');endVoice();},1500);},
- share(){const txt=shareText(),btn=document.getElementById('share');
+ shres(){const txt=shareText(),btn=document.getElementById('share');
   const ok=()=>{if(btn)btn.innerHTML=icon('copy')+'انسخت النتيجة';};
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');ta.remove();if(r)ok();}catch(e){}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();}catch(e){fb();}},

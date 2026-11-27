@@ -174,3 +174,28 @@
 .adelbox p{margin:6px 0 10px;line-height:1.6}
 .adelrow{margin:14px 0 0;text-align:center;font-size:.9em;opacity:.85}
 .adelrow .adel{color:#c23b3b;background:none;border:0;padding:4px;font:inherit;cursor:pointer;text-decoration:underline}
+/* v37: إحساس التطبيق، صورة النتيجة، والحزم */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,.btn,.chip,.pad,.cat{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.ov{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)}}
+.shrcard{max-width:440px;text-align:center}
+.shrimg{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:18px;margin:10px auto 4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pkcard{max-width:560px}
+.pklist{display:grid;gap:12px;margin:14px 0}
+.pkitem{border:1px solid color-mix(in srgb,var(--fg,#fff) 14%,transparent);border-radius:18px;padding:14px 16px;display:grid;gap:6px}
+.pkitem.own{opacity:.8}
+.pkh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pkh b{font-size:1.1em;min-width:0;overflow-wrap:anywhere}
+.pkh small{flex-shrink:0;opacity:.7}
+.pkitem p{margin:0;line-height:1.6}
+.pkcats{font-size:.88em;opacity:.75}
+.pkown{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--gold,#D98A1F)}
+.pkown svg{width:18px;height:18px}
+.pkitem .btn{justify-self:start}
+/* الصفحة ما تتحرك يمين ويسار في الجوال لما تدخل البطاقات من الجنب */
+html{overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+/* شريط اختيار الفئات في الجوال: زر البداية بعرض كامل، والباقي يتقاسمون السطر بدل ما يطلعون برا الشاشة */
+@media(max-width:700px){.pdock .drow .row{flex-wrap:wrap}.pdock .drow .row .btn.ghost{flex:1 1 0;min-width:0;padding:6px 8px;font-size:15px;white-space:normal;line-height:1.2}.pdock .drow .row .btn.go{flex:1 1 100%;order:-1}.pdock .drow .row .btn[data-act=back]{flex:0 0 auto;padding:8px 12px}}
