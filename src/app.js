@@ -1195,7 +1195,7 @@ function cmsApply(){
   const ed=d.ed&&typeof d.ed==='object'?d.ed:{},hid=d.hid&&typeof d.hid==='object'?d.hid:{},add=Array.isArray(d.add)?d.add:[],fmt=c.fmt||(fdCat(id)?'feud':'');
   const out=[];(CMS0[id]?CMS0[id].pool:[]).forEach(q=>{const k=qh(q);if(hid[k])return;const e=ed[k];out.push(e&&typeof e==='object'?cmsRow(q,e,fmt):q);});
   add.forEach(x=>{if(x&&typeof x==='object'&&!x.x&&!x.dr&&x.e&&typeof x.e==='object')out.push(cmsRow(null,x.e,fmt));});
-  c.pool=out;});
+  c.pool=out;if(m.isNew&&!out.length)c.hidden=1;});
  if(byId.fdg)byId.fdg.pool=[].concat(...['fd1','fd2','fd3'].map(id=>byId[id]?byId[id].pool:[]));
  const live=S&&S.screen!=='home'&&S.screen!=='pick'&&Array.isArray(S.picks)?S.picks:[];
  cmsOrder();

@@ -42,6 +42,7 @@ python3 tests/test_packs_share.py
 python3 tests/test_fullscreen.py
 python3 tests/test_feud_match.py
 python3 tests/test_ramadan.py
+python3 tests/test_episode_drafts.py
 ```
 Each prints `FAILS: none` when green. Add a test for anything new.
 
@@ -86,6 +87,16 @@ Not yet verified on real infrastructure: live Supabase from the site, Capacitor 
 Ramadan pack (`src/data_cats_y8_ramadan.js`, section `rmd`, 8 categories incl. act, true/false and Feud): free by default; the owner makes it paid (lock + store pack) or seasonal (from/until) per category in the control center, and can move the section first and set a «رمضان كريم» tagline there.
 
 Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation and hiding Feud answers server-side, AI-assisted question drafting in admin, English version.
+
+## Daily episode questions (Ramadan)
+
+The owner asked Claude to act as the content writer: during Ramadan, every day, write questions about the newest episode of the trending series and shows, and leave them as drafts for the owner to approve.
+
+1. Pick the shows: the Ramadan series and shows trending in Oman and the Gulf (check news, YouTube trending, official channels). Agree the list with the owner before Ramadan; each show gets a category id like `u_asha3` (section `rmd`, created on first upload).
+2. Each day, for each show, find the latest episode from a reliable source: the official upload (e.g. Oman TV or the producer's YouTube channel) or a detailed recap from a known news site. If no reliable source covers the episode, skip it and say so; never guess plot facts.
+3. Write 6 questions (two each at 200/400/600), Gulf Arabic, short; facts from that episode only; no quotes copied from scripts. Put them in a JSON file (format at the top of `scripts/episode-drafts.mjs`).
+4. `node scripts/episode-drafts.mjs episode.json` checks them (2 per level, no answer inside the question, no duplicates) and prints SQL. Run the SQL on the live project (Supabase tool). It only appends drafts; it never overwrites a category's name or settings.
+5. Tell the owner how many drafts are waiting, per show, with the questions. He approves them in the control center (filter «مسودة» → نشر). Drafts never reach players; a new show's category stays hidden until its first question is published.
 
 ## Conventions
 
