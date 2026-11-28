@@ -1161,6 +1161,9 @@ function initCaps(){
 // كل فئة لها مستند واحد cms/c_<id>، والسجل مستند لكل يوم log/d_<yyyymmdd>.
 const CMS_ICONS=['spark','star','chat','tv','film','ball','crown','book','globe','pin','heart','cutlery','planet','mask','qmark','list','flag','cup','coin','palm','note','gear','eye','paw','mosque','medal','target','smile','scroll','quote'];
 let CMSD={},cmsOn=false,cmsErr='',DBX=null,isOwn=null,cmsStamp=0,ADMLOG=[],admLogSub=null;
+// v36: أسئلة الفئات المدفوعة تنحفظ في السيرفر (paid_content) وما توصل إلا بكود صالح. تنحفظ عند اللاعب عشان يلعب بدون نت
+const PCK='taza-codes',PDK='taza-paid';let PAIDD={};try{const o=JSON.parse(localStorage.getItem(PDK)||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))PAIDD=o;}catch(e){}
+const paidCodes=()=>{try{const a=JSON.parse(localStorage.getItem(PCK)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&/^[A-Z0-9]{4,12}$/.test(x)):[];}catch(e){return [];}};
 const ADM={tab:'home',q:'',g:'',c:'',t:'',st:'',page:0,ed:null,toast:'',bad:0,busy:false,sel:new Set(),imp:null,impTxt:'',exp:'',expTxt:''};
 const PTS3=[200,400,600];
 function cmsCounts(){NQ=CATS.reduce((s,c)=>s+(c.hidden?0:c.pool.length),0);NC=CATS.filter(c=>!c.hidden).length;NS=CATS.filter(c=>c.g==='gs'||c.g==='ws'||c.g==='an').length;NM=CATS.filter(c=>c.g==='media').length;NF=CATS.filter(c=>['feud','perf','puz','fast'].includes(c.g)).length;}
@@ -1183,7 +1186,8 @@ function cmsApply(){
  if(S&&S.screen==='home'&&Array.isArray(S.teams))S.teams.forEach(t=>{if(Array.isArray(t.life)&&t.life.some(k=>LOFF[k])){t.life=t.life.filter(k=>!LOFF[k]);LIFE.forEach(l=>{if(t.life.length<3&&!LOFF[l.k]&&!t.life.includes(l.k))t.life.push(l.k);});}});
  for(let i=CATS.length-1;i>=0;i--){const c=CATS[i];if(!CMS0[c.id]){CATS.splice(i,1);delete byId[c.id];}}
  CATS.forEach(c=>{const b=CMS0[c.id];c.n=b.n;c.t=b.t;c.g=b.g;c.ic=b.ic;delete c.img;if(b.hidden)c.hidden=1;else delete c.hidden;c.pool=b.pool;});
- Object.keys(CMSD).forEach(id=>{const d=CMSD[id];if(!d||typeof d!=='object')return;const m=d.cat&&typeof d.cat==='object'?d.cat:{};let c=byId[id];
+ const CD=Object.assign({},CMSD);if(MODE()!=='admin')Object.keys(PAIDD).forEach(id=>{const p=PAIDD[id],b=CD[id];if(!p||!Array.isArray(p.add))return;CD[id]=Object.assign({},b||{},{add:(b&&Array.isArray(b.add)?b.add:[]).concat(p.add)});});
+ Object.keys(CD).forEach(id=>{const d=CD[id];if(!d||typeof d!=='object')return;const m=d.cat&&typeof d.cat==='object'?d.cat:{};let c=byId[id];
   if(!c){if(!m.isNew||!/^u_[a-z0-9]{4,16}$/.test(id))return;c={id,g:'know',n:'فئة جديدة',t:'',ic:'spark',q:[],pool:[],cc:CC[CATS.length%CC.length]};CATS.push(c);byId[id]=c;}
   if(id==='fdg')return;
   if(typeof m.n==='string'&&m.n.trim())c.n=esc(cmsTxt(m.n,40));
@@ -1201,7 +1205,7 @@ function cmsApply(){
  cmsOrder();
  CATS.forEach(c=>{if(!live.includes(c.id))c.q=c.pool;});
  cmsCounts();cmsStamp++;}
-async function cmsInit(){const W=window.claude;let db=null;if(WEB)db=sbDB();else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
+async function cmsInit(){const W=window.claude;let db=null;if(WEB){db=sbDB();paidLoad();}else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
  if(DBX){const tm=setTimeout(()=>{if(!cmsOn){cmsErr='slow';cmsRender();}},10000);
   try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={},sp={},nt={},pk={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(/^sp_/.test(d.id))sp[d.id.slice(3)]=d.data();else if(/^nt_/.test(d.id))nt[d.id.slice(3)]=d.data();else if(/^pk_/.test(d.id))pk[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;SPD=sp;NTD=nt;PKD=pk;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();try{iapSetup();}catch(e2){}cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
  if(WEB){isOwn=SBS?await sbIsAdmin():false;if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}}else{try{const u=await W.use('user');if(u&&typeof u.isOwner==='function'){const v=await u.isOwner();isOwn=v===true?true:v===false?false:null;}}catch(e){isOwn=null;}}
@@ -1592,7 +1596,7 @@ function cmsOrder(){const pos=c=>{const d=CMSD[c.id],m=d&&d.cat||{};return [m.fe
 function evFind(code){code=String(code||'').trim().toUpperCase();if(!code)return null;const t=dayStr(Date.now());
  return Object.keys(EVD).map(id=>Object.assign({id},EVD[id])).find(e=>e&&e.on!==false&&String(e.code||'').toUpperCase()===code&&(!e.until||t<=e.until))||null;}
 async function evJoin(code){const e=evFind(code);
- if(!e&&WEB&&!STORE&&String(code||'').trim().length>=4){const cats=await codeRedeem(code);const msg=document.getElementById('evmsg');if(cats&&cats.length){const u=unlocked();cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e2){}cmsApply();if(msg){msg.textContent='انفتحت لكم '+cats.length+' فئة. تلقونها في شاشة اختيار الفئات.';msg.className='evmsg ok';msg.hidden=false;}return;}}const msg=document.getElementById('evmsg');
+ if(!e&&WEB&&!STORE&&String(code||'').trim().length>=4){const cats=await codeRedeem(code);const msg=document.getElementById('evmsg');if(cats==='limit'){if(msg){msg.textContent='محاولات كثيرة. جرّبوا بعد ربع ساعة.';msg.className='evmsg';msg.hidden=false;}return;}if(cats&&cats.length){const u=unlocked();cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e2){}cmsApply();if(msg){msg.textContent='انفتحت لكم '+cats.length+' فئة. تلقونها في شاشة اختيار الفئات.';msg.className='evmsg ok';msg.hidden=false;}return;}}const msg=document.getElementById('evmsg');
  if(!e){if(msg){msg.textContent=DBX?'الرمز مب صحيح أو الفعالية خلصت.':'رموز الفعاليات تشتغل لما تكونون مسجّلين دخول في Claude.';msg.hidden=false;}return;}
  S.game=e.game==='feud'?'feud':'taza';const tn=Array.isArray(e.teams)?e.teams:[];[0,1].forEach(i=>{if(tn[i])S.teams[i].name=cmsTxt(tn[i],30);});
  if(S.game==='taza'){const cs=(Array.isArray(e.cats)?e.cats:[]).filter(id=>byId[id]&&id!=='fdg'&&!fdCat(id)&&byId[id].pool.length);S.picks=cs.slice(0,6);}else S.picks=[];
@@ -1714,7 +1718,9 @@ function spBanner(place){const s=spFor(place)[0];if(!s)return '';viewOnce('ad_vi
  return `<div class="spbar">${s.logo&&httpsOk(s.logo)?`<img src="${esc(s.logo)}" alt="" loading="lazy">`:''}<span><small>برعاية</small><b>${esc(s.name||'')}</b>${s.text?`<em>${esc(s.text)}</em>`:''}</span>${s.link&&httpsOk(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener sponsored" data-sp="${esc(s.id)}">زوروهم</a>`:''}</div>`;}
 function ntBanner(){let gone=[];try{gone=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}const n=Object.keys(NTD).map(id=>Object.assign({id},NTD[id])).filter(x=>live(x)&&!gone.includes(x.id)).sort((a,b)=>(+b.at||0)-(+a.at||0))[0];if(!n)return '';viewOnce('note_view',n.id);
  return `<div class="ntbar" role="status"><b>${esc(n.title||'')}</b>${n.body?`<span>${esc(n.body)}</span>`:''}${n.link&&httpsOk(n.link)?`<a href="${esc(n.link)}" target="_blank" rel="noopener" data-nt="${esc(n.id)}">التفاصيل</a>`:''}<button type="button" class="btn ghost sm" data-act="ntx" data-id="${esc(n.id)}" aria-label="سكّر الإشعار">✕</button></div>`;}
-async function codeRedeem(code){if(!WEB||STORE)return null;try{const r=await sbFetch('/rest/v1/rpc/redeem_code',{method:'POST',body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});return Array.isArray(r)?r:null;}catch(e){return null;}}
+async function codeRedeem(code){if(!WEB||STORE)return null;code=String(code||'').trim().toUpperCase();try{const r=await sbFetch('/rest/v1/rpc/redeem_code',{method:'POST',body:JSON.stringify({p_code:code})});if(Array.isArray(r)&&r.length){const k=paidCodes();if(!k.includes(code)){k.push(code);try{localStorage.setItem(PCK,JSON.stringify(k.slice(-20)));}catch(e){}}await paidLoad(1);}return Array.isArray(r)?r:null;}catch(e){return e&&e.message==='rate_limited'?'limit':null;}}
+async function paidLoad(quiet){if(!WEB||STORE||PREVIEW||MODE()==='admin')return;const k=paidCodes();if(!k.length)return;let r;try{r=await sbFetch('/rest/v1/rpc/paid_fetch',{method:'POST',body:JSON.stringify({p_codes:k})});}catch(e){return;}
+ if(!r||typeof r!=='object'||Array.isArray(r))return;const o={};Object.keys(r).forEach(id=>{if(/^[A-Za-z0-9_]{1,40}$/.test(id)&&r[id]&&typeof r[id]==='object')o[id]=r[id];});PAIDD=o;try{localStorage.setItem(PDK,JSON.stringify(o));}catch(e){}cmsApply();if(!quiet)cmsRender();}
 // بلاغ عن سؤال
 function qReportView(){const cu=S.cur;if(!cu||!ADMX.rep)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="بلّغ عن السؤال"><div class="card aed"><h2>بلّغ عن السؤال</h2><form id="qrepf" class="aform"><label>وش المشكلة؟<select name="reason" class="asel"><option value="wrong">الجواب غلط</option><option value="typo">خطأ إملائي</option><option value="old">المعلومة قديمة</option><option value="other">شي ثاني</option></select></label><label>ملاحظة (اختياري)<input name="note" class="ain" maxlength="300"></label><div class="aacts"><button type="submit" class="btn go">أرسل</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form></div></div>`;}
 async function qReportSend(f){const cu=S.cur;if(!cu)return;const q=byId[cu.c]&&byId[cu.c].q[cu.i];ADMX.rep=0;render();if(!q)return;
@@ -1881,7 +1887,7 @@ async function discCheck(code){const msg=document.getElementById('dcmsg');const 
  code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{3,16}$/.test(code)){show('الكود حروف إنجليزية وأرقام، من 3 لين 16.');return;}
  if(!WEB){show('أكواد الخصم تشتغل في نسخة اللعبة على موقعها.');return;}
  let r=null;try{r=await sbFetch('/rest/v1/rpc/check_discount',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){show('ما قدرنا نتأكد من الكود. تأكد من الإنترنت.');return;}
- if(!r||!r.ok){show({none:'الكود مب صحيح.',off:'الكود موقوف.',early:'الكود للحين ما بدأ.',expired:'الكود خلص وقته.',used:'الكود خلص استخدامه.'}[r&&r.why]||'الكود مب صحيح.');return;}
+ if(!r||!r.ok){show({none:'الكود مب صحيح.',off:'الكود موقوف.',early:'الكود للحين ما بدأ.',expired:'الكود خلص وقته.',used:'الكود خلص استخدامه.',limit:'محاولات كثيرة. جرّب بعد ربع ساعة.'}[r&&r.why]||'الكود مب صحيح.');return;}
  const d={code:r.code,kind:r.kind,value:+r.value,until:r.until||'',at:Date.now()};try{localStorage.setItem(DSK,JSON.stringify(d));}catch(e){}
  show(`الكود صالح: ${discTxt(d)}${d.until?'، لين '+d.until:''}. انحفظ لك ويتطبّق على مشترياتك.`,1);const el=document.getElementById('dccur');if(el)el.innerHTML=discCur();}
 const discCur=()=>{const d=discSaved();return d?`<span class="dcok">عندك كود <b class="ltr">${esc(d.code)}</b>: ${esc(discTxt(d))} <button type="button" class="alink" data-act="dcclear">شيله</button></span>`:'';};

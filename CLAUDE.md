@@ -21,7 +21,7 @@ src/data_*.js         categories and questions (data_cats_zz_order.js sets order
 src/icons_*.js        inline SVG icons used via icon('name')
 src/style_v*.css      CSS layers, included in build.py order; v18 = admin + latest fixes
 privacy.html          privacy policy (AR + EN), #delete = account deletion steps
-supabase/migrations/  full DB schema (already applied to the live project)
+supabase/migrations/  full DB schema (applied to the live project, except 20261128090000_taza_security_hardening.sql: waiting for the owner)
 capacitor.config.json, package.json, assets/   iOS/Android wrapper (Capacitor 8)
 .github/workflows/    android.yml, ios.yml (TestFlight), store-art.yml (store screenshots)
 scripts/              build-www.mjs (copies web files to www/ for Capacitor), store-art.mjs
@@ -43,6 +43,8 @@ python3 tests/test_fullscreen.py
 python3 tests/test_feud_match.py
 python3 tests/test_ramadan.py
 python3 tests/test_episode_drafts.py
+python3 tests/test_paid_codes.py
+npm i --no-save @electric-sql/pglite && node tests/test_security_sql.mjs
 ```
 Each prints `FAILS: none` when green. Add a test for anything new.
 
@@ -62,7 +64,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - Global state `S`, `render()` rebuilds `#app` innerHTML; actions are `data-act="name"` mapped to `ACT.name(dataset)`. Watch for duplicate keys in `ACT` (a later key silently wins; this already caused a bug).
 - CMS overlay: base content lives in code; admin edits are docs in collection `cms` (`c_<catId>`, `cfg`, `ev_*` events, `sp_*` sponsors, `nt_*` notices, `pk_*` store packs). `cmsApply()` merges them. Logs in `log/d_yyyymmdd`.
 - `DBX` adapter: Claude db or `sbDB()` (PostgREST wrapper with the same doc/collection API).
-- Locked (paid) categories are hidden until unlocked (`taza-unlock` in localStorage): via `redeem_code` on web, or owned packs (cordova-plugin-purchase, `CdvPurchase`) in store builds.
+- Locked (paid) categories are hidden until unlocked (`taza-unlock` in localStorage): via `redeem_code` on web, or owned packs (cordova-plugin-purchase, `CdvPurchase`) in store builds. On web, redeemed codes are kept in `taza-codes`; `paidLoad()` calls `paid_fetch` and merges the server-only questions (`PAIDD`, cached in `taza-paid` for offline play) into `cmsApply()` as extra `add` entries. Players only: the control center never merges them.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase
@@ -71,6 +73,29 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - Roles: super, content, game, event, marketing, support. Enforced in SQL (`admin_role()`, `can_write()`), not just the UI. Security-definer RPCs check roles inside; advisor warnings about them are expected.
 - Schema changes: add a new file in `supabase/migrations/`, never edit applied ones.
 - To make the first admin, after he signs up: `insert into public.admins(user_id, role) select id,'super' from auth.users where email='...';`
+
+## Security (migration `20261128090000_taza_security_hardening.sql`)
+
+Not applied to the live project yet: the owner must approve before it runs. `tests/test_security_sql.mjs` runs all migrations in a local PGlite and checks everything below.
+
+- **Rate limit on code guessing**: `redeem_code`, `check_discount` and `paid_fetch` log failed tries in `taza_private.attempts` (schema not reachable by anon/authenticated). Key = sha256 of the caller IP (`cf-connecting-ip`, then `x-real-ip`, then the first `x-forwarded-for`) and, when signed in, of the user id; raw IPs are never stored. Limit: 8 failed tries per 15 minutes per key per kind, plus 600 per 15 minutes for everyone together (stops guessing spread over many IPs; worst case only code entry pauses). Blocked: `redeem_code`/`paid_fetch` raise `rate_limited`, `check_discount` returns `why:'limit'`; the app shows «محاولات كثيرة». Rows older than a day are deleted on each failed try.
+- **One SELECT policy per role** on `codes`, `discounts`, `docs`, `game_sessions` (advisor `multiple_permissive_policies`). Same access as before: `FOR ALL` write policies were split into insert/update/delete; docs = anon `cms` only, authenticated `cms` or admin; game_sessions = own rows or admin.
+
+### Paid content on the server (what is done, what is only designed)
+
+Problem: locked categories are hidden in the browser only, so on the web their questions can still be read (base ones inside `index.html`, added ones in the public `cms/c_<id>` docs).
+
+Done (safe part, additive; nothing changes until the owner uses it):
+- Table `paid_content(cat, data={add:[...]})`, readable by admins only. RPC `paid_fetch(codes[])` returns the questions of categories covered by codes the player redeemed (code must be `active`; `until` only limits new redeems, so a buyer keeps his content; switching a code off cuts it). Rate limited.
+- `paid_protect(cat)` (writers only) moves a category's published added questions from its public doc into `paid_content`; drafts and deleted entries stay in the doc. `paid_unprotect(cat)` moves them back (to edit them in the control center or make the category free).
+- App: after a good code it calls `paid_fetch`, caches the result for offline play and shows the questions; the store build and the control center never call it.
+
+How the owner uses it: make a new category (`u_*`) in the control center, add its questions, tick «مدفوعة», make a code for it, then run `select public.paid_protect('u_xxx');` (Claude can run it with the owner's OK). Reload the control center after it (it saves whole docs from its cache, so a stale page could write the questions back). After any later edit of that category run it again. To edit protected questions: `paid_unprotect`, edit, `paid_protect`.
+
+Limits (still open):
+- Base categories that ship in `src/data_*.js` still ship their questions in `index.html` even when locked. Design for later: a list of paid base ids in `src/paid_web.json`; `build.py` leaves those categories' questions out of the web `index.html` and prints SQL that loads them into `paid_content`; `scripts/build-www.mjs` builds the store copy with them included (store buyers have no code). Until then, paid web content should be new `u_*` categories protected as above.
+- Store builds: no server receipt check yet, so store packs must use content that ships in the app, not protected categories. Next step: an Edge Function that validates Apple/Google receipts and returns `paid_content` for owned packs.
+- Feud answers on the server (optional, not done): same idea (answers fetched per round by RPC) but it breaks offline play and the phone remote; only worth it for paid Feud packs.
 
 ## Hosting and release
 
@@ -86,7 +111,7 @@ Not yet verified on real infrastructure: live Supabase from the site, Capacitor 
 
 Ramadan pack (`src/data_cats_y8_ramadan.js`, section `rmd`, 8 categories incl. act, true/false and Feud): free by default; the owner makes it paid (lock + store pack) or seasonal (from/until) per category in the control center, and can move the section first and set a «رمضان كريم» tagline there.
 
-Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation and hiding Feud answers server-side, AI-assisted question drafting in admin, English version.
+Ideas, in suggested order: phones as team buzzers (needs realtime rooms, e.g. Supabase Realtime), daily challenge, server-side receipt validation (see Security) and hiding Feud answers server-side, AI-assisted question drafting in admin, English version.
 
 ## Daily episode questions (Ramadan)
 
