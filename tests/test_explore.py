@@ -27,6 +27,11 @@ async def handler(route):
     if p == '/rest/v1/rpc/admin_role': return await j('super')
     if FAILMODE['on'] and p.startswith('/rest/v1/') and p not in ('/rest/v1/rpc/is_admin', '/rest/v1/rpc/admin_role'): return await j({'message': 'boom'}, 500)
     if p in ('/rest/v1/rpc/admin_list', '/rest/v1/rpc/admin_users', '/rest/v1/rpc/admin_user_games'): return await j([])
+    # same reply shapes as the real functions
+    if p == '/rest/v1/rpc/check_discount': return await j({'ok': True, 'code': 'SAVE20', 'kind': 'percent', 'value': 20, 'until': None})
+    if p in ('/rest/v1/rpc/redeem_code_v3', '/rest/v1/rpc/redeem_code_v2'): return await j({'cats': [], 'pass_hours': 0, 'games': 2, 'until': None, 'credits': 2, 'saved': True})
+    if p == '/rest/v1/rpc/paid_fetch': return await j({})
+    if p == '/rest/v1/rpc/use_credit': return await j(1)
     if p.startswith('/rest/v1/rpc/'): return await j({'ok': True})
     if req.method in ('POST', 'PATCH', 'DELETE'): return await route.fulfill(status=201, content_type='application/json', body='[]')
     return await j([])
@@ -86,7 +91,7 @@ async def run():
                     await pg.locator(f'[data-act="pick"][data-id="{k}"]').click(); await pg.wait_for_timeout(60)
                 await pg.locator('[data-act="start"]').click(); await pg.wait_for_timeout(300)
             async def enter_feud(pg):
-                await pg.locator('[data-act="pickgame"][data-g="feud"]').click(); await pg.wait_for_timeout(200)
+                await pg.locator('[data-act="pickgame"][data-g="feud"]').first.click(); await pg.wait_for_timeout(200)
                 await pg.locator('[data-act="fstart"]').click(); await pg.wait_for_timeout(400)
             async def enter_admin(pg):
                 await pg.fill('#admlogin [name=email]', 'o@x.com'); await pg.fill('#admlogin [name=pw]', 'secret123')
