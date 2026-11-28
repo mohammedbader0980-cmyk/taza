@@ -134,6 +134,7 @@ const colOf=id=>{const k=S.picks.indexOf(id);return k<0?(byId[id]?byId[id].cc:BC
 const norm=s=>String(s).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').toLowerCase();
 // v36: نسخة المتاجر (آبل وجوجل): بدون بيع أو أكواد فتح أو خصم أو روابط خارجية، وبدون مركز التحكم
 const STORE=!(window.claude&&typeof window.claude.use==='function')&&(!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform())||/[?&]store=1/.test(location.search));
+const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
 const MODE=()=>location.hash==='#remote'?'remote':location.hash==='#admin'&&!STORE?'admin':'tv';
 const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const cap=k=>` data-cap="${k}"${CAP[k]?'':' hidden'}`;
@@ -340,7 +341,7 @@ function board(){
  const t=S.teams,done=Object.keys(S.played).length;
  const tm=i=>`<div class="tm${i?' b':''}${S.turn===i?' on':''}" data-t="${i}" style="grid-area:${i?'b':'a'};${tcs(i)}"><span class="badge">${esc(ini(t[i].name))}</span><div class="tmi"><div class="nm">${esc(t[i].name)}</div>${curPl(i)?`<div class="pl">${S.turn===i?'يجاوب':'التالي'}: ${esc(curPl(i))}</div>`:''}<div class="lf">${lifeOf(i).map(l=>`<i class="${t[i].used[l.k]?'x':''}" title="${l.b}">${icon(l.k)}</i>`).join('')}</div></div><div class="sc">${t[i].score}</div>${S.stk.t===i&&S.stk.n>=2?`<span class="fire${S.stk.n>=3?' hot':''}" title="${nQ(S.stk.n)} ورا بعض">${icon('flame')}<b class="ltr">${S.stk.n}</b></span>`:''}</div>`;
  const crates=S.picks.map((id,k)=>{const c=byId[id];return crateHTML(c,BC[k%BC.length],c.q.map((q,i)=>{const w=S.played[id+':'+i];if(w===undefined)return `<button type="button" class="tile" style="--i:${i}" data-act="open" data-id="${id}" data-i="${i}" aria-label="${c.n}، ${q[0]} نقطة">${q[0]}</button>`;const sp=S.sp[id+':'+i],spl=sp?`<em class="spl">${sp==='gold'?'ذهبية':'سرقة'}</em>`:'';return w<0?`<span class="tile lost" style="--i:${i}">${q[0]}${spl}</span>`:`<span class="tile won" style="--i:${i};${tcs(w)}"><i class="tst" aria-hidden="true">${esc(ini(t[w].name))}</i><small>${esc(t[w].name)}</small>${spl}</span>`;}).join(''),false,k);}).join('');
- return `${awning(false)}<div class="game"><header class="bar">${tm(0)}<div class="mid"><span class="mlogo qwm" aria-label="QAtch"><span>QA</span>tch</span><span class="turn" style="${tcs(S.turn)}">الدور على: ${esc(t[S.turn].name)}</span><div class="row" style="justify-content:center"><button type="button" class="btn ghost sm" data-act="menu">القائمة</button><button type="button" class="btn ghost sm icon-btn" data-act="fs" aria-label="ملء الشاشة">${icon('fs')}</button></div><span class="prog">${done} من ${S.picks.length*6}</span><button type="button" class="rmchip${rmPeers?' on':''}" id="rmchip" data-act="rminfo"${cap('room')}>${rmChip()}</button></div>${tm(1)}</header><main class="board${isFeud()?' fdboard':''}${dealMode===1?' pre':dealMode===2?' deal':''}">${isFeud()?feudRounds():crates}</main></div>`;}
+ return `${awning(false)}<div class="game"><header class="bar">${tm(0)}<div class="mid"><span class="mlogo qwm" aria-label="QAtch"><span>QA</span>tch</span><span class="turn" style="${tcs(S.turn)}">الدور على: ${esc(t[S.turn].name)}</span><div class="row" style="justify-content:center"><button type="button" class="btn ghost sm" data-act="menu">القائمة</button>${FSOK?`<button type="button" class="btn ghost sm icon-btn" data-act="fs" aria-label="ملء الشاشة">${icon('fs')}</button>`:''}</div><span class="prog">${done} من ${S.picks.length*6}</span><button type="button" class="rmchip${rmPeers?' on':''}" id="rmchip" data-act="rminfo"${cap('room')}>${rmChip()}</button></div>${tm(1)}</header><main class="board${isFeud()?' fdboard':''}${dealMode===1?' pre':dealMode===2?' deal':''}">${isFeud()?feudRounds():crates}</main></div>`;}
 function qcard(){
  const cu=S.cur,c=byId[cu.c],q=c.q[cu.i],t=S.teams,o=1-S.turn,col=colOf(cu.c),bz=S.mode==='buzz',g=cu.sp==='gold'?2:1;
  const at=bz?(cu.buzz>=0?cu.buzz:cu.lock[0]?1:cu.lock[1]?0:S.turn):fdOn(cu)&&cu.phase==='face'?(cu.fq>=0?cu.fq:cu.fw===0||cu.fw===1?cu.fw:S.turn):(cu.phase==='main'?S.turn:1-S.turn);
@@ -386,7 +387,7 @@ function menu(){
  ${S.teams.map((x,i)=>`<div class="row"><b>${esc(x.name)}: <span class="ltr">${x.score}</span></b><span class="adj"><button type="button" class="btn ghost" dir="ltr" data-act="adj" data-t="${i}" data-v="-100">-100</button><button type="button" class="btn ghost" dir="ltr" data-act="adj" data-t="${i}" data-v="100">+100</button></span></div>`).join('')}
  <h4 class="msec">الصوت والشاشة</h4>
  <div class="vrow"${cap('tts')}><b>المقدّم الصوتي</b><button type="button" class="tgl${S.voice?' on':''}" data-act="voice" role="switch" aria-checked="${S.voice}" aria-label="المقدّم الصوتي"><span class="knob"></span></button></div>
- <div class="row"><button type="button" class="btn ghost" data-act="snd">${S.sound?'الصوت: شغّال':'الصوت: طافي'}</button><button type="button" class="btn ghost" data-act="fs">ملء الشاشة</button><button type="button" class="btn ghost" data-act="rminfo"${cap('room')}>${icon('phone')}جوال المقدّم</button><button type="button" class="btn ghost" data-act="tour">الشرح</button></div>
+ <div class="row"><button type="button" class="btn ghost" data-act="snd">${S.sound?'الصوت: شغّال':'الصوت: طافي'}</button>${FSOK?`<button type="button" class="btn ghost" data-act="fs">ملء الشاشة</button>`:''}<button type="button" class="btn ghost" data-act="rminfo"${cap('room')}>${icon('phone')}جوال المقدّم</button><button type="button" class="btn ghost" data-act="tour">الشرح</button></div>
  <h4 class="msec">اللعبة</h4>
  <div class="row">${S.final&&S.screen==='board'?'<button type="button" class="btn ghost" data-act="gofinal">روحوا لرهان الختام</button>':''}<button type="button" class="btn ghost" data-act="finish">إنهاء اللعبة الحين</button><button type="button" class="btn ghost" data-act="newq">لعبة جديدة</button></div>
  <p class="keys">للمقدّم من الكيبورد: مسافة تُظهر الجواب، و1 أو 2 للفريق اللي جاوب، و0 إذا ما أحد جاوب، وEsc للرجوع. وفي «وش قالوا الناس»: الأرقام من 1 إلى 8 تكشف الأجوبة، وزر X للجواب الغلط، وبعد ثلاث أخطاء تروح فرصة الرد للفريق الثاني.</p></div></div></div>`;}
@@ -1187,6 +1188,9 @@ function initCaps(){
 // كل فئة لها مستند واحد cms/c_<id>، والسجل مستند لكل يوم log/d_<yyyymmdd>.
 const CMS_ICONS=['spark','star','chat','tv','film','ball','crown','book','globe','pin','heart','cutlery','planet','mask','qmark','list','flag','cup','coin','palm','note','gear','eye','paw','mosque','medal','target','smile','scroll','quote'];
 let CMSD={},cmsOn=false,cmsErr='',DBX=null,isOwn=null,cmsStamp=0,ADMLOG=[],admLogSub=null;
+// v36: أسئلة الفئات المدفوعة تنحفظ في السيرفر (paid_content) وما توصل إلا بكود صالح. تنحفظ عند اللاعب عشان يلعب بدون نت
+const PCK='taza-codes',PDK='taza-paid';let PAIDD={};try{const o=JSON.parse(localStorage.getItem(PDK)||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))PAIDD=o;}catch(e){}
+const paidCodes=()=>{try{const a=JSON.parse(localStorage.getItem(PCK)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&/^[A-Z0-9]{4,12}$/.test(x)):[];}catch(e){return [];}};
 const ADM={tab:'home',q:'',g:'',c:'',t:'',st:'',page:0,ed:null,toast:'',bad:0,busy:false,sel:new Set(),imp:null,impTxt:'',exp:'',expTxt:''};
 const PTS3=[200,400,600];
 function cmsCounts(){NQ=CATS.reduce((s,c)=>s+(c.hidden?0:c.pool.length),0);NC=CATS.filter(c=>!c.hidden).length;NS=CATS.filter(c=>c.g==='gs'||c.g==='ws'||c.g==='an').length;NM=CATS.filter(c=>c.g==='media').length;NF=CATS.filter(c=>['feud','perf','puz','fast'].includes(c.g)).length;}
@@ -1209,7 +1213,8 @@ function cmsApply(){
  if(S&&S.screen==='home'&&Array.isArray(S.teams))S.teams.forEach(t=>{if(Array.isArray(t.life)&&t.life.some(k=>LOFF[k])){t.life=t.life.filter(k=>!LOFF[k]);LIFE.forEach(l=>{if(t.life.length<3&&!LOFF[l.k]&&!t.life.includes(l.k))t.life.push(l.k);});}});
  for(let i=CATS.length-1;i>=0;i--){const c=CATS[i];if(!CMS0[c.id]){CATS.splice(i,1);delete byId[c.id];}}
  CATS.forEach(c=>{const b=CMS0[c.id];c.n=b.n;c.t=b.t;c.g=b.g;c.ic=b.ic;delete c.img;if(b.hidden)c.hidden=1;else delete c.hidden;c.pool=b.pool;});
- Object.keys(CMSD).forEach(id=>{const d=CMSD[id];if(!d||typeof d!=='object')return;const m=d.cat&&typeof d.cat==='object'?d.cat:{};let c=byId[id];
+ const CD=Object.assign({},CMSD);if(MODE()!=='admin')Object.keys(PAIDD).forEach(id=>{const p=PAIDD[id],b=CD[id];if(!p||!Array.isArray(p.add))return;CD[id]=Object.assign({},b||{},{add:(b&&Array.isArray(b.add)?b.add:[]).concat(p.add)});});
+ Object.keys(CD).forEach(id=>{const d=CD[id];if(!d||typeof d!=='object')return;const m=d.cat&&typeof d.cat==='object'?d.cat:{};let c=byId[id];
   if(!c){if(!m.isNew||!/^u_[a-z0-9]{4,16}$/.test(id))return;c={id,g:'know',n:'فئة جديدة',t:'',ic:'spark',q:[],pool:[],cc:CC[CATS.length%CC.length]};CATS.push(c);byId[id]=c;}
   if(id==='fdg')return;
   if(typeof m.n==='string'&&m.n.trim())c.n=esc(cmsTxt(m.n,40));
@@ -1221,13 +1226,13 @@ function cmsApply(){
   const ed=d.ed&&typeof d.ed==='object'?d.ed:{},hid=d.hid&&typeof d.hid==='object'?d.hid:{},add=Array.isArray(d.add)?d.add:[],fmt=c.fmt||(fdCat(id)?'feud':'');
   const out=[];(CMS0[id]?CMS0[id].pool:[]).forEach(q=>{const k=qh(q);if(hid[k])return;const e=ed[k];out.push(e&&typeof e==='object'?cmsRow(q,e,fmt):q);});
   add.forEach(x=>{if(x&&typeof x==='object'&&!x.x&&!x.dr&&x.e&&typeof x.e==='object')out.push(cmsRow(null,x.e,fmt));});
-  c.pool=out;});
+  c.pool=out;if(m.isNew&&!out.length)c.hidden=1;});
  if(byId.fdg)byId.fdg.pool=[].concat(...['fd1','fd2','fd3'].map(id=>byId[id]?byId[id].pool:[]));
  const live=S&&S.screen!=='home'&&S.screen!=='pick'&&Array.isArray(S.picks)?S.picks:[];
  cmsOrder();
  CATS.forEach(c=>{if(!live.includes(c.id))c.q=c.pool;});
  cmsCounts();cmsStamp++;}
-async function cmsInit(){const W=window.claude;let db=null;if(WEB)db=sbDB();else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
+async function cmsInit(){const W=window.claude;let db=null;if(WEB){db=sbDB();paidLoad();}else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
  if(DBX){const tm=setTimeout(()=>{if(!cmsOn){cmsErr='slow';cmsRender();}},10000);
   try{DBX.collection('cms').onSnapshot(snap=>{const o={};let cf={},ev={},sp={},nt={},pk={};snap.docs.forEach(d=>{if(!d.exists)return;if(/^c_/.test(d.id))o[d.id.slice(2)]=d.data();else if(/^ev_/.test(d.id))ev[d.id.slice(3)]=d.data();else if(/^sp_/.test(d.id))sp[d.id.slice(3)]=d.data();else if(/^nt_/.test(d.id))nt[d.id.slice(3)]=d.data();else if(/^pk_/.test(d.id))pk[d.id.slice(3)]=d.data();else if(d.id==='cfg')cf=d.data()||{};});CMSD=o;CFGD=cf;EVD=ev;SPD=sp;NTD=nt;PKD=pk;if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(tm);cmsErr='';}cmsOn=true;cmsApply();try{iapSetup();}catch(e2){}cmsRender();},e=>{clearTimeout(tm);cmsErr=(e&&e.code)||'err';cmsRender();});}catch(e){cmsErr='err';}}
  if(WEB){isOwn=SBS?await sbIsAdmin():false;if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}}else{try{const u=await W.use('user');if(u&&typeof u.isOwner==='function'){const v=await u.isOwner();isOwn=v===true?true:v===false?false:null;}}catch(e){isOwn=null;}}
@@ -1622,7 +1627,7 @@ function cmsOrder(){const pos=c=>{const d=CMSD[c.id],m=d&&d.cat||{};return [m.fe
 function evFind(code){code=String(code||'').trim().toUpperCase();if(!code)return null;const t=dayStr(Date.now());
  return Object.keys(EVD).map(id=>Object.assign({id},EVD[id])).find(e=>e&&e.on!==false&&String(e.code||'').toUpperCase()===code&&(!e.until||t<=e.until))||null;}
 async function evJoin(code){const e=evFind(code);
- if(!e&&WEB&&!STORE&&String(code||'').trim().length>=4){const rr=await codeRedeem(code);const msg=document.getElementById('evmsg');if(rr){const m=codeApply(rr);if(msg){msg.textContent=m||'تم.';msg.className='evmsg ok';msg.hidden=false;}return;}}const msg=document.getElementById('evmsg');
+ if(!e&&WEB&&!STORE&&String(code||'').trim().length>=4){const rr=await codeRedeem(code);const msg=document.getElementById('evmsg');if(rr==='limit'){if(msg){msg.textContent='محاولات كثيرة. جرّبوا بعد ربع ساعة.';msg.className='evmsg';msg.hidden=false;}return;}if(rr){const m=codeApply(rr);if(msg){msg.textContent=m||'تم.';msg.className='evmsg ok';msg.hidden=false;}return;}}const msg=document.getElementById('evmsg');
  if(!e){if(msg){msg.textContent=DBX?'الرمز مب صحيح أو الفعالية خلصت.':'رموز الفعاليات تشتغل لما تكونون مسجّلين دخول في Claude.';msg.hidden=false;}return;}
  S.game=e.game==='feud'?'feud':'taza';const tn=Array.isArray(e.teams)?e.teams:[];[0,1].forEach(i=>{if(tn[i])S.teams[i].name=cmsTxt(tn[i],30);});
  if(S.game==='taza'){const cs=(Array.isArray(e.cats)?e.cats:[]).filter(id=>byId[id]&&id!=='fdg'&&!fdCat(id)&&byId[id].pool.length);S.picks=cs.slice(0,6);}else S.picks=[];
@@ -1744,7 +1749,9 @@ function spBanner(place){const s=spFor(place)[0];if(!s)return '';viewOnce('ad_vi
  return `<div class="spbar">${s.logo&&httpsOk(s.logo)?`<img src="${esc(s.logo)}" alt="" loading="lazy">`:''}<span><small>برعاية</small><b>${esc(s.name||'')}</b>${s.text?`<em>${esc(s.text)}</em>`:''}</span>${s.link&&httpsOk(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener sponsored" data-sp="${esc(s.id)}">زوروهم</a>`:''}</div>`;}
 function ntBanner(){let gone=[];try{gone=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}const n=Object.keys(NTD).map(id=>Object.assign({id},NTD[id])).filter(x=>live(x)&&!gone.includes(x.id)).sort((a,b)=>(+b.at||0)-(+a.at||0))[0];if(!n)return '';viewOnce('note_view',n.id);
  return `<div class="ntbar" role="status"><b>${esc(n.title||'')}</b>${n.body?`<span>${esc(n.body)}</span>`:''}${n.link&&httpsOk(n.link)?`<a href="${esc(n.link)}" target="_blank" rel="noopener" data-nt="${esc(n.id)}">التفاصيل</a>`:''}<button type="button" class="btn ghost sm" data-act="ntx" data-id="${esc(n.id)}" aria-label="سكّر الإشعار">✕</button></div>`;}
-async function codeRedeem(code){if(!WEB||STORE)return null;try{const r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});return r&&typeof r==='object'?r:null;}catch(e){return null;}}
+async function codeRedeem(code){if(!WEB||STORE)return null;code=String(code||'').trim().toUpperCase();try{const r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:code})});if(!r||typeof r!=='object')return null;if(Array.isArray(r.cats)&&r.cats.length){const k=paidCodes();if(!k.includes(code)){k.push(code);try{localStorage.setItem(PCK,JSON.stringify(k.slice(-20)));}catch(e){}}await paidLoad(1);}return r;}catch(e){return e&&e.message==='rate_limited'?'limit':null;}}
+async function paidLoad(quiet){if(!WEB||STORE||PREVIEW||MODE()==='admin')return;const k=paidCodes();if(!k.length)return;let r;try{r=await sbFetch('/rest/v1/rpc/paid_fetch',{method:'POST',body:JSON.stringify({p_codes:k})});}catch(e){return;}
+ if(!r||typeof r!=='object'||Array.isArray(r))return;const o={};Object.keys(r).forEach(id=>{if(/^[A-Za-z0-9_]{1,40}$/.test(id)&&r[id]&&typeof r[id]==='object')o[id]=r[id];});PAIDD=o;try{localStorage.setItem(PDK,JSON.stringify(o));}catch(e){}cmsApply();if(!quiet)cmsRender();}
 // بلاغ عن سؤال
 function qReportView(){const cu=S.cur;if(!cu||!ADMX.rep)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="بلّغ عن السؤال"><div class="card aed"><h2>بلّغ عن السؤال</h2><form id="qrepf" class="aform"><label>وش المشكلة؟<select name="reason" class="asel"><option value="wrong">الجواب غلط</option><option value="typo">خطأ إملائي</option><option value="old">المعلومة قديمة</option><option value="other">شي ثاني</option></select></label><label>ملاحظة (اختياري)<input name="note" class="ain" maxlength="300"></label><div class="aacts"><button type="submit" class="btn go">أرسل</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form></div></div>`;}
 async function qReportSend(f){const cu=S.cur;if(!cu)return;const q=byId[cu.c]&&byId[cu.c].q[cu.i];ADMX.rep=0;render();if(!q)return;
@@ -1911,7 +1918,7 @@ async function discCheck(code){const msg=document.getElementById('dcmsg');const 
  code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{3,16}$/.test(code)){show('الكود حروف إنجليزية وأرقام، من 3 لين 16.');return;}
  if(!WEB){show('أكواد الخصم تشتغل في نسخة اللعبة على موقعها.');return;}
  let r=null;try{r=await sbFetch('/rest/v1/rpc/check_discount',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){show('ما قدرنا نتأكد من الكود. تأكد من الإنترنت.');return;}
- if(!r||!r.ok){show({none:'الكود مب صحيح.',off:'الكود موقوف.',early:'الكود للحين ما بدأ.',expired:'الكود خلص وقته.',used:'الكود خلص استخدامه.'}[r&&r.why]||'الكود مب صحيح.');return;}
+ if(!r||!r.ok){show({none:'الكود مب صحيح.',off:'الكود موقوف.',early:'الكود للحين ما بدأ.',expired:'الكود خلص وقته.',used:'الكود خلص استخدامه.',limit:'محاولات كثيرة. جرّب بعد ربع ساعة.'}[r&&r.why]||'الكود مب صحيح.');return;}
  const d={code:r.code,kind:r.kind,value:+r.value,until:r.until||'',at:Date.now()};try{localStorage.setItem(DSK,JSON.stringify(d));}catch(e){}
  show(`الكود صالح: ${discTxt(d)}${d.until?'، لين '+d.until:''}. انحفظ لك ويتطبّق على مشترياتك.`,1);const el=document.getElementById('dccur');if(el)el.innerHTML=discCur();}
 const discCur=()=>{const d=discSaved();return d?`<span class="dcok">عندك كود <b class="ltr">${esc(d.code)}</b>: ${esc(discTxt(d))} <button type="button" class="alink" data-act="dcclear">شيله</button></span>`:'';};
@@ -2420,6 +2427,7 @@ const ACT={
  close(){if(VE&&VE.confirmDel){VE.confirmDel=false;render();return;}S.menu=null;render();},
  adj(d){S.teams[+d.t].score+=+d.v;render();},
  snd(){S.sound=!S.sound;if(S.sound)unlock();render();},
+ fs(){const d=document,el=d.documentElement;try{const on=d.fullscreenElement||d.webkitFullscreenElement;const r=on?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{});}catch(e){}},
  voice(){S.voice=!S.voice;unlock();render();if(S.voice)speakNow([{text:'تمام! أنا مقدّمكم الليلة، وبقرأ لكم كل سؤال.',mine:true}]);else hush();},
  readq(){const cu=S.cur;if(!cu||cu.intro)return;const c=byId[cu.c];speakNow([{text:spk(c,c.q[cu.i]),mine:!c.ai}]);},
  opt(d){if(d.k==='surp'||d.k==='final'){S[d.k]=!S[d.k];render();}},
