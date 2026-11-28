@@ -423,7 +423,7 @@ function stamp(big,small,color,isNum,hot){
 function countUp(i,from,to){
  const el=app.querySelector(`.tm[data-t="${i}"] .sc`);if(!el||from===to)return;
  if(reduced()){el.textContent=to;return;}
- const t0=performance.now(),d=750;el.textContent=from;
+ const t0=performance.now(),d=750;el.textContent=from;el.classList.remove('bump','up','down');void el.offsetWidth;el.classList.add('bump',to>from?'up':'down');
  const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f);};
  requestAnimationFrame(f);}
 // البطاقة تطلع من مكان الخانة اللي انضغطت
@@ -2207,7 +2207,7 @@ function dGrid(ans){return ans.map(x=>x.ok?(x.s<=6?'🟩':'🟨'):'🟥').join('
 function dShareTxt(){const g=dGet(),r=g.ans.filter(x=>x.ok).length;return `تحدي اليوم في QAtch ${dToday()}\n${dGrid(g.ans)}\n${r}/${DLY_N}، ${dScore(g.ans)} نقطة${dStreak()>1?'، سلسلة '+dStreak()+' أيام 🔥':''}`;}
 function dLeft(){const now=new Date(),parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now),v=k=>+(parts.find(p=>p.type===k)||{}).value||0;const s=86400-(v('hour')*3600+v('minute')*60+v('second'));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
 function dTick(){clearInterval(DLY.timer);DLY.timer=setInterval(()=>{if(!DLY.on){clearInterval(DLY.timer);return;}
- if(DLY.phase==='q'){const left=Math.max(0,DLY_T-(Date.now()-DLY.t0)/1000),el=document.getElementById('dtime'),bar=document.getElementById('dbar');if(el)el.textContent=Math.ceil(left);if(bar)bar.style.transform='scaleX('+(left/DLY_T)+')';if(left<=0)dAnswer(-1);}
+ if(DLY.phase==='q'){const left=Math.max(0,DLY_T-(Date.now()-DLY.t0)/1000),el=document.getElementById('dtime'),bar=document.getElementById('dbar');if(el){el.textContent=Math.ceil(left);el.parentElement.classList.toggle('hurry',left<=5);}if(bar)bar.style.transform='scaleX('+(left/DLY_T)+')';if(left<=0)dAnswer(-1);}
  else if(DLY.phase==='done'){const el=document.getElementById('dleft');if(el)el.textContent=dLeft();}},250);}
 function dAnswer(k){if(DLY.phase!=='q')return;const it=DLY.set[DLY.i],s=Math.min(DLY_T,(Date.now()-DLY.t0)/1000),g=dGet();if(g.ans.length!==DLY.i)return;
  g.ans.push({ok:k===it.ok,s:Math.round(s*10)/10,k});dPut(g);DLY.picked=k;DLY.phase='a';snd(k===it.ok?'ding':'buzz');render();}
@@ -2222,7 +2222,7 @@ function dailyView(){const set=DLY.set||[],g=dGet(),st=dStats(),streak=dStreak()
   <div class="dopts" role="group" aria-label="الخيارات">${it.opts.map((o,k)=>`<button type="button" class="dopt${shown?(k===it.ok?' right':k===a.k?' wrong':' dim'):''}" data-act="dpick" data-k="${k}"${shown?' disabled':''}><span>${'أبجد'[k]}</span>${esc(o)}</button>`).join('')}</div>
   ${shown?`<div class="dres ${a.ok?'ok':'no'}" role="status"><b>${a.ok?'صح! +'+(100+Math.round(Math.max(0,DLY_T-a.s)*2.5)):a.k<0?'خلص الوقت':'غلط'}</b>${a.ok?'':`<span>الجواب: ${esc(it.a)}</span>`}${it.n?`<small>${esc(it.n)}</small>`:''}</div><button type="button" class="btn go dgo" data-act="dnext">${DLY.i+1<DLY_N?'السؤال اللي بعده':'شوفوا النتيجة'}</button>`:''}</div>`;}
  else{const r=g.ans.filter(x=>x.ok).length,score=dScore(g.ans);
-  body=`<div class="ddone"><p class="dgrid" aria-label="${r} صح من ${DLY_N}">${dGrid(g.ans)}</p><h2>${r===DLY_N?'كاملة! ما فاتكم سؤال':r>=5?'ممتاز!':r>=3?'مب بطال!':'بكرة أحسن!'}</h2><p class="dscore"><b>${score}</b> نقطة، ${r} من ${DLY_N} صح</p>
+  body=`<div class="ddone"><p class="dgrid" aria-label="${r} صح من ${DLY_N}">${g.ans.map((x,i)=>`<span style="--n:${i}">${dGrid([x])}</span>`).join('')}</p><h2>${r===DLY_N?'كاملة! ما فاتكم سؤال':r>=5?'ممتاز!':r>=3?'مب بطال!':'بكرة أحسن!'}</h2><p class="dscore"><b>${score}</b> نقطة، ${r} من ${DLY_N} صح</p>
   <div class="dstats"><div><b>${streak}</b><span>السلسلة</span></div><div><b>${+st.best||streak}</b><span>أطول سلسلة</span></div><div><b>${+st.played||1}</b><span>أيام لعبتوها</span></div><div><b>${+st.top||score}</b><span>أعلى نقاط</span></div></div>
   <div class="aacts dacts"><button type="button" class="btn go" data-act="dshare">${icon('medal')}شاركوا نتيجتكم</button><button type="button" class="btn ghost" data-act="pickgame" data-g="taza">العبوا مع الربع</button></div>
   <p class="dnext">التحدي الجاي بعد <b id="dleft" dir="ltr">${dLeft()}</b></p></div>`;}
@@ -2239,7 +2239,32 @@ function mygView(){const g=dGet(),st=dStats(),np=Object.keys(S.played||{}).lengt
 
 function ovs(){return (ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'');}
 
-render=(r0=>function(){r0.apply(this,arguments);try{wakeSync();}catch(e){}})(render);
+// v44: الحركة والسلاسة: دخول ناعم بين الشاشات، تموّج تحت الإصبع، عدّاد نقاط يطلع بالتدريج، وإحساس نابض للأزرار. كله يتوقف لو الجهاز مختار «تقليل الحركة».
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+let SCRKEY='',PREVSC={};
+function scrKey(){return [MODE(),GATE.on,DLY.on?'d'+(DLY.phase==='done'||DLY.phase==='intro'?DLY.phase:'q'+DLY.i):'',MYG.on,GSEL,S.screen,isFeud()].join('|');}
+let PREVSEL=[],PREVBUND='',PREVBAL='',PREVSHEET=false,SCRT=0;
+function mCount(el,a,b){const d=Math.min(900,320+Math.abs(b-a)*1.1),t0=performance.now();el.classList.remove('bump','up','down');void el.offsetWidth;el.classList.add('bump',b>a?'up':'down');
+ const step=now=>{if(!el.isConnected)return;const p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(a+(b-a)*e);if(p<1)requestAnimationFrame(step);else el.textContent=b;};requestAnimationFrame(step);}
+function motionAfter(){if(MODE()==='admin')return;const k=scrKey(),changed=k!==SCRKEY,first=!SCRKEY;SCRKEY=k;
+ if(changed){if(!RM()){app.classList.remove('scr-in');void app.offsetWidth;app.classList.add('scr-in');clearTimeout(SCRT);SCRT=setTimeout(()=>app.classList.remove('scr-in'),1300);}
+  if(!S.cur)PREVSC={};}
+ if(!RM()){const sel=(S.picks||[]).slice();if(!changed)sel.filter(id=>!PREVSEL.includes(id)).forEach(id=>{const el=document.querySelector('.qgrp .cat[data-id="'+id+'"]');if(el)el.classList.add('justsel');});PREVSEL=sel;
+  const bo=document.querySelector('.bund.on'),bk=bo?bo.dataset.k:'';if(bo&&PREVBUND&&bk!==PREVBUND)bo.classList.add('justsel');PREVBUND=bk;
+  const qb=document.querySelector('.qbal'),bv=qb?qb.textContent:'';if(qb&&PREVBAL&&bv!==PREVBAL)qb.classList.add('justsel');PREVBAL=bv;
+  const sh=document.querySelector('.ov.sheet');if(sh&&!PREVSHEET)sh.classList.add('sheet-in');PREVSHEET=!!sh;}
+ const ds=document.querySelector('.dscore b');if(ds&&changed&&!RM()){const v=+ds.textContent||0;if(v>0){ds.textContent='0';setTimeout(()=>mCount(ds,0,v),350);}}}
+// تموّج من مكان الضغطة
+const RPL_SEL='.btn,.qtab,.bund,.dopt,.qlk,.qacc,.qbal,.chip,.gbtn,.shpay,.lcard,.qgrp .cat,.tile,.fdr,.lch,.qcol,.alink.adel';
+document.addEventListener('pointerdown',e=>{if(RM()||e.button>0)return;const b=e.target.closest(RPL_SEL);if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+ const r=b.getBoundingClientRect();let w=b.querySelector(':scope>.rplw');if(!w){w=document.createElement('span');w.className='rplw';w.setAttribute('aria-hidden','true');if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendChild(w);}
+ const s=document.createElement('i'),d=Math.max(r.width,r.height)*2.4;s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;w.appendChild(s);setTimeout(()=>s.remove(),700);},{passive:true});
+// ميلان خفيف للبطاقات تحت الماوس (بس للماوس، مو اللمس)
+const FINE=(()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches;}catch(e){return false;}})();
+if(FINE)document.addEventListener('pointermove',e=>{if(RM())return;const c=e.target.closest('.qtab,.lcard,.qgrp .cat,.plan');document.querySelectorAll('.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.removeProperty('--rx');x.style.removeProperty('--ry');}});
+ if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.setProperty('--rx',(-py*7).toFixed(2)+'deg');c.style.setProperty('--ry',(px*9).toFixed(2)+'deg');c.style.setProperty('--gx',((px+.5)*100).toFixed(0)+'%');c.style.setProperty('--gy',((py+.5)*100).toFixed(0)+'%');},{passive:true});
+
+render=(r0=>function(){r0.apply(this,arguments);try{wakeSync();}catch(e){}try{motionAfter();}catch(e){}})(render);
 
 const ACT={
  adm(d){admAct(d);},

@@ -1,0 +1,129 @@
+/* v44: الحركة والسلاسة. كل شي هني transform وopacity بس عشان يكون ناعم، ويتوقف كامل مع «تقليل الحركة» */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.3,1.3,.5,1)}
+html{scroll-behavior:smooth}
+/* الأزرار: ضغطة نابضة */
+button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-webkit-user-select:none;user-select:none}
+.btn,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay,.bund,.dopt,.lch,.qcol{transition:transform .28s var(--spring),box-shadow .2s var(--out),background-color .2s,color .2s,filter .2s,opacity .2s}
+.btn:active:not(:disabled),.chip:active,.qlk:active,.qacc:active,.qbal:active,.gbtn:active,.shpay:active:not(:disabled),.lch:active,.qcol:active{transform:scale(.95);transition-duration:.08s}
+@media(hover:hover) and (pointer:fine){.btn:hover:not(:disabled){transform:translateY(-2px)}.btn.go:hover:not(:disabled){filter:brightness(1.08)}.qbal:hover,.qacc:hover{transform:translateY(-1px)}}
+.btn:focus-visible,.qtab:focus-visible,.bund:focus-visible,.dopt:focus-visible,.cat:focus-visible,.tile:focus-visible,.chip:focus-visible,.qlk:focus-visible{outline:3px solid #29E3FF;outline-offset:3px}
+/* التموّج */
+.rplw{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.rplw i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 38%,transparent 68%);transform:scale(0);animation:rpl .68s var(--out) forwards}
+.btn.go .rplw i,.shpay .rplw i,.qtab.t-new .rplw i,.bund .rplw i{background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.18) 38%,transparent 68%)}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+/* دخول الشاشات: كل قطعة تطلع ورا اللي قبلها */
+#app.scr-in>main{animation:scrFade .35s var(--out) backwards}
+#app.scr-in>main>*:not(.ov):not(.pdock):not(.qnav),#app.scr-in>.qnote{animation:kidIn .55s var(--out) backwards}
+#app.scr-in>main>*:nth-child(1),#app.scr-in>.qnote:nth-child(1){animation-delay:0ms}
+#app.scr-in>main>*:nth-child(2),#app.scr-in>.qnote:nth-child(2){animation-delay:45ms}
+#app.scr-in>main>*:nth-child(3),#app.scr-in>.qnote:nth-child(3){animation-delay:90ms}
+#app.scr-in>main>*:nth-child(4),#app.scr-in>.qnote:nth-child(4){animation-delay:135ms}
+#app.scr-in>main>*:nth-child(5),#app.scr-in>.qnote:nth-child(5){animation-delay:180ms}
+#app.scr-in>main>*:nth-child(6),#app.scr-in>.qnote:nth-child(6){animation-delay:225ms}
+#app.scr-in>main>*:nth-child(7),#app.scr-in>.qnote:nth-child(7){animation-delay:270ms}
+#app.scr-in>main>*:nth-child(8),#app.scr-in>.qnote:nth-child(8){animation-delay:315ms}
+@keyframes scrFade{from{opacity:0}}
+@keyframes kidIn{from{opacity:0;transform:translateY(16px)}}
+/* الواجهة الأولى */
+#app.scr-in .qhero .qicon{animation:iconIn .8s var(--spring) .05s backwards}
+#app.scr-in .qhero .qwm span{animation:neonOn 1.3s steps(1,end) .35s backwards}
+#app.scr-in .qhero .qht,#app.scr-in .qhero .qhs{animation:kidIn .6s var(--out) .25s backwards}
+#app.scr-in .qtab{animation:tabIn .7s var(--spring) backwards;animation-delay:calc(var(--i)*75ms + .3s)}
+@keyframes iconIn{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+@keyframes neonOn{0%{opacity:0;text-shadow:none}12%{opacity:1}18%{opacity:.25}26%{opacity:1}34%{opacity:.5}40%,100%{opacity:1}}
+@keyframes tabIn{from{opacity:0;transform:translateY(40px) rotate(0) scale(.9)}}
+.qtab{transition:transform .35s var(--spring),box-shadow .25s var(--out)}
+.qtab:active{transform:rotate(var(--r)) scale(.95)!important;transition-duration:.08s}
+/* ميلان مع الماوس ولمعة تلحق المؤشر */
+.qtab.tilt{transform:perspective(700px) rotate(var(--r)) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px)}
+.lcard.tilt,.qgrp .cat.tilt,.plan.tilt{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px)}
+.lcard,.plan{transition:transform .35s var(--spring),box-shadow .25s var(--out)}
+.qtab.tilt::before,.lcard.tilt::before,.qgrp .cat.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.18),transparent 55%);pointer-events:none;z-index:1}
+.qtab,.lcard{position:relative}
+/* بطاقات الفئات */
+#app.scr-in .qgrp .cat{animation:cardIn .55s var(--spring) backwards}
+#app.scr-in .qgrp .cat:nth-child(1){animation-delay:88ms}
+#app.scr-in .qgrp .cat:nth-child(2){animation-delay:116ms}
+#app.scr-in .qgrp .cat:nth-child(3){animation-delay:144ms}
+#app.scr-in .qgrp .cat:nth-child(4){animation-delay:172ms}
+#app.scr-in .qgrp .cat:nth-child(5){animation-delay:200ms}
+#app.scr-in .qgrp .cat:nth-child(6){animation-delay:228ms}
+#app.scr-in .qgrp .cat:nth-child(7){animation-delay:256ms}
+#app.scr-in .qgrp .cat:nth-child(8){animation-delay:284ms}
+#app.scr-in .qgrp .cat:nth-child(9){animation-delay:312ms}
+#app.scr-in .qgrp .cat:nth-child(10){animation-delay:340ms}
+#app.scr-in .qgrp .cat:nth-child(11){animation-delay:368ms}
+#app.scr-in .qgrp .cat:nth-child(12){animation-delay:396ms}
+#app.scr-in .qgrp .cat:nth-child(13){animation-delay:424ms}
+#app.scr-in .qgrp .cat:nth-child(14){animation-delay:452ms}
+#app.scr-in .qgrp .cat:nth-child(15){animation-delay:480ms}
+#app.scr-in .qgrp .cat:nth-child(16){animation-delay:508ms}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.qgrp .cat.justsel{animation:selPop .5s var(--spring)}
+.qgrp .cat.justsel .ic svg{animation:iconBoost .6s var(--spring)}
+@keyframes selPop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes iconBoost{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+.qgrp{content-visibility:auto;contain-intrinsic-size:auto 520px}
+/* اللوحة */
+#app.scr-in .tile{animation:tileIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*45ms + 120ms)}
+@keyframes tileIn{from{opacity:0;transform:scale(.7) translateY(10px)}}
+.tile{transition:transform .25s var(--spring),filter .2s,box-shadow .2s}
+@media(hover:hover) and (pointer:fine){.tile:not(:disabled):hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.1)}}
+.tile:not(:disabled):active{transform:scale(.93);transition-duration:.08s}
+/* النقاط تعدّ وتنبض */
+.tm .sc{display:inline-block;font-variant-numeric:tabular-nums}
+.tm .sc.bump.up{animation:scUp .7s var(--spring)}
+.tm .sc.bump.down{animation:scDown .55s var(--out)}
+@keyframes scUp{0%{transform:scale(1)}35%{transform:scale(1.35);text-shadow:0 0 24px currentColor}100%{transform:scale(1)}}
+@keyframes scDown{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+/* بطاقة السؤال والجواب */
+.card.in{animation:cardUp .5s var(--spring) backwards}
+@keyframes cardUp{from{opacity:0;transform:translateY(30px) scale(.92)}}
+.ov:has(>.card.in){animation:ovIn .3s var(--out) backwards}
+@keyframes ovIn{from{background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.ans.flip{animation:ansIn .6s var(--spring) backwards;position:relative;overflow:hidden}
+.ans.flip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(120%);animation:sweep .9s var(--out) .25s;pointer-events:none}
+@keyframes ansIn{from{opacity:0;transform:rotateX(-70deg) translateY(-10px);transform-origin:top}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+/* النوافذ اللي تطلع من تحت */
+.ov.sheet.sheet-in>.card{animation:sheetUp .5s var(--spring) backwards}
+.ov.sheet.sheet-in{animation:ovIn .3s var(--out) backwards}
+@keyframes sheetUp{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.ov.sheet.sheet-in .bund{animation:kidIn .5s var(--out) backwards}
+.ov.sheet.sheet-in .bund:nth-child(2){animation-delay:.05s}.ov.sheet.sheet-in .bund:nth-child(3){animation-delay:.1s}.ov.sheet.sheet-in .bund:nth-child(4){animation-delay:.15s}.ov.sheet.sheet-in .bund:nth-child(5){animation-delay:.2s}
+.bund.justsel{animation:selPop .5s var(--spring)}
+.bund{transform-origin:center}
+.shpay{position:relative;overflow:hidden}
+.shpay::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%);animation:sheen2 3.6s var(--out) 1s infinite;pointer-events:none}
+@keyframes sheen2{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.shpay>*{position:relative;z-index:1}
+/* تحدي اليوم */
+#app.scr-in .dopt{animation:optIn .5s var(--spring) backwards}
+#app.scr-in .dopt:nth-child(1){animation-delay:190ms}
+#app.scr-in .dopt:nth-child(2){animation-delay:260ms}
+#app.scr-in .dopt:nth-child(3){animation-delay:330ms}
+#app.scr-in .dopt:nth-child(4){animation-delay:400ms}
+@keyframes optIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+#app.scr-in .dqt{animation:kidIn .5s var(--out) .05s backwards}
+.dopt.right{animation:rightPop .7s var(--spring)}
+.dopt.wrong{animation:wrongShake .5s var(--out)}
+@keyframes rightPop{0%{transform:scale(1)}40%{transform:scale(1.05);box-shadow:inset 0 0 0 2px #3EE6A0,0 0 30px rgba(62,230,160,.55)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.dres{animation:kidIn .45s var(--out) .1s backwards}
+.dtime.hurry{background:rgba(255,107,107,.18);color:#FF8A8A;animation:hurry .5s var(--out) infinite alternate}
+@keyframes hurry{to{transform:scale(1.12)}}
+.dtrack i{transition:transform .25s linear}
+.dgrid span{display:inline-block;animation:emojiIn .5s var(--spring) backwards;animation-delay:calc(var(--n)*110ms + .2s)}
+@keyframes emojiIn{from{opacity:0;transform:scale(.2) rotate(-30deg)}}
+.dbig{animation:flameBob 2.4s ease-in-out infinite}
+@keyframes flameBob{50%{transform:translateY(-5px) scale(1.04)}}
+.dstats div{animation:kidIn .5s var(--out) backwards}
+.dstats div:nth-child(2){animation-delay:.08s}.dstats div:nth-child(3){animation-delay:.16s}.dstats div:nth-child(4){animation-delay:.24s}
+/* الرصيد في الشريط ينبض لما يتغيّر */
+.qbal.justsel{animation:selPop .5s var(--spring)}
+/* شاشة الدخول */
+#app.scr-in .gate .qicon{animation:iconIn .8s var(--spring) backwards}
+#app.scr-in .gate .gbtn{animation:kidIn .5s var(--out) backwards}
+#app.scr-in .gate .gbtn:nth-child(2){animation-delay:.07s}#app.scr-in .gate .gbtn:nth-child(3){animation-delay:.14s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.rplw{display:none}}
