@@ -1,4 +1,4 @@
--- Security hardening (NOT applied yet: the owner must approve before it runs on the live project).
+-- Security hardening (applied to the live project on 2026-11-28 with the owner's approval, as migration taza_security_hardening).
 -- 1) Rate limit for guessing codes: redeem_code, redeem_code_v2, redeem_code_v3, check_discount and the new paid_fetch.
 -- 2) Paid questions kept on the server: table paid_content + rpc paid_fetch (questions only come back with a valid code).
 -- 3) One permissive SELECT policy per role on codes, discounts, docs, game_sessions (advisor: multiple_permissive_policies). Same access as before.
