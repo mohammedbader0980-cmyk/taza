@@ -1027,7 +1027,7 @@ function launcher(){
   !GCFG.feud.off&&{k:'feud',act:'pickgame',g:'feud',ic:'chat',t:esc(GCFG.feud.n),s:'6 جولات'},
   {k:'daily',act:'daily',ic:'flame',t:'تحدي اليوم',s:dDone()?'خلّصتوه اليوم':'7 أسئلة، مجاني'},
   {k:'mine',act:'mygopen',ic:'list',t:'ألعابي',s:'لعبتكم وسجلكم'},
-  WEB&&!PREVIEW&&{k:'plans',act:'pwopen',ic:'crown',t:'الباقات',s:paid()?'شغّالة':'سهرة أو شهر'},
+  WEB&&!PREVIEW&&{k:'plans',act:'pwopen',ic:'crown',t:'الباقات',s:paid()?'شغّالة':'ألعاب أو سهرة'},
   {k:'ev',act:'evfocus',ic:'tag',t:'رمز فعالية',s:'للمسابقات والمناسبات'}].filter(Boolean);
  return `<main class="launch qsite" aria-labelledby="lh">${qnav('launch')}${ntBanner()}${spBanner('launch')}
  <section class="qhero"><div class="qhin"><div class="brand qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="lh" aria-label="QAtch"><span>QA</span>tch</h1></div>

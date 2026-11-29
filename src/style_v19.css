@@ -16,7 +16,7 @@ html{background-color:#0E0B1F}
 body{color:#fff;background-color:#0E0B1F;background-image:
   radial-gradient(42% 52% at 100% 0,rgba(255,63,164,.16),transparent 70%),
   radial-gradient(42% 52% at 0 100%,rgba(41,227,255,.13),transparent 70%),
-  linear-gradient(180deg,#0E0B1F 0,#120E2A 55%,#17123A 100%)}
+  linear-gradient(180deg,#0E0B1F 0,#120E2A 55%,#17123A 100%);background-attachment:fixed;background-repeat:no-repeat}
 ::selection{background:rgba(41,227,255,.35)}
 
 /* اللوجو */
