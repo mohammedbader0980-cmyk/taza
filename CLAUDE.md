@@ -49,6 +49,7 @@ python3 tests/test_paid_codes.py
 python3 tests/test_login.py
 python3 tests/test_trial_plans.py
 python3 tests/test_daily.py
+python3 tests/test_no_typing.py
 npm i --no-save @electric-sql/pglite && node tests/test_security_sql.mjs
 ```
 Each prints `FAILS: none` when green. Add a test for anything new. Browser tests must set `qatch-auth-seen` (skips the sign-in gate) and, to pick any category, a `qatch-pass` ({until: ms}) or `?preview=1`.
@@ -76,6 +77,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - New site layout (v41): `qnav()` sticky header (balance chip `balChip()`, account), launcher hero «إنشاء لعبة» with wave + mode tabs `.qtabs`, sections with pill titles `.qpill`, collapsible category groups (GCOL), big category cards, `qfoot()`. Team splitter ACT.split on home.
 - Trial and plans (v40): `paid()` = artifact mode, preview, admin, local/server pass (`qatch-pass` {until, srv}), or monthly sub owned. Not paid → trial: fixed 6 categories `trialCats()` (cfg.trial, default om, foot, food, geo, sci, riddle) and deterministic questions (`dealCat(c,false)`, FM ordered), same for everyone; picking is blocked by wrappers on ACT.pick/rnd/clr/vnew/vedit that open the plans sheet `pwView()`. Paid → free choice, fresh unseen questions. Store products: `qatch_night` (consumable, +24h) and `qatch_monthly` (subscription). Web: pass codes via `redeem_code_v2` (codes.pass_hours). Tests must set `qatch-pass` to a far-future until unless they test the trial.
 - Sign-in gate (v39): first open in WEB/store shows `gateView()` (Apple, Google via Supabase OAuth implicit flow, phone OTP via /auth/v1/otp + /verify, and «العب بدون حساب», required by Apple 5.1.1). Flag `qatch-auth-seen` in localStorage. Native OAuth returns via deep link `com.qatchgame.app://auth` (@capacitor/browser + App appUrlOpen). Tests must set `qatch-auth-seen` to skip it.
+- Answer method (v45): `S.host` is `human` by default («بالكلام، بدون كتابة»); only an explicit `auto` («كل فريق يكتب جوابه») shows answer boxes. Taza human: «أظهر الجواب» then «مين جاوب صح؟» (team / ولا أحد). Feud human = `feudTap()`: players say answers aloud and whoever holds the screen (or the phone remote, which lists the answers) taps the slot (`fdo`) or ✕ (`fdx` in the face-off, `fdpass` in the round); slots stay locked until a team buzzes; fast money uses the tap chips. `autoOn()` stays true in Feud so timers, strikes and steal logic are the same in both methods.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase
@@ -87,7 +89,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 
 ## Security (migration `20261128090000_taza_security_hardening.sql`)
 
-Not applied to the live project yet: the owner must approve before it runs. `tests/test_security_sql.mjs` runs all migrations in a local PGlite and checks everything below.
+Applied to the live project on 28 November. `tests/test_security_sql.mjs` runs all migrations in a local PGlite and checks everything below.
 
 - **Rate limit on code guessing**: `redeem_code`, `check_discount` and `paid_fetch` log failed tries in `taza_private.attempts` (schema not reachable by anon/authenticated). Key = sha256 of the caller IP (`cf-connecting-ip`, then `x-real-ip`, then the first `x-forwarded-for`) and, when signed in, of the user id; raw IPs are never stored. Limit: 8 failed tries per 15 minutes per key per kind, plus 600 per 15 minutes for everyone together (stops guessing spread over many IPs; worst case only code entry pauses). Blocked: `redeem_code`/`paid_fetch` raise `rate_limited`, `check_discount` returns `why:'limit'`; the app shows «محاولات كثيرة». Rows older than a day are deleted on each failed try.
 - **One SELECT policy per role** on `codes`, `discounts`, `docs`, `game_sessions` (advisor `multiple_permissive_policies`). Same access as before: `FOR ALL` write policies were split into insert/update/delete; docs = anon `cms` only, authenticated `cms` or admin; game_sessions = own rows or admin.

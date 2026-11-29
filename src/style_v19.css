@@ -322,3 +322,12 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .mlist b{min-width:0;overflow-wrap:anywhere}
 .mlist small{color:#8F87BD}
 .qtab.t-daily .qti{background:rgba(255,122,61,.16);color:#FFB070}
+
+/* v45: «بالكلام، بدون كتابة» في وش قالوا الناس */
+.tapbox{display:flex;flex-direction:column;gap:6px;text-align:center}
+.tapbox .alab{font-size:clamp(17px,2.2vw,24px);font-weight:800;color:#fff}
+.tapbox .taphint{margin:0;font-size:clamp(13px,1.5vw,16px);color:#BDB6E0}
+.feudst .fds:not([disabled]){cursor:pointer}
+.feudst .fds:not([disabled]):hover .fback,.feudst .fds:not([disabled]):focus-visible .fback{box-shadow:0 0 0 2px #29E3FF,0 0 22px rgba(41,227,255,.35)}
+.btn.bad{background:rgba(255,63,164,.14);border:1.5px solid #FF3FA4;color:#fff}
+.btn.bad:hover{background:rgba(255,63,164,.26)}

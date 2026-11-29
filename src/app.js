@@ -165,7 +165,7 @@ const vKey=()=>'v'+Date.now().toString(36).padStart(9,'0')+(Math.random().toStri
 const fmtT=x=>{const t=Math.round(Math.max(0,+x||0)*10)/10,m=Math.floor(t/60),sec=t-m*60;return m+':'+(sec<10?'0':'')+sec.toFixed(1);};
 // مقاطع ما عادت تنستخدم (مسودة انتركت مثلًا) تنمسح من الجهاز بعد ست ساعات
 function vGC(){idbOpen().then(db=>{if(!db||!S)return;try{const rq=db.transaction('clips','readonly').objectStore('clips').getAllKeys();rq.onsuccess=()=>{const used=usedKeys(),now=Date.now();(rq.result||[]).forEach(k=>{if(typeof k!=='string'||used.has(k)||(VE&&VE.slots.some(x=>x.v===k)))return;const t=parseInt(k.slice(1,10),36);if(isFinite(t)&&now-t<6*3600e3)return;idbDel(k);});};}catch(e){}});}
-function load(d){const s=loadRaw(d);s.mode='turn';s.game=s.game==='feud'?'feud':'taza';if(s.screen==='fm'&&!(s.fm&&Array.isArray(s.fm.qs)))s.screen='end';if(s.fm&&(s.fm.step==='p1'||s.fm.step==='p2')){s.fm.step=s.fm.step==='p1'?'intro':'mid';}if(s.game==='feud'&&s.screen==='pick')s.screen='home';s.host=s.host==='human'?'human':'auto';if(s.cur){s.cur.buzz=-1;}return s;}
+function load(d){const s=loadRaw(d);s.mode='turn';s.game=s.game==='feud'?'feud':'taza';if(s.screen==='fm'&&!(s.fm&&Array.isArray(s.fm.qs)))s.screen='end';if(s.fm&&(s.fm.step==='p1'||s.fm.step==='p2')){s.fm.step=s.fm.step==='p1'?'intro':'mid';}if(s.game==='feud'&&s.screen==='pick')s.screen='home';s.host=s.host==='auto'?'auto':'human';if(s.cur){s.cur.buzz=-1;}return s;}
 function loadRaw(d){
  let s=null;
  if(d&&d.v===1)s=d;else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)s=j;}catch(e){}}
@@ -204,7 +204,7 @@ function mvp(){let best=null;Object.keys(S.pp||{}).forEach(k=>{const j=k.indexOf
 const curPl=i=>S.mode==='turn'&&S.players[i].length?S.players[i][S.pi[i]%S.players[i].length]:'';
 const maxBet=i=>Math.max(S.teams[i].score,500);
 const digits=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
-const hostNote=()=>S.host==='auto'?'ما تحتاجون مقدّم: الفريق يكتب جوابه، واللعبة تحكم وتوزّع النقاط وتنقل الدور.'+(CAP.tts?' والمقدّم الصوتي يقرا الأسئلة.':''):'واحد منكم يمسك الشاشة أو جواله، يشوف الجواب ويقرّر مين جاوب صح.';
+const hostNote=()=>S.host==='auto'?'ما تحتاجون مقدّم: الفريق يكتب جوابه، واللعبة تحكم وتوزّع النقاط وتنقل الدور.'+(CAP.tts?' والمقدّم الصوتي يقرا الأسئلة.':''):'جاوبوا بصوت عالي، وبعدها اضغطوا «أظهر الجواب» واختاروا مين جاوب صح. ما يحتاج أحد يكتب.';
 const modeNote=()=>S.mode==='buzz'?'أول فريق يضغط زره يجاوب: زر L للفريق الأول وزر A للفريق الثاني، أو بلمس زره على الشاشة.':'كل فريق يجاوب في دوره، وإذا ما عرف ياخذ الثاني فرصة الرد. واللاعبين يتناوبون إذا كتبتوا أسماءهم.';
 function save(){if(MODE()!=='tv')return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function seen(){try{return JSON.parse(localStorage.getItem(SEEN)||'{}')||{};}catch(e){return {};}}
@@ -242,7 +242,7 @@ function home(){
   <div class="qsplit"><button type="button" class="btn ghost sm" data-act="split">${icon('swap')}قسّملي الفرق</button><span id="splitmsg" class="sub" role="status">اكتبوا أسماء الكل في أي خانة، واللعبة تقسّمهم بالقرعة.</span></div>
   <h2 class="psec">طريقة اللعب</h2>${isFeud()?fdRules():`
   <div class="fld" role="radiogroup" aria-label="وقت السؤال">وقت كل سؤال<div class="seg">${SECS.map(s=>`<label><input type="radio" name="secs" value="${s}"${S.secs===s?' checked':''}><span>${s} ثانية</span></label>`).join('')}</div></div>
-  <div class="fld" role="radiogroup" aria-label="المقدّم">المقدّم<div class="seg">${[['human','مقدّم من عندكم'],['auto','اللعبة تدير نفسها']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${S.host===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note" id="hostnote">${hostNote()}</span></div>
+  <div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${S.host===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note" id="hostnote">${hostNote()}</span></div>
   <div class="opts">${opt('surp','خانات المفاجآت','خانة ذهبية وخانة سرقة مخبّاة في اللوحة')}${opt('final','رهان الختام','سؤال أخير تراهنون فيه بنقاطكم')}${opt('voice','المقدّم الصوتي','Claude يقرأ الأسئلة بصوته','voice',cap('tts'))}</div>`}
   <div class="row cta">${isFeud()?'<button type="button" class="btn go" data-act="fstart">ابدأوا وش قالوا الناس</button>':'<button type="button" class="btn go" data-act="go">اختاروا الفئات</button>'}<button type="button" class="btn ghost" data-act="tolaunch">غيّروا اللعبة</button>${resume?'<button type="button" class="btn ghost" data-act="resume">كمّلوا اللعبة</button>':''}</div>
   <p class="note"${isFeud()?' hidden':''}>كل فريق يختار 3 وسائل مساعدة من 5: تلميح، دبل النقاط، 30 ثانية زيادة، بدّل السؤال، جوابين. أسئلة الأخبار متحقَّق منها من مصادر إخبارية.</p>
@@ -598,7 +598,7 @@ function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
  if(k==='list')return `<div class="stage nearst listst" id="stage">${icon('list')}<p>عدّوها بصوت عالي قبل لا يخلص الوقت، والمقدّم يحسب.</p></div>`;
  if(k==='tf'){const ok=a.trim()==='صح';return `<div class="stage tfst${cu.rev?' rv':''}" id="stage"><span class="tfb t${cu.rev&&ok?' win':cu.rev?' lose':''}">${icon('check')}صح</span><span class="tfb f${cu.rev&&!ok?' win':cu.rev?' lose':''}">${icon('cross')}غلط</span></div>`;}
  if(k==='feud'){const L=fdAns(q),r=Array.isArray(cu.fd)?cu.fd:[],x=cu.fx||0,sum=L.reduce((t,a,j)=>t+(cu.rev||r.includes(j)?a[1]:0),0),got=L.reduce((t,a,j)=>t+(r.includes(j)?a[1]:0),0);
-  const slot=(a,j)=>{const on=cu.rev||r.includes(j),mine=r.includes(j);return `<button type="button" class="fds${on?' on':''}${mine?' got':''}${r[r.length-1]===j&&!cu.rev&&Date.now()-(cu.fdt||0)<900?' new':''}" ${isFeud()?' disabled':` data-act="fdo" data-i="${j}"${on||cu.rev?' disabled':''}`} aria-label="${on?esc(a[0])+'، '+a[1]+' نقطة':'الجواب رقم '+(j+1)}" style="--d:${j}"><span class="fface fback"><span class="fn">${j+1}</span></span>${on?`<span class="fface ffront"><b>${esc(a[0])}</b><span class="fp">${a[1]}</span></span>`:''}</button>`;};
+  const slot=(a,j)=>{const on=cu.rev||r.includes(j),mine=r.includes(j);return `<button type="button" class="fds${on?' on':''}${mine?' got':''}${r[r.length-1]===j&&!cu.rev&&Date.now()-(cu.fdt||0)<900?' new':''}" ${isFeud()&&!feudTap()?' disabled':` data-act="fdo" data-i="${j}"${on||cu.rev||(feudTap()&&(cu.wait||cu.phase==='face'&&!(cu.fq>=0)))?' disabled':''}`} aria-label="${on?esc(a[0])+'، '+a[1]+' نقطة':'الجواب رقم '+(j+1)}" style="--d:${j}"><span class="fface fback"><span class="fn">${j+1}</span></span>${on?`<span class="fface ffront"><b>${esc(a[0])}</b><span class="fp">${a[1]}</span></span>`:''}</button>`;};
   return `<div class="stage feudst${cu.rev?' rv':''}${cu.xf?' xflash':''}" id="stage"><div class="fdhead"><span class="fdtag">سألنا 100 شخص</span><span class="fdcount">لقيتوا <b class="ltr">${r.length}</b> من <b class="ltr">${L.length}</b></span><span class="fdled" aria-label="مجموع المكشوف ${sum}"><span class="ltr">${String(sum).padStart(3,'0')}</span></span></div>
 <div class="fdb" style="--rows:${Math.ceil(L.length/2)}">${L.map(slot).join('')}</div>
 <div class="fdbar"><span class="fxs" aria-label="${x} من 3 أخطاء">${[0,1,2].map(i=>`<i class="${i<x?'on':''}">✕</i>`).join('')}</span>${cu.rev?`<span class="fdgot">نقاط الأجوبة اللي لقيتوها: <b class="ltr">${got}</b></span>`:isFeud()?`<span class="fdgot">الحصّالة: <b class="ltr">${fdBank(cu)}</b></span>`:autoOn()||cu.phase==='face'?'':`<button type="button" class="btn ghost sm fdxb" data-act="fdx">✕ جواب غلط <kbd>X</kbd></button>`}</div><b class="bigx" aria-hidden="true">✕</b></div>`;}
@@ -969,6 +969,8 @@ async function feudAI(q,list,inp){const s=CAP.sample;if(!s)return -1;
  try{const r=await Promise.race([s(P,{}),new Promise(res=>setTimeout(()=>res(null),9000))]);const m=String(r&&r.text||'').match(/\d+/);if(m){const n=+m[0];return n>=1&&n<=list.length?n-1:-1;}}catch(e){}
  return -1;}
 const autoOn=()=>S.host==='auto'||isFeud();
+// «وش قالوا الناس؟» بدون كتابة: يقولون الجواب بصوت عالي، والمقدّم يضغطه على اللوحة أو من جواله
+const feudTap=()=>isFeud()&&S.host!=='auto';
 const autoAt=cu=>cu.phase==='main'?S.turn:1-S.turn;
 function autoAward(key,t,ms){setTimeout(()=>{const x=S.cur;if(x&&x.c+':'+x.i===key&&x.rev)ACT.award({t:String(t)});},ms||2600);}
 function autoRight(cu,t){const key=cu.c+':'+cu.i;cu.win=t;cu.fb='';ACT.reveal();say([{text:'صح! '+S.teams[t].name,mine:true}]);autoAward(key,t);}
@@ -1065,13 +1067,14 @@ const fdTotal=cu=>cu.phase==='face'?FACE_T:cu.phase==='steal'?FD_STEAL:FD_T;
 const fdPl=(t,n)=>{const p=S.players[t];return p&&p.length?p[((n%p.length)+p.length)%p.length]:'';};
 const facePl=(cu,t)=>fdPl(t,cu.i+(cu.fr||0));
 const ansPl=cu=>fdPl(S.turn,cu.i+1+(cu.ap||0));
-function fdRules(){return `<ol class="fdrules">
-<li><b>المواجهة.</b> لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس يكتب جوابه، والجواب الأعلى ياخذ الجولة.</li>
+function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return `<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'واحد منكم يكون المقدّم: يفتح «جوال المقدّم» ويشوف الأجوبة، ولما أحد يقول جواب موجود يضغطه. ولو تلعبون بدون جوال، اللي ماسك الجهاز يضغط مكان الجواب على اللوحة أو ✕.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>
+<ol class="fdrules">
+<li><b>المواجهة.</b> لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس ${say}، والجواب الأعلى ياخذ الجولة.</li>
 <li><b>نلعب أو نمرّر.</b> الفريق الفايز بالمواجهة يقرر.</li>
-<li><b>الجولة.</b> كل لاعب بدوره يكتب جواب في ${FD_T} ثانية. جواب مو على اللوحة، أو مكرر، أو خلص الوقت = ✕.</li>
+<li><b>الجولة.</b> كل لاعب بدوره ${tp?'يقول':'يكتب'} جواب في ${FD_T} ثانية. جواب مو على اللوحة، أو مكرر، أو خلص الوقت = ✕.</li>
 <li><b>السرقة.</b> بعد ثلاث ✕، الفريق الثاني يتشاور ويجيب جواب واحد. لو على اللوحة ياخذ الحصّالة كلها.</li>
 <li><b>الجولة السريعة.</b> بعد 6 جولات (عادي، دبل، تربل)، الفريق المتقدّم يلعب بلاعبين: ${FM_GOAL} نقطة = +${FM_PRIZE}.</li></ol>
-<p class="note">اللعبة هي الحكم: الأجوبة مخفية لين تنقال، وما فيه زر يكشفها. اكتبوا أسماء اللاعبين فوق، واللعبة تنادي كل واحد بدوره.</p>
+<p class="note">${tp?'الأجوبة مخفية على الشاشة لين يضغطها المقدّم.':'اللعبة هي الحكم: الأجوبة مخفية لين تنقال، وما فيه زر يكشفها.'} اكتبوا أسماء اللاعبين فوق، واللعبة تنادي كل واحد بدوره.</p>
 <div class="opts">${`<button type="button" class="opt${S.voice?' on':''}" data-act="voice" data-k="voice" role="switch" aria-checked="${!!S.voice}"${cap('tts')}><span class="tgl sm" aria-hidden="true"><span class="knob"></span></span><span><b>المقدّم الصوتي</b><small>Claude يقرأ الأسئلة بصوته</small></span></button>`}</div>`;}
 // مطابقة الأجوبة: تطبيع، وحذف «ال» واللواحق، ومرادفات خليجية، ومقارنة كلمة بكلمة
 const FSTOP=new Set(['في','من','على','عن','الى','الي','لين','مع','او','و','اللي','شي','شيء','حق','هو','هي','انا','احنا','يا','كل','بس','ما','لا','عشان','علشان','ثم','بعد','قبل','واجد','وايد','يعني','اكيد','مثلا','عند','لما','اذا']);
@@ -1107,6 +1110,8 @@ function fdTimeUp(cu){if(AJ||cu.rev)return;
  fdStrike(cu,'خلص الوقت');}
 function feudBox(cu){const t=S.teams,st=cu.phase==='steal',a=st?1-S.turn:S.turn,nm=esc(t[a].name),pl=st?'':ansPl(cu);
  const fb=cu.fb?`<p class="afb" role="status">${cu.fb}</p>`:'';
+ if(feudTap()&&!AJ){if(cu.wait)return fb;const who=st?`${nm}: تشاوروا وقولوا جواب واحد. لو على اللوحة تاخذون الحصّالة كلها (<span class="ltr">${fdBank(cu)}</span>)`:pl?`<b>${esc(pl)}</b> من ${nm}: قول جوابك بصوت عالي`:`${nm}: قولوا جوابكم بصوت عالي`;
+  return fb+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${who}</p><p class="taphint">لو جوابهم على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdpass">✕ مو على اللوحة</button><button type="button" class="btn ghost" data-act="readq"${cap('tts')}>${icon('vol')}اقرأ السؤال</button></div>`;}
  if(AJ&&AJ.key===cu.c+':'+cu.i)return fb+`<div class="aj" style="${tcs(a)}" role="status"><span class="spin" aria-hidden="true"></span>نشوف «${esc(AJ.said)}»…</div>`;
  if(cu.wait)return fb;
  const lab=st?`${nm}: تشاوروا وجيبوا جواب واحد. لو على اللوحة تاخذون الحصّالة كلها (<span class="ltr">${fdBank(cu)}</span>)`:pl?`دور <b>${esc(pl)}</b> من ${nm}`:`دور ${nm}: جواب واحد`;
@@ -1118,6 +1123,7 @@ function faceBox(cu,q){const t=S.teams,f=cu.face||[null,null];
  const res=i=>{const v=f[i];return v===null?'':`<span class="fres${v>=0?'':' no'}" style="${tcs(i)}">${esc(t[i].name)}: ${v>=0?'جابوا رقم '+(v+1):'ما جابوا'}</span>`;},rs=`<div class="fress">${res(0)}${res(1)}</div>`;
  if(cu.fw===0||cu.fw===1){const w=cu.fw;return `<div class="fwin" style="${tcs(w)}"><b>${esc(t[w].name)}</b><span>${f[w]===0?'جابوا الجواب الأول!':'جوابهم أعلى!'} تلعبون الجولة ولا تمرّرونها؟</span><div class="two"><button type="button" class="btn team" data-act="fplay" data-v="play">نلعب</button><button type="button" class="btn ghost" data-act="fplay" data-v="pass">نمرّرها لـ${esc(t[1-w].name)}</button></div></div>`;}
  const msg=`<p class="fhint">${cu.fmsg?esc(cu.fmsg):'المواجهة: لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس يجاوب. الجواب الأول على اللوحة يحسمها على طول.'}</p>`;
+ if(cu.fq>=0&&feudTap()){const a=cu.fq,pl=facePl(cu,a);return msg+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: قول جوابك بصوت عالي</p><p class="taphint">لو جوابه على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdx">✕ مو على اللوحة</button></div>${rs}`;}
  if(cu.fq>=0){const a=cu.fq,pl=facePl(cu,a);return msg+`<form class="abox aform" id="faf" autocomplete="off" style="${tcs(a)}"><label class="alab" for="fain">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: وش قالوا؟</label><div class="arow"><input id="fain" class="ain" maxlength="60" placeholder="اكتب الجواب" enterkeyhint="send"><button type="submit" class="btn team">جاوب</button></div></form>${rs}`;}
  return msg+`<div class="pads">${[0,1].map(i=>{const pl=facePl(cu,i);return `<button type="button" class="pad" style="${tcs(i)}" data-act="fbuzz" data-t="${i}"${f[i]!==null?' disabled':''}>${icon('bell')}<b>${esc(pl||t[i].name)}</b><span>${pl?esc(t[i].name)+'، ':''}زر ${BLAB[i]}</span></button>`;}).join('')}</div>${rs}`;}
 function faceSet(t,i,why){const cu=S.cur;if(!cu||cu.phase!=='face'||cu.rev||(t!==0&&t!==1)||cu.face[t]!==null||cu.fw===0||cu.fw===1)return;stopTimer();
@@ -1143,7 +1149,7 @@ function fmQ(k){return byId.fdg.pool[S.fm.qs[k]];}
 function fmSum(){const f=S.fm;let n=0;[0,1].forEach(p=>f.a[p].forEach((v,k)=>{if(v>=0){const L=fdAns(fmQ(k));n+=L[v]?+L[v][1]:0;}}));return n;}
 function fmGo(p){const f=S.fm;f.step='p'+(p+1);f.rem=FM_T[p];f.endAt=Date.now()+f.rem*1000;clearInterval(fmTimer);
  fmTimer=setInterval(()=>{const x=S.fm;if(!x||x.step!=='p'+(p+1)){clearInterval(fmTimer);return;}x.rem=Math.max(0,(x.endAt-Date.now())/1000);const el=document.getElementById('fmtime');const sec=Math.ceil(x.rem);if(el)el.textContent=sec;if(sec<=5&&sec>0&&sec!==x._ls){x._ls=sec;snd('tick3');}
-  if(x.rem<=0){clearInterval(fmTimer);snd('buzz');x.up=true;render();if(autoOn())fmJudge(p);}},200);render();snd('go');if(autoOn())setTimeout(()=>{const el=document.getElementById('fmi0');if(el)el.focus();},60);}
+  if(x.rem<=0){clearInterval(fmTimer);snd('buzz');x.up=true;render();if(autoOn()&&!feudTap())fmJudge(p);}},200);render();snd('go');if(autoOn()&&!feudTap())setTimeout(()=>{const el=document.getElementById('fmi0');if(el)el.focus();},60);}
 async function fmJudge(p){const f=S.fm;if(!f||f.judging)return;f.judging=true;render();
  const jobs=f.tx[p].map(async(raw,k)=>{if(f.a[p][k]!==null)return;const said=String(raw||'').trim();if(!said){f.a[p][k]=-1;return;}
   const q=fmQ(k),L=fdAns(q);let i=fdMatch(said,L);
@@ -1153,14 +1159,14 @@ async function fmJudge(p){const f=S.fm;if(!f||f.judging)return;f.judging=true;re
 function fmReveal(){const f=S.fm;if(!f||f.step!=='show')return;const tick=()=>{const x=S.fm;if(!x||x.step!=='show'||x.shown>=5){if(x&&x.step==='show'){x.done=true;render();setTimeout(()=>snd(fmSum()>=FM_GOAL?'fan':'none'),200);}return;}x.shown++;snd('reveal');render();setTimeout(tick,900);};setTimeout(tick,500);}
 function fmView(){const f=S.fm,t=S.teams,w=f.t,nm=esc(t[w].name),sum=fmSum();
  const head=`<header class="fmhead" style="${tcs(w)}"><span class="fmtag">الجولة السريعة</span><h2>${nm}</h2><p>لاعبين، 5 أسئلة. اجمعوا <b class="ltr">${FM_GOAL}</b> نقطة مع بعض وتاخذون <b class="ltr">+${FM_PRIZE}</b>.</p></header>`;
- if(f.step==='intro')return `<main class="fm">${head}<div class="fmcard"><ol class="fmsteps"><li>اللاعب الأول يجاوب 5 أسئلة في <b class="ltr">${FM_T[0]}</b> ثانية.</li><li>اللاعب الثاني يعطي ظهره للشاشة، ويجاوب نفس الأسئلة في <b class="ltr">${FM_T[1]}</b> ثانية، وما يكرر أجوبة الأول.</li><li>نجمع نقاط الاثنين. لو وصلتوا ${FM_GOAL} فزتوا بالجائزة.</li></ol><div class="row" style="justify-content:center;gap:10px"><button type="button" class="btn go" data-act="fmgo" data-p="0">ابدأ اللاعب الأول</button><button type="button" class="btn ghost" data-act="fmskip">تخطّوا الجولة السريعة</button></div></div></main>`;
+ if(f.step==='intro')return `<main class="fm">${head}<div class="fmcard"><ol class="fmsteps">${feudTap()?'<li>المقدّم يمسك الجهاز ويضغط الأجوبة اللي تنقال، واللاعب يجاوب بصوت عالي بدون ما يشوف الشاشة.</li>':''}<li>اللاعب الأول يجاوب 5 أسئلة في <b class="ltr">${FM_T[0]}</b> ثانية.</li><li>اللاعب الثاني يعطي ظهره للشاشة، ويجاوب نفس الأسئلة في <b class="ltr">${FM_T[1]}</b> ثانية، وما يكرر أجوبة الأول.</li><li>نجمع نقاط الاثنين. لو وصلتوا ${FM_GOAL} فزتوا بالجائزة.</li></ol><div class="row" style="justify-content:center;gap:10px"><button type="button" class="btn go" data-act="fmgo" data-p="0">ابدأ اللاعب الأول</button><button type="button" class="btn ghost" data-act="fmskip">تخطّوا الجولة السريعة</button></div></div></main>`;
  const p=f.step==='p1'?0:f.step==='p2'?1:-1;
  if(f.step==='mid'&&f.cov)return `<main class="fm">${head}<div class="fmcard fmcov"><b class="fmbig">اللاعب الأول خلص</b><p>قبل لا نكشف أجوبته: اللاعب الثاني يبعد عن الشاشة أو يطلع من الغرفة، عشان ما يسمع ولا يشوف.</p><button type="button" class="btn go" data-act="fmshow">اكشفوا أجوبة اللاعب الأول</button></div></main>`;
  if(p>=0||f.step==='mid'){const pp=p>=0?p:0;
   const rows=f.qs.map((_,k)=>{const q=fmQ(k),L=fdAns(q),v=f.a[pp][k],prev=f.a[0][k];
    let ans;
    if(f.step==='mid')ans=v>=0?`<span class="fmv"><b>${esc(L[v][0])}</b><i class="ltr">${L[v][1]}</i></span>`:`<span class="fmv no">—</span>`;
-   else if(autoOn())ans=`<input class="ain fmin" id="fmi${k}" data-k="${k}" maxlength="50" value="${esc(f.tx[pp][k])}" placeholder="الجواب"${f.judging?' disabled':''}>`;
+   else if(autoOn()&&!feudTap())ans=`<input class="ain fmin" id="fmi${k}" data-k="${k}" maxlength="50" value="${esc(f.tx[pp][k])}" placeholder="الجواب"${f.judging?' disabled':''}>`;
    else ans=`<div class="fchips">${L.map((a,j)=>`<button type="button" class="fchip${v===j?' on':''}" data-act="fmo" data-k="${k}" data-i="${j}"${pp===1&&prev===j?' disabled title="قالها اللاعب الأول"':''}><em>${j+1}</em>${esc(a[0])}</button>`).join('')}<button type="button" class="fchip no${v===-1?' on':''}" data-act="fmo" data-k="${k}" data-i="-1">✕ ما جاب</button></div>`;
    return `<li class="fmrow"><p class="fmq"><em>${k+1}</em>${esc(unesc(q[1]))}</p>${ans}</li>`;}).join('');
   const bar=f.step==='mid'?`<div class="fmbar"><span>اللاعب الأول جمع <b class="ltr">${sum}</b> نقطة. باقي <b class="ltr">${Math.max(0,FM_GOAL-sum)}</b>.</span><button type="button" class="btn go" data-act="fmgo" data-p="1">ناديوا اللاعب الثاني وابدأ</button></div>`
@@ -2365,9 +2371,9 @@ const ACT={
   if(z!==1){const fz=document.getElementById('fz');if(fz){fz.style.transform='scale('+z+')';fz.classList.add('full');requestAnimationFrame(()=>requestAnimationFrame(()=>{fz.style.transform='scale(1)';}));}}
   if(pre){const fz=document.getElementById('fz');if(fz){fz.classList.remove('full');fz.style.cssText=pre;requestAnimationFrame(()=>requestAnimationFrame(()=>{fz.classList.add('full');fz.style.cssText=zCss(cu,q);}));}}
   say([{text:'الجواب: '+ansText(cu,q),mine:!c.ai}]);},
- fdo(d){const cu=S.cur;if(!cu||cu.rev||!cu.m||cu.m.k!=='feud'||cu.phase==='face')return;if(fdOn(cu)){const L=fdAns(byId[cu.c].q[cu.i]),i=+d.i,r=cu.fd||[];if(!(i>=0&&i<L.length)||r.includes(i)||cu.wait||AJ)return;if(cu.phase==='steal'){cu.fd=r.concat([i]);fdEnd(cu,1-S.turn,'steal');}else fdHit(cu,i);return;}const L=fdAns(byId[cu.c].q[cu.i]),i=+d.i;if(!(i>=0&&i<L.length))return;cu.fd=Array.isArray(cu.fd)?cu.fd:[];if(cu.fd.includes(i))return;cu.fd.push(i);cu.fdt=Date.now();snd('reveal');
+ fdo(d){const cu=S.cur;if(cu&&!cu.rev&&cu.phase==='face'&&feudTap()&&cu.fq>=0){faceSet(cu.fq,+d.i);save();bcast(true);return;}if(!cu||cu.rev||!cu.m||cu.m.k!=='feud'||cu.phase==='face')return;if(fdOn(cu)){const L=fdAns(byId[cu.c].q[cu.i]),i=+d.i,r=cu.fd||[];if(!(i>=0&&i<L.length)||r.includes(i)||cu.wait||AJ)return;if(cu.phase==='steal'){cu.fd=r.concat([i]);fdEnd(cu,1-S.turn,'steal');}else fdHit(cu,i);return;}const L=fdAns(byId[cu.c].q[cu.i]),i=+d.i;if(!(i>=0&&i<L.length))return;cu.fd=Array.isArray(cu.fd)?cu.fd:[];if(cu.fd.includes(i))return;cu.fd.push(i);cu.fdt=Date.now();snd('reveal');
   if(cu.fd.length===L.length){ACT.reveal();return;}paintStage();save();bcast(true);},
- fdx(){const cu=S.cur;if(!cu||cu.rev||!cu.m||cu.m.k!=='feud'||cu.phase==='face')return;if(fdOn(cu)){if(cu.wait||AJ)return;if(cu.phase==='steal')fdEnd(cu,S.turn,'steal-fail');else fdStrike(cu,'');return;}cu.fx=Math.min(3,(cu.fx||0)+1);snd('none');cu.xf=1;paintStage();clearTimeout(cu._xt);setTimeout(()=>{const c=S.cur;if(c===cu){cu.xf=0;const el=document.getElementById('stage');if(el)el.classList.remove('xflash');}},900);
+ fdx(){const cu=S.cur;if(cu&&!cu.rev&&cu.phase==='face'&&feudTap()&&cu.fq>=0){faceSet(cu.fq,-1,'مو على اللوحة');save();bcast(true);return;}if(!cu||cu.rev||!cu.m||cu.m.k!=='feud'||cu.phase==='face')return;if(fdOn(cu)){if(cu.wait||AJ)return;if(cu.phase==='steal')fdEnd(cu,S.turn,'steal-fail');else fdStrike(cu,'');return;}cu.fx=Math.min(3,(cu.fx||0)+1);snd('none');cu.xf=1;paintStage();clearTimeout(cu._xt);setTimeout(()=>{const c=S.cur;if(c===cu){cu.xf=0;const el=document.getElementById('stage');if(el)el.classList.remove('xflash');}},900);
   if(cu.fx>=3&&cu.phase==='main')setTimeout(()=>{if(S.cur===cu&&!cu.rev&&cu.phase==='main')ACT.steal();},950);save();bcast(true);},
  atf(d){const cu=S.cur;if(!cu||cu.rev||!autoOn())return;const q=byId[cu.c].q[cu.i],ok=(d.v==='1')===(unesc(q[2]).trim()==='صح'),t=autoAt(cu);if(ok)autoRight(cu,t);else autoWrong(cu,t,d.v==='1'?'صح':'غلط');},
  ahon(d){const cu=S.cur;if(!cu||cu.rev||!autoOn())return;const t=autoAt(cu);if(d.v==='1')autoRight(cu,t);else autoWrong(cu,t,'ما قدرنا');},
@@ -2382,7 +2388,7 @@ const ACT={
  fmgo(d){if(S.screen!=='fm'||!S.fm)return;const p=+d.p;if(p===0&&S.fm.step!=='intro')return;if(p===1&&S.fm.step!=='mid')return;S.fm.up=false;fmGo(p);},
  fmo(d){const f=S.fm;if(!f||!(f.step==='p1'||f.step==='p2'))return;const p=f.step==='p1'?0:1,k=+d.k,i=+d.i;if(!(k>=0&&k<5))return;if(p===1&&i>=0&&f.a[0][k]===i)return;f.a[p][k]=f.a[p][k]===i?null:i;if(i>=0)snd('cd');render();},
  fmdone(d){const f=S.fm;if(!f)return;const p=+d.p;if(f.step!=='p'+(p+1))return;clearInterval(fmTimer);
-  if(autoOn()){fmJudge(p);return;}f.a[p]=f.a[p].map(v=>v===null?-1:v);f.step=p===0?'mid':'show';if(p===0)f.cov=true;f.shown=0;render();if(p===1)fmReveal();},
+  if(autoOn()&&!feudTap()){fmJudge(p);return;}f.a[p]=f.a[p].map(v=>v===null?-1:v);f.step=p===0?'mid':'show';if(p===0)f.cov=true;f.shown=0;render();if(p===1)fmReveal();},
  fmskip(){if(S.screen!=='fm')return;clearInterval(fmTimer);S.fm=null;goEnd();render();setTimeout(()=>{snd('fan');endVoice();},400);},
  fmend(){const f=S.fm;if(!f||!f.done)return;const t=f.t,before=S.teams[t].score;if(fmSum()>=FM_GOAL)S.teams[t].score+=FM_PRIZE;S.fm=null;goEnd();render();setTimeout(()=>{snd('fan');endVoice();},400);},
  steal(){const cu=S.cur;if(!cu||cu.rev||cu.phase!=='main'||(cu.m&&cu.m.k==='near'))return;if(!STEAL_ON){ACT.reveal();return;}stopTimer();cu.phase='steal';cu.rem=STEAL;cu.paused=false;cu.up=false;cu.hold=false;lastSec=-1;render();startTimer();say([{text:'فرصة الرد لـ'+S.teams[1-S.turn].name,mine:true}]);},
