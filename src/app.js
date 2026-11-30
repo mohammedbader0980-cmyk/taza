@@ -50,7 +50,7 @@ const lifeOf=i=>LIFE.filter(l=>!LOFF[l.k]&&(S.teams[i].life||LDEF).includes(l.k)
 const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
 // v48: قسم للأطفال (الفئات نفسها تبقى في أقسامها بعد)
-const KIDS=['kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kshd','kcnt','kodd','khol','kzm','cn'];
+const KIDS=['kvoc','kvcn','kanm','kshd','kcnt','kodd','khol','kzm','sbob','tomj','mbean','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kvoc','kshd','kcnt','kodd','khol','sbob'];
 const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم، أو كتبها Claude، أو وصلتكم من ربعكم'};
 const VG={k:'vid',n:'فئاتكم بالفيديو',s:'مقاطع من جهازكم، محفوظة في هذا الجهاز بس'};
 const VMODES=[['clear','واضح'],['blur','مغبّش'],['audio','صوت بس']],VMAX=8,VSEG=90;
@@ -70,7 +70,7 @@ const spk=(c,q)=>{const k=qk(q);if(SECRET[k])return SECRET[k];if(k==='clue')retu
 let NM=CATS.filter(c=>c.g==='media').length,NF=CATS.filter(c=>['feud','perf','puz','fast'].includes(c.g)).length;
 // صوت ومقاطع: كل الأصوات تنصنع داخل المتصفح، والمقاطع تتولّد عشوائيًا كل مرة
 const ansText=(cu,q)=>cu&&cu.gen&&cu.gen.a!=null?String(cu.gen.a):qk(q)==='feud'?'الأول: '+unesc(q[2]):unesc(q[2]);
-const qText=(cu,q)=>cu&&cu.gen&&cu.gen.qx?esc(cu.gen.qx):cu&&cu.m&&SECRET[cu.m.k]?SECRET[cu.m.k]:cu&&cu.m&&cu.m.k==='clue'?esc(byId[cu.c]&&byId[cu.c].p||'مين أنا؟'):q[1];
+const qText=(cu,q)=>cu&&cu.gen&&cu.gen.qx?esc(cu.gen.qx):cu&&cu.m&&SECRET[cu.m.k]?((cu.c==='kvoc'||cu.c==='kvcn'||cu.c==='kanm')&&cu.m.k==='act'?'قلّدوا الصوت، والباقين يخمّنون!':SECRET[cu.m.k]):cu&&cu.m&&cu.m.k==='clue'?esc(byId[cu.c]&&byId[cu.c].p||'مين أنا؟'):q[1];
 const COLHEX={'أحمر':'#e5484d','أزرق':'#3b82f6','أخضر':'#22a35a','أصفر':'#ffd000','بنفسجي':'#8b5cf6','برتقالي':'#ff8a00'};
 const EYE_ITEMS=[['🐪','جمل'],['🦅','صقر'],['🌴','نخلة'],['☕','فنجان'],['🏰','قلعة'],['⛵','سفينة'],['🌙','هلال'],['⭐','نجمة'],['🍉','بطيخة'],['⚽','كرة'],['🚗','سيارة'],['🔑','مفتاح']];
 const CPAIR=[[0,1],[1,2],[0,2]],SLOTW=['اليسار','الوسط','اليمين'];
@@ -624,7 +624,7 @@ function kidStage(cu,q,m){const k=m.k,p=+q[0]||200,tr=TIER(p),rev=cu.rev,r=qRng(
  if(rev)return `<div class="stage kidst parst rv" id="stage"><div class="pgrid">${seq.map(x=>`<span class="${x===m.e?'hit':''}">${x}</span>`).join('')}</div><p class="stl">عددهم <b class="ltr">${m.n}</b></p></div>`;
  return `<div class="stage kidst parst" id="stage"><div class="ptrackw"><div class="ptrack" style="animation-duration:${[11,9,7][tr]}s">${seq.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="stl">يمرّون مرتين، عدّوا زين!</p></div>`;}
 function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
- if(k==='act'||k==='draw'){if(cu.rev)return '';return `<div class="stage secret" id="stage"><button type="button" class="peek" data-peek="1"><span class="pk">${icon(k==='act'?'mask':'pen')}<span>اضغط مطوّل وشوف الكلمة بروحك</span></span><b class="sword" aria-hidden="true">${esc(a)}</b></button><p class="stl">واحد بس يشوف الكلمة، والباقين لا يطالعون الشاشة.</p></div>`;}
+ if(k==='act'||k==='draw'){if(cu.rev)return '';return `<div class="stage secret" id="stage"><button type="button" class="peek" data-peek="1"><span class="pk">${icon(k==='act'?'mask':'pen')}<span>اضغط مطوّل وشوف الكلمة بروحك</span></span><b class="sword" aria-hidden="true">${esc(a)}${q[3]&&k==='act'?`<small class="shint">${q[3]}</small>`:''}</b></button><p class="stl">واحد بس يشوف الكلمة، والباقين لا يطالعون الشاشة.</p></div>`;}
  if(k==='let'){const l=m.l||a.replace(/^ال/,'').charAt(0);return `<div class="stage letst" id="stage"><span class="hexl" aria-label="حرف ${esc(l)}">${esc(l)}</span></div>`;}
  if(k==='undot')return `<div class="stage undot" id="stage"><b class="ud" lang="ar">${esc(undot(m.x||a))}</b></div>`;
  if(k==='rev'){const w=String(m.x||a).replace(/[\u064B-\u0652\u0640]/g,'');return `<div class="stage undot revst" id="stage"><b class="ud rv2" lang="ar">${esc([...w].reverse().join(''))}</b></div>`;}
@@ -2248,7 +2248,7 @@ function dQKind(t){t=' '+unesc(String(t||'')).replace(/[؟?،,.«»"()]/g,' ').r
  if(/ (وين|أين|اين) /.test(t))return 'where';
  if(/ (متى|أي سنة|اي سنة|في أي عام|أي عام) /.test(t))return 'when';
  if(/ (كم) /.test(t))return 'num';
- const m=t.match(/ (أي|اي|أيّ|وش|ما|ماذا) (اسم )?([^ ]+) /);if(m)return 'a:'+m[3].replace(/^ال/,'');
+ const m=t.match(/ (أي|اي|أيّ|بأي|لأي|وش|ما|ماذا) (اسم )?([^ ]+) /);if(m)return 'a:'+m[3].replace(/^ال/,'');
  return '?';}
 function dailySet(date){const rnd=dRng(dHash('qatch:'+date)),cats=CATS.filter(dEligible).sort((a,b)=>a.id<b.id?-1:1),out=[],used=new Set();let guard=0;
  while(out.length<DLY_N&&guard++<400&&cats.length){const c=cats[Math.floor(rnd()*cats.length)];if(used.has(c.id))continue;const pool=(c.pool||c.q).filter(dQok),tier=DLY_TIERS[out.length];
@@ -2260,7 +2260,7 @@ function dailySet(date){const rnd=dRng(dHash('qatch:'+date)),cats=CATS.filter(dE
   if(!others&&!cls&&qk!=='?')continue;
   if(!others&&cls===2){const sc=['1-0','2-0','2-1','3-1','1-1','3-2','0-0','4-1','3-0'].filter(x=>x!==ans.replace(/\s/g,''));others=sc;}
   else if(!others&&cls===1&&/^\d+$/.test(ans.trim())){const v=+ans,yr=v>=1000&&v<=2100,st=yr?3:Math.max(1,Math.round(v*.1));others=[v-2*st,v-st,v+st,v+2*st,v+3*st].filter(x=>x>=0&&x!==v&&(!yr||x<=new Date().getFullYear())).map(String);}
-  if(!others)others=all;if(others.length<3)continue;
+  if(!others)others=cls?all:all.filter(x=>!isN(x));if(others.length<3)continue;
   const wrong=[];while(wrong.length<3){const w=others[Math.floor(rnd()*others.length)];if(!wrong.includes(w))wrong.push(w);}
   const opts=wrong.concat([ans]);for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
   used.add(c.id);out.push({c:c.id,q:unesc(q[1]),a:ans,n:q[3]?unesc(q[3]):'',opts,ok:opts.indexOf(ans),p:tier});}

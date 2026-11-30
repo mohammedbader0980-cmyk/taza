@@ -27,3 +27,5 @@
 .kidst .stl{color:#DCD7F5;font-weight:700}
 .oddg{width:min(100%,520px,52vh)}
 .kidst .kframe{width:min(100%,560px,calc(52vh * 1.6))}
+.peek .sword .shint{display:block;margin-top:6px;font:600 clamp(15px,1.8vw,22px)/1.4 "IBM Plex Sans Arabic",sans-serif;color:#BDB6E0}
+.stage.secret .stl{color:#BDB6E0}

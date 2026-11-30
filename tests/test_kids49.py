@@ -23,7 +23,11 @@ async def run():
                 await p.locator('[data-act="pickgame"][data-g="taza"]').first.click(); await p.wait_for_timeout(300)
                 if await p.locator('[data-act="opt"][data-k="surp"].on').count(): await p.locator('[data-act="opt"][data-k="surp"]').click()
                 await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
-                check(await p.locator('#g-kidm .cat').count() == 5, f'{vp[0]}: «عالم الصغار» section has 5 categories')
+                check(await p.locator('#g-kidm .cat').count() == 8, f'{vp[0]}: «عالم الصغار» section has 8 categories')
+                for cid in ('kvoc', 'kvcn', 'kanm'):
+                    check(await p.locator(f'#g-kidm [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in «عالم الصغار»')
+                for cid in ('sbob', 'tomj', 'mbean'):
+                    check(await p.locator(f'#g-an [data-act="pick"][data-id="{cid}"]').count() == 1 and await p.locator(f'#g-kid [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in cartoons and kids sections')
                 for k in ('kshd', 'kcnt', 'kodd', 'khol', 'kzm', 'cn'):
                     await p.locator(f'[data-act="pick"][data-id="{k}"]').first.click(); await p.wait_for_timeout(40)
                 await p.locator('[data-act="start"]').click(); await p.wait_for_timeout(1600)

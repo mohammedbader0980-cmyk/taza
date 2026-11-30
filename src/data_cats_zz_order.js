@@ -11,7 +11,7 @@
  const G=[
   ['fresh','أخبار 2026','تتحدّث مع الأخبار',['now','y26','gulf','stars','wc']],
   ['omn','عُمان','ولايات وتاريخ وتراث وأكل وأمثال، والكرة والدراما العُمانية',['om','wly','otr','oth','okl','omth','omf','omd']],
-  ['kidm','عالم الصغار','صور تتحرك وظلال وألغاز للأطفال',['kshd','kcnt','kodd','khol','kzm']],
+  ['kidm','عالم الصغار','صور تتحرك، وأصوات تقلّدونها، وظلال وألغاز للأطفال',['kvoc','kvcn','kanm','kshd','kcnt','kodd','khol','kzm']],
   ['rmd','رمضان','أجواء الشهر وسفرته وعاداته، والعيد والقرنقشوه',['rmd1','rmd2','rmd3','rmd4','rmd5','rmda','rmdt','rmdf']],
   ['feud','وش قالوا الناس','سألنا 100 شخص… وانتو خمّنوا وش قالوا',['fd1','fd2','fd3']],
   ['perf','تمثيل ورسم','واحد يمثّل أو يرسم، والباقي يخمّنون',['act1','act2','act3','act4','act5','act6','act7','drw1','drw2','drw3']],
@@ -28,7 +28,7 @@
   ['gs','مسلسلات خليجية وعربية','من درب الزلق لين شارع الأعشى',['darb','tash','freej','bomb','kwd','msr','asha','ghm','khy','asf','rsh','mnw','dfq','sbm','shk','bab','hajan','zeer','haiba','dayaa']],
   ['ws','مسلسلات عالمية','كل مسلسل فئة بروحه',['friends','breaking','prison','got','paper','squid','stranger','wed','peaky','sherlock','ertu','osman']],
   ['flm','أفلام','من هوليوود لين الكوميديا المصرية',['movies','egc','hp','mcu']],
-  ['an','أنمي وكرتون','كل أنمي فئة بروحه',['majed','grend','tayeb','conan','dball','poke','op','naruto','hunter','aot','demon','jjk','dn','bl','cn','pix']],
+  ['an','أنمي وكرتون','كل أنمي فئة بروحه',['sbob','tomj','mbean','majed','grend','tayeb','conan','dball','poke','op','naruto','hunter','aot','demon','jjk','dn','bl','cn','pix']],
   ['vg','ألعاب فيديو','من ماريو لين فورتنايت',['games','nin','mine','bat']]];
  const order=[];
  G.forEach(([k,n,s,ids])=>{ids.forEach(id=>{const c=find(id);if(c&&!order.includes(c)){c.g=k;order.push(c);}});});
