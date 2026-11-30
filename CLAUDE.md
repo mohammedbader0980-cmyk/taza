@@ -50,6 +50,7 @@ python3 tests/test_login.py
 python3 tests/test_trial_plans.py
 python3 tests/test_daily.py
 python3 tests/test_no_typing.py
+python3 tests/test_panel_fixes.py
 npm i --no-save @electric-sql/pglite && node tests/test_security_sql.mjs
 ```
 Each prints `FAILS: none` when green. Add a test for anything new. Browser tests must set `qatch-auth-seen` (skips the sign-in gate) and, to pick any category, a `qatch-pass` ({until: ms}) or `?preview=1`.
@@ -67,6 +68,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 
 ## Architecture notes
 
+- `src/app.js` is ONE block `{ ... }`: the file starts with `{` and ends with a lone `}`. Put new code BEFORE that last `}`; code after it cannot see `S`, `render`, `ACT` (let/const are block-scoped) and silently does nothing. Function declarations leak to `window` (sloppy mode), so tests reach internals through `__qa()` (returns S, byId, nrmQ, BUNDLES).
 - Global state `S`, `render()` rebuilds `#app` innerHTML; actions are `data-act="name"` mapped to `ACT.name(dataset)`. Watch for duplicate keys in `ACT` (a later key silently wins; this already caused a bug).
 - CMS overlay: base content lives in code; admin edits are docs in collection `cms` (`c_<catId>`, `cfg`, `ev_*` events, `sp_*` sponsors, `nt_*` notices, `pk_*` store packs). `cmsApply()` merges them. Logs in `log/d_yyyymmdd`.
 - `DBX` adapter: Claude db or `sbDB()` (PostgREST wrapper with the same doc/collection API).
@@ -78,6 +80,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - Trial and plans (v40): `paid()` = artifact mode, preview, admin, local/server pass (`qatch-pass` {until, srv}), or monthly sub owned. Not paid → trial: fixed 6 categories `trialCats()` (cfg.trial, default om, foot, food, geo, sci, riddle) and deterministic questions (`dealCat(c,false)`, FM ordered), same for everyone; picking is blocked by wrappers on ACT.pick/rnd/clr/vnew/vedit that open the plans sheet `pwView()`. Paid → free choice, fresh unseen questions. Store products: `qatch_night` (consumable, +24h) and `qatch_monthly` (subscription). Web: pass codes via `redeem_code_v2` (codes.pass_hours). Tests must set `qatch-pass` to a far-future until unless they test the trial.
 - Sign-in gate (v39): first open in WEB/store shows `gateView()` (Apple, Google via Supabase OAuth implicit flow, phone OTP via /auth/v1/otp + /verify, and «العب بدون حساب», required by Apple 5.1.1). Flag `qatch-auth-seen` in localStorage. Native OAuth returns via deep link `com.qatchgame.app://auth` (@capacitor/browser + App appUrlOpen). Tests must set `qatch-auth-seen` to skip it.
 - Answer method (v45): `S.host` is `human` by default («بالكلام، بدون كتابة»); only an explicit `auto` («كل فريق يكتب جوابه») shows answer boxes. Taza human: «أظهر الجواب» then «مين جاوب صح؟» (team / ولا أحد). Feud human = `feudTap()`: players say answers aloud and whoever holds the screen (or the phone remote, which lists the answers) taps the slot (`fdo`) or ✕ (`fdx` in the face-off, `fdpass` in the round); slots stay locked until a team buzzes; fast money uses the tap chips. `autoOn()` stays true in Feud so timers, strikes and steal logic are the same in both methods.
+- Test-panel fixes (v47, 20 persona testers, reports in the session): trial taps on locked cards show «هذي لعبة التجربة» (`PW.why`) before the shop; locked cards dimmed (`.trialp`); shop closes with Escape, «الأوفر» on the 10 pack; players up to 40 per team, 22 chars; Feud face-off spreads over the whole team (`fdStep`); «إنهاء اللعبة» asks first (`endq`); pause in Feud and auto-pause when the app is hidden; buzzers sticky on phones, Feud action area scrolled into view on phase change; Feud tour follows the answer method (`FSTEPS_S`/`FSTEPS_T`); daily distractors from questions of the same kind (`dQKind`) and same number size; no same answer twice on one board (`xclash` in `dealCat(c,fresh,taken)`); outside Oman (timezone) the trial uses `gcc` instead of `om`, and the shop says prices are in ر.ع.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase

@@ -72,7 +72,7 @@ async def run():
             for cid in ['om','sci','geo','food','cars','tech']: await g.click(f'[data-act=pick][data-id={cid}]'); await g.wait_for_timeout(30)
             await g.click('[data-act=start]'); await g.wait_for_timeout(300); await g.keyboard.press('Escape'); await g.wait_for_timeout(1600)
             await g.click('[data-act=open][data-id=om][data-i="0"]'); await g.wait_for_timeout(700); await g.click('[data-act=reveal]'); await g.wait_for_timeout(500); await g.click('[data-act=award][data-t="0"]'); await g.wait_for_timeout(1300)
-            await g.click('[data-act=menu]'); await g.wait_for_timeout(200); await g.click('[data-act=finish]'); await g.wait_for_timeout(1200)
+            await g.click('[data-act=menu]'); await g.wait_for_timeout(200); await g.click('[data-act=endq]'); await g.wait_for_timeout(200); await g.click('[data-act=finish]'); await g.wait_for_timeout(1200)
             check(await g.locator('#shimg').count()==1,'share image button on end screen')
             await g.click('#share'); await g.wait_for_timeout(300); check('انسخت' in await g.inner_text('#share'),'copy result works again (was broken by duplicate handler)')
             await g.click('#shimg'); await g.wait_for_timeout(1500)

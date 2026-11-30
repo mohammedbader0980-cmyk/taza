@@ -1805,6 +1805,19 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .btn.bad{background:rgba(255,63,164,.14);border:1.5px solid #FF3FA4;color:#fff}
 .btn.bad:hover{background:rgba(255,63,164,.26)}
 
+/* v47: لعبة التجربة أوضح */
+.trialp .cat:not(.sel){opacity:.42;filter:saturate(.5)}
+.trialp .cat:not(.sel):hover{opacity:.6}
+.trialbar span{font-size:15px;line-height:1.55}
+.trialwhy{max-width:520px;text-align:center}
+.trialwhy h2{margin:0 0 10px}
+.trialwhy .twl{font-size:17px;line-height:1.7;color:#DCD7F5;margin:0 0 10px}
+.trialwhy .twl b{color:#29E3FF}
+.trialwhy .twb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.trialwhy .twb .btn{min-height:52px;font-size:18px;padding:0 24px}
+@media (hover:none){.pad .pkey{display:none}}
+@media (max-width:640px){.pads{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));z-index:6;padding:6px;margin:0 -6px;border-radius:22px;background:rgba(14,11,31,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+
 /* v44: الحركة والسلاسة. كل شي هني transform وopacity بس عشان يكون ناعم، ويتوقف كامل مع «تقليل الحركة» */
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.3,1.3,.5,1)}
 html{scroll-behavior:smooth}
@@ -2303,7 +2316,7 @@ const CATS=[
 [600,'ما السيارة الشهيرة التي أُطلقت عام 1908 وغيّرت صناعة السيارات؟','موديل T','أول سيارة تُنتج بأعداد ضخمة لعامة الناس.','كلمة «موديل» + حرف لاتيني'],
 [600,'من أي دولة شركة السيارات الخارقة «كوينيغسيغ»؟','السويد','تأسست عام 1994.']]},
 {id:'tech',g:'gen',n:'تقنية',ic:'chip',q:[
-[200,'ما محرك البحث الذي صار اسمه فعلًا بمعنى «ابحث في الإنترنت»؟','جوجل','وأندرويد مبني على نواة لينكس.'],
+[200,'ما محرك البحث الذي صار اسمه فعلًا بمعنى «ابحث في الإنترنت»؟','جوجل','صار الناس يقولون «جوجلها» يعني دوّر عليها في النت.'],
 [200,'كم «بت» في البايت الواحد؟','8',''],
 [400,'في أي سنة كشفت أبل عن أول آيفون؟','2007','كشف عنه ستيف جوبز في يناير 2007.'],
 [400,'ما الشركة الأم لإنستغرام وواتساب؟','ميتا','وتملك فيسبوك أيضًا.'],
@@ -2534,7 +2547,7 @@ geo:[
 [200,'ما أعلى جبل في العالم؟','إفرست','نحو 8849 مترًا فوق سطح البحر.'],
 [200,'ما أكبر صحراء حارة في العالم؟','الصحراء الكبرى',''],
 [400,'ما أكبر دولة في العالم مساحةً؟','روسيا',''],
-[400,'كم عدد قارات العالم؟','7',''],
+[400,'كم عدد قارات العالم؟','7','وبعض المناهج تعدّها 6 (تدمج الأمريكتين).'],
 [400,'ما المضيق الذي يفصل بين أوروبا وأفريقيا؟','مضيق جبل طارق',''],
 [400,'ما أكبر جزيرة في العالم؟','غرينلاند','وهي تابعة للدنمارك.'],
 [600,'ما اسم أعمق نقطة معروفة في محيطات العالم؟','خندق ماريانا','في المحيط الهادئ، ويزيد عمقه عن 10 كيلومترات.'],
@@ -3398,7 +3411,7 @@ gulf:[
 [400,'من مدرب المنتخب البطل في خليجي 27؟','جورجيوس دونيس','مدرب يوناني.'],
 [400,'تميمة دورة الألعاب الخليجية الرابعة 2026 مستوحاة من أي حيوان صحراوي؟','الوشق','واسمها «وشيق».'],
 [600,'من سجّل أول أهداف نهائي خليجي 27؟','همام الهمامي',''],
-[600,'قبل 2026، في أي سنة كان آخر لقب خليجي لبطل خليجي 27؟','2003','']],
+[600,'قبل 2026، في أي سنة كان آخر لقب خليجي لبطل خليجي 27؟','2003','خليجي 16 انلعب من ديسمبر 2003 لين يناير 2004، فيُقبل 2004.']],
 stars:[
 [200,'من خسر نهائي دوري أبطال أوروبا 2026؟','أرسنال',''],
 [200,'في أي مدينة أُقيم نهائي دوري أبطال أوروبا 2026؟','بودابست',''],
@@ -3915,7 +3928,7 @@ CATS.push(
 [600,'بحيرة ناصر الصناعية تكوّنت خلف أي سد؟','السد العالي'],
 [600,'أي مدينة عربية يلقبونها «عروس البحر المتوسط»؟','الإسكندرية']]},
 
-{id:'ctry',g:'world',n:'ألقاب الدول',ic:'flag',t:'وش البلد من لقبه؟',q:[
+{id:'ctry',g:'world',n:'ألقاب الدول',ic:'flag',t:'وش المكان من لقبه؟',q:[
 [200,'«بلد المليون شهيد»؟','الجزائر'],
 [200,'«القارة العجوز»؟','أوروبا'],
 [200,'«مدينة الضباب»؟','لندن'],
@@ -4161,7 +4174,7 @@ CATS.push(
 [400,'في نصف نهائي مونديال الأندية 2022، الهلال فاز على أي فريق برازيلي؟','فلامنغو'],
 [600,'مين الرجل اللي أسس النادي قبل ما يتغير اسمه للهلال؟','عبدالرحمن بن سعيد'],
 [600,'أي لاعب هلالي صار أول آسيوي يسجّل في ثلاث نسخ مختلفة من مونديال الأندية؟','سالم الدوسري'],
-[600,'الهلال خسر نهائي دوري أبطال آسيا في 2014 وأي سنة بعدها؟','2017'],
+[600,'الهلال خسر نهائي دوري أبطال آسيا 2014 قدّام أي نادي أسترالي؟','ويسترن سيدني'],
 [600,'كم لقب قاري آسيوي عند الهلال (رقم قياسي) لين 2021؟','8'],
 [600,'في افتتاح ملعب لوسيل سنة 2022، الهلال فاز بكأس سوبر لوسيل على أي فريق مصري؟','الزمالك'],
 [600,'غير دوري الأبطال، الهلال فاز بأي بطولة آسيوية سنة 1997 و2002؟','كأس الكؤوس الآسيوية']]},
@@ -4394,7 +4407,7 @@ CATS.push(
 [200,'في أي منطقة ملعب نادي الكويت؟','كيفان'],
 [200,'كم مرة فاز نادي الكويت بكأس الاتحاد الآسيوي؟','3'],
 [200,'نادي الكويت تأسس سنة كم؟','1960'],
-[200,'نادي الكويت أخذ لقبه المشهور لأنه أول نادي تأسس بعد أي حدث؟','الاستقلال'],
+[200,'نادي الكويت فاز بكأس الاتحاد الآسيوي 2009 و2012 وأي سنة ثالثة؟','2013'],
 [200,'نادي الكويت فاز بأول كأس اتحاد آسيوي سنة كم؟','2009'],
 [400,'نهائي 2009 فاز فيه على أي فريق سوري؟','الكرامة'],
 [400,'في 2011 خسر النهائي قدام أي فريق أوزبكي؟','ناساف'],
@@ -4491,7 +4504,7 @@ CATS.push(
 [600,'وش يسمّون موسم الصيف الحار وجني الرطب في عُمان؟','القيظ'],
 [600,'الهريس العُماني ينطبخ من اللحم مع وش؟','القمح'],
 [600,'السمك المملّح اللي ينحفظ شهور وش اسمه؟','المالح'],
-[600,'الخبز العُماني الرقيق ينخبز على صاج حديد مدوّر وش اسمه؟','التاوة']]},
+[600,'الخبز العُماني الرقيق ينخبز على صاج حديد مدوّر، وش اسم هالصاج؟','التاوة']]},
 
 {id:'omth',g:'omn',n:'كمّل المثل العُماني',ic:'quote',t:'أمثال تنقال في عُمان',q:[
 [200,'كمّل المثل: «اللي يبغى السح…»','ما يقول أح'],
@@ -5158,7 +5171,7 @@ CATS.push(
 [400,'خمّنوا العلم قبل ما يبان كامل!','أوكرانيا','','',{k:'flag',f:'ua'}],
 [400,'خمّنوا العلم قبل ما يبان كامل!','الجزائر','','',{k:'flag',f:'dz'}],
 [400,'خمّنوا العلم قبل ما يبان كامل!','تونس','','',{k:'flag',f:'tn'}],
-[600,'خمّنوا العلم قبل ما يبان كامل!','إندونيسيا','شبيه علم موناكو، بس موناكو أعرض شوي.','',{k:'flag',f:'id'}],
+[600,'خمّنوا العلم قبل ما يبان كامل!','إندونيسيا','شبيه علم موناكو، والفرق في الطول والعرض بس.','',{k:'flag',f:'id'}],
 [600,'خمّنوا العلم قبل ما يبان كامل!','بولندا','','',{k:'flag',f:'pl'}],
 [600,'خمّنوا العلم قبل ما يبان كامل!','النمسا','','',{k:'flag',f:'at'}],
 [600,'خمّنوا العلم قبل ما يبان كامل!','المجر','','',{k:'flag',f:'hu'}],
@@ -5252,7 +5265,7 @@ CATS.push(
 [200,'ما العضو اللي يضخ الدم في الجسم؟','القلب'],
 [200,'أي فيتامين يصنعه الجسم من أشعة الشمس؟','فيتامين د'],
 [200,'ما أكبر غدة في جسم الإنسان؟','الكبد'],
-[200,'كم سنًا عند الإنسان البالغ عادةً؟','32'],
+[200,'كم سنًا لبنيًا عند الطفل؟','20'],
 [200,'ما فصيلة الدم اللي تعطي كل الفصائل؟','O سالب'],
 [400,'ما الهرمون اللي ينظّم السكر في الدم؟','الإنسولين'],
 [400,'من اكتشف البنسلين سنة 1928؟','ألكسندر فليمنغ'],
@@ -6006,7 +6019,7 @@ MOREQ('animals',[
 [600,'أي حيوان بحري دمه لونه أزرق؟','الأخطبوط'],
 [600,'أي حيوان عنده أكبر عيون في عالم الحيوانات؟','الحبار العملاق'],
 [600,'وش القارض الصحراوي اللي ممكن يعيش عمره كله بدون ما يشرب ماي؟','فأر الكنغر'],
-[600,'وش الحيوان الثديي اللي يبيض؟','خلد الماء']]);
+[600,'وش الحيوان الثديي اللي يبيض وله منقار مثل البط؟','خلد الماء']]);
 MOREQ('med',[
 [200,'كم ساعة نوم ينصحون فيها للبالغ تقريبًا؟','7 إلى 9'],
 [200,'وش المعدن اللي يقوّي العظام والأسنان؟','الكالسيوم'],
@@ -6218,8 +6231,8 @@ MOREQ('foot',[
 MOREQ('wch',[
 [200,'مين فاز بكأس العالم 2014؟','ألمانيا'],
 [200,'مين فاز بكأس العالم 2010؟','إسبانيا'],
-[200,'أي ثلاث دول تستضيف كأس العالم 2026؟','أمريكا وكندا والمكسيك'],
-[200,'في أي سنة يكون أول كأس عالم بمشاركة 48 منتخب؟','2026'],
+[200,'أي ثلاث دول استضافت كأس العالم 2026؟','أمريكا وكندا والمكسيك'],
+[200,'في أي سنة كان أول كأس عالم بمشاركة 48 منتخب؟','2026'],
 [400,'مين فاز بكأس العالم 2006؟','إيطاليا'],
 [400,'وين انقام كأس العالم 2010؟','جنوب أفريقيا'],
 [400,'مين فاز بالكرة الذهبية لأفضل لاعب في مونديال 2022؟','ليونيل ميسي'],
@@ -6579,16 +6592,18 @@ function qsMark(q){if(!q||MODE()!=='tv')return;try{const o=qsGet();o[qh(q)]=Date
 const nrmQ=x=>' '+String(x).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[«»"'؟?!.,،:؛()\-–]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()+' ';
 const gives=(a,b)=>{const n=nrmQ(b[2]).trim();return n.length>=4&&!/^[\d\s-]+$/.test(n)&&nrmQ(a[1]).includes(' '+n+' ');};
 const clash=(a,b)=>a!==b&&(gives(a,b)||gives(b,a));
-function dealCat(c,fresh){const pool=c.pool||c.q;if(pool.length<=6)return pool.slice();const seen=fresh?qsGet():{},out=[];
+// v47: بين فئات اللوحة الوحدة: نفس الجواب (غير الأرقام) أو سؤال يكشف الثاني ما يطلعون مع بعض
+const sameAns=(a,b)=>{const x=nrmQ(a[2]).trim(),y=nrmQ(b[2]).trim();return x.length>=3&&!/^[\d\s-]+$/.test(x)&&x===y;},xclash=(a,b)=>a!==b&&(sameAns(a,b)||gives(a,b)||gives(b,a));
+function dealCat(c,fresh,taken){const pool=c.pool||c.q;if(pool.length<=6)return pool.slice();const seen=fresh?qsGet():{},out=[],tk=taken||[];
  const tiers=[0,1,2].map(t=>pool.filter(q=>TIER(q[0])===t).map((q,k)=>({q:q,s:seen[qh(q)]||0,r:fresh?Math.random():k})).sort((a,b)=>a.s-b.s||a.r-b.r));
- tiers.forEach(cand=>{const got=[];cand.forEach(x=>{if(got.length<2&&!out.concat(got).some(y=>clash(x.q,y)))got.push(x.q);});cand.forEach(x=>{if(got.length<2&&!got.includes(x.q))got.push(x.q);});out.push(...got);});
+ tiers.forEach(cand=>{const got=[];cand.forEach(x=>{if(got.length<2&&!out.concat(got).some(y=>clash(x.q,y))&&!tk.some(y=>xclash(x.q,y)))got.push(x.q);});cand.forEach(x=>{if(got.length<2&&!got.includes(x.q)&&!out.concat(got).some(y=>clash(x.q,y)))got.push(x.q);});cand.forEach(x=>{if(got.length<2&&!got.includes(x.q))got.push(x.q);});out.push(...got);});
  return out.length===6?out:pool.slice(0,6);}
 // بعد التحميل: نرجّع نفس الأسئلة اللي انسحبت لهذي اللعبة، والحفظ القديم بلا سحب ياخذ الأسئلة الأصلية
 function applyDeal(s){CATS.forEach(c=>{c.q=c.pool;});const d=s.deal&&typeof s.deal==='object'?s.deal:{};s.deal={};
  (s.picks||[]).forEach(id=>{const c=byId[id];if(!c)return;if(c.pool){let q=null;const hs=d[id];
   if(Array.isArray(hs)&&hs.length===6){const m={};c.pool.forEach(x=>{m[qh(x)]=x;});q=hs.map(h=>m[h]);if(q.some((x,i)=>!x||TIER(x[0])!==TIER(PTS[i])))q=null;}
   c.q=q||dealCat(c,false);}s.deal[id]=c.q.map(qh);});}
-function newDeal(){S.deal={};CATS.forEach(c=>{c.q=c.pool;});S.picks.forEach(id=>{const c=byId[id];if(!c)return;if(c.pool)c.q=dealCat(c,paid());S.deal[id]=c.q.map(qh);});}
+function newDeal(){S.deal={};CATS.forEach(c=>{c.q=c.pool;});const tk=[];S.picks.forEach(id=>{const c=byId[id];if(!c)return;if(c.pool)c.q=dealCat(c,paid(),tk);tk.push(...c.q);S.deal[id]=c.q.map(qh);});}
 function hardPick(c){const seen=qsGet(),cand=c.q.map((q,i)=>({i:i,t:TIER(q[0]),s:seen[qh(q)]||0,r:Math.random()})).filter(x=>x.t===2).sort((a,b)=>a.s-b.s||a.r-b.r);return cand.length?cand[0].i:c.q.length-1;}
 const nQ=n=>n===1?'سؤال واحد':n===2?'سؤالين':n<=10?n+' أسئلة':n+' سؤالًا';
 let QSC={};
@@ -6731,7 +6746,7 @@ function loadRaw(d){
  if(s.picks.some(id=>!byId[id])){s.picks=[];s.played={};s.cur=null;if(s.screen==='board')s.screen='pick';}
  if(s.cur&&!byId[s.cur.c])s.cur=null;
  s.mode=s.mode==='buzz'?'buzz':'turn';s.surp=s.surp!==false;s.final=s.final!==false;
- s.players=[0,1].map(i=>(Array.isArray(s.players)&&Array.isArray(s.players[i])?s.players[i]:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,16)).slice(0,8));
+ s.players=[0,1].map(i=>(Array.isArray(s.players)&&Array.isArray(s.players[i])?s.players[i]:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,22)).slice(0,40));
  s.pi=[0,1].map(i=>Array.isArray(s.pi)?Math.max(0,+s.pi[i]||0):0);
  s.pp=s.pp&&typeof s.pp==='object'?s.pp:{};s.stk=okStk(s.stk);s.bst=okStk(s.bst);
  s.teams.forEach(x=>{if(!x.used||typeof x.used!=='object')x.used={};const l=Array.isArray(x.life)?x.life.filter((k,j,a)=>LIFE.some(z=>z.k===k)&&a.indexOf(k)===j).slice(0,3):[];x.life=l.length?l:LDEF.slice();});s.sp=s.sp&&typeof s.sp==='object'?s.sp:{};
@@ -6790,7 +6805,7 @@ function home(){
  <div class="hp">${demo()}${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}</div>
  <div class="hc"><div class="paper">
   <h2 class="psec">الفريقين</h2>
-  <div class="teams">${t.map((x,i)=>`<div class="tcol"><label class="fld" style="${tcs(i)}">اسم الفريق ${i?'الثاني':'الأول'}<input id="n${i}" data-team="${i}" maxlength="22" value="${esc(x.name)}" autocomplete="off"></label><input class="pin" data-players="${i}" maxlength="140" value="${esc(S.players[i].join('، '))}" placeholder="${isFeud()?'أسماء اللاعبين: فهد، سارة، علي':'اللاعبين، اختياري: فهد، سارة'}" autocomplete="off" aria-label="لاعبين الفريق ${i?'الثاني':'الأول'}">${isFeud()?'':`<div class="lpick" role="group" aria-label="وسائل مساعدة ${esc(x.name)}"><span class="lpl">وسائل المساعدة: ${x.life.filter(k=>!LOFF[k]).length>=3?'اخترتوا 3':'اختاروا '+(3-x.life.filter(k=>!LOFF[k]).length)+' بعد'}</span>${LIFE.filter(l=>!LOFF[l.k]).map(l=>`<button type="button" class="lch${x.life.includes(l.k)?' on':''}" style="${tcs(i)}" data-act="lpick" data-t="${i}" data-k="${l.k}" aria-pressed="${x.life.includes(l.k)}" title="${LD[l.k]}">${icon(l.k)}<span>${l.b}</span></button>`).join('')}</div>`}</div>`).join('')}</div>
+  <div class="teams">${t.map((x,i)=>`<div class="tcol"><label class="fld" style="${tcs(i)}">اسم الفريق ${i?'الثاني':'الأول'}<input id="n${i}" data-team="${i}" maxlength="22" value="${esc(x.name)}" autocomplete="off"></label><input class="pin" data-players="${i}" maxlength="1000" value="${esc(S.players[i].join('، '))}" placeholder="${isFeud()?'أسماء اللاعبين: فهد، سارة، علي':'اللاعبين، اختياري: فهد، سارة'}" autocomplete="off" aria-label="لاعبين الفريق ${i?'الثاني':'الأول'}">${isFeud()?'':`<div class="lpick" role="group" aria-label="وسائل مساعدة ${esc(x.name)}"><span class="lpl">وسائل المساعدة: ${x.life.filter(k=>!LOFF[k]).length>=3?'اخترتوا 3':'اختاروا '+(3-x.life.filter(k=>!LOFF[k]).length)+' بعد'}</span>${LIFE.filter(l=>!LOFF[l.k]).map(l=>`<button type="button" class="lch${x.life.includes(l.k)?' on':''}" style="${tcs(i)}" data-act="lpick" data-t="${i}" data-k="${l.k}" aria-pressed="${x.life.includes(l.k)}" title="${LD[l.k]}">${icon(l.k)}<span>${l.b}</span></button>`).join('')}</div>`}</div>`).join('')}</div>
   <div class="qsplit"><button type="button" class="btn ghost sm" data-act="split">${icon('swap')}قسّملي الفرق</button><span id="splitmsg" class="sub" role="status">اكتبوا أسماء الكل في أي خانة، واللعبة تقسّمهم بالقرعة.</span></div>
   <h2 class="psec">طريقة اللعب</h2>${isFeud()?fdRules():`
   <div class="fld" role="radiogroup" aria-label="وقت السؤال">وقت كل سؤال<div class="seg">${SECS.map(s=>`<label><input type="radio" name="secs" value="${s}"${S.secs===s?' checked':''}><span>${s} ثانية</span></label>`).join('')}</div></div>
@@ -6931,6 +6946,7 @@ function tbcard(){
  return `<div class="ov" style="--cc:${c.cc}" role="dialog" aria-modal="true" aria-label="سؤال الحسم"><div class="card${popIn?' in':''}"><div class="band"><span class="qcat"><span class="ic">${icon(c.ic)}</span>سؤال الحسم: ${c.n}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pts">${q[0]}</span><span class="who2" style="--tc:var(--paper)">أول فريق يجاوب صح يفوز</span></div><div class="qbody"><p class="q">${q[1]}</p>${body}</div></div></div>`;}
 function menu(){
  if(S.menu==='confirm')return `<div class="ov sheet" style="--cc:var(--mango)"><div class="card"><div class="qbody"><h3>لعبة جديدة؟</h3><p style="margin:0">بتنمسح النقاط واللوحة الحالية.</p><div class="acts"><button type="button" class="btn dark" data-act="reset">إيه، لعبة جديدة</button><button type="button" class="btn ghost" data-act="menu">لا، رجوع</button></div></div></div></div>`;
+ if(S.menu==='endconfirm')return `<div class="ov sheet" style="--cc:var(--mango)"><div class="card"><div class="qbody"><h3>تنهون اللعبة الحين؟</h3><p style="margin:0">بتروحون لشاشة النتيجة بالنقاط اللي معكم، وما تقدرون ترجعون للوحة.</p><div class="acts"><button type="button" class="btn dark" data-act="finish">إيه، أنهوها</button><button type="button" class="btn ghost" data-act="menu">لا، نكمّل</button></div></div></div></div>`;
  if(S.menu==='remote')return `<div class="ov sheet" id="rmsheet" style="--cc:var(--mango)"><div class="card"><div class="qbody"><div class="row"><h3>جوال المقدّم</h3><button type="button" class="btn ghost" data-act="close">إغلاق</button></div>
  <ol class="steps"><li>افتحوا رابط اللعبة نفسه في جوال المقدّم، بنفس الحساب.</li><li>اضغطوا «هذا جوال المقدّم» في الصفحة الأولى.</li><li>اكتبوا هذا الرمز:</li></ol><p class="bigcode">${S.code||'····'}</p>
  <p class="note">${rmPeers?'الجوال متصل الحين.':'ما فيه جوال متصل للحين.'} الجوال يشوف الجواب قبل الكل، ويفتح الأسئلة ويوزّع النقاط، والشاشة تمشي معه.</p></div></div></div>`;
@@ -6941,7 +6957,7 @@ function menu(){
  <div class="vrow"${cap('tts')}><b>المقدّم الصوتي</b><button type="button" class="tgl${S.voice?' on':''}" data-act="voice" role="switch" aria-checked="${S.voice}" aria-label="المقدّم الصوتي"><span class="knob"></span></button></div>
  <div class="row"><button type="button" class="btn ghost" data-act="snd">${S.sound?'الصوت: شغّال':'الصوت: طافي'}</button>${FSOK?`<button type="button" class="btn ghost" data-act="fs">ملء الشاشة</button>`:''}<button type="button" class="btn ghost" data-act="rminfo"${cap('room')}>${icon('phone')}جوال المقدّم</button><button type="button" class="btn ghost" data-act="tour">الشرح</button></div>
  <h4 class="msec">اللعبة</h4>
- <div class="row">${S.final&&S.screen==='board'?'<button type="button" class="btn ghost" data-act="gofinal">روحوا لرهان الختام</button>':''}<button type="button" class="btn ghost" data-act="finish">إنهاء اللعبة الحين</button><button type="button" class="btn ghost" data-act="newq">لعبة جديدة</button></div>
+ <div class="row">${S.final&&S.screen==='board'?'<button type="button" class="btn ghost" data-act="gofinal">روحوا لرهان الختام</button>':''}<button type="button" class="btn ghost" data-act="endq">إنهاء اللعبة الحين</button><button type="button" class="btn ghost" data-act="newq">لعبة جديدة</button></div>
  <p class="keys">للمقدّم من الكيبورد: مسافة تُظهر الجواب، و1 أو 2 للفريق اللي جاوب، و0 إذا ما أحد جاوب، وEsc للرجوع. وفي «وش قالوا الناس»: الأرقام من 1 إلى 8 تكشف الأجوبة، وزر X للجواب الغلط، وبعد ثلاث أخطاء تروح فرصة الرد للفريق الثاني.</p></div></div></div>`;}
 function conf(){
  const cols=['#ffb020','#ff4d6d','#c6f04a','#5cc8ff','#fff4de','#e5484d'];let s='';
@@ -7467,12 +7483,19 @@ const TSTEPS=[
  {ic:'smile',h:'هلا في طازة',b:'سمّوا الفريقين، وكل فريق يختار 3 وسائل مساعدة من 5. بعدها اضغطوا «اختاروا الفئات» وكل فريق ياخذ 3 فئات.'},
  {ic:'game',h:'على اللوحة',b:'الفريق اللي عليه الدور يختار مربع. لما تبون الجواب اضغطوا <kbd>مسافة</kbd>، وبعدها <kbd>1</kbd> أو <kbd>2</kbd> للفريق اللي جاوب صح، أو <kbd>0</kbd> إذا ما أحد جاوب. <kbd>Esc</kbd> يرجعكم للوحة.'},
  {ic:'phone',h:'جوال المقدّم',b:'افتحوا الرابط في جوال المقدّم واضغطوا «هذا جوال المقدّم»، واكتبوا الرمز اللي فوق اللوحة. يشوف الجواب قبل الكل، ويفتح الأسئلة ويوزّع النقاط من الجوال.'}];
-const FSTEPS=[
+const FSTEPS_T=[
  {ic:'chat',h:'وش قالوا الناس',b:'اللعبة هي الحكم: الأجوبة مخفية على اللوحة، وما فيه زر يكشفها. تكتبون الجواب، واللعبة تقرر إذا كان على اللوحة. 6 جولات، والنقاط تكبر: عادي، ثم دبل، ثم تربل.'},
  {ic:'game',h:'المواجهة',b:'لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس (أو زر <kbd>L</kbd> و<kbd>A</kbd>) يكتب جوابه. الجواب الأول على اللوحة يحسمها، وغيره لازم يتحدّاه الفريق الثاني بجواب أعلى.'},
  {ic:'cross',h:'الجولة',b:'الفريق الفايز يلعب الجولة أو يمرّرها. كل لاعب بدوره عنده 20 ثانية. جواب مو على اللوحة، أو مكرر، أو خلص الوقت = ✕. ثلاث ✕ والفريق الثاني يسرق بجواب واحد.'},
  {ic:'crown',h:'الجولة السريعة',b:'بعد الجولة السادسة، الفريق المتقدّم يلعب بلاعبين و5 أسئلة. الثاني يبعد عن الشاشة لين يجي دوره. إذا جمعوا 200 نقطة ياخذون +300.'}];
-const tSteps=()=>isFeud()?FSTEPS:TSTEPS,tKey=()=>isFeud()?TOURK+'-feud':TOURK;
+const FSTEPS_S=[
+ {ic:'chat',h:'وش قالوا الناس',b:'الأجوبة مخفية على اللوحة، وتجاوبون بصوت عالي بدون كتابة. واحد منكم يكون المقدّم: لما أحد يقول جواب موجود يضغط مكانه، ولو مو موجود يضغط ✕. 6 جولات، والنقاط تكبر: عادي، ثم دبل، ثم تربل.'},
+ {ic:'game',h:'المواجهة',b:'لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس (أو زر <kbd>L</kbd> و<kbd>A</kbd>) يقول جوابه، والمقدّم يضغطه على اللوحة. الجواب الأعلى ياخذ الجولة.'},
+ {ic:'cross',h:'الجولة',b:'الفريق الفايز يلعب الجولة أو يمرّرها. كل لاعب بدوره يقول جواب في 20 ثانية. جواب مو على اللوحة أو خلص الوقت = ✕. ثلاث ✕ والفريق الثاني يتشاور ويسرق بجواب واحد.'},
+ {ic:'phone',h:'المقدّم',b:'أحسن شي المقدّم يفتح «جوال المقدّم» من القائمة: يشوف الأجوبة في جواله بروحه، ويضغطها والشاشة تكشفها قدّام الكل.'},
+ FSTEPS_T[3]];
+const FSTEPS=FSTEPS_T;
+const tSteps=()=>isFeud()?(feudTap()?FSTEPS_S:FSTEPS_T):TSTEPS,tKey=()=>isFeud()?TOURK+'-feud':TOURK;
 function tourView(){const ST=tSteps();if(TOUR<0||TOUR>=ST.length)return '';const t=ST[TOUR],last=TOUR===ST.length-1;
  return `<div class="ov sheet tour" role="dialog" aria-modal="true" aria-labelledby="tourh"><div class="card"><div class="qbody"><span class="tico">${icon(t.ic)}</span><h3 class="tstep" id="tourh">${t.h}</h3><p class="tbody">${t.b}</p><div class="tdots" aria-hidden="true">${ST.map((x,i)=>`<i class="${i===TOUR?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-act="tskip">${last?'إغلاق':'تخطّوا الشرح'}</button><button type="button" class="btn ${last?'go':'dark'}" data-act="tnext">${last?'يلا نلعب':'التالي'}</button></div><p class="note" style="margin:12px 0 0">${TOUR+1} من ${ST.length}</p></div></div></div>`;}
 function tourDone(){TOUR=-1;try{localStorage.setItem(tKey(),'1');}catch(e){}}
@@ -7617,8 +7640,8 @@ let FD_T=20,FACE_T=10,FD_STEAL=30;
 const fdOn=cu=>!!(cu&&isFeud()&&cu.m&&cu.m.k==='feud');
 const fdTotal=cu=>cu.phase==='face'?FACE_T:cu.phase==='steal'?FD_STEAL:FD_T;
 const fdPl=(t,n)=>{const p=S.players[t];return p&&p.length?p[((n%p.length)+p.length)%p.length]:'';};
-const facePl=(cu,t)=>fdPl(t,cu.i+(cu.fr||0));
-const ansPl=cu=>fdPl(S.turn,cu.i+1+(cu.ap||0));
+const fdStep=t=>Math.max(1,Math.ceil(((S.players[t]||[]).length)/6)),facePl=(cu,t)=>fdPl(t,cu.i*fdStep(t)+(cu.fr||0));
+const ansPl=cu=>fdPl(S.turn,cu.i*fdStep(S.turn)+1+(cu.ap||0));
 function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return `<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'واحد منكم يكون المقدّم: يفتح «جوال المقدّم» ويشوف الأجوبة، ولما أحد يقول جواب موجود يضغطه. ولو تلعبون بدون جوال، اللي ماسك الجهاز يضغط مكان الجواب على اللوحة أو ✕.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>
 <ol class="fdrules">
 <li><b>المواجهة.</b> لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس ${say}، والجواب الأعلى ياخذ الجولة.</li>
@@ -7663,11 +7686,11 @@ function fdTimeUp(cu){if(AJ||cu.rev)return;
 function feudBox(cu){const t=S.teams,st=cu.phase==='steal',a=st?1-S.turn:S.turn,nm=esc(t[a].name),pl=st?'':ansPl(cu);
  const fb=cu.fb?`<p class="afb" role="status">${cu.fb}</p>`:'';
  if(feudTap()&&!AJ){if(cu.wait)return fb;const who=st?`${nm}: تشاوروا وقولوا جواب واحد. لو على اللوحة تاخذون الحصّالة كلها (<span class="ltr">${fdBank(cu)}</span>)`:pl?`<b>${esc(pl)}</b> من ${nm}: قول جوابك بصوت عالي`:`${nm}: قولوا جوابكم بصوت عالي`;
-  return fb+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${who}</p><p class="taphint">لو جوابهم على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdpass">✕ مو على اللوحة</button><button type="button" class="btn ghost" data-act="readq"${cap('tts')}>${icon('vol')}اقرأ السؤال</button></div>`;}
+  return fb+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${who}</p><p class="taphint">لو جوابهم على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdpass">✕ مو على اللوحة</button><button type="button" class="btn ghost" data-act="pause">${cu.paused?'كمّل الوقت':'وقّف الوقت'}</button><button type="button" class="btn ghost" data-act="readq"${cap('tts')}>${icon('vol')}اقرأ السؤال</button></div>`;}
  if(AJ&&AJ.key===cu.c+':'+cu.i)return fb+`<div class="aj" style="${tcs(a)}" role="status"><span class="spin" aria-hidden="true"></span>نشوف «${esc(AJ.said)}»…</div>`;
  if(cu.wait)return fb;
  const lab=st?`${nm}: تشاوروا وجيبوا جواب واحد. لو على اللوحة تاخذون الحصّالة كلها (<span class="ltr">${fdBank(cu)}</span>)`:pl?`دور <b>${esc(pl)}</b> من ${nm}`:`دور ${nm}: جواب واحد`;
- return fb+`<form class="abox aform" id="aaf" autocomplete="off" style="${tcs(a)}"><label class="alab" for="aain">${lab}</label><div class="arow"><input id="aain" class="ain" maxlength="60" value="${esc(aDraft)}" placeholder="اكتب الجواب" enterkeyhint="send"><button type="submit" class="btn team">جاوب</button></div></form><div class="acts"><button type="button" class="btn ghost" data-act="fdpass">${st?'ما عندنا جواب':'ما عندي جواب (✕)'}</button><button type="button" class="btn ghost" data-act="readq"${cap('tts')}>${icon('vol')}اقرأ السؤال</button></div>`;}
+ return fb+`<form class="abox aform" id="aaf" autocomplete="off" style="${tcs(a)}"><label class="alab" for="aain">${lab}</label><div class="arow"><input id="aain" class="ain" maxlength="60" value="${esc(aDraft)}" placeholder="اكتب الجواب" enterkeyhint="send"><button type="submit" class="btn team">جاوب</button></div></form><div class="acts"><button type="button" class="btn ghost" data-act="fdpass">${st?'ما عندنا جواب':'ما عندي جواب (✕)'}</button><button type="button" class="btn ghost" data-act="pause">${cu.paused?'كمّل الوقت':'وقّف الوقت'}</button><button type="button" class="btn ghost" data-act="readq"${cap('tts')}>${icon('vol')}اقرأ السؤال</button></div>`;}
 function feudEnd(cu){const t=S.teams,w=cu.win===0||cu.win===1?cu.win:S.turn,b=fdBank(cu),last=Object.keys(S.played).length+1>=6;
  const why={all:'لقيتوا كل الأجوبة!',steal:'سرقوها!','steal-fail':'السرقة فشلت، والحصّالة ترجع للفريق اللي لعب الجولة.'}[cu.why]||'';
  return `${cu.fb?`<p class="afb">${cu.fb}</p>`:''}<div class="fdend" style="${tcs(w)}"><span>${why}</span><b>${esc(t[w].name)} <span class="ltr">+${b}</span></b></div><div class="acts"><button type="button" class="btn go" data-act="award" data-t="${w}">${last?'للجولة السريعة':'الجولة التالية'}</button></div>`;}
@@ -7677,7 +7700,7 @@ function faceBox(cu,q){const t=S.teams,f=cu.face||[null,null];
  const msg=`<p class="fhint">${cu.fmsg?esc(cu.fmsg):'المواجهة: لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس يجاوب. الجواب الأول على اللوحة يحسمها على طول.'}</p>`;
  if(cu.fq>=0&&feudTap()){const a=cu.fq,pl=facePl(cu,a);return msg+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: قول جوابك بصوت عالي</p><p class="taphint">لو جوابه على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdx">✕ مو على اللوحة</button></div>${rs}`;}
  if(cu.fq>=0){const a=cu.fq,pl=facePl(cu,a);return msg+`<form class="abox aform" id="faf" autocomplete="off" style="${tcs(a)}"><label class="alab" for="fain">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: وش قالوا؟</label><div class="arow"><input id="fain" class="ain" maxlength="60" placeholder="اكتب الجواب" enterkeyhint="send"><button type="submit" class="btn team">جاوب</button></div></form>${rs}`;}
- return msg+`<div class="pads">${[0,1].map(i=>{const pl=facePl(cu,i);return `<button type="button" class="pad" style="${tcs(i)}" data-act="fbuzz" data-t="${i}"${f[i]!==null?' disabled':''}>${icon('bell')}<b>${esc(pl||t[i].name)}</b><span>${pl?esc(t[i].name)+'، ':''}زر ${BLAB[i]}</span></button>`;}).join('')}</div>${rs}`;}
+ return msg+`<div class="pads">${[0,1].map(i=>{const pl=facePl(cu,i);return `<button type="button" class="pad" style="${tcs(i)}" data-act="fbuzz" data-t="${i}"${f[i]!==null?' disabled':''}>${icon('bell')}<b>${esc(pl||t[i].name)}</b><span>${pl?esc(t[i].name):''}<i class="pkey">${pl?'، ':''}زر ${BLAB[i]}</i></span></button>`;}).join('')}</div>${rs}`;}
 function faceSet(t,i,why){const cu=S.cur;if(!cu||cu.phase!=='face'||cu.rev||(t!==0&&t!==1)||cu.face[t]!==null||cu.fw===0||cu.fw===1)return;stopTimer();
  const L=fdAns(byId[cu.c].q[cu.i]);if(i>=L.length)i=-1;cu.fd=Array.isArray(cu.fd)?cu.fd:[];if(i>=0&&cu.fd.includes(i))i=-1;
  cu.face[t]=i;cu.fq=-1;cu.fmsg='';if(i>=0){cu.fd.push(i);cu.fdt=Date.now();snd('reveal');}else{snd('none');}
@@ -8673,7 +8696,7 @@ function gateView(){return `<main class="gate" aria-labelledby="gth"><div class=
 
 // v40: لعبة التجربة (نفس الفئات ونفس الأسئلة عند الكل) والباقات (تختارون فئاتكم، والأسئلة جديدة كل مرة وما تتكرر)
 const PASSK='qatch-pass',HOUR=3600e3;
-const TRIAL0=['om','foot','food','geo','sci','riddle'];
+const TRIAL0=(()=>{const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();return [!tz||tz==='Asia/Muscat'?'om':'gcc','foot','food','geo','sci','riddle'];})();
 function passGet(){try{const o=JSON.parse(localStorage.getItem(PASSK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
 function passSet(o){try{localStorage.setItem(PASSK,JSON.stringify(Object.assign(passGet(),o)));}catch(e){}}
 function passUntil(){const p=passGet();return Math.max(+p.until||0,+p.srv||0);}
@@ -8683,9 +8706,9 @@ function passTxt(t){const d=new Date(t);return d.toLocaleDateString('ar-OM',{day
 // باقة السهرة: رصيد يُستهلك؛ كل شراء يضيف 24 ساعة لعب بدون حد
 const PLAN={night:'qatch_night',month:'qatch_monthly'};
 // v42: متجر الألعاب: باقات بعدد الألعاب (1، 2، 5، 10) وسهرة بدون حد، وخانة كود (خصم أو ألعاب)، و«ادفع الآن»
-const PW={open:0,msg:'',bad:0,busy:'',sel:'g5',disc:null};
+const PW={open:0,msg:'',bad:0,busy:'',sel:'g5',disc:null,why:0};
 const CREDK='qatch-credits';let SRVC=0;
-const BUNDLES=[{k:'g10',n:10,pid:'qatch_games_10',c:'b10'},{k:'g5',n:5,pid:'qatch_games_5',c:'b5',best:1},{k:'g2',n:2,pid:'qatch_games_2',c:'b2'},{k:'g1',n:1,pid:'qatch_games_1',c:'b1'},{k:'night',n:0,pid:PLAN.night,c:'bnt'}];
+const BUNDLES=[{k:'g10',n:10,pid:'qatch_games_10',c:'b10',best:1},{k:'g5',n:5,pid:'qatch_games_5',c:'b5'},{k:'g2',n:2,pid:'qatch_games_2',c:'b2'},{k:'g1',n:1,pid:'qatch_games_1',c:'b1'},{k:'night',n:0,pid:PLAN.night,c:'bnt'}];
 function credGet(){try{const o=JSON.parse(localStorage.getItem(CREDK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
 function credSet(o){try{localStorage.setItem(CREDK,JSON.stringify(Object.assign(credGet(),o)));}catch(e){}}
 function credits(){return Math.max(0,+credGet().n||0)+(SBS?Math.max(0,SRVC):0);}
@@ -8700,16 +8723,20 @@ function spendGame(){if(freeAll()||passOn())return true;const c=credGet();if((+c
  if(SBS&&SRVC>0){SRVC--;sbFetch('/rest/v1/rpc/use_credit',{method:'POST',body:'{}'}).then(v=>{if(typeof v==='number'&&v>=0)SRVC=v;}).catch(()=>{});return true;}return false;}
 const fmtOMR=v=>(Math.round(v*1000)/1000).toLocaleString('en',{maximumFractionDigits:3});
 function bName(b){return b.k==='night'?'سهرة بدون حد':b.n===1?'لعبة واحدة':b.n===2?'لعبتين':b.n+' ألعاب';}
-function bSub(b){return b.k==='night'?'24 ساعة، العبوا قد ما تبون':b.n>1?fmtOMR(PRICES[b.k]/b.n)+' ريال للعبة':'جرّبوا الباقة';}
+function bSub(b){return b.k==='night'?'24 ساعة، العبوا قد ما تبون':b.n>1?fmtOMR(PRICES[b.k]/b.n)+' ر.ع. للعبة':'جرّبوا الباقة';}
 function bPrice(b){if(STORE){const p=IAP.prods[b.pid];return p&&p.price?p.price:'';}return fmtOMR(PRICES[b.k]||0)+' ر.ع.';}
+// v47: الأسعار بالريال العُماني؛ لغير عُمان نوضّح العملة
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})(),INOM=!TZ||TZ==='Asia/Muscat';
 function bTotal(b){let v=PRICES[b.k]||0;const d=PW.disc;if(d&&!STORE)v=d.kind==='percent'?v*(1-d.value/100):Math.max(0,v-d.value);return v;}
 function trialNote(){if(paid())return '';return `<div class="trialbar" role="note"><div><b>لعبة التجربة</b><span>نفس الفئات ونفس الأسئلة عند الكل. اشتروا ألعاب عشان تختارون فئاتكم، وكل لعبة أسئلتها جديدة.</span></div><button type="button" class="btn go sm" data-act="pwopen">اشتروا ألعاب</button></div>`;}
 function passChip(){if(!WEB||freeAll())return '';const u=passUntil();if(u>Date.now())return `<p class="passchip">السهرة شغّالة لين ${esc(passTxt(u))}</p>`;const n=credits();return n?`<p class="passchip">رصيدكم ${n===1?'لعبة وحدة':n===2?'لعبتين':n+' ألعاب'}. كل لعبة تبدأونها تنخصم من الرصيد.</p>`:'';}
 function balChip(){if(!WEB||PREVIEW||freeAll())return '';const u=passUntil(),n=credits();
  return `<button type="button" class="qbal${n||u>Date.now()?' on':''}" data-act="pwopen" aria-label="رصيد الألعاب، اشتروا ألعاب">${icon('game')}<b>${u>Date.now()?'سهرة':n}</b><span>${u>Date.now()?'شغّالة':n===1?'لعبة':'ألعاب'}</span><em>+</em></button>`;}
-function pwView(){if(!PW.open)return '';const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
- return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">تم</button></div>
- <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'مع كل لعبة تختارون فئاتكم، وأسئلتها جديدة ما تتكرر عليكم.'}</p>
+function pwView(){if(!PW.open)return '';if(PW.why){const nm=trialCats().map(id=>byId[id]?esc(unesc(byId[id].n)):'').filter(Boolean);
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="لعبة التجربة"><div class="card aed shop trialwhy"><h2>هذي لعبة التجربة</h2><p class="twl">فئاتها ثابتة وجاهزة لكم: <b>${nm.join('، ')}</b>.</p><p class="twl">تقدرون تبدأون فيها الحين ببلاش. ولو تبون تختارون فئاتكم بأنفسكم، تحتاجون باقة ألعاب.</p><div class="twb"><button type="button" class="btn go" data-act="pwx">كمّلوا التجربة</button><button type="button" class="btn ghost" data-act="pwshow">شوفوا الباقات</button></div></div></div>`;}
+const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">✕ سكّروا</button></div>
+ <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'مع كل لعبة تختارون فئاتكم، وأسئلتها جديدة ما تتكرر عليكم.'}${!STORE&&!INOM?' الأسعار بالريال العُماني (ر.ع.).':''}</p>
  <div class="bundles" role="radiogroup" aria-label="الباقات">${BUNDLES.map(x=>`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
  ${STORE?'':`<form id="pwcodef" class="shcode" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="كود خصم أو كود ألعاب" aria-label="كود خصم أو كود ألعاب" autocapitalize="characters" value="${PW.disc?esc(PW.disc.code):''}"><button type="submit" class="btn ghost"${PW.busy?' disabled':''}>${PW.busy==='code'?'لحظة…':'أضف'}</button></form>${PW.disc?`<p class="shdisc">كود <b dir="ltr">${esc(PW.disc.code)}</b>: خصم ${PW.disc.kind==='percent'?fmtOMR(PW.disc.value)+'%':fmtOMR(PW.disc.value)+' ر.ع.'} <button type="button" class="alink" data-act="pwnodisc">شيلوه</button></p>`:''}`}
  ${PW.msg?`<p class="${PW.bad?'timeup':'anote'}" role="alert">${esc(PW.msg)}</p>`:''}
@@ -8747,12 +8774,23 @@ function dHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i
 function dRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function dEligible(c){return c&&!c.hidden&&!c.emo&&!c.media&&!c.gen&&!c.lock&&!fdCat(c.id)&&c.id!=='fdg'&&(c.pool||c.q||[]).length>=8;}
 function dQok(q){return Array.isArray(q)&&typeof q[1]==='string'&&typeof q[2]==='string'&&!q[4]&&!qk(q)&&q[2].length<=34&&q[1].length<=180;}
+function dQKind(t){t=' '+unesc(String(t||'')).replace(/[؟?،,.«»"()]/g,' ').replace(/\s+/g,' ')+' ';
+ if(/ (من|مين|منو) (هو|هي|هم|اللي|الذي|التي|اللاعب|المدرب|الفنان|الشاعر|الممثل|الكاتب|أول|اول)? /.test(t)&&!/ من (أي|اي|وين) /.test(t))return 'who';
+ if(/ (وين|أين|اين) /.test(t))return 'where';
+ if(/ (متى|أي سنة|اي سنة|في أي عام|أي عام) /.test(t))return 'when';
+ if(/ (كم) /.test(t))return 'num';
+ const m=t.match(/ (أي|اي|أيّ|وش|ما|ماذا) (اسم )?([^ ]+) /);if(m)return 'a:'+m[3].replace(/^ال/,'');
+ return '?';}
 function dailySet(date){const rnd=dRng(dHash('qatch:'+date)),cats=CATS.filter(dEligible).sort((a,b)=>a.id<b.id?-1:1),out=[],used=new Set();let guard=0;
  while(out.length<DLY_N&&guard++<400&&cats.length){const c=cats[Math.floor(rnd()*cats.length)];if(used.has(c.id))continue;const pool=(c.pool||c.q).filter(dQok),tier=DLY_TIERS[out.length];
   const cand=pool.filter(q=>+q[0]===tier);const q=(cand.length?cand:pool)[Math.floor(rnd()*(cand.length||pool.length))];if(!q)continue;
-  const ans=unesc(q[2]),isN=x=>/^\s*\d+\s*[-:]\s*\d+\s*$/.test(x)?2:/^[\d٠-٩.,٫\s%]+$/.test(x)?1:0,all=[...new Set(pool.filter(x=>unesc(x[2])!==ans).map(x=>unesc(x[2])))],same=all.filter(x=>isN(x)===isN(ans)),near=same.filter(x=>x.length>=ans.length*.4&&x.length<=ans.length*2.2+3),cls=isN(ans);let others=near.length>=3?near:same.length>=3?same:null;
+  const ans=unesc(q[2]),isN=x=>/^\s*\d+\s*[-:]\s*\d+\s*$/.test(x)?2:/^[\d٠-٩.,٫\s%]+$/.test(x)?1:0,cls=isN(ans),qk=dQKind(q[1]);
+  // الخيارات الغلط من أجوبة أسئلة من نفس النوع (مين، وين، أي دولة…) عشان ما يبان الصح من شكله
+  const kin=cls?pool:pool.filter(x=>dQKind(x[1])===qk),all=[...new Set(kin.filter(x=>unesc(x[2])!==ans).map(x=>unesc(x[2])))],same=all.filter(x=>isN(x)===cls),near=same.filter(x=>x.length>=ans.length*.4&&x.length<=ans.length*2.2+3);const nv=x=>+String(x).replace(/[^\d.]/g,''),av=nv(ans),mag=cls===1&&av>0?same.filter(x=>{const v=nv(x);return v>0&&v>=av/3&&v<=av*3+3&&(av>=1000)===(v>=1000);}):null;
+  let others=cls===1?(mag.length>=3?mag:null):near.length>=3?near:same.length>=3?same:null;
+  if(!others&&!cls&&qk!=='?')continue;
   if(!others&&cls===2){const sc=['1-0','2-0','2-1','3-1','1-1','3-2','0-0','4-1','3-0'].filter(x=>x!==ans.replace(/\s/g,''));others=sc;}
-  else if(!others&&cls===1&&/^\d+$/.test(ans.trim())){const v=+ans,st=Math.max(1,Math.round(v*.1));others=[v-2*st,v-st,v+st,v+2*st,v+3*st].filter(x=>x>=0&&x!==v).map(String);}
+  else if(!others&&cls===1&&/^\d+$/.test(ans.trim())){const v=+ans,yr=v>=1000&&v<=2100,st=yr?3:Math.max(1,Math.round(v*.1));others=[v-2*st,v-st,v+st,v+2*st,v+3*st].filter(x=>x>=0&&x!==v&&(!yr||x<=new Date().getFullYear())).map(String);}
   if(!others)others=all;if(others.length<3)continue;
   const wrong=[];while(wrong.length<3){const w=others[Math.floor(rnd()*others.length)];if(!wrong.includes(w))wrong.push(w);}
   const opts=wrong.concat([ans]);for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
@@ -8852,8 +8890,9 @@ const ACT={
  gcol(d){if(GCOL.has(d.id))GCOL.delete(d.id);else GCOL.add(d.id);render();},
  evtop(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
  evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
- pwopen(){PW.open=1;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
- pwx(){PW.open=0;PW.msg='';render();},
+ pwopen(){PW.open=1;PW.why=0;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
+ pwx(){PW.open=0;PW.why=0;PW.msg='';render();},
+ pwshow(){PW.why=0;render();},
  daily(){dailyOpen();},
  dstart(){if(!DLY.set||!DLY.set.length)return;DLY.phase='q';DLY.t0=Date.now();DLY.i=dGet().ans.length;render();},
  dpick(d){dAnswer(+d.k);},
@@ -8861,7 +8900,7 @@ const ACT={
  async dshare(){const t=dShareTxt();try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(t);}catch(e){}const b=document.querySelector('[data-act=dshare]');if(b)b.textContent='انسخت النتيجة، الصقوها وين ما تبون';},
  mygopen(){MYG.on=true;DLY.on=false;render();scrollTo(0,0);if(WEB&&SBS&&ACC.games==null)accLoad().then(()=>{if(MYG.on)render();});},
  mygresume(){MYG.on=false;ACT.resume();},
- split(){const all=[...document.querySelectorAll('[data-players]')].flatMap(i=>String(i.value||'').split(/[،,\n]+/)).map(x=>x.trim().slice(0,22)).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);const m=document.getElementById('splitmsg');
+ split(){const all=[...document.querySelectorAll('[data-players]')].flatMap(i=>String(i.value||'').split(/[،,\n]+/)).map(x=>x.trim().slice(0,22)).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).slice(0,80);const m=document.getElementById('splitmsg');
   if(all.length<2){if(m)m.textContent='اكتبوا اسمين على الأقل، مفصولة بفاصلة.';const i=document.querySelector('[data-players]');if(i)i.focus();return;}
   for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}S.players=[all.filter((x,i)=>i%2===0),all.filter((x,i)=>i%2===1)];if(S.pi)S.pi=[0,0];save();render();const m2=document.getElementById('splitmsg');if(m2)m2.textContent='تقسّموا: '+S.players[0].length+' ضد '+S.players[1].length+'. اضغطوا مرة ثانية لقرعة جديدة.';snd('deal');},
  pwsel(d){if(BUNDLES.some(b=>b.k===d.k)){PW.sel=d.k;PW.msg='';render();}},
@@ -9022,6 +9061,7 @@ const ACT={
  rchange(){if(RJ){const x=RJ;RJ=null;x.leave().catch(()=>{});}R=null;rCode='';rDraft='';rStatus='off';rErr='';renderRemote();const el=document.getElementById('rcode');if(el){el.value='';el.focus();}},
  finish(){stopTimer();hush();S.cur=null;S.menu=null;S.fin=null;goEnd();render();snd('fan');endVoice();},
  newq(){S.menu='confirm';render();},
+ endq(){S.menu='endconfirm';render();},
  reset(){stopTimer();hush();const n=S.teams.map(x=>x.name),keep={secs:S.secs,host:S.host,sound:S.sound,voice:S.voice,custom:S.custom,code:S.code,mode:S.mode,surp:S.surp,final:S.final,players:S.players,vcats:S.vcats};S=def();n.forEach((x,i)=>{S.teams[i].name=x;});Object.assign(S,keep);render();},
  vnew(){if(S.vcats.length>=VMAX)return;VE={id:'',n:'',slots:[0,1,2,3,4,5].map(vSlot),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
  vedit(d){const x=S.vcats.find(c=>c.id===d.id);if(!x)return;VE={id:x.id,n:x.n,slots:x.q.map(r=>({v:r[5].v,fname:typeof r[5].fn==='string'?r[5].fn.slice(0,60):'',dur:Math.max(0,+r[5].d||0),a:Math.max(0,+r[5].a||0),b:Math.max(0,+r[5].b||0),mode:vMode(r[5].mode),q:r[1],ans:r[2],note:r[3]||'',saved:true})),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
@@ -9090,7 +9130,7 @@ app.addEventListener('input',e=>{
  if(el.id==='aiin'){aiTopic=el.value;return;}
  if(VE&&S.screen==='vedit'){const d=el.dataset||{};if(el.id==='vname'){VE.n=el.value;return;}if(d.vq!==undefined){VE.slots[+d.vq].q=el.value;return;}if(d.va!==undefined){VE.slots[+d.va].ans=el.value;const r=vReady(VE),w=document.getElementById('vready'),sv=app.querySelector('[data-act=vsave]');if(w)w.textContent=r+' من 6 جاهزة';if(sv)sv.disabled=r<6;return;}}
  if(el.id==='rcode'){const v=el.value.replace(/\D/g,'').slice(0,4);if(v!==el.value)el.value=v;rDraft=v;if(v.length===4)rConnect(v);return;}
- if(el.dataset&&el.dataset.players!==undefined){const i=+el.dataset.players;S.players[i]=el.value.split(/[،,]+/).map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,8);S.pi[i]=0;save();return;}
+ if(el.dataset&&el.dataset.players!==undefined){const i=+el.dataset.players;S.players[i]=el.value.split(/[،,\n]+/).map(x=>x.trim().slice(0,22)).filter(Boolean).slice(0,40);S.pi[i]=0;save();return;}
  if(el.dataset&&el.dataset.bet!==undefined&&S.fin){const i=+el.dataset.bet,v=digits(el.value).slice(0,6);if(el.value!==v)el.value=v;S.fin.draft[i]=v;const er=document.getElementById('ferr'+i);if(er)er.textContent='';save();return;}
  if(el.dataset&&el.dataset.team!==undefined){const i=+el.dataset.team;S.teams[i].name=el.value.trim()||(i?'الفريق الثاني':'الفريق الأول');save();}});
 app.addEventListener('change',e=>{const tg=e.target;if(MODE()==='admin'&&tg.dataset&&tg.dataset.up){admUpload(tg);return;}if(MODE()==='admin'&&tg.dataset&&tg.dataset.restore){const f=tg.files&&tg.files[0];tg.value='';if(f)admRestore(f);return;}if(VE&&S.screen==='vedit'){if(tg.dataset&&tg.dataset.vfile!==undefined){const fs=[...(tg.files||[])];tg.value='';vFiles(+tg.dataset.vfile,fs);return;}if(/^vm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].mode=vMode(tg.value);return;}}if(e.target.name==='secs'){S.secs=+e.target.value;save();}if(e.target.name==='host'){ACT.hostm({v:e.target.value});return;}if(e.target.name==='mode'){S.mode=e.target.value==='buzz'?'buzz':'turn';save();const n=document.getElementById('modenote');if(n)n.textContent=modeNote();}});
@@ -9100,6 +9140,7 @@ document.addEventListener('click',e=>{const pk=e.target.closest&&e.target.closes
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))e.preventDefault();});
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))e.preventDefault();});
 document.addEventListener('keydown',e=>{
+ if(PW.open&&e.key==='Escape'){e.preventDefault();ACT.pwx();return;}
  if(MODE()==='admin'){if(e.key==='Escape'&&ADM.ed){e.preventDefault();ADM.ed=null;renderAdmin();}return;}
  if(S&&S.fin&&e.key==='Enter'&&e.target.dataset&&e.target.dataset.bet!==undefined){e.preventDefault();ACT.flock({t:e.target.dataset.bet});return;}
  if(S&&VE&&S.screen==='vedit'&&e.key==='Escape'&&MODE()==='tv'){if(VE.confirmDel){e.preventDefault();ACT.vdelno();}else if(VE.sel>=0){e.preventDefault();ACT.vcutok();}return;}
@@ -9137,10 +9178,10 @@ setInterval(()=>{
 const H=window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.cur.rem=Math.max(0,(S.cur.endAt-Date.now())/1000);if(S&&S.fin&&S.fin.endAt)S.fin.rem=Math.max(0,(S.fin.endAt-Date.now())/1000);return S;});
 // v40: لعبة التجربة: فئاتها ثابتة، واختيار الفئات يحتاج باقة
-['pick','rnd','clr','vnew','vedit'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!paid()&&!isFeud()){PW.open=1;PW.msg='تختارون فئاتكم مع الباقة. فئات لعبة التجربة ثابتة.';PW.bad=0;iapSetup();render();return;}return f.apply(this,arguments);};});
+['pick','rnd','clr','vnew','vedit'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!paid()&&!isFeud()){PW.open=1;PW.why=1;PW.msg='';PW.bad=0;iapSetup();render();return;}return f.apply(this,arguments);};});
 {const g0=ACT.go;ACT.go=function(){const r=g0.apply(this,arguments);if(!paid()&&!isFeud()){S.picks=trialCats();render();}return r;};}
 {const s0=ACT.start;ACT.start=function(){const pd=paid();if(!pd&&!isFeud())S.picks=trialCats();const t0=S.t0,r=s0.apply(this,arguments);if(S.t0!==t0){S.pg=pd;if(pd)spendGame();}return r;};}
-pick=(p0=>function(){return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>m+trialNote());})(pick);
+pick=(p0=>function(){const tp=!paid()&&!isFeud();return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>(tp?m.replace('<main class="wrap pick qsite">','<main class="wrap pick qsite trialp">'):m)+trialNote());})(pick);
 home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
 {const tl=ACT.tolaunch;ACT.tolaunch=function(){DLY.on=false;MYG.on=false;return tl.apply(this,arguments);};const pg=ACT.pickgame;ACT.pickgame=function(){DLY.on=false;MYG.on=false;return pg.apply(this,arguments);};}
 const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: QAtch';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
@@ -9148,6 +9189,15 @@ const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='Q
  if(WEB&&SBS&&!PREVIEW)accLoad().then(()=>{if(ACC.bad)render();});};
 if(H&&typeof H.ready==='function')H.ready(boot);else boot((H&&H.data)||{});
 app.addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('fmin')||e.key!=='Enter')return;e.preventDefault();const k=+el.dataset.k,nx=document.getElementById('fmi'+(k+1));if(nx)nx.focus();else{const f=S.fm;if(f&&(f.step==='p1'||f.step==='p2'))ACT.fmdone({p:f.step==='p1'?'0':'1'});}});
+// v47: في «وش قالوا الناس؟» لما تتغيّر المرحلة (جرس، نلعب/نمرّر، ✕، سرقة) نخلي أزرارها قدّام العين بدون نزول
+let FDVK='';
+render=(r0=>function(){const r=r0.apply(this,arguments);try{const cu=S&&S.cur;if(MODE()!=='tv'||!isFeud()||!cu||cu.rev){FDVK='';return r;}
+ const k=[cu.c,cu.i,cu.phase,cu.fq,cu.fw,(cu.x||0),cu.wait?1:0].join(':');if(k===FDVK)return r;FDVK=k;
+ requestAnimationFrame(()=>{const el=document.querySelector('.pads')||document.querySelector('[data-act="fplay"]')||document.querySelector('.tapbox')||document.querySelector('.aform');if(!el)return;const g=el.closest('.acts')||el,b=g.getBoundingClientRect();if(b.bottom>innerHeight-8||b.top<0)(g.nextElementSibling&&g.nextElementSibling.classList.contains('acts')?g.nextElementSibling:g).scrollIntoView({block:'end',behavior:RM()?'auto':'smooth'});});}catch(e){}return r;})(render);
+// v47: لو طلعتوا من التطبيق أو قفلتوا الشاشة وسؤال مفتوح، الوقت يوقف لين ترجعون
+document.addEventListener('visibilitychange',()=>{try{if(document.visibilityState!=='hidden'||MODE()!=='tv')return;const cu=S&&S.cur;if(cu&&!cu.rev&&!cu.up&&!cu.paused&&!cu.mplay&&ACT.pause){ACT.pause();save();}}catch(e){}});
+// للاختبارات فقط: يوصّل للحالة من Playwright (المتغيرات let/const ما تبان من page.evaluate)
+function __qa(){return {S:S,byId:byId,nrmQ:nrmQ,BUNDLES:BUNDLES};}
 }
 </script>
 </body>

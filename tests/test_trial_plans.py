@@ -61,11 +61,11 @@ async def run():
             check(qa==qb and qa,f'same trial question for different players: {qa[:40]}')
             # replay: same questions again
             await closeq(b2)
-            await b2.click('[data-act=menu]'); await b2.wait_for_timeout(200); await b2.click('[data-act=finish]'); await b2.wait_for_timeout(1500)
+            await b2.click('[data-act=menu]'); await b2.wait_for_timeout(200); await b2.click('[data-act=endq]'); await b2.wait_for_timeout(200); await b2.click('[data-act=finish]'); await b2.wait_for_timeout(1500)
             await b2.click('[data-act=home]'); await b2.wait_for_timeout(300); await b2.click('[data-act=go]'); await b2.wait_for_timeout(300)
             qb2=await taza_q(b2); check(qb2==qa,'trial replay gives the same questions')
             # redeem pass on web
-            await closeq(b2); await b2.click('[data-act=menu]'); await b2.wait_for_timeout(200); await b2.click('[data-act=finish]'); await b2.wait_for_timeout(1500)
+            await closeq(b2); await b2.click('[data-act=menu]'); await b2.wait_for_timeout(200); await b2.click('[data-act=endq]'); await b2.wait_for_timeout(200); await b2.click('[data-act=finish]'); await b2.wait_for_timeout(1500)
             await b2.click('[data-act=home]'); await b2.wait_for_timeout(300)
             await b2.click('[data-act=pwopen]'); await b2.wait_for_timeout(300)
             await b2.fill('#pwcodef [name=code]','BAD1'); await b2.click('#pwcodef button'); await b2.wait_for_timeout(300)
