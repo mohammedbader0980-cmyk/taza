@@ -2165,7 +2165,7 @@ function gateView(){return `<main class="gate" aria-labelledby="gth"><div class=
 
 // v40: لعبة التجربة (نفس الفئات ونفس الأسئلة عند الكل) والباقات (تختارون فئاتكم، والأسئلة جديدة كل مرة وما تتكرر)
 const PASSK='qatch-pass',HOUR=3600e3;
-const TRIAL0=(()=>{const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();return [!tz||tz==='Asia/Muscat'?'om':'gcc','foot','food','geo','sci','riddle'];})();
+const TRIAL0=(()=>{const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();const m={'Asia/Riyadh':'ksac','Asia/Kuwait':'kwc','Asia/Dubai':'uaec','Asia/Qatar':'qatc','Asia/Bahrain':'bahc'};return [!tz||tz==='Asia/Muscat'?'om':m[tz]||'gcc','foot','food','geo','sci','riddle'];})();
 function passGet(){try{const o=JSON.parse(localStorage.getItem(PASSK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
 function passSet(o){try{localStorage.setItem(PASSK,JSON.stringify(Object.assign(passGet(),o)));}catch(e){}}
 function passUntil(){const p=passGet();return Math.max(+p.until||0,+p.srv||0);}
@@ -2192,10 +2192,12 @@ function spendGame(){if(freeAll()||passOn())return true;const c=credGet();if((+c
  if(SBS&&SRVC>0){SRVC--;sbFetch('/rest/v1/rpc/use_credit',{method:'POST',body:'{}'}).then(v=>{if(typeof v==='number'&&v>=0)SRVC=v;}).catch(()=>{});return true;}return false;}
 const fmtOMR=v=>(Math.round(v*1000)/1000).toLocaleString('en',{maximumFractionDigits:3});
 function bName(b){return b.k==='night'?'سهرة بدون حد':b.n===1?'لعبة واحدة':b.n===2?'لعبتين':b.n+' ألعاب';}
-function bSub(b){return b.k==='night'?'24 ساعة، العبوا قد ما تبون':b.n>1?fmtOMR(PRICES[b.k]/b.n)+' ر.ع. للعبة':'جرّبوا الباقة';}
+function bSub(b){const t=b.k==='night'?'24 ساعة، العبوا قد ما تبون':b.n>1?fmtOMR(PRICES[b.k]/b.n)+' ر.ع. للعبة':'جرّبوا الباقة';const l=STORE?'':locPrice(PRICES[b.k]||0);return l?t+' · تقريبًا '+l:t;}
 function bPrice(b){if(STORE){const p=IAP.prods[b.pid];return p&&p.price?p.price:'';}return fmtOMR(PRICES[b.k]||0)+' ر.ع.';}
 // v47: الأسعار بالريال العُماني؛ لغير عُمان نوضّح العملة
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})(),INOM=!TZ||TZ==='Asia/Muscat';
+const LOCC={'Asia/Riyadh':[9.75,'ر.س'],'Asia/Dubai':[9.55,'د.إ'],'Asia/Qatar':[9.47,'ر.ق'],'Asia/Bahrain':[0.98,'د.ب'],'Asia/Kuwait':[0.8,'د.ك']}[TZ]||null;
+function locPrice(omr){if(!LOCC||!(omr>0))return '';const v=omr*LOCC[0],r=v>=10?Math.round(v):Math.round(v*10)/10;return r+' '+LOCC[1];}
 function bTotal(b){let v=PRICES[b.k]||0;const d=PW.disc;if(d&&!STORE)v=d.kind==='percent'?v*(1-d.value/100):Math.max(0,v-d.value);return v;}
 function trialNote(){if(paid())return '';return `<div class="trialbar" role="note"><div><b>لعبة التجربة</b><span>نفس الفئات ونفس الأسئلة عند الكل. اشتروا ألعاب عشان تختارون فئاتكم، وكل لعبة أسئلتها جديدة.</span></div><button type="button" class="btn go sm" data-act="pwopen">اشتروا ألعاب</button></div>`;}
 function passChip(){if(!WEB||freeAll())return '';const u=passUntil();if(u>Date.now())return `<p class="passchip">السهرة شغّالة لين ${esc(passTxt(u))}</p>`;const n=credits();return n?`<p class="passchip">رصيدكم ${n===1?'لعبة وحدة':n===2?'لعبتين':n+' ألعاب'}. كل لعبة تبدأونها تنخصم من الرصيد.</p>`:'';}
@@ -2205,7 +2207,7 @@ function pwView(){if(!PW.open)return '';if(PW.why){const nm=trialCats().map(id=>
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="لعبة التجربة"><div class="card aed shop trialwhy"><h2>هذي لعبة التجربة</h2><p class="twl">فئاتها ثابتة وجاهزة لكم: <b>${nm.join('، ')}</b>.</p><p class="twl">تقدرون تبدأون فيها الحين ببلاش. ولو تبون تختارون فئاتكم بأنفسكم، تحتاجون باقة ألعاب.</p><div class="twb"><button type="button" class="btn go" data-act="pwx">كمّلوا التجربة</button><button type="button" class="btn ghost" data-act="pwshow">شوفوا الباقات</button></div></div></div>`;}
 const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">✕ سكّروا</button></div>
- <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'مع كل لعبة تختارون فئاتكم، وأسئلتها جديدة ما تتكرر عليكم.'}${!STORE&&!INOM?' الأسعار بالريال العُماني (ر.ع.).':''}</p>
+ <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'مع كل لعبة تختارون فئاتكم، وأسئلتها جديدة ما تتكرر عليكم.'}${!STORE&&!INOM?(LOCC?' الدفع بالريال العُماني (ر.ع.)، والسعر بعملتكم تقريبي.':' الأسعار بالريال العُماني (ر.ع.).'):''}</p>
  <div class="bundles" role="radiogroup" aria-label="الباقات">${BUNDLES.map(x=>`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
  ${STORE?'':`<form id="pwcodef" class="shcode" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="كود خصم أو كود ألعاب" aria-label="كود خصم أو كود ألعاب" autocapitalize="characters" value="${PW.disc?esc(PW.disc.code):''}"><button type="submit" class="btn ghost"${PW.busy?' disabled':''}>${PW.busy==='code'?'لحظة…':'أضف'}</button></form>${PW.disc?`<p class="shdisc">كود <b dir="ltr">${esc(PW.disc.code)}</b>: خصم ${PW.disc.kind==='percent'?fmtOMR(PW.disc.value)+'%':fmtOMR(PW.disc.value)+' ر.ع.'} <button type="button" class="alink" data-act="pwnodisc">شيلوه</button></p>`:''}`}
  ${PW.msg?`<p class="${PW.bad?'timeup':'anote'}" role="alert">${esc(PW.msg)}</p>`:''}
@@ -2672,5 +2674,5 @@ render=(r0=>function(){const r=r0.apply(this,arguments);try{const cu=S&&S.cur;if
 // v47: لو طلعتوا من التطبيق أو قفلتوا الشاشة وسؤال مفتوح، الوقت يوقف لين ترجعون
 document.addEventListener('visibilitychange',()=>{try{if(document.visibilityState!=='hidden'||MODE()!=='tv')return;const cu=S&&S.cur;if(cu&&!cu.rev&&!cu.up&&!cu.paused&&!cu.mplay&&ACT.pause){ACT.pause();save();}}catch(e){}});
 // للاختبارات فقط: يوصّل للحالة من Playwright (المتغيرات let/const ما تبان من page.evaluate)
-function __qa(){return {S:S,byId:byId,nrmQ:nrmQ,BUNDLES:BUNDLES};}
+function __qa(){return {S:S,byId:byId,nrmQ:nrmQ,BUNDLES:BUNDLES,trialCats:trialCats};}
 }

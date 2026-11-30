@@ -81,7 +81,7 @@ async def run():
             await p.locator('[data-act="rnd"]').first.click(); await p.wait_for_timeout(200)
             await p.locator('[data-act="rnd"]').first.click(); await p.wait_for_timeout(200)
             picks = await p.evaluate("__qa().S.picks")
-            kids = ['kvoc','kanm','sbob','tomj','mbean','kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof']
+            kids = ['kvoc','kvcn','kanm','sbob','tomj','mbean','kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof']
             check(len(picks) == 6 and all(x in kids for x in picks), f'kids: random picks from the kids list {picks}')
             await c.close()
             c, p = await page(paid=False)

@@ -18,6 +18,7 @@
   ['puz','ألغاز وحروف','مين أنا، حروف، بدون نقاط، وإيموجي',['who1','who2','who3','who4','who5','let1','let2','let3','let4','let5','und1','und2','und3','und4','und5','rev1','emop','emos','emof']],
   ['fast','تخمين وسرعة','صح ولا غلط، الأقرب، رتّبها، والصور المقرّبة',['tf1','near1','lst1','ord1','zom1','blr1']],
   ['media','صوت ومقاطع','فئات تسمعونها وتشوفونها على الشاشة',['sfx','mel','eye']],
+  ['khlj','دول الخليج','السعودية والكويت والإمارات وقطر والبحرين: أكلهم ومطاعمهم ومشاهيرهم',['rstr','ksaf','ksas','ksac','kwf','kws','kwc','uaef','uaes','uaec','qatf','qats','qatc','bahf','bahc']],
   ['gulf','الخليج وثقافتنا','تاريخنا وأكلنا ولهجتنا وأمثالنا',['gcc','hist','food','dial','prov','sea','arab','lit','cof']],
   ['know','معلومات عامة','ألغاز وأرقام وتقنية وماركات',['riddle','num','nick','inv','eng','tech','code','social','brands','cars','mus','wfood']],
   ['scin','علوم وطبيعة','من جسم الإنسان لين الفضاء',['sci','space','body','med','chem','phy','animals','bird','ins','ocn']],

@@ -11,7 +11,7 @@ An Arabic party trivia game for family gatherings, played on one shared screen (
 - **طازة**: Jeopardy-style board. Each team picks 3 categories; questions worth 200/400/600; lifelines (hint, extra time, double points), steal, surprise question, final wager.
 - **وش قالوا الناس؟** (renamed from «صراع العائلات» for store trademark reasons, never bring the old name back): Family-Feud-style. 6 rounds with multipliers ×1/×1/×2/×2/×3/×3, buzzer face-off (keys L and A), 3 strikes then steal, built-in answer matching with Gulf-dialect stemming and synonym groups, "fast money" bonus.
 
-Content: 205 categories, 4,175 questions (validated by `src/validate.js`).
+Content: 220 categories, 4,445 questions (validated by `src/validate.js`).
 
 ## Layout
 
@@ -87,6 +87,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - v49 «عالم الصغار» (section `kidm`, `src/data_cats_y9_kids.js`, CSS `src/style_v21.css`): 4 new media formats drawn with emoji and CSS only (no copyrighted characters): `shadow` (silhouette, colour on reveal), `parade` (emoji run across twice; count the target; `m.n` targets, `m.g` other emoji), `odd` (3×3/4×4/5×5 grid by level, `m.x` is the odd one), `hole` (moving spotlight over the emoji). Rendered by `kidStage()`; layout is seeded per question (`qRng`). Plus `kzm` (zoom). They head `KIDS` and `KTRIAL`. validate.js FMTS knows the new formats.
 - v50 cartoons (`src/data_cats_y9b_toons.js`): text categories `sbob` سبونج بوب, `tomj` توم وجيري, `mbean` مستر بن (section `an` and KIDS), and voice-imitation act categories in «عالم الصغار»: `kvoc` (cartoon characters), `kvcn` (MBC3/Cartoon Network era characters), `kanm` (animal sounds). The secret card shows the act hint (q[3]) under the name; the question line reads «قلّدوا الصوت…» for these ids. Real character voices/images are copyrighted: never ship them; only names and hints.
 - v51 review: category page shows the groups first and the make-your-own boxes («سوّوا فئتكم»، Claude، فيديو) after them; nav buttons never wrap; keyboard tips hidden on touch; Feud intro text follows the answer method; dark text (#0E0B1F) on team colours (`.turn`, `.who2`, `.btn.team`, intro cards, «ضد») because the neon layer had turned it white (contrast 1.4 on cyan). Measured tap latency on a 4× slowed phone: 180–270 ms.
+- v52 Gulf (`src/data_cats_y7_gcc.js`): section `khlj` «دول الخليج» (before `gulf`) with 15 categories × 18: food/stars/country for Saudi (`ksaf/ksas/ksac`), Kuwait (`kwf/kws/kwc`), UAE (`uaef/uaes/uaec`), Qatar (`qatf/qats/qatc`), Bahrain (`bahf/bahc`), and `rstr` «خمّن المطعم» (clue format, no logos: brand logos are trademarks). Trial `TRIAL0` swaps `om` for the player's country category by timezone (Riyadh→ksac, Kuwait→kwc, Dubai→uaec, Qatar→qatc, Bahrain→bahc, else gcc). Web prices stay in OMR; `LOCC`/`locPrice()` add «تقريبًا N ر.س» etc. to bundle subtitles by timezone (pegs 9.75 / 0.8 / 9.55 / 9.47 / 0.98) and the shop note says payment is in OMR. Test: `tests/test_gcc52.py`.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase
