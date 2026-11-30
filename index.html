@@ -1987,6 +1987,15 @@ button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-
 .kidst .kframe{width:min(100%,560px,calc(52vh * 1.6))}
 .peek .sword .shint{display:block;margin-top:6px;font:600 clamp(15px,1.8vw,22px)/1.4 "IBM Plex Sans Arabic",sans-serif;color:#BDB6E0}
 .stage.secret .stl{color:#BDB6E0}
+/* v51: مراجعة */
+.qnav .btn,.qnav [data-act="acc"],.qnav [data-act="login"]{white-space:nowrap}
+@media (max-width:420px){.qnav .btn.sm,.qnav [data-act="acc"]{font-size:13px;padding-inline:10px}}
+@media (hover:none){.keys{display:none}}
+/* v51: نص غامق فوق ألوان الفرق (السماوي والوردي فاتحين؛ الأبيض فوقهم ما ينقرا) */
+.turn,.who2,.btn.team,.abox .btn.team,.fwin .btn.team,.intro .vt b,.intro .vt .vkey{color:#0E0B1F!important}
+.intro .vt b{text-shadow:none!important}
+.btn.team .ltr,.btn.team b,.btn.team span:not(.badge):not(.av){color:inherit!important}
+.intro .vsx,.tst{color:#0E0B1F!important;text-shadow:none!important}
 </style>
 </head>
 <body>
@@ -6993,7 +7002,7 @@ function home(){
  const on=k=>k==='voice'?!!S.voice:!!S[k];
  const opt=(k,n,d,act,c)=>`<button type="button" class="opt${on(k)?' on':''}" data-act="${act||'opt'}" data-k="${k}" role="switch" aria-checked="${on(k)}"${c||''}><span class="tgl sm" aria-hidden="true"><span class="knob"></span></span><span><b>${n}</b><small>${d}</small></span></button>`;
  return `${awning(true)}${qnav('home')}<main class="home qsite">
- <div class="ht"><div class="brand"><h1 class="logo qwm" aria-label="QAtch"><span>QA</span>tch</h1></div>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، 6 جولات في كل لعبة، وجولة سريعة في النهاية. اللعبة هي الحكم، فما تحتاجون مقدّم.</p>`:`<p class="tag">لعبة أسئلة للجمعات. أسئلتها طازة من أخبار الشهر، ومسلسلات تختارونها بالاسم.</p><p class="sub">${NC} فئة، منها ${NF} تحدّي تمثيل ورسم وتخمين، و${NS} من المسلسلات والمسرحيات والأنمي، و${NM} فئات بالصوت. فيها ${NQ} سؤالًا. آخر تحديث للأسئلة ${UPD}.</p><p class="sub"${cap('sample')}>وأي مسلسل ما لقيتوه، Claude يكتب له فئة في ثواني.</p><p class="sub">وتقدرون تسوّون فئة من مقاطع فيديو في جهازكم.</p>`}</div>
+ <div class="ht"><div class="brand"><h1 class="logo qwm" aria-label="QAtch"><span>QA</span>tch</h1></div>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، ${S.short?3:6} جولات في كل لعبة، وجولة سريعة في النهاية. ${feudTap()?'تجاوبون بصوت عالي، وواحد منكم يكون المقدّم.':'اللعبة هي الحكم، فما تحتاجون مقدّم.'}</p>`:`<p class="tag">لعبة أسئلة للجمعات. أسئلتها طازة من أخبار الشهر، ومسلسلات تختارونها بالاسم.</p><p class="sub">${NC} فئة، منها ${NF} تحدّي تمثيل ورسم وتخمين، و${NS} من المسلسلات والمسرحيات والأنمي، و${NM} فئات بالصوت. فيها ${NQ} سؤالًا. آخر تحديث للأسئلة ${UPD}.</p><p class="sub"${cap('sample')}>وأي مسلسل ما لقيتوه، Claude يكتب له فئة في ثواني.</p><p class="sub">وتقدرون تسوّون فئة من مقاطع فيديو في جهازكم.</p>`}</div>
  <div class="hp">${demo()}${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}</div>
  <div class="hc"><div class="paper">
   <h2 class="psec">الفريقين</h2>
@@ -7050,8 +7059,8 @@ function pick(){
  return `${awning(false)}<main class="wrap pick qsite">${qnav('pick')}<div class="ph qph"><h2>اختاروا الفئات</h2><p class="sub">3 فئات لفريقكم و3 للفريق الثاني، يعني ${S.short?18:36} سؤال مختلف. اختاروها بعناية عشان تكون فرصتكم أكبر للفوز.</p></div>
  <div class="qtools"><div class="chips qchips" role="group" aria-label="روحوا لقسم"><button type="button" class="chip on" data-act="evtop">الكل</button>${gs.map(g=>`<button type="button" class="chip" data-act="jump" data-id="${g.k}">${g.n}</button>`).join('')}</div>
  <div class="qtrow"><button type="button" class="btn go qrnd" data-act="rnd"${n>=6?' disabled':''}>${icon('dice')}اختاروا فئات عشوائية</button><label class="qfind">${icon('zoom')}<input class="find" id="find" type="search" placeholder="البحث باسم الفئة" value="${esc(S.find)}" autocomplete="off" aria-label="البحث باسم الفئة"></label></div></div>
- <div class="makes">${ownBox()}${aiBox()}${vidBox()}</div>
  ${groups}<p class="none" id="none" hidden></p>
+ <div class="makes">${ownBox()}${aiBox()}${vidBox()}</div>
  <div class="dock pdock">${tray}<div class="drow">${status}<div class="row"><button type="button" class="btn ghost" data-act="back">رجوع</button>${n?'<button type="button" class="btn ghost" data-act="clr">مسح الاختيار</button>':''}${n<6?`<button type="button" class="btn ghost" data-act="rnd">${icon('dice')}${n<3?'عشوائي':'عشوائي للباقي'}</button>`:''}<button type="button" class="btn go" data-act="start"${n===6?'':' disabled'}>ابدأ اللعب</button></div></div></div></main>`;}
 function applyFind(){
  const raw=(S.find||'').trim(),nq=norm(raw);let any=0;

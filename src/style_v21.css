@@ -29,3 +29,12 @@
 .kidst .kframe{width:min(100%,560px,calc(52vh * 1.6))}
 .peek .sword .shint{display:block;margin-top:6px;font:600 clamp(15px,1.8vw,22px)/1.4 "IBM Plex Sans Arabic",sans-serif;color:#BDB6E0}
 .stage.secret .stl{color:#BDB6E0}
+/* v51: مراجعة */
+.qnav .btn,.qnav [data-act="acc"],.qnav [data-act="login"]{white-space:nowrap}
+@media (max-width:420px){.qnav .btn.sm,.qnav [data-act="acc"]{font-size:13px;padding-inline:10px}}
+@media (hover:none){.keys{display:none}}
+/* v51: نص غامق فوق ألوان الفرق (السماوي والوردي فاتحين؛ الأبيض فوقهم ما ينقرا) */
+.turn,.who2,.btn.team,.abox .btn.team,.fwin .btn.team,.intro .vt b,.intro .vt .vkey{color:#0E0B1F!important}
+.intro .vt b{text-shadow:none!important}
+.btn.team .ltr,.btn.team b,.btn.team span:not(.badge):not(.av){color:inherit!important}
+.intro .vsx,.tst{color:#0E0B1F!important;text-shadow:none!important}
