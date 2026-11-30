@@ -344,3 +344,11 @@ body{color:#fff;background-color:#0E0B1F;background-image:
 .trialwhy .twb .btn{min-height:52px;font-size:18px;padding:0 24px}
 @media (hover:none){.pad .pkey{display:none}}
 @media (max-width:640px){.pads{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));z-index:6;padding:6px;margin:0 -6px;border-radius:22px;background:rgba(14,11,31,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+
+/* v48: سوّوا فئتكم */
+.ownsheet{max-width:640px;max-height:92vh;overflow:auto}
+.ownsheet form{display:flex;flex-direction:column;gap:10px}
+.ownsheet .owq{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin:0}
+.ownsheet .owq legend{padding:0 6px;color:#29E3FF;font-weight:700;font-size:14px}
+@media (max-width:560px){.ownsheet .owq{grid-template-columns:minmax(0,1fr)}}
+.ownbox .row{flex-wrap:wrap;gap:8px}
