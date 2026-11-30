@@ -7,7 +7,7 @@ if (a < 0 || b < 0) throw new Error('data block not found');
 const { CATS, GROUPS } = new Function(src.slice(a, b) + '\nreturn {CATS, GROUPS};')();
 CATS.splice(0, CATS.length, ...CATS.filter(c => !c.hidden));
 const GK = new Set(GROUPS.map(g => g.k));
-const FMTS = new Set(['act', 'draw', 'let', 'undot', 'rev', 'clue', 'zoom', 'blur', 'near', 'list', 'tf', 'ord', 'feud']);
+const FMTS = new Set(['act', 'draw', 'let', 'undot', 'rev', 'clue', 'zoom', 'blur', 'near', 'list', 'tf', 'ord', 'feud', 'shadow', 'parade', 'odd', 'hole']);
 const norm = s => String(s).replace(/[ً-ْـ]/g, '').replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[«»"'؟?!.,،:؛()\-–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 let problems = 0, total = 0, crosses = 0;
 const seenQ = new Map();

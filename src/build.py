@@ -41,7 +41,7 @@ icons = read('icons_base.js').rstrip()
 assert icons.endswith("'};"), icons[-20:]
 icons = icons[:-2] + ',\n' + read('icons_more.js').strip().rstrip(',') + '};'
 
-css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css')
+css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css') + '\n' + read('style_v21.css')
 js = read('app.js').replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
 assert '/*__' not in js
 

@@ -81,7 +81,7 @@ async def run():
             await p.locator('[data-act="rnd"]').first.click(); await p.wait_for_timeout(200)
             await p.locator('[data-act="rnd"]').first.click(); await p.wait_for_timeout(200)
             picks = await p.evaluate("__qa().S.picks")
-            kids = ['cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof']
+            kids = ['kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof']
             check(len(picks) == 6 and all(x in kids for x in picks), f'kids: random picks from the kids list {picks}')
             await c.close()
             c, p = await page(paid=False)
@@ -89,7 +89,7 @@ async def run():
             await p.locator('[data-act="opt"][data-k="kids"]').click(); await p.wait_for_timeout(200)
             await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
             picks = await p.evaluate("__qa().S.picks")
-            check(picks == ['cn','pix','animals','riddle','mine','act7'], f'kids: trial uses the kids set {picks}')
+            check(picks == ['kshd','kcnt','kodd','khol','kzm','cn'], f'kids: trial uses the kids set {picks}')
             await c.close()
             await b.close()
     finally:

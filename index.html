@@ -1955,6 +1955,36 @@ button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-
 #app.scr-in .gate .gbtn{animation:kidIn .5s var(--out) backwards}
 #app.scr-in .gate .gbtn:nth-child(2){animation-delay:.07s}#app.scr-in .gate .gbtn:nth-child(3){animation-delay:.14s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.rplw{display:none}}
+
+/* v49: عالم الصغار */
+.kidst{display:flex;flex-direction:column;align-items:center;gap:10px}
+.kidst .kframe{position:relative;overflow:hidden;width:min(100%,560px);aspect-ratio:16/10;border-radius:22px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,#2A2350 0,#0E0B1F 100%);box-shadow:inset 0 0 0 1px rgba(41,227,255,.25)}
+.kidst .bigemo{font-size:clamp(110px,22vw,210px)}
+.kshd{filter:brightness(0) drop-shadow(0 0 2px #29E3FF) drop-shadow(0 0 22px rgba(41,227,255,.55));transition:filter .6s ease}
+.shdst.rv .kshd{filter:none;animation:kpop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kpop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}
+.oddg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1vw,10px);width:min(100%,520px);padding:12px;border-radius:22px;background:#17123A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.oddg span{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(26px,calc(36vw / var(--n)),72px);line-height:1;border-radius:14px;background:rgba(255,255,255,.04);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.oddst.rv .oddg span:not(.odd){opacity:.25}
+.oddst.rv .oddg .odd{background:rgba(255,63,164,.22);box-shadow:0 0 0 3px #FF3FA4,0 0 24px rgba(255,63,164,.6);animation:kpop .7s cubic-bezier(.2,1.6,.4,1)}
+.hmask{position:absolute;width:300%;height:300%;left:-100%;top:-100%;background:radial-gradient(circle at 50% 50%,transparent 0 calc(var(--hr) / 3),#0E0B1F calc(var(--hr) / 3 + .6%));animation:khole 6s ease-in-out infinite;transition:opacity .6s}
+@keyframes khole{0%,100%{transform:translate(-9%,-7%)}25%{transform:translate(8%,-5%)}50%{transform:translate(6%,8%)}75%{transform:translate(-7%,6%)}}
+.holest.rv .hmask{opacity:0;animation-play-state:paused}
+.ptrackw{position:relative;overflow:hidden;width:100%;height:clamp(110px,18vw,180px);border-radius:22px;background:linear-gradient(180deg,#17123A,#0E0B1F);box-shadow:inset 0 0 0 1px rgba(41,227,255,.25)}
+.ptrackw::after{content:"";position:absolute;left:0;right:0;bottom:14%;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 18px,transparent 18px 34px)}
+.ptrack{position:absolute;top:50%;display:flex;gap:clamp(18px,4vw,44px);white-space:nowrap;direction:ltr;animation-name:kparade;animation-timing-function:linear;animation-iteration-count:2;animation-fill-mode:both}
+.ptrack span{font-size:clamp(54px,10vw,104px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:kbob .5s ease-in-out infinite alternate}
+.ptrack span:nth-child(2n){animation-delay:.25s}
+@keyframes kparade{from{left:100%;transform:translate(0,-50%)}to{left:0;transform:translate(-100%,-50%)}}
+@keyframes kbob{from{translate:0 -6px}to{translate:0 6px}}
+.pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;direction:ltr}
+.pgrid span{font-size:clamp(34px,6vw,58px);line-height:1;opacity:.25;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pgrid span.hit{opacity:1;filter:drop-shadow(0 0 10px rgba(41,227,255,.7))}
+.parst.rv .stl b{font-size:1.6em;color:#29E3FF}
+@media (prefers-reduced-motion:reduce){.ptrack{position:static;flex-wrap:wrap;justify-content:center;animation:none;transform:none}.ptrackw{height:auto;padding:14px}.ptrack span,.hmask{animation:none}.shdst.rv .kshd,.oddst.rv .oddg .odd{animation:none}}
+.kidst .stl{color:#DCD7F5;font-weight:700}
+.oddg{width:min(100%,520px,52vh)}
+.kidst .kframe{width:min(100%,560px,calc(52vh * 1.6))}
 </style>
 </head>
 <body>
@@ -6461,6 +6491,75 @@ F(600,'عذر يقوله الواحد عشان ما يروح التراويح؟'
 F(600,'شي تسويه في العشر الأواخر من رمضان؟',[['أكثر من الدعاء',30],['قيام الليل',25],['الاعتكاف',15],['أختم القرآن',12],['أتصدّق',10],['أتحرّى ليلة القدر',8]]),
 F(600,'شي ما يغيب عن مجلس الغبقة؟',[['القهوة والتمر',30],['المشاوي',20],['الحلويات',15],['السوالف',15],['الكيرم أو الورق',12],['الشاي',8]])]}
 );})();
+// v49: «عالم الصغار»: أسئلة مصوّرة ومتحركة للأطفال، كلها رسوم إيموجي (بدون شخصيات كرتون محمية)
+// shadow: ظل الحيوان ينكشف بالألوان | parade: أشياء تمر على الشاشة وتعدّونها | odd: شبكة فيها شي غريب | hole: بقعة ضو تتحرك على الصورة
+CATS.push(
+{id:'kshd',g:'kidm',media:1,fmt:'shadow',n:'ظل مين؟',ic:'paw',t:'خمّنوا الحيوان من ظلّه',q:[
+[200,'ظل مين هذا؟','فيل','أكبر حيوان يمشي على الأرض.',null,{e:'🐘'}],
+[200,'ظل مين هذا؟','زرافة','أطول حيوان في العالم.',null,{e:'🦒'}],
+[200,'ظل مين هذا؟','جمل','سفينة الصحراء.',null,{e:'🐪'}],
+[200,'ظل مين هذا؟','أرنب','',null,{e:'🐇'}],
+[400,'ظل مين هذا؟','فراشة','',null,{e:'🦋'}],
+[400,'ظل مين هذا؟','سلحفاة','',null,{e:'🐢'}],
+[400,'ظل مين هذا؟','بومة','تسهر بالليل وتنام بالنهار.',null,{e:'🦉'}],
+[400,'ظل مين هذا؟','أخطبوط','عنده 8 أذرع.',null,{e:'🐙'}],
+[600,'ظل مين هذا؟','قنفذ','',null,{e:'🦔'}],
+[600,'ظل مين هذا؟','فلامنغو','لونه وردي من أكله.',null,{e:'🦩'}],
+[600,'ظل مين هذا؟','كنغر','يشيل صغيره في جيبه.',null,{e:'🦘'}],
+[600,'ظل مين هذا؟','كسلان','أبطأ حيوان ثديي.',null,{e:'🦥'}]]},
+{id:'kcnt',g:'kidm',media:1,fmt:'parade',n:'عدّوا اللي يمرّون',ic:'eye',t:'أشياء تمر على الشاشة، عدّوها زين',q:[
+[200,'كم بطة مرّت؟','3','',null,{e:'🦆',n:3,g:'🐟🐸'}],
+[200,'كم تفاحة مرّت؟','4','',null,{e:'🍎',n:4,g:'🍌🍇'}],
+[200,'كم سيارة مرّت؟','3','',null,{e:'🚗',n:3,g:'🚌🚲'}],
+[200,'كم نجمة مرّت؟','4','',null,{e:'⭐',n:4,g:'🌙☁️'}],
+[400,'كم سمكة مرّت؟','5','',null,{e:'🐟',n:5,g:'🐠🦀🐙'}],
+[400,'كم بالون مرّ؟','6','',null,{e:'🎈',n:6,g:'🎁🧸'}],
+[400,'كم قطوة مرّت؟','5','',null,{e:'🐱',n:5,g:'🐶🐭'}],
+[400,'كم فراولة مرّت؟','6','',null,{e:'🍓',n:6,g:'🍒🍎'}],
+[600,'كم صوص مرّ؟','7','انتبهوا: فيه صيصان ثانية شكلها قريب.',null,{e:'🐤',n:7,g:'🐥🐣'}],
+[600,'كم دائرة زرقا مرّت؟','8','',null,{e:'🔵',n:8,g:'🟣🟦'}],
+[600,'كم نحلة مرّت؟','7','',null,{e:'🐝',n:7,g:'🦋🐞🪲'}],
+[600,'كم دونات مرّت؟','8','',null,{e:'🍩',n:8,g:'🍪🥯'}]]},
+{id:'kodd',g:'kidm',media:1,fmt:'odd',n:'وين الغريب؟',ic:'zoom',t:'كلهم نفس الشي إلا واحد',q:[
+[200,'وش الشي الغريب بينهم؟','طماطم','',null,{e:'🍎',x:'🍅'}],
+[200,'وش الشي الغريب بينهم؟','قطوة','',null,{e:'🐶',x:'🐱'}],
+[200,'وش الشي الغريب بينهم؟','كورة سلة','',null,{e:'⚽',x:'🏀'}],
+[200,'وش الشي الغريب بينهم؟','باص','',null,{e:'🚗',x:'🚌'}],
+[400,'وش الشي الغريب بينهم؟','باندا','',null,{e:'🐻',x:'🐼'}],
+[400,'وش الشي الغريب بينهم؟','خوخ','',null,{e:'🍊',x:'🍑'}],
+[400,'وش الشي الغريب بينهم؟','قمر','',null,{e:'🌞',x:'🌝'}],
+[400,'وش الشي الغريب بينهم؟','سلحفاة','',null,{e:'🐸',x:'🐢'}],
+[600,'وش الشي الغريب بينهم؟','بجعة','',null,{e:'🦆',x:'🦢'}],
+[600,'وش الشي الغريب بينهم؟','غوريلا','',null,{e:'🐒',x:'🦍'}],
+[600,'وش الشي الغريب بينهم؟','جاموس','',null,{e:'🐄',x:'🐃'}],
+[600,'وش الشي الغريب بينهم؟','سحلية','',null,{e:'🐊',x:'🦎'}]]},
+{id:'khol',g:'kidm',media:1,fmt:'hole',n:'من ورا الثقب',ic:'eye',t:'بقعة ضو تتحرك، وش وراها؟',q:[
+[200,'وش اللي ورا الثقب؟','أسد','ملك الغابة.',null,{e:'🦁'}],
+[200,'وش اللي ورا الثقب؟','بيتزا','',null,{e:'🍕'}],
+[200,'وش اللي ورا الثقب؟','صاروخ','',null,{e:'🚀'}],
+[200,'وش اللي ورا الثقب؟','بطريق','طير بس ما يطير.',null,{e:'🐧'}],
+[400,'وش اللي ورا الثقب؟','حمار وحشي','',null,{e:'🦓'}],
+[400,'وش اللي ورا الثقب؟','آيس كريم','',null,{e:'🍦'}],
+[400,'وش اللي ورا الثقب؟','قطار','',null,{e:'🚂'}],
+[400,'وش اللي ورا الثقب؟','دولفين','',null,{e:'🐬'}],
+[600,'وش اللي ورا الثقب؟','ببغاء','يقدر يقلّد كلام الناس.',null,{e:'🦜'}],
+[600,'وش اللي ورا الثقب؟','قيتار','',null,{e:'🎸'}],
+[600,'وش اللي ورا الثقب؟','قلعة','',null,{e:'🏰'}],
+[600,'وش اللي ورا الثقب؟','قبقب','يعني سرطان البحر، ويمشي على جنب.',null,{e:'🦀'}]]},
+{id:'kzm',g:'kidm',media:1,fmt:'zoom',n:'ركّز يا بطل',ic:'zoom',t:'صورة مقرّبة تبعد شوي شوي',q:[
+[200,'وش هذا؟ حيوان بحري','حوت','',null,{e:'🐳',o:[40,45]}],
+[200,'وش هذا؟ فاكهة','بطيخ','',null,{e:'🍉',o:[55,40]}],
+[200,'وش هذا؟ حيوان خيالي','حصان وحيد القرن','',null,{e:'🦄',o:[30,30]}],
+[200,'وش هذا؟ في السما','قوس قزح','',null,{e:'🌈',o:[50,40]}],
+[400,'وش هذا؟ حيوان من زمان','ديناصور','',null,{e:'🦖',o:[35,30]}],
+[400,'وش هذا؟ أكل','برجر','',null,{e:'🍔',o:[50,35]}],
+[400,'وش هذا؟ سيارة','سيارة إطفاء','',null,{e:'🚒',o:[60,55]}],
+[400,'وش هذا؟ حشرة','دعسوقة','',null,{e:'🐞',o:[45,45]}],
+[600,'وش هذا؟ طير','طاووس','',null,{e:'🦚',o:[45,30]}],
+[600,'وش هذا؟ في الفضاء','صحن طائر','',null,{e:'🛸',o:[50,55]}],
+[600,'وش هذا؟ حلويات','كب كيك','',null,{e:'🧁',o:[50,30]}],
+[600,'وش هذا؟ سمكة','سمكة منفوخة','',null,{e:'🐡',o:[55,45]}]]}
+);
 // v22: ترتيب الفئات. ما فيه فئات جديدة: دمجنا الفئات المرقّمة في وحدة، ووزّعنا الكل على أقسام أوضح.
 (()=>{
  const find=id=>CATS.find(c=>c.id===id);
@@ -6474,6 +6573,7 @@ F(600,'شي ما يغيب عن مجلس الغبقة؟',[['القهوة والت
  const G=[
   ['fresh','أخبار 2026','تتحدّث مع الأخبار',['now','y26','gulf','stars','wc']],
   ['omn','عُمان','ولايات وتاريخ وتراث وأكل وأمثال، والكرة والدراما العُمانية',['om','wly','otr','oth','okl','omth','omf','omd']],
+  ['kidm','عالم الصغار','صور تتحرك وظلال وألغاز للأطفال',['kshd','kcnt','kodd','khol','kzm']],
   ['rmd','رمضان','أجواء الشهر وسفرته وعاداته، والعيد والقرنقشوه',['rmd1','rmd2','rmd3','rmd4','rmd5','rmda','rmdt','rmdf']],
   ['feud','وش قالوا الناس','سألنا 100 شخص… وانتو خمّنوا وش قالوا',['fd1','fd2','fd3']],
   ['perf','تمثيل ورسم','واحد يمثّل أو يرسم، والباقي يخمّنون',['act1','act2','act3','act4','act5','act6','act7','drw1','drw2','drw3']],
@@ -6583,7 +6683,7 @@ const BC=['var(--k1)','var(--k2)','var(--k3)','var(--k4)','var(--k5)','var(--k6)
 const CC=['var(--k3)','var(--k2)','var(--k5)','var(--k4)','var(--k6)','var(--k1)'];
 CATS.forEach((c,i)=>{c.cc=CC[i%CC.length];});
 // فئات التحديات: نوع العرض يجي من الفئة (fmt) وينحط في كل سؤال
-const FMT={act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1};
+const FMT={act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1,shadow:1,parade:1,odd:1,hole:1};
 const fdAns=q=>q&&q[5]&&Array.isArray(q[5].ans)?q[5].ans.slice(0,8):[];
 CATS.forEach(c=>{if(c.fmt)c.q.forEach(q=>{const x=q[5]&&typeof q[5]==='object'?q[5]:{};if(!x.k)x.k=c.fmt;q[5]=x;});});
 const byId={};CATS.forEach(c=>{byId[c.id]=c;});
@@ -6623,7 +6723,7 @@ const lifeOf=i=>LIFE.filter(l=>!LOFF[l.k]&&(S.teams[i].life||LDEF).includes(l.k)
 const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
 // v48: قسم للأطفال (الفئات نفسها تبقى في أقسامها بعد)
-const KIDS=['cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['cn','pix','animals','riddle','mine','act7'];
+const KIDS=['kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kshd','kcnt','kodd','khol','kzm','cn'];
 const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم، أو كتبها Claude، أو وصلتكم من ربعكم'};
 const VG={k:'vid',n:'فئاتكم بالفيديو',s:'مقاطع من جهازكم، محفوظة في هذا الجهاز بس'};
 const VMODES=[['clear','واضح'],['blur','مغبّش'],['audio','صوت بس']],VMAX=8,VSEG=90;
@@ -7185,12 +7285,24 @@ function zCss(cu,q){const k=cu.m.k,p=q[0],o=cu.m.o||[50,50],og=k==='zoom'?`trans
  const total=S.secs+(cu.extra?30:0),t=cu.phase==='main'?Math.pow(Math.max(0,Math.min(1,cu.rem/total)),1.5):0;
  if(k==='blur'){const b0={200:.12,400:.16,600:.2}[p]||.16,b1={200:.025,400:.04,600:.055}[p]||.04;return `filter:blur(${(b1+(b0-b1)*t).toFixed(3)}em)`;}
  const z0={200:3,400:4,600:5}[p]||4,z1={200:1.35,400:1.6,600:1.9}[p]||1.6;return og+`transform:scale(${(z1+(z0-z1)*t).toFixed(3)})`;}
+// v49: «عالم الصغار»: ظل، استعراض للعد، الغريب، وثقب يتحرك. كله CSS وإيموجي، والترتيب ثابت لكل سؤال
+const emoSplit=t=>{try{if(window.Intl&&Intl.Segmenter)return [...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(String(t))].map(x=>x.segment).filter(x=>x.trim());}catch(e){}return Array.from(String(t)).filter(x=>x.trim()&&!/[\uFE0F\u200D]/.test(x));};
+const qRng=q=>{let h=parseInt(qh(q),36)||7;return ()=>{h=(h*1103515245+12345)&0x7fffffff;return h/0x7fffffff;};};
+function kidStage(cu,q,m){const k=m.k,p=+q[0]||200,tr=TIER(p),rev=cu.rev,r=qRng(q);
+ if(k==='shadow')return `<div class="stage kidst shdst${rev?' rv':''}" id="stage"><div class="kframe"><span class="bigemo kshd">${m.e}</span></div>${rev?'':'<p class="stl">ظل مين هذا؟ قولوا بصوت عالي</p>'}</div>`;
+ if(k==='odd'){const n=[3,4,5][tr],N=n*n,at=Math.floor(r()*N);return `<div class="stage kidst oddst${rev?' rv':''}" id="stage"><div class="oddg" style="--n:${n}">${Array.from({length:N},(_,i)=>`<span class="${i===at?'odd':''}">${i===at?m.x:m.e}</span>`).join('')}</div></div>`;}
+ if(k==='hole')return `<div class="stage kidst holest${rev?' rv':''}" id="stage"><div class="kframe"><span class="bigemo">${m.e}</span><i class="hmask" style="--hr:${[38,31,25][tr]}%;animation-duration:${[7,6,5][tr]}s"></i></div></div>`;
+ const others=emoSplit(m.g||'❓'),extra=[3,5,7][tr],seq=Array(m.n||3).fill(m.e).concat(Array.from({length:extra},()=>others[Math.floor(r()*others.length)]));
+ for(let i=seq.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]];}
+ if(rev)return `<div class="stage kidst parst rv" id="stage"><div class="pgrid">${seq.map(x=>`<span class="${x===m.e?'hit':''}">${x}</span>`).join('')}</div><p class="stl">عددهم <b class="ltr">${m.n}</b></p></div>`;
+ return `<div class="stage kidst parst" id="stage"><div class="ptrackw"><div class="ptrack" style="animation-duration:${[11,9,7][tr]}s">${seq.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="stl">يمرّون مرتين، عدّوا زين!</p></div>`;}
 function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
  if(k==='act'||k==='draw'){if(cu.rev)return '';return `<div class="stage secret" id="stage"><button type="button" class="peek" data-peek="1"><span class="pk">${icon(k==='act'?'mask':'pen')}<span>اضغط مطوّل وشوف الكلمة بروحك</span></span><b class="sword" aria-hidden="true">${esc(a)}</b></button><p class="stl">واحد بس يشوف الكلمة، والباقين لا يطالعون الشاشة.</p></div>`;}
  if(k==='let'){const l=m.l||a.replace(/^ال/,'').charAt(0);return `<div class="stage letst" id="stage"><span class="hexl" aria-label="حرف ${esc(l)}">${esc(l)}</span></div>`;}
  if(k==='undot')return `<div class="stage undot" id="stage"><b class="ud" lang="ar">${esc(undot(m.x||a))}</b></div>`;
  if(k==='rev'){const w=String(m.x||a).replace(/[\u064B-\u0652\u0640]/g,'');return `<div class="stage undot revst" id="stage"><b class="ud rv2" lang="ar">${esc([...w].reverse().join(''))}</b></div>`;}
  if(k==='clue'){const cl=clues(q),v=cu.rev?cl.length:clueVis(cu,cl.length);return `<div class="stage cluest" id="stage"><ol class="clues">${cl.map((x,j)=>`<li class="${j<v?'on':''}${j===v-1&&!cu.rev?' new':''}"><span class="cn">${j+1}</span><span>${j<v?esc(x):'…'}</span></li>`).join('')}</ol>${!cu.rev&&v<cl.length?`<button type="button" class="btn ghost sm" data-act="nclue">${icon('hint')}الدليل التالي</button>`:''}</div>`;}
+ if(k==='shadow'||k==='parade'||k==='odd'||k==='hole')return kidStage(cu,q,m);
  if(k==='zoom'||k==='blur')return `<div class="stage flagst emost" id="stage"><div class="fframe eframe"><div class="fz${cu.rev?' full':''}" id="fz" style="${zCss(cu,q)}"><span class="bigemo">${m.e}</span></div></div></div>`;
  if(k==='near')return `<div class="stage nearst" id="stage">${icon('target')}<p>كل فريق يكتب رقمه بالسر على ورقة، وبعدين تكشفونه.<br>الأقرب للجواب ياخذ النقاط.</p></div>`;
  if(k==='list')return `<div class="stage nearst listst" id="stage">${icon('list')}<p>عدّوها بصوت عالي قبل لا يخلص الوقت، والمقدّم يحسب.</p></div>`;
@@ -7205,7 +7317,7 @@ function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
 // وسائل المساعدة اللي ما لها معنى في بعض الأسئلة
 function lifeNo(cu,k){const q=byId[cu.c].q[cu.i],f=qk(q);if(k==='swap')return !swapPool(cu).length;if(k==='two')return f==='tf'||f==='near'||f==='feud';if(k==='hint')return f==='tf'||f==='feud';return false;}
 function swapPool(cu){const c=byId[cu.c],cur=c.q[cu.i],have=new Set(c.q.map(qh)),rest=c.q.filter((x,i)=>i!==cu.i),all=(c.pool||c.q).filter(x=>TIER(x[0])===TIER(cur[0])&&!have.has(qh(x))),ok=all.filter(x=>!rest.some(y=>clash(x,y)));return ok.length?ok:all;}
-function mmOf(mq){return mq&&typeof mq==='object'&&mq.k?{k:mq.k,s:mq.s||'',f:mq.f||'',t:mq.t||'',v:mq.v||'',a:+mq.a||0,b:+mq.b||0,mode:mq.mode||'',l:mq.l||'',e:mq.e||'',o:Array.isArray(mq.o)?mq.o:null,x:mq.x||''}:null;}
+function mmOf(mq){return mq&&typeof mq==='object'&&mq.k?{k:mq.k,s:mq.s||'',f:mq.f||'',t:mq.t||'',v:mq.v||'',a:+mq.a||0,b:+mq.b||0,mode:mq.mode||'',l:mq.l||'',e:mq.e||'',o:Array.isArray(mq.o)?mq.o:null,x:mq.x||'',n:+mq.n||0,g:mq.g||''}:null;}
 // بدّل السؤال: سؤال ما انلعب من نفس المستوى، والوقت يرجع كامل
 function swapQ(cu){const c=byId[cu.c],seen=qsGet(),cand=swapPool(cu).map(x=>({x:x,s:seen[qh(x)]||0,r:Math.random()})).sort((a,b)=>a.s-b.s||a.r-b.r);if(!cand.length)return;
  const nq=cand[0].x;stopTimer();mediaStop();hush();c.q[cu.i]=nq;if(S.deal&&Array.isArray(S.deal[c.id]))S.deal[c.id][cu.i]=qh(nq);qsMark(nq);

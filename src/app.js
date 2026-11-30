@@ -10,7 +10,7 @@ const BC=['var(--k1)','var(--k2)','var(--k3)','var(--k4)','var(--k5)','var(--k6)
 const CC=['var(--k3)','var(--k2)','var(--k5)','var(--k4)','var(--k6)','var(--k1)'];
 CATS.forEach((c,i)=>{c.cc=CC[i%CC.length];});
 // فئات التحديات: نوع العرض يجي من الفئة (fmt) وينحط في كل سؤال
-const FMT={act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1};
+const FMT={act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1,shadow:1,parade:1,odd:1,hole:1};
 const fdAns=q=>q&&q[5]&&Array.isArray(q[5].ans)?q[5].ans.slice(0,8):[];
 CATS.forEach(c=>{if(c.fmt)c.q.forEach(q=>{const x=q[5]&&typeof q[5]==='object'?q[5]:{};if(!x.k)x.k=c.fmt;q[5]=x;});});
 const byId={};CATS.forEach(c=>{byId[c.id]=c;});
@@ -50,7 +50,7 @@ const lifeOf=i=>LIFE.filter(l=>!LOFF[l.k]&&(S.teams[i].life||LDEF).includes(l.k)
 const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
 // v48: قسم للأطفال (الفئات نفسها تبقى في أقسامها بعد)
-const KIDS=['cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['cn','pix','animals','riddle','mine','act7'];
+const KIDS=['kshd','kcnt','kodd','khol','kzm','cn','pix','poke','mine','nin','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kshd','kcnt','kodd','khol','kzm','cn'];
 const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم، أو كتبها Claude، أو وصلتكم من ربعكم'};
 const VG={k:'vid',n:'فئاتكم بالفيديو',s:'مقاطع من جهازكم، محفوظة في هذا الجهاز بس'};
 const VMODES=[['clear','واضح'],['blur','مغبّش'],['audio','صوت بس']],VMAX=8,VSEG=90;
@@ -612,12 +612,24 @@ function zCss(cu,q){const k=cu.m.k,p=q[0],o=cu.m.o||[50,50],og=k==='zoom'?`trans
  const total=S.secs+(cu.extra?30:0),t=cu.phase==='main'?Math.pow(Math.max(0,Math.min(1,cu.rem/total)),1.5):0;
  if(k==='blur'){const b0={200:.12,400:.16,600:.2}[p]||.16,b1={200:.025,400:.04,600:.055}[p]||.04;return `filter:blur(${(b1+(b0-b1)*t).toFixed(3)}em)`;}
  const z0={200:3,400:4,600:5}[p]||4,z1={200:1.35,400:1.6,600:1.9}[p]||1.6;return og+`transform:scale(${(z1+(z0-z1)*t).toFixed(3)})`;}
+// v49: «عالم الصغار»: ظل، استعراض للعد، الغريب، وثقب يتحرك. كله CSS وإيموجي، والترتيب ثابت لكل سؤال
+const emoSplit=t=>{try{if(window.Intl&&Intl.Segmenter)return [...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(String(t))].map(x=>x.segment).filter(x=>x.trim());}catch(e){}return Array.from(String(t)).filter(x=>x.trim()&&!/[\uFE0F\u200D]/.test(x));};
+const qRng=q=>{let h=parseInt(qh(q),36)||7;return ()=>{h=(h*1103515245+12345)&0x7fffffff;return h/0x7fffffff;};};
+function kidStage(cu,q,m){const k=m.k,p=+q[0]||200,tr=TIER(p),rev=cu.rev,r=qRng(q);
+ if(k==='shadow')return `<div class="stage kidst shdst${rev?' rv':''}" id="stage"><div class="kframe"><span class="bigemo kshd">${m.e}</span></div>${rev?'':'<p class="stl">ظل مين هذا؟ قولوا بصوت عالي</p>'}</div>`;
+ if(k==='odd'){const n=[3,4,5][tr],N=n*n,at=Math.floor(r()*N);return `<div class="stage kidst oddst${rev?' rv':''}" id="stage"><div class="oddg" style="--n:${n}">${Array.from({length:N},(_,i)=>`<span class="${i===at?'odd':''}">${i===at?m.x:m.e}</span>`).join('')}</div></div>`;}
+ if(k==='hole')return `<div class="stage kidst holest${rev?' rv':''}" id="stage"><div class="kframe"><span class="bigemo">${m.e}</span><i class="hmask" style="--hr:${[38,31,25][tr]}%;animation-duration:${[7,6,5][tr]}s"></i></div></div>`;
+ const others=emoSplit(m.g||'❓'),extra=[3,5,7][tr],seq=Array(m.n||3).fill(m.e).concat(Array.from({length:extra},()=>others[Math.floor(r()*others.length)]));
+ for(let i=seq.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]];}
+ if(rev)return `<div class="stage kidst parst rv" id="stage"><div class="pgrid">${seq.map(x=>`<span class="${x===m.e?'hit':''}">${x}</span>`).join('')}</div><p class="stl">عددهم <b class="ltr">${m.n}</b></p></div>`;
+ return `<div class="stage kidst parst" id="stage"><div class="ptrackw"><div class="ptrack" style="animation-duration:${[11,9,7][tr]}s">${seq.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="stl">يمرّون مرتين، عدّوا زين!</p></div>`;}
 function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
  if(k==='act'||k==='draw'){if(cu.rev)return '';return `<div class="stage secret" id="stage"><button type="button" class="peek" data-peek="1"><span class="pk">${icon(k==='act'?'mask':'pen')}<span>اضغط مطوّل وشوف الكلمة بروحك</span></span><b class="sword" aria-hidden="true">${esc(a)}</b></button><p class="stl">واحد بس يشوف الكلمة، والباقين لا يطالعون الشاشة.</p></div>`;}
  if(k==='let'){const l=m.l||a.replace(/^ال/,'').charAt(0);return `<div class="stage letst" id="stage"><span class="hexl" aria-label="حرف ${esc(l)}">${esc(l)}</span></div>`;}
  if(k==='undot')return `<div class="stage undot" id="stage"><b class="ud" lang="ar">${esc(undot(m.x||a))}</b></div>`;
  if(k==='rev'){const w=String(m.x||a).replace(/[\u064B-\u0652\u0640]/g,'');return `<div class="stage undot revst" id="stage"><b class="ud rv2" lang="ar">${esc([...w].reverse().join(''))}</b></div>`;}
  if(k==='clue'){const cl=clues(q),v=cu.rev?cl.length:clueVis(cu,cl.length);return `<div class="stage cluest" id="stage"><ol class="clues">${cl.map((x,j)=>`<li class="${j<v?'on':''}${j===v-1&&!cu.rev?' new':''}"><span class="cn">${j+1}</span><span>${j<v?esc(x):'…'}</span></li>`).join('')}</ol>${!cu.rev&&v<cl.length?`<button type="button" class="btn ghost sm" data-act="nclue">${icon('hint')}الدليل التالي</button>`:''}</div>`;}
+ if(k==='shadow'||k==='parade'||k==='odd'||k==='hole')return kidStage(cu,q,m);
  if(k==='zoom'||k==='blur')return `<div class="stage flagst emost" id="stage"><div class="fframe eframe"><div class="fz${cu.rev?' full':''}" id="fz" style="${zCss(cu,q)}"><span class="bigemo">${m.e}</span></div></div></div>`;
  if(k==='near')return `<div class="stage nearst" id="stage">${icon('target')}<p>كل فريق يكتب رقمه بالسر على ورقة، وبعدين تكشفونه.<br>الأقرب للجواب ياخذ النقاط.</p></div>`;
  if(k==='list')return `<div class="stage nearst listst" id="stage">${icon('list')}<p>عدّوها بصوت عالي قبل لا يخلص الوقت، والمقدّم يحسب.</p></div>`;
@@ -632,7 +644,7 @@ function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
 // وسائل المساعدة اللي ما لها معنى في بعض الأسئلة
 function lifeNo(cu,k){const q=byId[cu.c].q[cu.i],f=qk(q);if(k==='swap')return !swapPool(cu).length;if(k==='two')return f==='tf'||f==='near'||f==='feud';if(k==='hint')return f==='tf'||f==='feud';return false;}
 function swapPool(cu){const c=byId[cu.c],cur=c.q[cu.i],have=new Set(c.q.map(qh)),rest=c.q.filter((x,i)=>i!==cu.i),all=(c.pool||c.q).filter(x=>TIER(x[0])===TIER(cur[0])&&!have.has(qh(x))),ok=all.filter(x=>!rest.some(y=>clash(x,y)));return ok.length?ok:all;}
-function mmOf(mq){return mq&&typeof mq==='object'&&mq.k?{k:mq.k,s:mq.s||'',f:mq.f||'',t:mq.t||'',v:mq.v||'',a:+mq.a||0,b:+mq.b||0,mode:mq.mode||'',l:mq.l||'',e:mq.e||'',o:Array.isArray(mq.o)?mq.o:null,x:mq.x||''}:null;}
+function mmOf(mq){return mq&&typeof mq==='object'&&mq.k?{k:mq.k,s:mq.s||'',f:mq.f||'',t:mq.t||'',v:mq.v||'',a:+mq.a||0,b:+mq.b||0,mode:mq.mode||'',l:mq.l||'',e:mq.e||'',o:Array.isArray(mq.o)?mq.o:null,x:mq.x||'',n:+mq.n||0,g:mq.g||''}:null;}
 // بدّل السؤال: سؤال ما انلعب من نفس المستوى، والوقت يرجع كامل
 function swapQ(cu){const c=byId[cu.c],seen=qsGet(),cand=swapPool(cu).map(x=>({x:x,s:seen[qh(x)]||0,r:Math.random()})).sort((a,b)=>a.s-b.s||a.r-b.r);if(!cand.length)return;
  const nq=cand[0].x;stopTimer();mediaStop();hush();c.q[cu.i]=nq;if(S.deal&&Array.isArray(S.deal[c.id]))S.deal[c.id][cu.i]=qh(nq);qsMark(nq);

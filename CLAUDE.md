@@ -11,7 +11,7 @@ An Arabic party trivia game for family gatherings, played on one shared screen (
 - **طازة**: Jeopardy-style board. Each team picks 3 categories; questions worth 200/400/600; lifelines (hint, extra time, double points), steal, surprise question, final wager.
 - **وش قالوا الناس؟** (renamed from «صراع العائلات» for store trademark reasons, never bring the old name back): Family-Feud-style. 6 rounds with multipliers ×1/×1/×2/×2/×3/×3, buzzer face-off (keys L and A), 3 strikes then steal, built-in answer matching with Gulf-dialect stemming and synonym groups, "fast money" bonus.
 
-Content: 194 categories, 4,007 questions (validated by `src/validate.js`).
+Content: 199 categories, 4,067 questions (validated by `src/validate.js`).
 
 ## Layout
 
@@ -52,6 +52,7 @@ python3 tests/test_daily.py
 python3 tests/test_no_typing.py
 python3 tests/test_panel_fixes.py
 python3 tests/test_ideas48.py
+python3 tests/test_kids49.py
 npm i --no-save @electric-sql/pglite && node tests/test_security_sql.mjs
 ```
 Each prints `FAILS: none` when green. Add a test for anything new. Browser tests must set `qatch-auth-seen` (skips the sign-in gate) and, to pick any category, a `qatch-pass` ({until: ms}) or `?preview=1`.
@@ -83,6 +84,7 @@ Longer optional check before a release: `python3 tests/test_explore.py` (random 
 - Answer method (v45): `S.host` is `human` by default («بالكلام، بدون كتابة»); only an explicit `auto` («كل فريق يكتب جوابه») shows answer boxes. Taza human: «أظهر الجواب» then «مين جاوب صح؟» (team / ولا أحد). Feud human = `feudTap()`: players say answers aloud and whoever holds the screen (or the phone remote, which lists the answers) taps the slot (`fdo`) or ✕ (`fdx` in the face-off, `fdpass` in the round); slots stay locked until a team buzzes; fast money uses the tap chips. `autoOn()` stays true in Feud so timers, strikes and steal logic are the same in both methods.
 - Test-panel fixes (v47, 20 persona testers, reports in the session): trial taps on locked cards show «هذي لعبة التجربة» (`PW.why`) before the shop; locked cards dimmed (`.trialp`); shop closes with Escape, «الأوفر» on the 10 pack; players up to 40 per team, 22 chars; Feud face-off spreads over the whole team (`fdStep`); «إنهاء اللعبة» asks first (`endq`); pause in Feud and auto-pause when the app is hidden; buzzers sticky on phones, Feud action area scrolled into view on phase change; Feud tour follows the answer method (`FSTEPS_S`/`FSTEPS_T`); daily distractors from questions of the same kind (`dQKind`) and same number size; no same answer twice on one board (`xclash` in `dealCat(c,fresh,taken)`); outside Oman (timezone) the trial uses `gcc` instead of `om`, and the shop says prices are in ر.ع.
 - v48: short game `S.short` («طول اللعبة», `glenSeg()`): newDeal keeps one question per level (indexes 0,2,4), so طازة has 18 and Feud 3 rounds (×1 ×2 ×3); use `PERC()`/`TOT()` instead of 6/36. «سوّوا فئتكم» `ownBox()`/`ownView()`/`ownSave()`: 6 hand-written questions saved in `S.custom` (id `ai…`, flag `own`), shown everywhere (also outside Claude) with share code and import; the share/import box moved here from the Claude box. Kids: `KIDS` list shown as section «للأطفال» (first when `S.kids`), switch «فيه أطفال معنا» makes random picks and the trial (`KTRIAL`) come from it.
+- v49 «عالم الصغار» (section `kidm`, `src/data_cats_y9_kids.js`, CSS `src/style_v21.css`): 4 new media formats drawn with emoji and CSS only (no copyrighted characters): `shadow` (silhouette, colour on reveal), `parade` (emoji run across twice; count the target; `m.n` targets, `m.g` other emoji), `odd` (3×3/4×4/5×5 grid by level, `m.x` is the odd one), `hole` (moving spotlight over the emoji). Rendered by `kidStage()`; layout is seeded per question (`qRng`). Plus `kzm` (zoom). They head `KIDS` and `KTRIAL`. validate.js FMTS knows the new formats.
 - Haptics `hapK()` hooks into `snd()`; Android back button `hwBack()`; wake lock `wakeSync()`; share card `resultCard()` (canvas 1080×1920).
 
 ## Supabase

@@ -1,0 +1,29 @@
+/* v49: عالم الصغار */
+.kidst{display:flex;flex-direction:column;align-items:center;gap:10px}
+.kidst .kframe{position:relative;overflow:hidden;width:min(100%,560px);aspect-ratio:16/10;border-radius:22px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,#2A2350 0,#0E0B1F 100%);box-shadow:inset 0 0 0 1px rgba(41,227,255,.25)}
+.kidst .bigemo{font-size:clamp(110px,22vw,210px)}
+.kshd{filter:brightness(0) drop-shadow(0 0 2px #29E3FF) drop-shadow(0 0 22px rgba(41,227,255,.55));transition:filter .6s ease}
+.shdst.rv .kshd{filter:none;animation:kpop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kpop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}
+.oddg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1vw,10px);width:min(100%,520px);padding:12px;border-radius:22px;background:#17123A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.oddg span{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(26px,calc(36vw / var(--n)),72px);line-height:1;border-radius:14px;background:rgba(255,255,255,.04);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.oddst.rv .oddg span:not(.odd){opacity:.25}
+.oddst.rv .oddg .odd{background:rgba(255,63,164,.22);box-shadow:0 0 0 3px #FF3FA4,0 0 24px rgba(255,63,164,.6);animation:kpop .7s cubic-bezier(.2,1.6,.4,1)}
+.hmask{position:absolute;width:300%;height:300%;left:-100%;top:-100%;background:radial-gradient(circle at 50% 50%,transparent 0 calc(var(--hr) / 3),#0E0B1F calc(var(--hr) / 3 + .6%));animation:khole 6s ease-in-out infinite;transition:opacity .6s}
+@keyframes khole{0%,100%{transform:translate(-9%,-7%)}25%{transform:translate(8%,-5%)}50%{transform:translate(6%,8%)}75%{transform:translate(-7%,6%)}}
+.holest.rv .hmask{opacity:0;animation-play-state:paused}
+.ptrackw{position:relative;overflow:hidden;width:100%;height:clamp(110px,18vw,180px);border-radius:22px;background:linear-gradient(180deg,#17123A,#0E0B1F);box-shadow:inset 0 0 0 1px rgba(41,227,255,.25)}
+.ptrackw::after{content:"";position:absolute;left:0;right:0;bottom:14%;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 18px,transparent 18px 34px)}
+.ptrack{position:absolute;top:50%;display:flex;gap:clamp(18px,4vw,44px);white-space:nowrap;direction:ltr;animation-name:kparade;animation-timing-function:linear;animation-iteration-count:2;animation-fill-mode:both}
+.ptrack span{font-size:clamp(54px,10vw,104px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:kbob .5s ease-in-out infinite alternate}
+.ptrack span:nth-child(2n){animation-delay:.25s}
+@keyframes kparade{from{left:100%;transform:translate(0,-50%)}to{left:0;transform:translate(-100%,-50%)}}
+@keyframes kbob{from{translate:0 -6px}to{translate:0 6px}}
+.pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;direction:ltr}
+.pgrid span{font-size:clamp(34px,6vw,58px);line-height:1;opacity:.25;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pgrid span.hit{opacity:1;filter:drop-shadow(0 0 10px rgba(41,227,255,.7))}
+.parst.rv .stl b{font-size:1.6em;color:#29E3FF}
+@media (prefers-reduced-motion:reduce){.ptrack{position:static;flex-wrap:wrap;justify-content:center;animation:none;transform:none}.ptrackw{height:auto;padding:14px}.ptrack span,.hmask{animation:none}.shdst.rv .kshd,.oddst.rv .oddg .odd{animation:none}}
+.kidst .stl{color:#DCD7F5;font-weight:700}
+.oddg{width:min(100%,520px,52vh)}
+.kidst .kframe{width:min(100%,560px,calc(52vh * 1.6))}
