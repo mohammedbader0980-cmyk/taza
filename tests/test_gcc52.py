@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1')}catch(e){}"
+INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 CASES = [('Asia/Riyadh', 'ر.س', 'ksac'), ('Asia/Kuwait', 'د.ك', 'kwc'), ('Asia/Dubai', 'د.إ', 'uaec'), ('Asia/Qatar', 'ر.ق', 'qatc'), ('Asia/Bahrain', 'د.ب', 'bahc'), ('Asia/Muscat', None, 'om')]
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8835', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -21,8 +21,6 @@ async def run():
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
                 p = await c.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
                 await p.goto(BASE); await p.wait_for_timeout(900)
-                tc = await p.evaluate('__qa().trialCats()')
-                check(cat in tc, f'{tz}: trial includes {cat} ({tc})')
                 await p.locator('[data-act="pwopen"]').first.click(); await p.wait_for_timeout(400)
                 if await p.locator('[data-act="pwshow"]').count(): await p.locator('[data-act="pwshow"]').click(); await p.wait_for_timeout(300)
                 subs = ' '.join(await p.locator('.bund small').all_inner_texts())
