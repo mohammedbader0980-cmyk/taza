@@ -2661,7 +2661,7 @@ setInterval(()=>{
 const H=window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.cur.rem=Math.max(0,(S.cur.endAt-Date.now())/1000);if(S&&S.fin&&S.fin.endAt)S.fin.rem=Math.max(0,(S.fin.endAt-Date.now())/1000);return S;});
 // v40: لعبة التجربة: فئاتها ثابتة، واختيار الفئات يحتاج باقة
-['pick','rnd','clr','vnew','vedit','go','fstart'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!canPlay()){openWhy();return;}return f.apply(this,arguments);};});
+['pick','rnd','clr','vnew','vedit','go','fstart','again'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!canPlay()){openWhy();return;}return f.apply(this,arguments);};});
 {const s0=ACT.start;ACT.start=function(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}const t0=S.t0,r=s0.apply(this,arguments);if(S.t0!==t0){S.pg=true;if(pd)spendGame();else useFree();}return r;};}
 pick=(p0=>function(){const tp=!canPlay();return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>(tp?m.replace('<main class="wrap pick qsite">','<main class="wrap pick qsite trialp">'):m)+trialNote());})(pick);
 home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);

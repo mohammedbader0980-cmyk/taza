@@ -1996,6 +1996,9 @@ button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-
 .intro .vt b{text-shadow:none!important}
 .btn.team .ltr,.btn.team b,.btn.team span:not(.badge):not(.av){color:inherit!important}
 .intro .vsx,.tst{color:#0E0B1F!important;text-shadow:none!important}
+/* v53: بطاقة «خلصت لعبتكم المجانية» على قد محتواها، وحقل الكود بدون مقبض تكبير */
+.ov.sheet>.card.trialwhy{height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:auto!important;align-self:center!important}
+.shcode{resize:none;min-height:0}
 </style>
 </head>
 <body>
@@ -9719,7 +9722,7 @@ setInterval(()=>{
 const H=window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.cur.rem=Math.max(0,(S.cur.endAt-Date.now())/1000);if(S&&S.fin&&S.fin.endAt)S.fin.rem=Math.max(0,(S.fin.endAt-Date.now())/1000);return S;});
 // v40: لعبة التجربة: فئاتها ثابتة، واختيار الفئات يحتاج باقة
-['pick','rnd','clr','vnew','vedit','go','fstart'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!canPlay()){openWhy();return;}return f.apply(this,arguments);};});
+['pick','rnd','clr','vnew','vedit','go','fstart','again'].forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){if(!canPlay()){openWhy();return;}return f.apply(this,arguments);};});
 {const s0=ACT.start;ACT.start=function(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}const t0=S.t0,r=s0.apply(this,arguments);if(S.t0!==t0){S.pg=true;if(pd)spendGame();else useFree();}return r;};}
 pick=(p0=>function(){const tp=!canPlay();return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>(tp?m.replace('<main class="wrap pick qsite">','<main class="wrap pick qsite trialp">'):m)+trialNote());})(pick);
 home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
