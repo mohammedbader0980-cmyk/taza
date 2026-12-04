@@ -88,8 +88,7 @@ async def run():
             await p.locator('[data-act="pickgame"][data-g="taza"]').first.click(); await p.wait_for_timeout(300)
             await p.locator('[data-act="opt"][data-k="kids"]').click(); await p.wait_for_timeout(200)
             await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
-            picks = await p.evaluate("__qa().S.picks")
-            check(picks == ['kvoc','kshd','kcnt','kodd','khol','sbob'], f'kids: trial uses the kids set {picks}')
+            check(await p.locator('.shop').count() == 0 and await p.locator('#g-kid').count() == 1, 'kids: first free game opens the kids picker')
             await c.close()
             await b.close()
     finally:

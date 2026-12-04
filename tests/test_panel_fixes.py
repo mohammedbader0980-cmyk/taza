@@ -23,14 +23,13 @@ async def run():
                 await p.goto(BASE); await p.wait_for_timeout(1000); return c, p
             # 1) التجربة: فئة مقفلة تطلع شرح، مو الدفع
             c, p = await page(paid=False)
+            await p.evaluate("localStorage.setItem('qatch-free1','1')"); await p.reload(); await p.wait_for_timeout(900)
             await p.locator('[data-act="pickgame"][data-g="taza"]').first.click(); await p.wait_for_timeout(300)
             await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(400)
-            check(await p.locator('main.trialp').count() == 1, 'trial: locked cards are dimmed')
-            await p.locator('[data-act="pick"][data-id="now"]').first.click(); await p.wait_for_timeout(300)
-            check(await p.locator('.trialwhy').count() == 1 and await p.locator('[data-act="pwpay"], .shop .bnd').count() == 0, 'trial: tapping a locked card explains the trial first')
+            check(await p.locator('.trialwhy').count() == 1 and await p.locator('[data-act="pwpay"], .shop .bnd').count() == 0, 'free game used: explains first, not straight to payment')
             await p.locator('.trialwhy [data-act="pwx"]').click(); await p.wait_for_timeout(200)
-            check(await p.locator('.ov.sheet').count() == 0, 'trial: «كمّلوا التجربة» closes it')
-            await p.locator('[data-act="pick"][data-id="now"]').first.click(); await p.wait_for_timeout(200)
+            check(await p.locator('.ov.sheet').count() == 0, '«بعدين» closes it')
+            await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
             await p.locator('[data-act="pwshow"]').click(); await p.wait_for_timeout(300)
             txt = await p.locator('.shop').inner_text()
             check('سكّروا' in txt, 'shop: close button says سكّروا')
