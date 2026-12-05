@@ -41,8 +41,12 @@ icons = read('icons_base.js').rstrip()
 assert icons.endswith("'};"), icons[-20:]
 icons = icons[:-2] + ',\n' + read('icons_more.js').strip().rstrip(',') + '};'
 
-css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css') + '\n' + read('style_v21.css')
-js = read('app.js').replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
+css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css') + '\n' + read('style_v21.css') + '\n' + read('style_v22.css')
+app_src = read('app.js').rstrip()
+assert app_src.endswith('\n}'), 'app.js must end with a lone }'
+# v54: «حروف» (data + engine) goes inside the app block, before its last }
+app_src = app_src[:-1] + read('data_hrf.js').strip() + '\n' + read('hrf.js').strip() + '\n}'
+js = app_src.replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
 assert '/*__' not in js
 
 head = '''<!DOCTYPE html>

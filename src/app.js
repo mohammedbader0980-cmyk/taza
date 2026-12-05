@@ -467,7 +467,7 @@ function render(){
  if(MYG.on){app.innerHTML=mygView()+ovs();return;}
  const k=sig(document.activeElement);
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
- const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
+ const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
  app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
@@ -1083,6 +1083,7 @@ function launcher(){
  <section class="qsec" aria-labelledby="lgames"><h2 class="qpill" id="lgames">ألعابنا</h2><div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
+  <button type="button" class="lcard lhrf" data-act="pickgame" data-g="hrf"><span class="lart" aria-hidden="true">${['ح','ر','و','ف','ع','م','ب','ق'].map((x,i)=>`<i class="${i===1||i===4?'a':i===6?'b':''}">${x}</i>`).join('')}</span><b>حروف</b><span class="ld">لوحة حروف سداسية: كل حرف وراه سؤال جوابه يبدأ فيه. جاوبوا وخذوا الخلايا، وأول فريق يوصّل بين جهتيه يفوز.</span><span class="lgo">العبوا حروف</span></button>
  </div></section>
  <section class="qsec" aria-labelledby="levh"><h2 class="qpill" id="levh">رمز فعالية</h2><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز من مسابقة أو مناسبة؟ اكتبوه هني.</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form>${WEB&&!STORE?discForm():''}${STORE&&packs().length?'<p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p>':''}</section>
  ${qfoot(nFeud)}</main>`;}
@@ -2013,6 +2014,7 @@ function hwBack(){
  const k=()=>JSON.stringify([S.screen,S.menu,!!S.cur,S.cur&&S.cur.phase,TOUR,GSEL,!!S.tb,!!(VE&&VE.sel>=0)]),b=k();
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  if(k()!==b)return;
+ if(S.screen==='hrf'){if(HF.ask)ACT.hquitno();else if(HF.cur)ACT.hnone();else ACT.tolaunch();return;}
  if(S.screen==='board'&&!S.cur){ACT.menu();return;}
  if(S.screen==='pick'||S.screen==='end'){ACT.home();return;}
  if(S.screen==='home'&&GSEL){ACT.tolaunch();return;}

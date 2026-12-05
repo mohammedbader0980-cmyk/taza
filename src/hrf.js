@@ -1,0 +1,95 @@
+// ===== v54: «حروف» — لوحة حروف سداسية، فريقين، أول فريق يوصّل بين جهتيه يفوز بالجولة =====
+// الفريق الأول (سماوي) يوصّل يمين ↔ يسار، والفريق الثاني (وردي) يوصّل فوق ↔ تحت.
+const HFK='qatch-hrf',HSEENK='qatch-hrf-seen';
+var HF=(()=>{try{const x=JSON.parse(localStorage.getItem(HFK)||'null');if(x&&typeof x==='object'){if(![4,5,6].includes(x.n))x.n=5;if(![1,3,5].includes(x.best))x.best=3;if(!(Array.isArray(x.L)&&Array.isArray(x.own)&&x.own.length===x.L.length&&x.L.length===x.n*x.n)){x.ph='setup';x.L=null;}x.ask=false;return x;}}catch(e){}return null;})()||{ph:'setup',n:5,best:3};
+function hfSave(){if(MODE()!=='tv')return;try{localStorage.setItem(HFK,JSON.stringify(HF));}catch(e){}}
+function hfSeen(){try{return JSON.parse(localStorage.getItem(HSEENK)||'{}')||{};}catch(e){return {};}}
+function hfShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hfBoard(n){let L=hfShuffle(HLET);while(L.length<n*n)L=L.concat(hfShuffle(HLET));return L.slice(0,n*n);}
+function hfNb(n,i){const r=Math.floor(i/n),c=i%n,d=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
+ return d.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n).map(([a,b])=>a*n+b);}
+// يرجّع خلايا الطريق الفائز للفريق t (0 يمين↔يسار، 1 فوق↔تحت) أو null
+function hfPath(own,n,t){const me=t+1,start=[],goal=i=>t===0?i%n===n-1:Math.floor(i/n)===n-1;
+ for(let k=0;k<n;k++){const i=t===0?k*n:k;if(own[i]===me)start.push(i);}
+ const prev={},q=start.slice();start.forEach(i=>prev[i]=-1);
+ while(q.length){const i=q.shift();if(goal(i)){const p=[];let x=i;while(x!==-1){p.push(x);x=prev[x];}return p;}
+  hfNb(n,i).forEach(j=>{if(own[j]===me&&!(j in prev)){prev[j]=i;q.push(j);}});}
+ return null;}
+const hfNeed=()=>Math.ceil((HF.best||1)/2);
+const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));
+function hfNewRound(first){HF.L=hfBoard(HF.n);HF.own=HF.L.map(()=>0);HF.cur=null;HF.win=-1;HF.path=[];HF.turn=first;HF.ph='board';}
+function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));
+ if(!free.length){seen[L]=[];free=all.map((_,k)=>k);}
+ const k=free[Math.floor(Math.random()*free.length)];seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);
+ try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}return k;}
+function hfSetup(){const sz=[4,5,6],bs=[[1,'جولة وحدة'],[3,'أفضل من 3'],[5,'أفضل من 5']];
+ return `<main class="hrf hsetup" aria-labelledby="hh">${qnav('hrf')}
+ <section class="hsin"><div class="hlogo" aria-hidden="true">${['ح','ر','و','ف'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div>
+ <h1 id="hh" class="hti">حروف</h1>
+ <p class="hsub">لوحة حروف، وكل حرف وراه سؤال جوابه يبدأ فيه. اللي يجاوب صح ياخذ الخلية، وأول فريق يسوي طريق متصل بين جهتيه يفوز بالجولة.</p>
+ <div class="hrules"><div class="hr0"><b>${icon('target')}</b><span><strong>${hfName(0)}</strong> يوصّل من اليمين لليسار</span></div><div class="hr1"><b>${icon('target')}</b><span><strong>${hfName(1)}</strong> يوصّل من فوق لتحت</span></div></div>
+ <form class="hform" id="hform" autocomplete="off">
+  <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="hn0" maxlength="22" value="${hfName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="hn1" maxlength="22" value="${hfName(1)}"></label></div>
+  <div class="fld" role="radiogroup" aria-label="حجم اللوحة">حجم اللوحة<div class="seg">${sz.map(n=>`<label><input type="radio" name="hsz" value="${n}"${HF.n===n?' checked':''}><span>${n}×${n}${n===5?' (العادي)':''}</span></label>`).join('')}</div></div>
+  <div class="fld" role="radiogroup" aria-label="عدد الجولات">عدد الجولات<div class="seg">${bs.map(([b,t])=>`<label><input type="radio" name="hbest" value="${b}"${HF.best===b?' checked':''}><span>${t}</span></label>`).join('')}</div></div>
+  <div class="hgo"><button type="submit" class="btn go big">ابدأوا</button><button type="button" class="btn ghost" data-act="tolaunch">رجوع</button></div>
+ </form>${trialNote()}</section></main>`;}
+function hfCell(i){const n=HF.n,r=Math.floor(i/n),c=i%n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,x=(c*1.7320508+(r%2?.8660254:0))/W*100,y=1.5*r/H*100,o=HF.own[i],win=HF.path&&HF.path.includes(i),cur=HF.cur&&HF.cur.i===i;
+ return `<button type="button" class="hx${o?' o'+(o-1):''}${win?' win':''}${cur?' cur':''}" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;width:${(1.7320508/W*100).toFixed(3)}%;height:${(2/H*100).toFixed(3)}%"${o||HF.ph!=='board'||HF.cur?' disabled':''} data-act="hcell" data-i="${i}" aria-label="حرف ${HF.L[i]}${o?'، ل'+hfName(o-1):''}"><span>${HF.L[i]}</span></button>`;}
+function hfQBox(){const cu=HF.cur;if(!cu)return '';const q=(HQ[cu.L]||[])[cu.k]||['',''];
+ return `<section class="hq" role="dialog" aria-modal="false" aria-labelledby="hql"><div class="hqin">
+ <div class="hql" id="hql"><b>${cu.L}</b><span>حرف ${cu.L}</span></div>
+ <p class="hqt">${esc(q[0])}</p>
+ ${cu.rev?`<p class="hqa" role="status">الجواب: <b>${esc(q[1])}</b></p>`:`<button type="button" class="btn ghost" data-act="hrev">${icon('eye')}أظهر الجواب</button>`}
+ <p class="hqw">مين جاوب صح؟</p>
+ <div class="hqb"><button type="button" class="btn team" style="--tc:var(--t0)" data-act="hwin" data-t="0">${hfName(0)}</button><button type="button" class="btn team" style="--tc:var(--t1)" data-act="hwin" data-t="1">${hfName(1)}</button></div>
+ <div class="hqx"><button type="button" class="btn ghost sm" data-act="hskip">سؤال ثاني بنفس الحرف</button><button type="button" class="btn ghost sm" data-act="hnone">محد جاوب</button></div>
+ </div></section>`;}
+function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed();
+ const sc=t=>`<div class="hsc s${t}${HF.ph==='board'&&!HF.cur&&HF.turn===t?' turn':''}"><b>${hfName(t)}</b><span class="hpips" aria-label="${HF.wins[t]} من ${need}">${Array.from({length:need},(_,k)=>`<i class="${k<HF.wins[t]?'on':''}"></i>`).join('')}</span></div>`;
+ let over='';
+ if(HF.ph==='round'||HF.ph==='end'){const w=HF.win,end=HF.ph==='end';
+  over=`<section class="hend${end?' hfin':''}" role="status"><div class="hendin" style="--tc:var(--t${w})"><p class="hek">${end?'فازوا باللعبة':'فازوا بالجولة '+HF.rnd}</p><h2>${hfName(w)}</h2><p class="hes">${hfName(0)} ${HF.wins[0]} · ${HF.wins[1]} ${hfName(1)}</p>
+  <div class="hfbt">${end?`<button type="button" class="btn go" data-act="hagain">العبوا مرة ثانية</button><button type="button" class="btn ghost" data-act="tolaunch">الصفحة الأولى</button>`:`<button type="button" class="btn go" data-act="hnext">الجولة الجاية</button>`}</div></div></section>`;}
+ return `<main class="hrf hplay" aria-label="لوحة حروف">${qnav('hrf')}
+ <div class="hbar">${sc(0)}<div class="hmid"><b>الجولة ${HF.rnd}</b><small>${HF.ph==='board'&&!HF.cur?`دور <strong class="tc${HF.turn}">${hfName(HF.turn)}</strong> يختار حرف`:'&nbsp;'}</small></div>${sc(1)}</div>
+ <div class="hstage"><div class="hbw"><i class="he he-l" aria-hidden="true"></i><i class="he he-r" aria-hidden="true"></i><i class="he he-t" aria-hidden="true"></i><i class="he he-b" aria-hidden="true"></i>
+  <div class="hb" style="aspect-ratio:${W.toFixed(4)}/${H.toFixed(4)}">${HF.L.map((_,i)=>hfCell(i)).join('')}</div></div>
+  ${hfQBox()}</div>
+ <p class="hleg"><span class="l0">${hfName(0)}: يمين ↔ يسار</span><span class="l1">${hfName(1)}: فوق ↔ تحت</span></p>
+ <div class="hfoot"><button type="button" class="btn ghost sm" data-act="hquit">إنهاء اللعبة</button></div>
+ ${over}${HF.ask?`<div class="ov sheet" role="dialog" aria-modal="true" aria-label="إنهاء اللعبة"><div class="card aed hask"><h2>تنهون اللعبة الحين؟</h2><p class="twl">بتروح اللوحة والنتيجة.</p><div class="twb"><button type="button" class="btn bad" data-act="hquitok">إيه، أنهوها</button><button type="button" class="btn ghost" data-act="hquitno">لا، كمّلوا</button></div></div></div>`:''}</main>`;}
+function hrfView(){if(!HF)return '<main class="hrf"></main>';return HF.ph==='setup'||!Array.isArray(HF.L)?hfSetup():hfBoardView();}
+function hfStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
+ [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
+ if(pd)spendGame();else useFree();
+ HF.wins=[0,0];HF.rnd=1;hfNewRound(Math.random()<.5?0:1);snd('go');save();hfSave();render();window.scrollTo(0,0);}
+Object.assign(ACT,{
+ hsz(d){HF.n=[4,5,6].includes(+d.n)?+d.n:5;hfSave();render();},
+ hbest(d){HF.best=[1,3,5].includes(+d.b)?+d.b:3;hfSave();render();},
+ hgo(){hfStart();},
+ hcell(d){const i=+d.i;if(HF.ph!=='board'||HF.cur||!HF.L||HF.own[i])return;const L=HF.L[i];HF.cur={i:i,L:L,k:hfPickQ(L),rev:false};snd('pop');hfSave();render();},
+ hrev(){if(!HF.cur)return;HF.cur.rev=true;snd('reveal');hfSave();render();},
+ hskip(){if(!HF.cur)return;HF.cur.k=hfPickQ(HF.cur.L);HF.cur.rev=false;snd('deal');hfSave();render();},
+ hnone(){if(!HF.cur)return;HF.cur=null;snd('none');hfSave();render();},
+ hwin(d){const cu=HF.cur,t=+d.t?1:0;if(!cu)return;HF.own[cu.i]=t+1;HF.cur=null;HF.turn=t;
+  const p=hfPath(HF.own,HF.n,t);
+  if(p){HF.path=p;HF.win=t;HF.wins[t]++;HF.ph=HF.wins[t]>=hfNeed()?'end':'round';snd('fan');}else snd('ding');
+  hfSave();render();},
+ hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);snd('deal');hfSave();render();window.scrollTo(0,0);},
+ hagain(){HF.ph='setup';HF.L=null;hfSave();if(!canPlay()){openWhy();return;}render();window.scrollTo(0,0);},
+ hquit(){HF.ask=true;render();},
+ hquitno(){HF.ask=false;render();},
+ hquitok(){HF.ask=false;HF.ph='setup';HF.L=null;hfSave();ACT.tolaunch();}
+});
+{const pg=ACT.pickgame;ACT.pickgame=function(d){if(d&&d.g==='hrf'){
+  const live=Array.isArray(HF.L)&&HF.ph!=='setup';if(!live&&!canPlay()){openWhy();return;}
+  if(!live)HF.ph='setup';try{DLY.on=false;MYG.on=false;}catch(e){}GSEL=false;S.screen='hrf';save();render();window.scrollTo(0,0);return;}
+ if(S.screen==='hrf')S.screen='home';return pg.apply(this,arguments);};}
+{const tl=ACT.tolaunch;ACT.tolaunch=function(){if(S.screen==='hrf')S.screen='home';return tl.apply(this,arguments);};}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S||S.screen!=='hrf'||PW.open)return;if(HF.ask){e.preventDefault();e.stopImmediatePropagation();ACT.hquitno();}else if(HF.cur){e.preventDefault();e.stopImmediatePropagation();ACT.hnone();}},true);
+app.addEventListener('change',e=>{const t=e.target;if(!t||S.screen!=='hrf')return;if(t.name==='hsz'){HF.n=[4,5,6].includes(+t.value)?+t.value:5;hfSave();}else if(t.name==='hbest'){HF.best=[1,3,5].includes(+t.value)?+t.value:3;hfSave();}});
+app.addEventListener('submit',e=>{if(e.target&&e.target.id==='hform'){e.preventDefault();e.stopImmediatePropagation();hfStart();}},true);
+
+// أول رسم للصفحة يصير قبل هذا الكود، فلو كانوا داخل «حروف» نرسم من جديد
+if(S&&S.screen==='hrf')render();
