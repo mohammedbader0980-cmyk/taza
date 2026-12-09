@@ -36,7 +36,8 @@ async def run():
                 pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(url); await pg.wait_for_timeout(1200); return pg
             web=await page(BASE)
             check(await web.locator('#dcf').count()==1,'web: discount form shown')
-            check(await web.locator('a[href="#admin"]').count()==1,'web: admin link shown')
+            check(await web.locator('a[href="#admin"]').count()==0 and 'الإدارة' not in await web.inner_text('footer'),'web: no public admin link in the footer')
+            check(await web.locator('.qfbtn').count()==2,'web: footer shows WhatsApp and email support buttons')
             t=await web.inner_text('body')
             check('صراع' not in t,'no old feud name on launcher'); check('وش قالوا الناس' in t,'new feud name shown')
             check(await web.locator('a[href="privacy.html"]').count()>=1,'privacy link on launcher')
