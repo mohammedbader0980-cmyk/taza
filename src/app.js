@@ -1116,7 +1116,7 @@ const fdTotal=cu=>cu.phase==='face'?FACE_T:cu.phase==='steal'?FD_STEAL:FD_T;
 const fdPl=(t,n)=>{const p=S.players[t];return p&&p.length?p[((n%p.length)+p.length)%p.length]:'';};
 const fdStep=t=>Math.max(1,Math.ceil(((S.players[t]||[]).length)/6)),facePl=(cu,t)=>fdPl(t,cu.i*fdStep(t)+(cu.fr||0));
 const ansPl=cu=>fdPl(S.turn,cu.i*fdStep(S.turn)+1+(cu.ap||0));
-function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return glenSeg()+`<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'واحد منكم يكون المقدّم: يفتح «جوال المقدّم» ويشوف الأجوبة، ولما أحد يقول جواب موجود يضغطه. ولو تلعبون بدون جوال، اللي ماسك الجهاز يضغط مكان الجواب على اللوحة أو ✕.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>
+function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return glenSeg()+`<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'كل لاعب يقول جوابه بصوت عالي، والجواب الصح ينضغط على الشاشة.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>${tp?mcSeg():''}
 <ol class="fdrules">
 <li><b>المواجهة.</b> لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس ${say}، والجواب الأعلى ياخذ الجولة.</li>
 <li><b>نلعب أو نمرّر.</b> الفريق الفايز بالمواجهة يقرر.</li>

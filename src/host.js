@@ -22,6 +22,10 @@ function hostSheet(){if(!HOSTQR.open)return '';const u=hostLink(HOSTQR.kind);if(
  <div class="hqbox">${q}</div>
  <div class="twb"><button type="button" class="btn go" data-act="hostqrx">تمام، صوّرناه</button><button type="button" class="btn ghost" data-act="hostcopy">انسخوا الرابط</button></div>
  </div></div>`;}
+// v59: «المقدّم»: فيه مقدّم بجواله (البطاقة تطلع بروحها) أو بدون (الزر بس)
+const mcOn=()=>!S||S.mc!==false;
+function mcSeg(){const on=mcOn();return `<div class="fld" role="radiogroup" aria-label="المقدّم">المقدّم<div class="seg">${[['1','فيه مقدّم بجواله'],['0','بدون مقدّم']].map(([v,n])=>`<label><input type="radio" name="mc" value="${v}"${(on?'1':'0')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${on?'المقدّم يصوّر رمز على الشاشة، ويشوف الأجوبة في جواله لحاله. يسمع الفرق ويضغط الجواب الصح على الشاشة.':'اللي ماسك الجهاز يحكم بنفسه ويضغط الجواب على اللوحة أو ✕. وتقدرون تطلّعون بطاقة المقدّم من الزر وقت ما تبون.'}</span></div>`;}
+app.addEventListener('change',e=>{const t=e.target;if(!t||t.name!=='mc'||MODE()!=='tv'||!S)return;S.mc=t.value!=='0';[0,1].forEach(i=>{const el=document.getElementById('hn'+i),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[i])S.teams[i].name=v;});save();render();});
 function hostBtn(kind){return `<button type="button" class="hqbtn" data-act="hostqr" data-k="${kind}">${icon('eye')}<span>بطاقة المقدّم</span></button>`;}
 Object.assign(ACT,{
  hostqr(d){HOSTQR={open:true,kind:(d&&d.k)||'F',note:''};render();},
@@ -31,7 +35,7 @@ Object.assign(ACT,{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HOSTQR.open&&MODE()==='tv'){e.preventDefault();e.stopImmediatePropagation();ACT.hostqrx();}},true);
 // الشاشة تضيف البطاقة فوق أي صفحة
-{const r0=render;render=function(){if(HOSTQR.pend&&!introSkip&&S&&S.screen==='board'){HOSTQR.open=true;HOSTQR.kind=HOSTQR.pend;HOSTQR.pend='';}r0.apply(this,arguments);if(MODE()==='tv'&&HOSTQR.open){const h=hostSheet();if(h)app.insertAdjacentHTML('beforeend',h);else HOSTQR.open=false;}};}
+{const r0=render;render=function(){if(HOSTQR.pend&&!mcOn())HOSTQR.pend='';if(HOSTQR.pend&&!introSkip&&S&&S.screen==='board'){HOSTQR.open=true;HOSTQR.kind=HOSTQR.pend;HOSTQR.pend='';}r0.apply(this,arguments);if(MODE()==='tv'&&HOSTQR.open){const h=hostSheet();if(h)app.insertAdjacentHTML('beforeend',h);else HOSTQR.open=false;}};}
 
 // ---- صفحة الجوال: #host=... ----
 function hostParse(){const h=decodeURIComponent((location.hash||'').replace(/^#host=/,''));const p=h.split('.');return {kind:p[0],p:p.slice(1)};}

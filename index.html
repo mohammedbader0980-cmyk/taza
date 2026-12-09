@@ -8364,7 +8364,7 @@ const fdTotal=cu=>cu.phase==='face'?FACE_T:cu.phase==='steal'?FD_STEAL:FD_T;
 const fdPl=(t,n)=>{const p=S.players[t];return p&&p.length?p[((n%p.length)+p.length)%p.length]:'';};
 const fdStep=t=>Math.max(1,Math.ceil(((S.players[t]||[]).length)/6)),facePl=(cu,t)=>fdPl(t,cu.i*fdStep(t)+(cu.fr||0));
 const ansPl=cu=>fdPl(S.turn,cu.i*fdStep(S.turn)+1+(cu.ap||0));
-function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return glenSeg()+`<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'واحد منكم يكون المقدّم: يفتح «جوال المقدّم» ويشوف الأجوبة، ولما أحد يقول جواب موجود يضغطه. ولو تلعبون بدون جوال، اللي ماسك الجهاز يضغط مكان الجواب على اللوحة أو ✕.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>
+function fdRules(){const tp=feudTap(),say=tp?'يقول جوابه بصوت عالي':'يكتب جوابه';return glenSeg()+`<div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${(tp?'human':'auto')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${tp?'كل لاعب يقول جوابه بصوت عالي، والجواب الصح ينضغط على الشاشة.':'كل لاعب يكتب جوابه، واللعبة تحكم بنفسها.'}</span></div>${tp?mcSeg():''}
 <ol class="fdrules">
 <li><b>المواجهة.</b> لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس ${say}، والجواب الأعلى ياخذ الجولة.</li>
 <li><b>نلعب أو نمرّر.</b> الفريق الفايز بالمواجهة يقرر.</li>
@@ -10038,6 +10038,7 @@ function hfSetup(){const sz=[4,5,6],bs=[[1,'جولة وحدة'],[3,'أفضل م�
   <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="hn0" maxlength="22" value="${hfName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="hn1" maxlength="22" value="${hfName(1)}"></label></div>
   <div class="fld" role="radiogroup" aria-label="حجم اللوحة">حجم اللوحة<div class="seg">${sz.map(n=>`<label><input type="radio" name="hsz" value="${n}"${HF.n===n?' checked':''}><span>${n}×${n}${n===5?' (العادي)':''}</span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="عدد الجولات">عدد الجولات<div class="seg">${bs.map(([b,t])=>`<label><input type="radio" name="hbest" value="${b}"${HF.best===b?' checked':''}><span>${t}</span></label>`).join('')}</div></div>
+  ${mcSeg()}
   <div class="hgo"><button type="submit" class="btn go big">ابدأوا</button><button type="button" class="btn ghost" data-act="tolaunch">رجوع</button></div>
  </form>${trialNote()}</section></main>`;}
 function hfCell(i){const n=HF.n,r=Math.floor(i/n),c=i%n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,x=(c*1.7320508+(r%2?.8660254:0))/W*100,y=1.5*r/H*100,o=HF.own[i],win=HF.path&&HF.path.includes(i),cur=HF.cur&&HF.cur.i===i;
@@ -10069,7 +10070,7 @@ function hrfView(){if(!HF)return '<main class="hrf"></main>';return HF.ph==='set
 function hfStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
  [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
  if(pd)spendGame();else useFree();
- HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}
+ HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);if(mcOn())HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}
 Object.assign(ACT,{
  hsz(d){HF.n=[4,5,6].includes(+d.n)?+d.n:5;hfSave();render();},
  hbest(d){HF.best=[1,3,5].includes(+d.b)?+d.b:3;hfSave();render();},
@@ -10082,7 +10083,7 @@ Object.assign(ACT,{
   const p=hfPath(HF.own,HF.n,t);
   if(p){HF.path=p;HF.win=t;HF.wins[t]++;HF.ph=HF.wins[t]>=hfNeed()?'end':'round';snd('fan');}else snd('ding');
   hfSave();render();},
- hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);if((HF.rnd-1)%3===0&&Array.isArray(HF.plan)&&HF.plan.length>=HF.rnd)HOSTQR={open:true,kind:'H',note:'هذي بطاقة الجولات الجاية. المقدّم يصوّر الرمز من جديد.'};snd('deal');hfSave();render();window.scrollTo(0,0);},
+ hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);if(mcOn()&&(HF.rnd-1)%3===0&&Array.isArray(HF.plan)&&HF.plan.length>=HF.rnd)HOSTQR={open:true,kind:'H',note:'هذي بطاقة الجولات الجاية. المقدّم يصوّر الرمز من جديد.'};snd('deal');hfSave();render();window.scrollTo(0,0);},
  hagain(){HF.ph='setup';HF.L=null;hfSave();if(!canPlay()){openWhy();return;}render();window.scrollTo(0,0);},
  hquit(){HF.ask=true;render();},
  hquitno(){HF.ask=false;render();},
@@ -10175,6 +10176,10 @@ function hostSheet(){if(!HOSTQR.open)return '';const u=hostLink(HOSTQR.kind);if(
  <div class="hqbox">${q}</div>
  <div class="twb"><button type="button" class="btn go" data-act="hostqrx">تمام، صوّرناه</button><button type="button" class="btn ghost" data-act="hostcopy">انسخوا الرابط</button></div>
  </div></div>`;}
+// v59: «المقدّم»: فيه مقدّم بجواله (البطاقة تطلع بروحها) أو بدون (الزر بس)
+const mcOn=()=>!S||S.mc!==false;
+function mcSeg(){const on=mcOn();return `<div class="fld" role="radiogroup" aria-label="المقدّم">المقدّم<div class="seg">${[['1','فيه مقدّم بجواله'],['0','بدون مقدّم']].map(([v,n])=>`<label><input type="radio" name="mc" value="${v}"${(on?'1':'0')===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note">${on?'المقدّم يصوّر رمز على الشاشة، ويشوف الأجوبة في جواله لحاله. يسمع الفرق ويضغط الجواب الصح على الشاشة.':'اللي ماسك الجهاز يحكم بنفسه ويضغط الجواب على اللوحة أو ✕. وتقدرون تطلّعون بطاقة المقدّم من الزر وقت ما تبون.'}</span></div>`;}
+app.addEventListener('change',e=>{const t=e.target;if(!t||t.name!=='mc'||MODE()!=='tv'||!S)return;S.mc=t.value!=='0';[0,1].forEach(i=>{const el=document.getElementById('hn'+i),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[i])S.teams[i].name=v;});save();render();});
 function hostBtn(kind){return `<button type="button" class="hqbtn" data-act="hostqr" data-k="${kind}">${icon('eye')}<span>بطاقة المقدّم</span></button>`;}
 Object.assign(ACT,{
  hostqr(d){HOSTQR={open:true,kind:(d&&d.k)||'F',note:''};render();},
@@ -10184,7 +10189,7 @@ Object.assign(ACT,{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HOSTQR.open&&MODE()==='tv'){e.preventDefault();e.stopImmediatePropagation();ACT.hostqrx();}},true);
 // الشاشة تضيف البطاقة فوق أي صفحة
-{const r0=render;render=function(){if(HOSTQR.pend&&!introSkip&&S&&S.screen==='board'){HOSTQR.open=true;HOSTQR.kind=HOSTQR.pend;HOSTQR.pend='';}r0.apply(this,arguments);if(MODE()==='tv'&&HOSTQR.open){const h=hostSheet();if(h)app.insertAdjacentHTML('beforeend',h);else HOSTQR.open=false;}};}
+{const r0=render;render=function(){if(HOSTQR.pend&&!mcOn())HOSTQR.pend='';if(HOSTQR.pend&&!introSkip&&S&&S.screen==='board'){HOSTQR.open=true;HOSTQR.kind=HOSTQR.pend;HOSTQR.pend='';}r0.apply(this,arguments);if(MODE()==='tv'&&HOSTQR.open){const h=hostSheet();if(h)app.insertAdjacentHTML('beforeend',h);else HOSTQR.open=false;}};}
 
 // ---- صفحة الجوال: #host=... ----
 function hostParse(){const h=decodeURIComponent((location.hash||'').replace(/^#host=/,''));const p=h.split('.');return {kind:p[0],p:p.slice(1)};}
