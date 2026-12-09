@@ -133,7 +133,7 @@ Limits (still open):
 
 - Repo `mohammedbader0980-cmyk/taza`. GitHub Pages serves `index.html` from main (root). Supabase Auth Site URL must be the Pages URL.
 - App id `com.qatchgame.app` (do not change after first store upload).
-- Support email: `qatch.app1@gmail.com` (privacy.html, footer «راسلونا» via `SUPMAIL` in app.js, STORE.md). WhatsApp support number still missing (`cfg.brand.sup`).
+- Support email: `qatch.app1@gmail.com` (privacy.html, footer «راسلونا» via `SUPMAIL` in app.js, STORE.md). WhatsApp support +968 7783 4673 = `SUPWA` (https://wa.me/96877834673), default for `BRAND.sup` (footer «الدعم والتواصل» and web order messages); the control center can still override it (cfg.brand.sup).
 
 ## Status and next ideas
 

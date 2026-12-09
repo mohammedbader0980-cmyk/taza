@@ -2138,6 +2138,7 @@ button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-
 <div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>
 <script>
 {
+const SUPWA='https://wa.me/96877834673'; // دعم واتساب (+968 7783 4673)؛ مركز التحكم يقدر يغيّره
 let STEAL=20,SECS=[30,60,90],SDEF=60,SURP0=true,FINAL0=true,FDM=[1,2,3],FM_ON=true;
 const PREVIEW=/[?&]preview=1/.test(location.search);
 const UPD='22 نوفمبر 2026', KEY=PREVIEW?'taza-preview':'taza-v1', SEEN='taza-seen', RCK='taza-rc';
@@ -8855,7 +8856,7 @@ function admTools(){const P=ADM.imp;
  ${ADM.exp?`<textarea id="admexp" class="ain atxt" rows="6" readonly>${esc(ADM.expTxt)}</textarea>`:''}</div>`;}
 
 // v29: الفعاليات والأكواد، المعاينة، ترتيب الفئات والمواسم، المسودات، الحذف، بدائل وش قالوا الناس، الإعدادات العامة، والرسم البياني
-let TRIAL_CFG=null,PRICES={g1:2.5,g2:4.5,g5:10,g10:18,night:6};let EVD={},GCFG={taza:{n:'طازة',d:'',off:false},feud:{n:'وش قالوا الناس؟',d:'',off:false}},START_T=0,STEAL_ON=true,SOUND0=true,SURVEY=100,BRAND={tag:'وش تلعبون الليلة؟',sup:'',links:[]};
+let TRIAL_CFG=null,PRICES={g1:2.5,g2:4.5,g5:10,g10:18,night:6};let EVD={},GCFG={taza:{n:'طازة',d:'',off:false},feud:{n:'وش قالوا الناس؟',d:'',off:false}},START_T=0,STEAL_ON=true,SOUND0=true,SURVEY=100,BRAND={tag:'وش تلعبون الليلة؟',sup:SUPWA,links:[]};
 const IDX0={};CATS.forEach((c,i)=>{IDX0[c.id]=i;});
 const EV_TYPES=['عرس','خطوبة','عيد ميلاد','تخرج','رمضان','العيد','اليوم الوطني','فعالية شركة','جمعة عائلية','مسابقة مدرسة','فعالية عامة'];
 const httpsOk=u=>/^https:\/\/[^\s<>"']{3,300}$/.test(String(u||'').trim());
@@ -8863,7 +8864,7 @@ function cfgApply2(c){const g=c.games&&typeof c.games==='object'?c.games:{};
  ['taza','feud'].forEach(k=>{const o=g[k]||{};GCFG[k]={n:typeof o.n==='string'&&o.n.trim()&&o.n.trim()!=='صراع العائلات'?cmsTxt(o.n,30):(k==='taza'?'طازة':'وش قالوا الناس؟'),d:typeof o.d==='string'?cmsTxt(o.d,200):'',off:o.off===true};});
  if(GCFG.taza.off&&GCFG.feud.off)GCFG.taza.off=false;
  START_T=[0,1,2].includes(+c.startT)?+c.startT:0;STEAL_ON=c.stealOn!==false;SOUND0=c.sound0!==false;SURVEY=clampN(c.survey,10,10000,100);
- if(c.prices&&typeof c.prices==='object')Object.keys(PRICES).forEach(k=>{const v=+c.prices[k];if(v>0&&v<1000)PRICES[k]=v;});TRIAL_CFG=Array.isArray(c.trial)?c.trial.filter(x=>typeof x==='string').slice(0,6):null;const b=c.brand&&typeof c.brand==='object'?c.brand:{};BRAND={tag:typeof b.tag==='string'&&b.tag.trim()?cmsTxt(b.tag,60):'وش تلعبون الليلة؟',sup:httpsOk(b.sup)?String(b.sup).trim():'',links:(Array.isArray(b.links)?b.links:[]).filter(x=>x&&httpsOk(x.u)).slice(0,4).map(x=>({u:String(x.u).trim(),n:cmsTxt(x.n,20)||'رابط'}))};}
+ if(c.prices&&typeof c.prices==='object')Object.keys(PRICES).forEach(k=>{const v=+c.prices[k];if(v>0&&v<1000)PRICES[k]=v;});TRIAL_CFG=Array.isArray(c.trial)?c.trial.filter(x=>typeof x==='string').slice(0,6):null;const b=c.brand&&typeof c.brand==='object'?c.brand:{};BRAND={tag:typeof b.tag==='string'&&b.tag.trim()?cmsTxt(b.tag,60):'وش تلعبون الليلة؟',sup:httpsOk(b.sup)?String(b.sup).trim():SUPWA,links:(Array.isArray(b.links)?b.links:[]).filter(x=>x&&httpsOk(x.u)).slice(0,4).map(x=>({u:String(x.u).trim(),n:cmsTxt(x.n,20)||'رابط'}))};}
 const dayStr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 function seasonOut(m){const t=dayStr(Date.now());return (m.from&&t<m.from)||(m.until&&t>m.until);}
 function cmsOrder(){const pos=c=>{const d=CMSD[c.id],m=d&&d.cat||{};return [m.feat?0:1,Number.isFinite(+m.o)&&m.o!==''&&m.o!=null?+m.o:9999,IDX0[c.id]!=null?IDX0[c.id]:9000+CATS.indexOf(c)];};
