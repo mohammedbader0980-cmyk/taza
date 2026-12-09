@@ -18,7 +18,7 @@
 
 ## قبل أول رفع: املأ هذي
 
-1. **إيميل الدعم:** في `privacy.html` بدّل كل `SUPPORT_EMAIL` بإيميلك.
+1. **إيميل الدعم:** `qatch.app1@gmail.com` (محطوط في `privacy.html` وأسفل صفحات اللعبة). استخدمه في Support/Contact Email في App Store Connect وGoogle Play.
 2. **معرّف التطبيق:** في `capacitor.config.json` القيمة `com.qatchgame.app`. غيّرها قبل أول رفع لو تبي، لأنها ما تتغيّر بعد النشر.
 3. **إعدادات Supabase:** Authentication ← URL Configuration ← Site URL يكون رابط الموقع.
 
