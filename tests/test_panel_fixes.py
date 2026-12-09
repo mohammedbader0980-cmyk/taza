@@ -60,7 +60,8 @@ async def run():
             # 3) وش قالوا الناس على جوال صغير: الجرس قدام العين، وزر الإيقاف، والوقت يوقف لو طلعوا
             c, p = await page(vp=(360, 780), mob=True)
             await p.locator('[data-act="pickgame"][data-g="feud"]').first.click(); await p.wait_for_timeout(300)
-            await p.locator('[data-act="fstart"]').click(); await p.wait_for_timeout(1200)
+            await p.locator('[data-act="fstart"]').click(); await p.wait_for_timeout(600)
+            await p.locator('.hqcard').wait_for(timeout=8000); await p.keyboard.press('Escape'); await p.wait_for_timeout(300)
             await p.locator('[data-act="open"]').first.click(); await p.wait_for_timeout(2600)
             await p.wait_for_timeout(800)
             r = await p.locator('[data-act="fbuzz"]').first.bounding_box()

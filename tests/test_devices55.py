@@ -39,7 +39,7 @@ async def run():
                 cols = await p.evaluate("getComputedStyle(document.querySelector('.board')).gridTemplateColumns.split(' ').length")
                 check(cols == 6, f'{name}: 6 categories in one row')
                 p2 = await page(w, h)
-                await p2.click('.lcard.lhrf'); await p2.click('#hform button[type=submit]'); await p2.wait_for_timeout(300); await p2.click('.hx[data-i="6"]'); await p2.wait_for_timeout(300)
+                await p2.click('.lcard.lhrf'); await p2.click('#hform button[type=submit]'); await p2.wait_for_timeout(300); await p2.keyboard.press('Escape'); await p2.wait_for_timeout(150); await p2.click('.hx[data-i="6"]'); await p2.wait_for_timeout(300)
                 bq = await p2.locator('.hq').bounding_box(); bb = await p2.locator('.hbw').bounding_box()
                 check(bq and bb and (bq['x'] + bq['width'] <= bb['x'] + 4 or bb['x'] + bb['width'] <= bq['x'] + 4), f'{name}: حروف question sits beside the board')
                 await p.context.close(); await p2.context.close()

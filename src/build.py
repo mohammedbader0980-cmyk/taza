@@ -45,7 +45,7 @@ css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5
 app_src = read('app.js').rstrip()
 assert app_src.endswith('\n}'), 'app.js must end with a lone }'
 # v54: «حروف» (data + engine) goes inside the app block, before its last }
-app_src = app_src[:-1] + read('data_hrf.js').strip() + '\n' + read('hrf.js').strip() + '\n}'
+app_src = app_src[:-1] + read('data_hrf.js').strip() + '\n' + read('hrf.js').strip() + '\n' + read('qr.js').strip() + '\n' + read('host.js').strip() + '\n}'
 js = app_src.replace('/*__DATA__*/', data).replace('/*__ICONS__*/', icons)
 assert '/*__' not in js
 

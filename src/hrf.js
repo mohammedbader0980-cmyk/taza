@@ -17,7 +17,12 @@ function hfPath(own,n,t){const me=t+1,start=[],goal=i=>t===0?i%n===n-1:Math.floo
  return null;}
 const hfNeed=()=>Math.ceil((HF.best||1)/2);
 const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));
-function hfNewRound(first){HF.L=hfBoard(HF.n);HF.own=HF.L.map(()=>0);HF.cur=null;HF.win=-1;HF.path=[];HF.turn=first;HF.ph='board';}
+// v58: كل ألواح المباراة وأسئلتها تنجهز من البداية (سؤال أساسي وبديل لكل خلية) عشان بطاقة المقدّم تطابق الشاشة
+function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}}
+function hfPlanKs(L,avoid){const all=(HQ[L]||[]).map((_,k)=>k),seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
+ let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;const pick=hfShuffle(fresh).slice(0,2);while(pick.length<2&&all.length)pick.push(all[Math.floor(Math.random()*all.length)]);pick.forEach(k=>avoid.add(L+':'+k));return pick;}
+function hfMakePlan(n,best){const avoid=new Set(),out=[];for(let r=0;r<best;r++)out.push(hfBoard(n).map(L=>({L:L,k:hfPlanKs(L,avoid)})));return out;}
+function hfNewRound(first){const pl=Array.isArray(HF.plan)&&HF.plan[(HF.rnd||1)-1];if(pl&&pl.length===HF.n*HF.n){HF.L=pl.map(c=>c.L);HF.K=pl.map(c=>c.k);}else{HF.L=hfBoard(HF.n);HF.K=null;}HF.own=HF.L.map(()=>0);HF.cur=null;HF.win=-1;HF.path=[];HF.turn=first;HF.ph='board';}
 function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));
  if(!free.length){seen[L]=[];free=all.map((_,k)=>k);}
  const k=free[Math.floor(Math.random()*free.length)];seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);
@@ -52,7 +57,7 @@ function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed
   over=`<section class="hend${end?' hfin':''}" role="status"><div class="hendin" style="--tc:var(--t${w})"><p class="hek">${end?'فازوا باللعبة':'فازوا بالجولة '+HF.rnd}</p><h2>${hfName(w)}</h2><p class="hes">${hfName(0)} ${HF.wins[0]} · ${HF.wins[1]} ${hfName(1)}</p>
   <div class="hfbt">${end?`<button type="button" class="btn go" data-act="hagain">العبوا مرة ثانية</button><button type="button" class="btn ghost" data-act="tolaunch">الصفحة الأولى</button>`:`<button type="button" class="btn go" data-act="hnext">الجولة الجاية</button>`}</div></div></section>`;}
  return `<main class="hrf hplay" aria-label="لوحة حروف">${qnav('hrf')}
- <div class="hbar">${sc(0)}<div class="hmid"><b>الجولة ${HF.rnd}</b><small>${HF.ph==='board'&&!HF.cur?`دور <strong class="tc${HF.turn}">${hfName(HF.turn)}</strong> يختار حرف`:'&nbsp;'}</small></div>${sc(1)}</div>
+ <div class="hbar">${sc(0)}<div class="hmid"><b>الجولة ${HF.rnd}</b>${Array.isArray(HF.plan)?hostBtn('H'):''}<small>${HF.ph==='board'&&!HF.cur?`دور <strong class="tc${HF.turn}">${hfName(HF.turn)}</strong> يختار حرف`:'&nbsp;'}</small></div>${sc(1)}</div>
  <div class="hstage"><div class="hbw"><i class="he he-l" aria-hidden="true"></i><i class="he he-r" aria-hidden="true"></i><i class="he he-t" aria-hidden="true"></i><i class="he he-b" aria-hidden="true"></i>
   <div class="hb" style="aspect-ratio:${W.toFixed(4)}/${H.toFixed(4)}">${HF.L.map((_,i)=>hfCell(i)).join('')}</div></div>
   ${hfQBox()}</div>
@@ -63,20 +68,20 @@ function hrfView(){if(!HF)return '<main class="hrf"></main>';return HF.ph==='set
 function hfStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
  [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
  if(pd)spendGame();else useFree();
- HF.wins=[0,0];HF.rnd=1;hfNewRound(Math.random()<.5?0:1);snd('go');save();hfSave();render();window.scrollTo(0,0);}
+ HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}
 Object.assign(ACT,{
  hsz(d){HF.n=[4,5,6].includes(+d.n)?+d.n:5;hfSave();render();},
  hbest(d){HF.best=[1,3,5].includes(+d.b)?+d.b:3;hfSave();render();},
  hgo(){hfStart();},
- hcell(d){const i=+d.i;if(HF.ph!=='board'||HF.cur||!HF.L||HF.own[i])return;const L=HF.L[i];HF.cur={i:i,L:L,k:hfPickQ(L),rev:false};snd('pop');hfSave();render();},
+ hcell(d){const i=+d.i;if(HF.ph!=='board'||HF.cur||!HF.L||HF.own[i])return;const L=HF.L[i],K=HF.K&&HF.K[i];let k;if(K){k=K[0];hfMarkSeen(L,k);}else k=hfPickQ(L);HF.cur={i:i,L:L,k:k,alt:0,rev:false};snd('pop');hfSave();render();},
  hrev(){if(!HF.cur)return;HF.cur.rev=true;snd('reveal');hfSave();render();},
- hskip(){if(!HF.cur)return;HF.cur.k=hfPickQ(HF.cur.L);HF.cur.rev=false;snd('deal');hfSave();render();},
+ hskip(){const cu=HF.cur;if(!cu)return;const K=HF.K&&HF.K[cu.i];if(K&&!cu.alt){cu.alt=1;cu.k=K[1];hfMarkSeen(cu.L,cu.k);}else{cu.alt=2;cu.k=hfPickQ(cu.L);}HF.cur.rev=false;snd('deal');hfSave();render();},
  hnone(){if(!HF.cur)return;HF.cur=null;snd('none');hfSave();render();},
  hwin(d){const cu=HF.cur,t=+d.t?1:0;if(!cu)return;HF.own[cu.i]=t+1;HF.cur=null;HF.turn=t;
   const p=hfPath(HF.own,HF.n,t);
   if(p){HF.path=p;HF.win=t;HF.wins[t]++;HF.ph=HF.wins[t]>=hfNeed()?'end':'round';snd('fan');}else snd('ding');
   hfSave();render();},
- hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);snd('deal');hfSave();render();window.scrollTo(0,0);},
+ hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);if((HF.rnd-1)%3===0&&Array.isArray(HF.plan)&&HF.plan.length>=HF.rnd)HOSTQR={open:true,kind:'H',note:'هذي بطاقة الجولات الجاية. المقدّم يصوّر الرمز من جديد.'};snd('deal');hfSave();render();window.scrollTo(0,0);},
  hagain(){HF.ph='setup';HF.L=null;hfSave();if(!canPlay()){openWhy();return;}render();window.scrollTo(0,0);},
  hquit(){HF.ask=true;render();},
  hquitno(){HF.ask=false;render();},

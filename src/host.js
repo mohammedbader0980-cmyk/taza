@@ -1,0 +1,58 @@
+// أول رسم للصفحة يصير قبل هذا الملف، فنعلّم متى صار جاهز (var عشان ما يعطي خطأ قبل التعريف)
+var HOSTREADY=false;
+// ===== v58: «بطاقة المقدّم» — رمز QR على الشاشة، والمقدّم يشوف الأجوبة في جواله لحاله =====
+// الرابط يحمل أرقام الأسئلة بس (بصمة السؤال qh أو رقمه في HQ)، والجوال يبني البطاقة من نفس بيانات اللعبة.
+const HOSTURL='https://mohammedbader0980-cmyk.github.io/taza/';
+let HOSTQR={open:false,kind:'',note:''};
+function hostBase(){try{if(WEB&&!STORE&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))return location.origin+location.pathname;}catch(e){}return HOSTURL;}
+const HQN=()=>HLET.reduce((s,L)=>s+(HQ[L]||[]).length,0);
+function hostPayload(kind){
+ if(kind==='F'){const h=(S.deal&&S.deal.fdg)||[];return h.length?'F.'+h.join('.'):'';}
+ if(kind==='M'){const f=S.fm;if(!f||!f.qs)return '';return 'M.'+f.qs.map(i=>qh(byId.fdg.pool[i])).join('.');}
+ if(kind==='H'){if(!HF||!Array.isArray(HF.plan))return '';const s=Math.max(0,(HF.rnd||1)-1),rs=HF.plan.slice(s,s+3);
+  return 'H.'+HF.n+'.'+HQN().toString(36)+'.'+(s+1)+'.'+rs.map(r=>r.map(c=>HLET.indexOf(c.L).toString(36)+c.k.map(k=>k.toString(36)).join('')).join('')).join('.');}
+ return '';}
+function hostLink(kind){const p=hostPayload(kind);return p?hostBase()+'#host='+p:'';}
+function hostSheet(){if(!HOSTQR.open)return '';const u=hostLink(HOSTQR.kind);if(!u)return '';let q='';try{q=QR.svg(u,'M');}catch(e){q='';}
+ const what={F:'أجوبة كل الجولات',M:'أجوبة المال السريع',H:'جواب كل حرف على اللوحة'}[HOSTQR.kind]||'الأجوبة';
+ return `<div class="ov sheet hqov" role="dialog" aria-modal="true" aria-labelledby="hqt"><div class="card aed hqcard">
+ <h2 id="hqt">بطاقة المقدّم</h2>
+ <p class="twl">المقدّم بس يصوّر هذا الرمز بكاميرا جواله، وبتنفتح عنده ${what}. لا تخلّون أحد من الفرق يشوف جواله.</p>
+ ${HOSTQR.note?`<p class="hqnote">${esc(HOSTQR.note)}</p>`:''}
+ <div class="hqbox">${q}</div>
+ <div class="twb"><button type="button" class="btn go" data-act="hostqrx">تمام، صوّرناه</button><button type="button" class="btn ghost" data-act="hostcopy">انسخوا الرابط</button></div>
+ </div></div>`;}
+function hostBtn(kind){return `<button type="button" class="hqbtn" data-act="hostqr" data-k="${kind}">${icon('eye')}<span>بطاقة المقدّم</span></button>`;}
+Object.assign(ACT,{
+ hostqr(d){HOSTQR={open:true,kind:(d&&d.k)||'F',note:''};render();},
+ hostqrx(){HOSTQR.open=false;render();},
+ hostcopy(){const u=hostLink(HOSTQR.kind);if(!u)return;const done=()=>{HOSTQR.note='نسخنا الرابط. أرسلوه للمقدّم بس.';render();};
+  try{navigator.clipboard.writeText(u).then(done,()=>{HOSTQR.note=u;render();});}catch(e){HOSTQR.note=u;render();}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HOSTQR.open&&MODE()==='tv'){e.preventDefault();e.stopImmediatePropagation();ACT.hostqrx();}},true);
+// الشاشة تضيف البطاقة فوق أي صفحة
+{const r0=render;render=function(){if(HOSTQR.pend&&!introSkip&&S&&S.screen==='board'){HOSTQR.open=true;HOSTQR.kind=HOSTQR.pend;HOSTQR.pend='';}r0.apply(this,arguments);if(MODE()==='tv'&&HOSTQR.open){const h=hostSheet();if(h)app.insertAdjacentHTML('beforeend',h);else HOSTQR.open=false;}};}
+
+// ---- صفحة الجوال: #host=... ----
+function hostParse(){const h=decodeURIComponent((location.hash||'').replace(/^#host=/,''));const p=h.split('.');return {kind:p[0],p:p.slice(1)};}
+function hostFeudQs(hs){const m={};(byId.fdg?byId.fdg.pool:[]).forEach(q=>{m[qh(q)]=q;});return hs.map(x=>m[x]||null);}
+function hostFeudCard(q,i,title){if(!q)return `<section class="hc"><h3>${title}</h3><p class="hmiss">ما لقينا هذا السؤال. حدّثوا الصفحة في الجوال.</p></section>`;
+ const L=fdAns(q);return `<section class="hc"><h3>${title}</h3><p class="hcq">${esc(q[1])}</p><ol class="hca">${L.map((a,k)=>`<li><b>${k+1}</b><span>${esc(a[0])}</span><em>${+a[1]||0}</em></li>`).join('')}</ol></section>`;}
+let HOSTR=0;
+function hostView(){const {kind,p}=hostParse();let body='',sub='';
+ if(kind==='F'){const qs=hostFeudQs(p),six=qs.length>3,mul=six?[1,1,2,2,3,3]:[1,2,3];sub='وش قالوا الناس؟ · قولوا «صح» واضغطوا رقم الجواب على الشاشة';
+  body=qs.map((q,i)=>hostFeudCard(q,i,`الجولة ${i+1} <small dir="ltr">×${mul[i]||1}</small>`)).join('');}
+ else if(kind==='M'){const qs=hostFeudQs(p);sub='المال السريع · الأجوبة المقبولة ونقاطها';body=qs.map((q,i)=>hostFeudCard(q,i,`السؤال ${i+1}`)).join('');}
+ else if(kind==='H'){const n=+p[0],cnt=parseInt(p[1],36),s0=+p[2]||1,rs=p.slice(3),bad=cnt!==HQN();sub='حروف · دوّروا الحرف اللي اختاره الفريق';
+  const r=Math.min(HOSTR,rs.length-1);
+  const cells=(rs[r]||'').match(/.{3}/g)||[];
+  const list=cells.map((c,i)=>{const L=HLET[parseInt(c[0],36)],ks=[parseInt(c[1],36),parseInt(c[2],36)];return {i:i,L:L,ks:ks};}).filter(x=>x.L).sort((a,b)=>HLET.indexOf(a.L)-HLET.indexOf(b.L));
+  body=(bad?'<p class="hmiss">نسخة الأسئلة في جوالك غير الشاشة. حدّثوا الصفحة في الجوال والشاشة.</p>':'')+
+   (rs.length>1?`<div class="seg hrs" role="tablist">${rs.map((_,k)=>`<button type="button" role="tab" aria-selected="${k===r}" class="${k===r?'on':''}" data-act="hostr" data-r="${k}">الجولة ${s0+k}</button>`).join('')}</div>`:`<p class="hrs1">الجولة ${s0}</p>`)+
+   `<div class="hlist">${list.map(x=>{const a=HQ[x.L]||[],q0=a[x.ks[0]],q1=a[x.ks[1]];return `<section class="hl"><b class="hlL">${x.L}</b><div><p class="hcq">${q0?esc(q0[0]):''}</p><p class="hans">${q0?esc(q0[1]):''}</p>${q1?`<p class="halt">لو غيّرتوا السؤال: ${esc(q1[0])} <b>${esc(q1[1])}</b></p>`:''}</div></section>`;}).join('')}</div>`;}
+ else body='<p class="hmiss">هذا الرابط ناقص. صوّروا الرمز من الشاشة مرة ثانية.</p>';
+ return `<main class="hostpg" aria-labelledby="hph"><header class="hph"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><div><h1 id="hph">بطاقة المقدّم</h1><p>${sub}</p></div></header>
+ <p class="hwarn">${icon('eye')}هذي الشاشة لك بس، لا توريها أحد.</p>${body}</main>`;}
+ACT.hostr=function(d){HOSTR=+d.r||0;render();window.scrollTo(0,0);};
+
+HOSTREADY=true;if(MODE()==='host')render();
