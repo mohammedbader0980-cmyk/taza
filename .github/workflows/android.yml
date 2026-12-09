@@ -34,6 +34,13 @@ jobs:
           # رابط الرجوع بعد الدخول بـ Google وApple
           sed -i 's#</activity>#<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="com.qatchgame.app" android:host="auth"/></intent-filter></activity>#' android/app/src/main/AndroidManifest.xml
           grep -c 'com.qatchgame.app' android/app/src/main/AndroidManifest.xml
+      - name: تأكد من متطلبات Google Play
+        run: |
+          # Google Play: الاستهداف API 36 أو أكثر، ومكتبة الدفع Billing 8 أو أحدث (من 31 أغسطس 2026)
+          T=$(grep -oE 'targetSdkVersion *= *[0-9]+' android/variables.gradle | grep -oE '[0-9]+$')
+          echo "targetSdk=$T"; [ "${T:-0}" -ge 36 ] || { echo "::error::targetSdk لازم 36 أو أكثر"; exit 1; }
+          B=$(grep -rhoE 'com.android.billingclient:billing:[0-9]+' node_modules/cordova-plugin-purchase/plugin.xml | grep -oE '[0-9]+$')
+          echo "billing=$B"; [ "${B:-0}" -ge 8 ] || { echo "::error::مكتبة الدفع لازم نسخة 8 أو أحدث"; exit 1; }
       - name: رقم النسخة
         run: |
           VN=$(node -p "require('./package.json').version")

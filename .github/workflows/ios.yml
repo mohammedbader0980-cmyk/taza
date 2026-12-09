@@ -21,10 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: اختيار Xcode 26
+      - name: اختيار Xcode (26 أو أحدث)
         run: |
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$X" ]; then echo "::error::ما لقينا Xcode 26 على هذا الجهاز"; exit 1; fi
+          # Apple تقبل الرفع بـ Xcode 26 أو أحدث. نفضّل آخر 26 إذا موجود، وإلا آخر 27+ (Capacitor 8.5+ يدعمه).
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          [ -z "$X" ] && X=$(ls -d /Applications/Xcode_2[7-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          if [ -z "$X" ]; then echo "::error::ما لقينا Xcode 26 أو أحدث على هذا الجهاز"; ls /Applications | grep -i xcode; exit 1; fi
           sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
       - name: تثبيت Capacitor وتجهيز المشروع
         run: |

@@ -61,6 +61,14 @@ head = '''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Righteous&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
 '''
+# v55 (devices): Android WebView < 140 gives wrong env(safe-area-inset-*) values in edge-to-edge apps;
+# Capacitor 8 injects the right ones as --safe-area-inset-*. Prefer them, fall back to env().
+import re as _re
+css = _re.sub(r'env\((safe-area-inset-(?:top|right|bottom|left))(\s*,[^()]*)?\)', lambda m: 'var(--' + m.group(1) + ',env(' + m.group(1) + (m.group(2) or '') + '))', css)
+from cssfallback import add_fallbacks
+css, _nfb = add_fallbacks(css)
+# Safari < 16 has no overflow:clip; hidden still stops sideways scrolling there
+css += '\n@supports not (overflow:clip){html,body{overflow-x:hidden}}'
 html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
 OUT.write_text(html, encoding='utf-8')
 (SRC / 'check.js').write_text(js, encoding='utf-8')
