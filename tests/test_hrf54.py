@@ -28,6 +28,8 @@ async def run():
             check('مع عزيز' not in await p.content(), 'the show name «مع عزيز» is not used anywhere')
             await p.click('.lcard.lhrf'); await p.wait_for_timeout(400)
             check(await p.locator('#hform').count() == 1, 'setup screen opens')
+            await p.reload(); await p.wait_for_timeout(1000)
+            check(await p.locator('#hform').count() == 1 and not errs, 'reload on the setup screen keeps it (no blank screen)')
             await p.click('input[name=hsz][value="4"]', force=True); await p.click('input[name=hbest][value="3"]', force=True)
             await p.fill('#hn0', 'الصقور'); await p.fill('#hn1', 'النشامى')
             await p.click('#hform button[type=submit]'); await p.wait_for_timeout(500)
