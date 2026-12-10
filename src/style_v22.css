@@ -213,3 +213,15 @@ body.hostmode{background:#0E0B1F}
  .hqw{margin:0;font-size:.9rem}
  .hstage:has(.hq){padding-bottom:min(52dvh,430px)}
 }
+
+/* v61: أسئلة الصور في «سوّوا فئتكم» */
+.pframe{aspect-ratio:16/10;max-height:46vh;width:100%;overflow:hidden;border-radius:16px;background:#0E0B1F;display:block}
+.picst .fz{width:100%;height:100%;display:grid;place-items:center;transition:transform .25s linear,filter .25s linear;will-change:transform,filter}
+.picst .fz.full{transition:transform 1.2s cubic-bezier(.2,.9,.25,1),filter 1.2s ease}
+.picst img{width:100%;height:100%;object-fit:contain;display:block}
+.picst .pmiss,.pprev .pmiss{margin:0;padding:1rem;text-align:center;color:var(--mute,#b9b4d6)}
+.pprev{display:grid;place-items:center;background:#0E0B1F;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+.pprev img{width:100%;height:100%;object-fit:contain;display:block}
+.vedit .vtype .seg{flex-wrap:wrap}
+.vedit .vtxt .fld:first-of-type{margin-top:.2rem}
+@media (prefers-reduced-motion:reduce){.picst .fz,.picst .fz.full{transition:none}}

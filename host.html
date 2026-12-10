@@ -2219,6 +2219,18 @@ body.hostmode{background:#0E0B1F}
  .hstage:has(.hq){padding-bottom:min(52dvh,430px)}
 }
 
+/* v61: أسئلة الصور في «سوّوا فئتكم» */
+.pframe{aspect-ratio:16/10;max-height:46vh;width:100%;overflow:hidden;border-radius:16px;background:#0E0B1F;display:block}
+.picst .fz{width:100%;height:100%;display:grid;place-items:center;transition:transform .25s linear,filter .25s linear;will-change:transform,filter}
+.picst .fz.full{transition:transform 1.2s cubic-bezier(.2,.9,.25,1),filter 1.2s ease}
+.picst img{width:100%;height:100%;object-fit:contain;display:block}
+.picst .pmiss,.pprev .pmiss{margin:0;padding:1rem;text-align:center;color:var(--mute,#b9b4d6)}
+.pprev{display:grid;place-items:center;background:#0E0B1F;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+.pprev img{width:100%;height:100%;object-fit:contain;display:block}
+.vedit .vtype .seg{flex-wrap:wrap}
+.vedit .vtxt .fld:first-of-type{margin-top:.2rem}
+@media (prefers-reduced-motion:reduce){.picst .fz,.picst .fz.full{transition:none}}
+
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
 </head>
@@ -7310,7 +7322,7 @@ const BC=['var(--k1)','var(--k2)','var(--k3)','var(--k4)','var(--k5)','var(--k6)
 const CC=['var(--k3)','var(--k2)','var(--k5)','var(--k4)','var(--k6)','var(--k1)'];
 CATS.forEach((c,i)=>{c.cc=CC[i%CC.length];});
 // فئات التحديات: نوع العرض يجي من الفئة (fmt) وينحط في كل سؤال
-const FMT={act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1,shadow:1,parade:1,odd:1,hole:1};
+const FMT={pic:1,act:1,draw:1,let:1,undot:1,rev:1,clue:1,zoom:1,blur:1,near:1,list:1,tf:1,ord:1,feud:1,shadow:1,parade:1,odd:1,hole:1};
 const fdAns=q=>q&&q[5]&&Array.isArray(q[5].ans)?q[5].ans.slice(0,8):[];
 CATS.forEach(c=>{if(c.fmt)c.q.forEach(q=>{const x=q[5]&&typeof q[5]==='object'?q[5]:{};if(!x.k)x.k=c.fmt;q[5]=x;});});
 const byId={};CATS.forEach(c=>{byId[c.id]=c;});
@@ -7351,7 +7363,7 @@ const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
 // v48: قسم للأطفال (الفئات نفسها تبقى في أقسامها بعد)
 const KIDS=['kvoc','kvcn','kanm','kshd','kcnt','kodd','khol','kzm','sbob','cn','pix','poke','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kvoc','kshd','kcnt','kodd','khol','sbob'];
-const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم، أو كتبها Claude، أو وصلتكم من ربعكم'};
+const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم (نص وصور وفيديو)، أو كتبها Claude، أو وصلتكم من ربعكم'};
 const VG={k:'vid',n:'فئاتكم بالفيديو',s:'مقاطع من جهازكم، محفوظة في هذا الجهاز بس'};
 const VMODES=[['clear','واضح'],['blur','مغبّش'],['audio','صوت بس']],VMAX=8,VSEG=90;
 const VQ='من أي مسلسل هذا المشهد؟';
@@ -7454,10 +7466,15 @@ function reg(x){
  byId[c.id]=c;return c;}
 // فئات الفيديو: الأسئلة تنحفظ مع اللعبة، والمقاطع نفسها في IndexedDB في هذا الجهاز بس، وما تطلع منه
 const vMode=v=>VMODES.some(m=>m[0]===v)?v:'clear';
-const okVid=x=>!!x&&typeof x.id==='string'&&/^vc[a-z0-9]{2,16}$/.test(x.id)&&typeof x.n==='string'&&x.n.length<=40&&Array.isArray(x.q)&&x.q.length===6&&x.q.every(r=>Array.isArray(r)&&typeof r[1]==='string'&&r[1].length<=160&&typeof r[2]==='string'&&r[2].length<=60&&(r[3]==null||typeof r[3]==='string'&&r[3].length<=200)&&!!r[5]&&typeof r[5]==='object'&&r[5].k==='vid'&&typeof r[5].v==='string'&&/^v[a-z0-9]{4,24}$/.test(r[5].v)&&isFinite(+r[5].a)&&isFinite(+r[5].b));
+// v61: «سوّوا فئتكم» واحدة: كل سؤال نص، أو صورة، أو مقطع فيديو
+const PMODES=[['clear','واضحة'],['zoom','مقرّبة وتبعد'],['blur','مغبّشة وتوضح']],pMode=v=>PMODES.some(m=>m[0]===v)?v:'clear';
+const okKey=v=>typeof v==='string'&&/^v[a-z0-9]{4,24}$/.test(v);
+const okMed=m=>!m||typeof m==='object'&&(m.k==='vid'&&okKey(m.v)&&isFinite(+m.a)&&isFinite(+m.b)||m.k==='pic'&&okKey(m.v));
+const okVid=x=>!!x&&typeof x.id==='string'&&/^vc[a-z0-9]{2,16}$/.test(x.id)&&typeof x.n==='string'&&x.n.length<=40&&Array.isArray(x.q)&&x.q.length===6&&x.q.every(r=>Array.isArray(r)&&typeof r[1]==='string'&&r[1].length<=200&&typeof r[2]==='string'&&r[2].length<=60&&(r[3]==null||typeof r[3]==='string'&&r[3].length<=200)&&okMed(r[5]));
 function regV(x){
  const h=[...x.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
- const c={id:x.id,g:'vid',media:1,vc:1,n:esc(x.n),ic:'film',t:'مقاطع من عندكم',cc:CC[h%CC.length],q:x.q.map((r,i)=>{const m=r[5],a=Math.max(0,+m.a||0);return [PTS[i],esc(r[1]),esc(r[2]),esc(r[3]||''),'',{k:'vid',v:m.v,a:a,b:Math.max(a,+m.b||0),mode:vMode(m.mode)}];})};
+ const ks=x.q.map(r=>r[5]&&r[5].k).filter(Boolean),allv=ks.length===6&&ks.every(k=>k==='vid');
+ const c={id:x.id,g:'ai',media:ks.length?1:0,vc:1,own:1,n:esc(x.n),ic:allv?'film':ks.includes('pic')?'eye':'pen',t:allv?'مقاطع من عندكم':'من عندكم',cc:CC[h%CC.length],q:x.q.map((r,i)=>{const m=r[5];if(!m)return [PTS[i],esc(r[1]),esc(r[2]),esc(r[3]||'')];if(m.k==='pic')return [PTS[i],esc(r[1]),esc(r[2]),esc(r[3]||''),'',{k:'pic',v:m.v,mode:pMode(m.mode),o:[50,50]}];const a=Math.max(0,+m.a||0);return [PTS[i],esc(r[1]),esc(r[2]),esc(r[3]||''),'',{k:'vid',v:m.v,a:a,b:Math.max(a,+m.b||0),mode:vMode(m.mode)}];})};
  byId[c.id]=c;return c;}
 const IDB={db:null,mem:{}},vURL={};
 function idbOpen(){return new Promise(res=>{if(IDB.db)return res(IDB.db);try{const r=indexedDB.open('taza-media',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('clips');}catch(e){}};r.onsuccess=()=>{IDB.db=r.result;res(IDB.db);};r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}});}
@@ -7470,7 +7487,7 @@ const usedKeys=()=>new Set(S.vcats.flatMap(c=>c.q.map(r=>r[5]&&r[5].v)).filter(B
 const vKey=()=>'v'+Date.now().toString(36).padStart(9,'0')+(Math.random().toString(36)+'00000').slice(2,7);
 const fmtT=x=>{const t=Math.round(Math.max(0,+x||0)*10)/10,m=Math.floor(t/60),sec=t-m*60;return m+':'+(sec<10?'0':'')+sec.toFixed(1);};
 // مقاطع ما عادت تنستخدم (مسودة انتركت مثلًا) تنمسح من الجهاز بعد ست ساعات
-function vGC(){idbOpen().then(db=>{if(!db||!S)return;try{const rq=db.transaction('clips','readonly').objectStore('clips').getAllKeys();rq.onsuccess=()=>{const used=usedKeys(),now=Date.now();(rq.result||[]).forEach(k=>{if(typeof k!=='string'||used.has(k)||(VE&&VE.slots.some(x=>x.v===k)))return;const t=parseInt(k.slice(1,10),36);if(isFinite(t)&&now-t<6*3600e3)return;idbDel(k);});};}catch(e){}});}
+function vGC(){idbOpen().then(db=>{if(!db||!S)return;try{const rq=db.transaction('clips','readonly').objectStore('clips').getAllKeys();rq.onsuccess=()=>{const used=usedKeys(),now=Date.now();(rq.result||[]).forEach(k=>{if(typeof k!=='string'||used.has(k)||(VE&&VE.slots.some(x=>x.v===k||x.p===k)))return;const t=parseInt(k.slice(1,10),36);if(isFinite(t)&&now-t<6*3600e3)return;idbDel(k);});};}catch(e){}});}
 function load(d){const s=loadRaw(d);s.mode='turn';s.game=s.game==='feud'?'feud':'taza';if(s.screen==='fm'&&!(s.fm&&Array.isArray(s.fm.qs)))s.screen='end';if(s.fm&&(s.fm.step==='p1'||s.fm.step==='p2')){s.fm.step=s.fm.step==='p1'?'intro':'mid';}if(s.game==='feud'&&s.screen==='pick')s.screen='home';s.host=s.host==='auto'?'auto':'human';if(s.cur){s.cur.buzz=-1;}return s;}
 function loadRaw(d){
  let s=null;
@@ -7572,8 +7589,8 @@ function vidBox(){
 function paintAI(){const b=document.getElementById('aibox');if(b)b.outerHTML=aiBox();const o=document.getElementById('ownbox');if(o)o.outerHTML=ownBox();}
 // v48: «سوّوا فئتكم»: 6 أسئلة تكتبونها بأيديكم، تنحفظ في هذا الجهاز وتقدرون تشاركونها برمز
 let OWNMSG='';const OWN={open:0,id:'',n:'',q:[]};
-function ownBox(){const mine=(S.custom||[]).filter(x=>x.own);
- return `<section class="aibox ownbox" id="ownbox" aria-labelledby="owh"><div class="aihead"><span class="ic">${icon('pen')}</span><div><h3 id="owh">سوّوا فئتكم بأيديكم</h3><p class="sub">اكتبوا 6 أسئلة وأجوبتها: عن الشلة، أو العايلة، أو درس الصف، أو شركتكم. تنحفظ في هذا الجهاز، وتقدرون ترسلونها لربعكم برمز.</p></div></div><div class="row"><button type="button" class="btn go" data-act="ownnew">${icon('pen')}فئة جديدة</button>${mine.map(x=>`<button type="button" class="chip" data-act="ownedit" data-id="${esc(x.id)}">${icon('pen')}${esc(x.n)}</button>`).join('')}</div><p class="aimsg" role="status">${OWNMSG}</p><div id="aishare">${shareBox()}${impBox()}</div></section>`;}
+function ownBox(){const mine=S.vcats.concat((S.custom||[]).filter(x=>x.own));
+ return `<section class="aibox ownbox" id="ownbox" aria-labelledby="owh"><div class="aihead"><span class="ic">${icon('pen')}</span><div><h3 id="owh">سوّوا فئتكم بأيديكم</h3><p class="sub">6 أسئلة عن الشلة، أو العايلة، أو درس الصف، أو شركتكم. كل سؤال تختارون: نص، أو صورة من جهازكم، أو مقطع فيديو. الفئة تنحفظ في هذا الجهاز، واللي كلها نص تقدرون ترسلونها لربعكم برمز.</p></div></div><div class="row"><button type="button" class="btn go" data-act="ownnew">${icon('pen')}فئة جديدة</button>${mine.map(x=>{const v=S.vcats.includes(x);return `<button type="button" class="chip" data-act="ownedit" data-id="${esc(x.id)}">${icon(v?(byId[x.id]&&byId[x.id].ic)||'film':'pen')}${esc(x.n)}</button>`;}).join('')}</div><p class="aimsg" role="status">${OWNMSG}</p><div id="aishare">${shareBox()}${impBox()}</div></section>`;}
 function ownView(){if(!OWN.open)return '';const L=['200','200','400','400','600','600'];
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-labelledby="owvh"><div class="card aed ownsheet"><div class="shh"><h2 id="owvh">${OWN.id?'عدّلوا فئتكم':'فئة جديدة'}</h2><button type="button" class="btn ghost sm" data-act="ownx" aria-label="سكّروا">✕ سكّروا</button></div>
  <form id="ownf" autocomplete="off"><label class="fld">اسم الفئة<input class="pin" name="on" maxlength="24" value="${esc(OWN.n)}" placeholder="مثلًا: شلّة الجامعة" required></label>
@@ -7592,14 +7609,14 @@ function pick(){
  const left=who<0?0:3-(who?n-3:n),need=left===3?'اختاروا 3 فئات':left===2?'باقي فئتين':'باقي فئة وحدة';
  const tray=`<div class="tray" role="group" aria-label="الفئات المختارة">${[0,1].map(tm=>`<div class="tgrp${who===tm?' now':''}" style="${tcs(tm)}"><span class="tlab">${esc(t[tm].name)}</span>${[0,1,2].map(j=>{const id=p[tm*3+j],c=id&&byId[id];return c?`<button type="button" class="slot on" data-act="pick" data-id="${id}" aria-label="شيلوا ${c.n} من اختيار ${esc(t[tm].name)}"><span>${c.n}</span></button>`:'<span class="slot"></span>';}).join('')}</div>`).join('')}</div>`;
  const status=who<0?'<span class="who">جاهزين، يلا نبدأ</span>':`<span class="who" style="${tcs(who)}"><span class="dot"></span><span>دور <b>${esc(t[who].name)}</b>: ${need}</span></span>`;
- const gs=(S.kids?[KIDG]:[]).concat(S.custom.length?[AIG]:[]).concat(S.vcats.length?[VG]:[]).concat(GROUPS).concat(S.kids?[]:[KIDG]);
- const listOf=g=>g.k==='kid'?KIDS.map(id=>byId[id]).filter(c=>c&&!c.hidden):g.k==='ai'?S.custom.map(x=>byId[x.id]).filter(Boolean):g.k==='vid'?S.vcats.map(x=>byId[x.id]).filter(Boolean):CATS.filter(c=>c.g===g.k&&!c.hidden);
+ const gs=(S.kids?[KIDG]:[]).concat(S.custom.length||S.vcats.length?[AIG]:[]).concat(GROUPS).concat(S.kids?[]:[KIDG]);
+ const listOf=g=>g.k==='kid'?KIDS.map(id=>byId[id]).filter(c=>c&&!c.hidden):g.k==='ai'?S.vcats.concat(S.custom).map(x=>byId[x.id]).filter(Boolean):CATS.filter(c=>c.g===g.k&&!c.hidden);
  const groups=gs.map(g=>{const shut=GCOL.has(g.k);return `<section class="grp qgrp${shut?' shut':''}" id="g-${g.k}"><h3 class="qpill">${g.n}</h3><button type="button" class="qcol" data-act="gcol" data-id="${g.k}" aria-expanded="${!shut}" aria-label="${shut?'افتحوا':'سكّروا'} قسم ${esc(g.n)}">${shut?'+':'−'}</button>${g.s?`<p class="qgs">${g.s}</p>`:''}<div class="cats"${shut?' hidden':''}>${listOf(g).map(c=>catCard(c,sn,p,t)).join('')}</div></section>`;}).join('');
  return `${awning(false)}<main class="wrap pick qsite">${qnav('pick')}<div class="ph qph"><h2>اختاروا الفئات</h2><p class="sub">3 فئات لفريقكم و3 للفريق الثاني، يعني ${S.short?18:36} سؤال مختلف. اختاروها بعناية عشان تكون فرصتكم أكبر للفوز.</p></div>
  <div class="qtools"><div class="chips qchips" role="group" aria-label="روحوا لقسم"><button type="button" class="chip on" data-act="evtop">الكل</button>${gs.map(g=>`<button type="button" class="chip" data-act="jump" data-id="${g.k}">${g.n}</button>`).join('')}</div>
  <div class="qtrow"><button type="button" class="btn go qrnd" data-act="rnd"${n>=6?' disabled':''}>${icon('dice')}اختاروا فئات عشوائية</button><label class="qfind">${icon('zoom')}<input class="find" id="find" type="search" placeholder="البحث باسم الفئة" value="${esc(S.find)}" autocomplete="off" aria-label="البحث باسم الفئة"></label></div></div>
  ${groups}<p class="none" id="none" hidden></p>
- <div class="makes">${ownBox()}${aiBox()}${vidBox()}</div>
+ <div class="makes">${ownBox()}${aiBox()}</div>
  <div class="dock pdock">${tray}<div class="drow">${status}<div class="row"><button type="button" class="btn ghost" data-act="back">رجوع</button>${n?'<button type="button" class="btn ghost" data-act="clr">مسح الاختيار</button>':''}${n<6?`<button type="button" class="btn ghost" data-act="rnd">${icon('dice')}${n<3?'عشوائي':'عشوائي للباقي'}</button>`:''}<button type="button" class="btn go" data-act="start"${n===6?'':' disabled'}>ابدأ اللعب</button></div></div></div></main>`;}
 function applyFind(){
  const raw=(S.find||'').trim(),nq=norm(raw);let any=0;
@@ -7607,21 +7624,30 @@ function applyFind(){
  const none=document.getElementById('none');if(!none)return;none.hidden=!!any;
  if(!any)none.innerHTML='ما فيه فئة بهالاسم.'+(CAP.sample&&raw&&!aiBusy?`<button type="button" class="btn go sm" data-act="aifrom">خلّوا Claude يسوّي فئة «${esc(raw.slice(0,60))}»</button>`:'');}
 let VE=null,vFocus='';
-const vSlot=()=>({v:'',fname:'',dur:0,a:0,b:0,mode:'clear',q:VQ,ans:'',note:'',saved:true});
-const vReady=e=>e.slots.filter(x=>x.v&&x.ans.trim()).length;
+const vSlot=()=>({t:'txt',v:'',fname:'',dur:0,a:0,b:0,mode:'clear',p:'',pmode:'clear',q:'',ans:'',note:'',saved:true});
+const PQ='وش هذا اللي في الصورة؟',OWNT=[['txt','نص'],['pic','صورة'],['vid','فيديو']];
+const slotOk=x=>!!x.ans.trim()&&(x.t==='txt'?!!x.q.trim():x.t==='pic'?!!x.p:!!x.v);
+const vReady=e=>e.slots.filter(slotOk).length;
 function vDiscard(){const e=VE;VE=null;if(!e)return;const used=usedKeys();e.added.forEach(k=>{if(!used.has(k))idbDel(k);});}
 function vedit(){
  const e=VE,ready=vReady(e);
- const head=(x,i)=>`<div class="vtop"><span class="vpts">${PTS[i]}</span><b>المقطع ${i+1}</b>${x&&x.fname?`<small class="fn" dir="auto">${esc(x.fname)}</small>`:''}</div>`;
+ const head=(x,i)=>`<div class="vtop"><span class="vpts">${PTS[i]}</span><b>السؤال ${i+1}</b>${x&&x.fname?`<small class="fn" dir="auto">${esc(x.fname)}</small>`:''}</div>`;
+ const tseg=(x,i)=>`<div class="fld vtype" role="radiogroup" aria-label="نوع السؤال ${i+1}">نوع السؤال<div class="seg">${OWNT.map(([v,n])=>`<label><input type="radio" name="vt${i}" value="${v}"${x.t===v?' checked':''}><span>${n}</span></label>`).join('')}</div></div>`;
+ const qa=(x,i,ph)=>`<label class="fld">السؤال<input data-vq="${i}" maxlength="200" value="${esc(x.q)}" placeholder="${esc(ph)}" autocomplete="off"></label><label class="fld">الجواب<input data-va="${i}" maxlength="60" value="${esc(x.ans)}" autocomplete="off"></label>`;
  const slot=(x,i)=>{
   const st=`style="--cc:${BC[i]};--tc:${BC[i]}"`;
-  if(e.busy[i])return `<section class="vslot" ${st} aria-busy="true">${head(null,i)}<p class="vbusy" role="status">نحفظ الفيديو في الجهاز…</p></section>`;
-  if(!x.v)return `<section class="vslot" ${st} data-drop="${i}">${head(null,i)}<label class="vdrop"><input class="vh" type="file" accept="video/*" multiple data-vfile="${i}" aria-label="اختاروا فيديو للمقطع ${i+1}">${icon('film')}<b>اختاروا فيديو</b><small>أو اسحبوه هنا</small></label></section>`;
-  return `<section class="vslot has" ${st} data-drop="${i}">${head(x,i)}
+  if(e.busy[i])return `<section class="vslot" ${st} aria-busy="true">${head(null,i)}<p class="vbusy" role="status">نحفظ ${x.t==='pic'?'الصورة':'الفيديو'} في الجهاز…</p></section>`;
+  if(x.t==='txt')return `<section class="vslot vtxt" ${st}>${head(null,i)}${tseg(x,i)}${qa(x,i,'اكتبوا السؤال')}</section>`;
+  if(x.t==='pic'){
+   if(!x.p)return `<section class="vslot" ${st} data-drop="${i}">${head(null,i)}${tseg(x,i)}<label class="vdrop"><input class="vh" type="file" accept="image/*" data-pfile="${i}" aria-label="اختاروا صورة للسؤال ${i+1}">${icon('eye')}<b>اختاروا صورة</b><small>أو اسحبوها هنا</small></label>${qa(x,i,PQ)}</section>`;
+   return `<section class="vslot has" ${st} data-drop="${i}">${head(null,i)}${tseg(x,i)}<div class="vprev pprev"><img data-pk="${x.p}" alt="صورة السؤال ${i+1}"></div>${x.saved?'':'<p class="ferr">ما قدرنا نحفظها في الجهاز، فبتشتغل لين تسكّرون الصفحة بس.</p>'}
+   <div class="row"><label class="btn ghost sm vchg"><input class="vh" type="file" accept="image/*" data-pfile="${i}">غيّروا الصورة</label></div>
+   <div class="fld" role="radiogroup" aria-label="كيف تطلع الصورة ${i+1}">كيف تطلع الصورة<div class="seg">${PMODES.map(([v,n])=>`<label><input type="radio" name="pm${i}" value="${v}"${x.pmode===v?' checked':''}><span>${n}</span></label>`).join('')}</div></div>${qa(x,i,PQ)}</section>`;}
+  if(!x.v)return `<section class="vslot" ${st} data-drop="${i}">${head(null,i)}${tseg(x,i)}<label class="vdrop"><input class="vh" type="file" accept="video/*" multiple data-vfile="${i}" aria-label="اختاروا فيديو للسؤال ${i+1}">${icon('film')}<b>اختاروا فيديو</b><small>أو اسحبوه هنا</small></label>${qa(x,i,VQ)}</section>`;
+  return `<section class="vslot has" ${st} data-drop="${i}">${head(x,i)}${tseg(x,i)}
   <div class="vprev"><video data-vk="${x.v}" data-t="${+x.a||0}" muted playsinline preload="metadata"></video><span class="vtime" dir="ltr">${fmtT(x.a)} – ${fmtT(x.b)}</span></div>${x.saved?'':'<p class="ferr">ما قدرنا نحفظه في الجهاز، فبيشتغل لين تسكّرون الصفحة بس.</p>'}
   <div class="row"><button type="button" class="btn ghost sm" data-act="vcut" data-i="${i}">${icon('cut')}حدّدوا المقطع</button><label class="btn ghost sm vchg"><input class="vh" type="file" accept="video/*" data-vfile="${i}">غيّروا الفيديو</label></div>
-  <label class="fld">السؤال<input data-vq="${i}" maxlength="120" value="${esc(x.q)}" autocomplete="off"></label>
-  <label class="fld">الجواب<input data-va="${i}" maxlength="48" value="${esc(x.ans)}" placeholder="اسم المسلسل مثلًا" autocomplete="off"></label>
+  ${qa(x,i,VQ)}
   <div class="fld" role="radiogroup" aria-label="كيف يطلع المقطع ${i+1}">كيف يطلع المقطع<div class="seg">${VMODES.map(([v,n])=>`<label><input type="radio" name="vm${i}" value="${v}"${x.mode===v?' checked':''}><span>${n}</span></label>`).join('')}</div></div></section>`;};
  const x=e.sel>=0?e.slots[e.sel]:null;
  const cut=x&&x.v?`<div class="ov" style="--cc:${BC[e.sel]}" role="dialog" aria-modal="true" aria-labelledby="vch"><div class="card vcut"><div class="band"><span class="qcat" id="vch"><span class="ic">${icon('cut')}</span>حدّدوا المقطع ${e.sel+1}</span><span class="pts">${PTS[e.sel]}</span></div><div class="qbody">
@@ -7631,10 +7657,12 @@ function vedit(){
   <p class="note">شغّلوا الفيديو ووقّفوه عند اللحظة اللي تبونها، واضغطوا الزر. أطول مقطع ${VSEG} ثانية.</p><p class="ferr" id="vcerr" role="alert"></p>
   <div class="acts"><button type="button" class="btn ghost" data-act="vtry">${icon('play')}جرّبوا المقطع</button><button type="button" class="btn go" data-act="vcutok">تمام</button></div></div></div></div>`:'';
  const del=e.confirmDel?`<div class="ov sheet" style="--cc:var(--red)"><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="vdh"><div class="qbody"><h3 id="vdh">نحذف الفئة؟</h3><p style="margin:0">بتنحذف «${esc(e.n||'الفئة')}» ومقاطعها من هذا الجهاز.</p><div class="acts"><button type="button" class="btn dark" data-act="vdelok">إيه، احذفوها</button><button type="button" class="btn ghost" data-act="vdelno">لا، رجوع</button></div></div></div></div>`:'';
- return `${awning(false)}<main class="wrap vedit"><div class="ph"><h2>فئة فيديو من مقاطعكم</h2><p class="sub">اختاروا 6 مقاطع من جهازكم، وتقدرون تختارونها كلها مرة وحدة. حدّدوا لكل مقطع من وين يبدأ ووين يخلص، واكتبوا جوابه. المقاطع تبقى في هذا الجهاز وما تنرفع لأي مكان.</p></div>
- <label class="fld vname">اسم الفئة<input id="vname" maxlength="24" value="${esc(e.n)}" placeholder="مثلًا: مشاهد خليجية" autocomplete="off"></label>
+ return `${awning(false)}<main class="wrap vedit"><div class="ph"><h2>${e.id?'عدّلوا فئتكم':'سوّوا فئتكم'}</h2><p class="sub">6 أسئلة: سؤالين سهلة (200)، وسؤالين وسط (400)، وسؤالين صعبة (600). كل سؤال تختارون نوعه: نص، أو صورة، أو مقطع فيديو تحدّدون من وين يبدأ ووين يخلص. الصور والمقاطع تبقى في هذا الجهاز وما تنرفع لأي مكان.</p></div>
+ <label class="fld vname">اسم الفئة<input id="vname" maxlength="24" value="${esc(e.n)}" placeholder="مثلًا: شلّة الجامعة" autocomplete="off"></label>
  <div class="vslots">${e.slots.map(slot).join('')}</div>${e.err?`<p class="ferr vferr" role="alert">${esc(e.err)}</p>`:''}
- <div class="dock"><span class="who" id="vready">${ready} من 6 جاهزة</span><div class="row"><button type="button" class="btn ghost" data-act="vcancel">إلغاء</button>${e.id?'<button type="button" class="btn ghost" data-act="vdel">حذف الفئة</button>':''}<button type="button" class="btn go" data-act="vsave"${ready<6?' disabled':''}>احفظوا الفئة</button></div></div></main>${cut}${del}`;}
+ <div class="dock"><span class="who" id="vready">${ready} من 6 جاهزة</span><div class="row"><button type="button" class="btn ghost" data-act="vcancel">إلغاء</button>${e.id?'<button type="button" class="btn ghost" data-act="vdel">حذف الفئة</button>':''}<button type="button" class="btn go" data-act="vsave">احفظوا الفئة</button></div></div></main>${cut}${del}`;}
+// صور الأسئلة في IndexedDB (نفس مخزن المقاطع)
+function picHydrate(){document.querySelectorAll('img[data-pk]:not([src])').forEach(el=>{const k=el.dataset.pk,set=u=>{if(!el.isConnected||el.getAttribute('src'))return;if(u)el.src=u;else{el.replaceWith(Object.assign(document.createElement('p'),{className:'pmiss',textContent:'الصورة محفوظة في الجهاز اللي انسوّت فيه الفئة بس.'}));}};const c=vCached(k);if(c)set(c);else vidURL(k).then(set);});}
 function hydrateVids(){
  app.querySelectorAll('video[data-vk]').forEach(el=>{const k=el.dataset.vk,t=+el.dataset.t||0;
   const set=u=>{if(!u||!el.isConnected||el.getAttribute('src'))return;el.src=u;const seek=()=>{try{el.currentTime=t+.05;}catch(e){}};if(el.readyState>=1)seek();else el.addEventListener('loadedmetadata',seek,{once:true});};
@@ -7655,7 +7683,16 @@ async function vSetFile(i,file){
  Object.assign(x,{v:k,fname:String(file.name||'').slice(0,60),dur:dur,a:0,b:+Math.min(dur||20,20).toFixed(2),saved:ok});
  delete e.busy[i];if(e.sel<0&&!e.confirmDel)e.sel=i;render();}
 // أول ملف لهذه الخانة، والباقي للخانات الفاضية اللي بعدها
-function vFiles(i,fs){const e=VE;if(!e||!fs.length)return;vSetFile(i,fs[0]);let j=0;fs.slice(1).forEach(f=>{while(j<6&&(j===i||e.slots[j].v||e.busy[j]))j++;if(j<6){vSetFile(j,f);j++;}});}
+function vFiles(i,fs){const e=VE;if(!e||!fs.length)return;e.slots[i].t='vid';vSetFile(i,fs[0]);let j=0;fs.slice(1).forEach(f=>{while(j<6&&(j===i||e.slots[j].v||e.slots[j].p||e.busy[j]||e.slots[j].t==='txt'&&e.slots[j].q.trim()))j++;if(j<6){e.slots[j].t='vid';vSetFile(j,f);j++;}});}
+// v61: صورة السؤال تتصغّر (أطول ضلع 1280) وتنحفظ JPEG في IndexedDB
+async function vSetPic(i,file){const e=VE;if(!e||!file||!(i>=0&&i<6)||e.busy[i])return;
+ if(!/^image\//.test(file.type||'')&&!/\.(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/i.test(file.name||'')){e.err='الملف لازم يكون صورة.';render();return;}
+ e.busy[i]=true;e.err='';e.slots[i].t='pic';render();
+ let blob=null;try{blob=await picShrink(file);}catch(er){blob=null;}
+ if(VE!==e)return;if(!blob){delete e.busy[i];e.err='المتصفح ما قدر يفتح هذي الصورة. جرّبوا JPG أو PNG.';render();return;}
+ const k=vKey();vURL[k]=URL.createObjectURL(blob);const ok=await idbPut(k,blob);if(VE!==e){idbDel(k);return;}
+ const x=e.slots[i];if(x.p)e.trash.push(x.p);e.added.push(k);x.p=k;x.saved=ok;delete e.busy[i];render();}
+function picShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const M=1280,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.86);}catch(er){URL.revokeObjectURL(u);rej(er);}};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'));};im.src=u;});}
 function vTimes(msg){const e=VE;if(!e||e.sel<0)return;const x=e.slots[e.sel],A=document.getElementById('vta'),B=document.getElementById('vtb'),er=document.getElementById('vcerr');if(A)A.textContent=fmtT(x.a);if(B)B.textContent=fmtT(x.b);if(er)er.textContent=msg||'';}
 function rmChip(){return rmPeers?`${icon('phone')}جوال المقدّم متصل`:`${icon('phone')}جوال المقدّم: <b>${S.code||'····'}</b>`;}
 function paintRm(){
@@ -7782,6 +7819,7 @@ function render(){
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
  if(S.screen==='pick')applyFind();
  if(S.screen==='vedit')hydrateVids();
+ setTimeout(picHydrate,0);
  if(S.cur&&S.cur.m&&S.cur.m.k==='vid'&&S.screen==='board')vidPoster(S.cur);
  let f=null;
  if(S.menu)f=app.querySelector('.sheet [data-act]');
@@ -7810,7 +7848,7 @@ function tick(){
  if(nb)nb.textContent=sec;
  if(rg)rg.classList.toggle('warn',cu.rem<=10);
  if(cu.m&&cu.m.k==='flag'){const fz=document.getElementById('fz');if(fz)fz.style.transform='scale('+flagScale(cu,byId[cu.c].q[cu.i])+')';}
- if(cu.m&&(cu.m.k==='zoom'||cu.m.k==='blur')){const fz=document.getElementById('fz');if(fz)fz.style.cssText=zCss(cu,byId[cu.c].q[cu.i]);}
+ if(cu.m&&zkOf(cu.m)){const fz=document.getElementById('fz');if(fz)fz.style.cssText=zCss(cu,byId[cu.c].q[cu.i]);}
  if(cu.m&&cu.m.k==='clue'){const v=clueVis(cu,clues(byId[cu.c].q[cu.i]).length);if(v!==cu.clv){cu.clv=v;paintStage();}}
  if(sec!==lastSec){lastSec=sec;if(sec>0&&sec<=10)snd(sec<=3?'tick3':sec%2?'tick':'tock');rmTick(cu,sec);}
  if(cu.rem<=0){
@@ -7914,7 +7952,8 @@ function stageHTML(cu,q){
  const inner=cu.rev?eyeReveal(g):cu.mplay?'':cu.mdone?`<b class="qm">؟</b><button type="button" class="btn ghost sm" data-act="mplay">${icon('replay')}أعيدوا المقطع</button>`:`<button type="button" class="playb" data-act="mplay" aria-label="شغّلوا المقطع">${icon('play')}</button><p class="stl">شغّلوا المقطع</p>`;
  return `<div class="stage eye" id="stage">${inner}</div>`;}
 function clueVis(cu,n){const total=S.secs+(cu.extra?30:0),el=cu.phase==='main'?1-Math.max(0,Math.min(1,cu.rem/total)):1;return Math.max(1,Math.min(n,Math.max(cu.cl||1,1+Math.floor(el*n))));}
-function zCss(cu,q){const k=cu.m.k,p=q[0],o=cu.m.o||[50,50],og=k==='zoom'?`transform-origin:${o[0]}% ${o[1]}%;`:'';
+const zkOf=m=>!m?'':m.k==='pic'?(m.mode==='clear'?'':m.mode):m.k==='zoom'||m.k==='blur'?m.k:'';
+function zCss(cu,q){const k=zkOf(cu.m);if(!k)return '';const p=q[0],o=cu.m.o||[50,50],og=k==='zoom'?`transform-origin:${o[0]}% ${o[1]}%;`:'';
  if(cu.rev)return k==='blur'?'filter:blur(0)':og+'transform:scale(1)';
  const total=S.secs+(cu.extra?30:0),t=cu.phase==='main'?Math.pow(Math.max(0,Math.min(1,cu.rem/total)),1.5):0;
  if(k==='blur'){const b0={200:.12,400:.16,600:.2}[p]||.16,b1={200:.025,400:.04,600:.055}[p]||.04;return `filter:blur(${(b1+(b0-b1)*t).toFixed(3)}em)`;}
@@ -7937,6 +7976,7 @@ function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
  if(k==='rev'){const w=String(m.x||a).replace(/[\u064B-\u0652\u0640]/g,'');return `<div class="stage undot revst" id="stage"><b class="ud rv2" lang="ar">${esc([...w].reverse().join(''))}</b></div>`;}
  if(k==='clue'){const cl=clues(q),v=cu.rev?cl.length:clueVis(cu,cl.length);return `<div class="stage cluest" id="stage"><ol class="clues">${cl.map((x,j)=>`<li class="${j<v?'on':''}${j===v-1&&!cu.rev?' new':''}"><span class="cn">${j+1}</span><span>${j<v?esc(x):'…'}</span></li>`).join('')}</ol>${!cu.rev&&v<cl.length?`<button type="button" class="btn ghost sm" data-act="nclue">${icon('hint')}الدليل التالي</button>`:''}</div>`;}
  if(k==='shadow'||k==='parade'||k==='odd'||k==='hole')return kidStage(cu,q,m);
+ if(k==='pic')return `<div class="stage flagst picst" id="stage"><div class="fframe pframe"><div class="fz${cu.rev?' full':''}" id="fz" style="${zCss(cu,q)}"><img data-pk="${esc(m.v)}"${vCached(m.v)?` src="${vCached(m.v)}"`:''} alt="صورة السؤال"></div></div></div>`;
  if(k==='zoom'||k==='blur')return `<div class="stage flagst emost" id="stage"><div class="fframe eframe"><div class="fz${cu.rev?' full':''}" id="fz" style="${zCss(cu,q)}"><span class="bigemo">${m.e}</span></div></div></div>`;
  if(k==='near')return `<div class="stage nearst" id="stage">${icon('target')}<p>كل فريق يكتب رقمه بالسر على ورقة، وبعدين تكشفونه.<br>الأقرب للجواب ياخذ النقاط.</p></div>`;
  if(k==='list')return `<div class="stage nearst listst" id="stage">${icon('list')}<p>عدّوها بصوت عالي قبل لا يخلص الوقت، والمقدّم يحسب.</p></div>`;
@@ -9687,8 +9727,8 @@ const ACT={
  evtop(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
  evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
  pwopen(){PW.open=1;PW.why=0;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
- ownnew(){OWN.open=1;OWN.id='';OWN.n='';OWN.q=[];render();const el=document.querySelector('#ownf [name=on]');if(el)el.focus();},
- ownedit(d){const x=(S.custom||[]).find(c=>c.id===d.id&&c.own);if(!x)return;OWN.open=1;OWN.id=x.id;OWN.n=x.n;OWN.q=x.q.map(r=>[r[1],r[2]]);render();},
+ ownnew(){ACT.vnew();},
+ ownedit(d){if(S.vcats.some(c=>c.id===d.id)){ACT.vedit(d);return;}const x=(S.custom||[]).find(c=>c.id===d.id&&c.own);if(!x)return;VE={id:x.id,n:x.n,slots:x.q.map(r=>Object.assign(vSlot(),{q:String(r[1]||''),ans:String(r[2]||''),note:r[3]||''})),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
  ownx(){OWN.open=0;render();},
  owndel(){const id=OWN.id;if(!id)return;S.custom=(S.custom||[]).filter(x=>x.id!==id);S.picks=S.picks.filter(x=>x!==id);delete byId[id];OWN.open=0;OWNMSG='انحذفت الفئة.';save();render();},
  pwx(){PW.open=0;PW.why=0;PW.msg='';render();},
@@ -9758,7 +9798,7 @@ const ACT={
  bno(){const cu=S.cur;if(!cu||cu.buzz<0||cu.rev)return;const t=cu.buzz;cu.lock[t]=true;cu.buzz=-1;snd('none');
   if(cu.lock[0]&&cu.lock[1]){ACT.reveal();return;}
   cu.phase='steal';cu.rem=STEAL;cu.up=false;cu.paused=false;lastSec=-1;render();startTimer();say([{text:line('no')+' فرصة لـ'+S.teams[1-t].name,mine:true}]);},
- reveal(){const cu=S.cur;if(!cu||cu.rev)return;stopTimer();const c=byId[cu.c],q=c.q[cu.i],z=cu.m&&cu.m.k==='flag'?flagScale(cu,q):1,pre=cu.m&&(cu.m.k==='zoom'||cu.m.k==='blur')?zCss(cu,q):'';if(cu.m&&(cu.m.k==='eye'||cu.m.k==='vid'))mediaStop();cu.rev=true;cu.hold=false;cu.mplay=false;flipIn=true;snd('reveal');render();
+ reveal(){const cu=S.cur;if(!cu||cu.rev)return;stopTimer();const c=byId[cu.c],q=c.q[cu.i],z=cu.m&&cu.m.k==='flag'?flagScale(cu,q):1,pre=cu.m&&zkOf(cu.m)?zCss(cu,q):'';if(cu.m&&(cu.m.k==='eye'||cu.m.k==='vid'))mediaStop();cu.rev=true;cu.hold=false;cu.mplay=false;flipIn=true;snd('reveal');render();
   if(z!==1){const fz=document.getElementById('fz');if(fz){fz.style.transform='scale('+z+')';fz.classList.add('full');requestAnimationFrame(()=>requestAnimationFrame(()=>{fz.style.transform='scale(1)';}));}}
   if(pre){const fz=document.getElementById('fz');if(fz){fz.classList.remove('full');fz.style.cssText=pre;requestAnimationFrame(()=>requestAnimationFrame(()=>{fz.classList.add('full');fz.style.cssText=zCss(cu,q);}));}}
   say([{text:'الجواب: '+ansText(cu,q),mine:!c.ai}]);},
@@ -9865,8 +9905,8 @@ const ACT={
  newq(){S.menu='confirm';render();},
  endq(){S.menu='endconfirm';render();},
  reset(){stopTimer();hush();const n=S.teams.map(x=>x.name),keep={secs:S.secs,host:S.host,sound:S.sound,voice:S.voice,custom:S.custom,code:S.code,mode:S.mode,surp:S.surp,final:S.final,players:S.players,vcats:S.vcats};S=def();n.forEach((x,i)=>{S.teams[i].name=x;});Object.assign(S,keep);render();},
- vnew(){if(S.vcats.length>=VMAX)return;VE={id:'',n:'',slots:[0,1,2,3,4,5].map(vSlot),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
- vedit(d){const x=S.vcats.find(c=>c.id===d.id);if(!x)return;VE={id:x.id,n:x.n,slots:x.q.map(r=>({v:r[5].v,fname:typeof r[5].fn==='string'?r[5].fn.slice(0,60):'',dur:Math.max(0,+r[5].d||0),a:Math.max(0,+r[5].a||0),b:Math.max(0,+r[5].b||0),mode:vMode(r[5].mode),q:r[1],ans:r[2],note:r[3]||'',saved:true})),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
+ vnew(){VE={id:'',n:'',slots:[0,1,2,3,4,5].map(vSlot),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
+ vedit(d){const x=S.vcats.find(c=>c.id===d.id);if(!x)return;VE={id:x.id,n:x.n,slots:x.q.map(r=>{const m=r[5],o=Object.assign(vSlot(),{q:r[1],ans:r[2],note:r[3]||''});if(m&&m.k==='vid')Object.assign(o,{t:'vid',v:m.v,fname:typeof m.fn==='string'?m.fn.slice(0,60):'',dur:Math.max(0,+m.d||0),a:Math.max(0,+m.a||0),b:Math.max(0,+m.b||0),mode:vMode(m.mode)});else if(m&&m.k==='pic')Object.assign(o,{t:'pic',p:m.v,pmode:pMode(m.mode)});return o;}),sel:-1,busy:{},err:'',trash:[],added:[],confirmDel:false};S.screen='vedit';render();window.scrollTo(0,0);},
  vcut(d){const e=VE,i=+d.i;if(!e||!(i>=0&&i<6)||!e.slots[i].v)return;e.sel=i;render();},
  vsetA(){const e=VE;if(!e||e.sel<0)return;const p=document.getElementById('vcutp'),x=e.slots[e.sel];if(!p)return;const t=+p.currentTime.toFixed(2),dur=x.dur||p.duration;
   x.a=t;if(!(x.b>t+.3)||x.b-t>VSEG)x.b=+Math.min(isFinite(dur)&&dur>t+.3?dur:t+20,t+20).toFixed(2);vTimes();},
@@ -9879,21 +9919,32 @@ const ACT={
  vsave(){const e=VE;if(!e)return;
   e.slots.forEach((x,i)=>{const qi=app.querySelector(`[data-vq="${i}"]`),ai=app.querySelector(`[data-va="${i}"]`);if(qi)x.q=qi.value;if(ai)x.ans=ai.value;});
   const ne=document.getElementById('vname');if(ne)e.n=ne.value;
-  const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
-  if(Object.keys(e.busy).length){e.err='استنّوا لين تنحفظ كل المقاطع.';render();return;}
-  if(e.slots.some(x=>!x.v||!clean(x.ans,48))){e.err='كمّلوا المقاطع الست: كل مقطع يحتاج فيديو وجواب.';render();return;}
-  const id=e.id||'vc'+Date.now().toString(36),isNew=!e.id;
-  const cat={id:id,n:clean(e.n,24)||'مقاطعنا',q:e.slots.map((x,i)=>[PTS[i],clean(x.q,120)||VQ,clean(x.ans,48),clean(x.note,160),'',{k:'vid',v:x.v,a:+(+x.a||0).toFixed(2),b:+(+x.b||0).toFixed(2),mode:vMode(x.mode),fn:clean(x.fname,60),d:+(+x.dur||0).toFixed(2)}])};
-  S.vcats=[cat].concat(S.vcats.filter(c=>c.id!==id)).slice(0,VMAX);regV(cat);
+  const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+  if(Object.keys(e.busy).length){e.err='استنّوا لين تنحفظ كل الصور والمقاطع.';render();return;}
+  if(!clean(e.n,24)){e.err='اكتبوا اسم للفئة.';render();const el=document.getElementById('vname');if(el)el.focus();return;}
+  const miss=e.slots.findIndex(x=>!(x.t==='txt'?clean(x.q,200):x.t==='pic'?x.p:x.v)||!clean(x.ans,60));
+  if(miss>=0){const x=e.slots[miss],what=x.t==='pic'&&!x.p?'اختاروا صورة':x.t==='vid'&&!x.v?'اختاروا فيديو':x.t==='txt'&&!clean(x.q,200)?'اكتبوا السؤال':'اكتبوا الجواب';e.err=`السؤال ${miss+1} ناقص: ${what}.`;render();const el=app.querySelector(x.t==='txt'&&!clean(x.q,200)?`[data-vq="${miss}"]`:`[data-va="${miss}"]`);if(el)el.focus();return;}
+  const media=e.slots.some(x=>x.t!=='txt'),wasV=/^vc/.test(e.id),wasA=/^ai/.test(e.id);
+  if(media&&!wasV&&S.vcats.length>=VMAX){e.err=`عندكم ${VMAX} فئات فيها صور أو فيديو، وهذا الحد. احذفوا وحدة أو خلّوا الأسئلة نص.`;render();return;}
+  const id=media?(wasV?e.id:'vc'+Date.now().toString(36)):(wasA?e.id:'ai'+Date.now().toString(36)),isNew=!e.id,name=clean(e.n,24);
+  const qs=e.slots.map((x,i)=>{const q=clean(x.q,200),a=clean(x.ans,60),n=clean(x.note,160);
+   if(x.t==='pic')return [PTS[i],q||PQ,a,n,'',{k:'pic',v:x.p,mode:pMode(x.pmode)}];
+   if(x.t==='vid')return [PTS[i],q||VQ,a,n,'',{k:'vid',v:x.v,a:+(+x.a||0).toFixed(2),b:+(+x.b||0).toFixed(2),mode:vMode(x.mode),fn:clean(x.fname,60),d:+(+x.dur||0).toFixed(2)}];
+   return [PTS[i],q,a,''];});
+  // فئة صارت نص بس تنتقل لفئاتكم العادية (تنشارك برمز)، واللي فيها صور أو فيديو تبقى في هذا الجهاز
+  if(e.id&&e.id!==id){S.vcats=S.vcats.filter(c=>c.id!==e.id);S.custom=(S.custom||[]).filter(c=>c.id!==e.id);delete byId[e.id];S.picks=S.picks.map(p=>p===e.id?id:p);}
+  if(media){const cat={id:id,n:name,q:qs};S.vcats=[cat].concat(S.vcats.filter(c=>c.id!==id)).slice(0,VMAX);regV(cat);}
+  else{const cat={id:id,n:name,own:1,q:qs};S.custom=[cat].concat((S.custom||[]).filter(x=>x.id!==id)).slice(0,12);reg(cat);}
   VE=null;const used=usedKeys();e.trash.concat(e.added).forEach(k=>{if(!used.has(k))idbDel(k);});
-  if(isNew&&S.picks.length<6&&!S.picks.includes(id))S.picks.push(id);
-  aiFresh=id;S.find='';S.screen='pick';render();},
- vcancel(){mediaStop();vDiscard();S.screen='pick';render();const b=document.getElementById('vbox');if(b)b.scrollIntoView({block:'center'});},
+  const room=isNew&&canPlay()&&S.picks.length<6&&!S.picks.includes(id);if(room)S.picks.push(id);
+  OWNMSG=`انحفظت فئة <b>«${esc(name)}»</b>${room?' وانحسبت من اختياركم':''}.${media?'':' تقدرون تشاركونها من «شاركوا فئة مع ربعكم».'}`;
+  aiFresh=id;S.find='';S.screen='pick';save();render();const b=document.getElementById('ownbox');if(b)b.scrollIntoView({block:'center'});},
+ vcancel(){mediaStop();vDiscard();S.screen='pick';render();const b=document.getElementById('ownbox');if(b)b.scrollIntoView({block:'center'});},
  vdel(){if(!VE||!VE.id)return;VE.confirmDel=true;render();},
  vdelno(){if(VE){VE.confirmDel=false;vFocus='[data-act="vdel"]';render();}},
- vdelok(){const e=VE;if(!e||!e.id)return;VE=null;S.vcats=S.vcats.filter(c=>c.id!==e.id);S.picks=S.picks.filter(id=>id!==e.id);
-  const used=usedKeys();e.slots.map(x=>x.v).concat(e.trash,e.added).forEach(k=>{if(k&&!used.has(k))idbDel(k);});
-  S.screen='pick';render();const b=document.getElementById('vbox');if(b)b.scrollIntoView({block:'center'});},
+ vdelok(){const e=VE;if(!e||!e.id)return;VE=null;S.vcats=S.vcats.filter(c=>c.id!==e.id);S.custom=(S.custom||[]).filter(c=>c.id!==e.id);delete byId[e.id];S.picks=S.picks.filter(id=>id!==e.id);OWNMSG='انحذفت الفئة.';save();
+  const used=usedKeys();e.slots.flatMap(x=>[x.v,x.p]).concat(e.trash,e.added).forEach(k=>{if(k&&!used.has(k))idbDel(k);});
+  S.screen='pick';render();const b=document.getElementById('ownbox');if(b)b.scrollIntoView({block:'center'});},
  again(){S.teams.forEach(x=>{x.score=0;x.used={};});S.played={};S.stk={t:-1,n:0};S.bst={t:-1,n:0};S.picks=[];S.cur=null;S.tb=null;S.tbSeen=[];S.fin=null;S.sp={};S.pp={};S.pi=[0,0];S.lastFin=null;S.turn=0;if(isFeud()){S.picks=['fdg'];S.screen='home';ACT.start();return;}S.screen='pick';render();window.scrollTo(0,0);},
  home(){S.tb=null;S.screen='home';render();window.scrollTo(0,0);}};
 app.addEventListener('click',e=>{
@@ -9910,7 +9961,7 @@ var tapUntil=0;const TAPSET=new Set(['award','tbaward','hwin','hnone','fdo','fdx
 const dropZone=e=>VE&&S.screen==='vedit'&&e.target.closest?e.target.closest('[data-drop]'):null;
 window.addEventListener('dragover',e=>{if(!VE||S.screen!=='vedit')return;e.preventDefault();const d=dropZone(e);if(e.dataTransfer)e.dataTransfer.dropEffect=d?'copy':'none';app.querySelectorAll('.vslot.over').forEach(x=>{if(x!==d)x.classList.remove('over');});if(d)d.classList.add('over');});
 window.addEventListener('dragleave',e=>{if(!e.relatedTarget)app.querySelectorAll('.vslot.over').forEach(x=>x.classList.remove('over'));});
-window.addEventListener('drop',e=>{if(!VE||S.screen!=='vedit')return;e.preventDefault();app.querySelectorAll('.vslot.over').forEach(x=>x.classList.remove('over'));const d=dropZone(e);if(!d)return;vFiles(+d.dataset.drop,[...((e.dataTransfer&&e.dataTransfer.files)||[])]);});
+window.addEventListener('drop',e=>{if(!VE||S.screen!=='vedit')return;e.preventDefault();app.querySelectorAll('.vslot.over').forEach(x=>x.classList.remove('over'));const d=dropZone(e);if(!d)return;const fs=[...((e.dataTransfer&&e.dataTransfer.files)||[])],i=+d.dataset.drop;if(fs[0]&&/^image\//.test(fs[0].type||'')){VE.slots[i].t='pic';vSetPic(i,fs[0]);return;}vFiles(i,fs);});
 app.addEventListener('submit',e=>{
  e.preventDefault();unlock();const f=e.target;
  if(f.id&&/^adm/.test(f.id)){admSubmit(f);return;}
@@ -9935,12 +9986,12 @@ app.addEventListener('input',e=>{
  if(el.classList&&el.classList.contains('fmin')&&S.fm){const k=+el.dataset.k,p=S.fm.step==='p2'?1:0;S.fm.tx[p][k]=el.value;return;}
  if(el.id==='find'){S.find=el.value;applyFind();save();return;}
  if(el.id==='aiin'){aiTopic=el.value;return;}
- if(VE&&S.screen==='vedit'){const d=el.dataset||{};if(el.id==='vname'){VE.n=el.value;return;}if(d.vq!==undefined){VE.slots[+d.vq].q=el.value;return;}if(d.va!==undefined){VE.slots[+d.va].ans=el.value;const r=vReady(VE),w=document.getElementById('vready'),sv=app.querySelector('[data-act=vsave]');if(w)w.textContent=r+' من 6 جاهزة';if(sv)sv.disabled=r<6;return;}}
+ if(VE&&S.screen==='vedit'){const d=el.dataset||{};if(el.id==='vname'){VE.n=el.value;return;}if(d.vq!==undefined||d.va!==undefined){const x=VE.slots[+(d.vq!==undefined?d.vq:d.va)];if(d.vq!==undefined)x.q=el.value;else x.ans=el.value;const r=vReady(VE),w=document.getElementById('vready');if(w)w.textContent=r+' من 6 جاهزة';if(VE.err){VE.err='';const fe=app.querySelector('.vferr');if(fe)fe.remove();}return;}}
  if(el.id==='rcode'){const v=el.value.replace(/\D/g,'').slice(0,4);if(v!==el.value)el.value=v;rDraft=v;if(v.length===4)rConnect(v);return;}
  if(el.dataset&&el.dataset.players!==undefined){const i=+el.dataset.players;S.players[i]=el.value.split(/[،,\n]+/).map(x=>x.trim().slice(0,22)).filter(Boolean).slice(0,40);S.pi[i]=0;save();return;}
  if(el.dataset&&el.dataset.bet!==undefined&&S.fin){const i=+el.dataset.bet,v=digits(el.value).slice(0,6);if(el.value!==v)el.value=v;S.fin.draft[i]=v;const er=document.getElementById('ferr'+i);if(er)er.textContent='';save();return;}
  if(el.dataset&&el.dataset.team!==undefined){const i=+el.dataset.team;S.teams[i].name=el.value.trim()||(i?'الفريق الثاني':'الفريق الأول');save();}});
-app.addEventListener('change',e=>{const tg=e.target;if(MODE()==='admin'&&tg.dataset&&tg.dataset.up){admUpload(tg);return;}if(MODE()==='admin'&&tg.dataset&&tg.dataset.restore){const f=tg.files&&tg.files[0];tg.value='';if(f)admRestore(f);return;}if(VE&&S.screen==='vedit'){if(tg.dataset&&tg.dataset.vfile!==undefined){const fs=[...(tg.files||[])];tg.value='';vFiles(+tg.dataset.vfile,fs);return;}if(/^vm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].mode=vMode(tg.value);return;}}if(e.target.name==='secs'){S.secs=+e.target.value;save();}if(e.target.name==='host'){ACT.hostm({v:e.target.value});return;}if(e.target.name==='glen'){S.short=e.target.value==='short';save();render();return;}if(e.target.name==='mode'){S.mode=e.target.value==='buzz'?'buzz':'turn';save();const n=document.getElementById('modenote');if(n)n.textContent=modeNote();}});
+app.addEventListener('change',e=>{const tg=e.target;if(MODE()==='admin'&&tg.dataset&&tg.dataset.up){admUpload(tg);return;}if(MODE()==='admin'&&tg.dataset&&tg.dataset.restore){const f=tg.files&&tg.files[0];tg.value='';if(f)admRestore(f);return;}if(VE&&S.screen==='vedit'){if(tg.dataset&&tg.dataset.vfile!==undefined){const fs=[...(tg.files||[])];tg.value='';vFiles(+tg.dataset.vfile,fs);return;}if(/^vm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].mode=vMode(tg.value);return;}if(tg.dataset&&tg.dataset.pfile!==undefined){const f=tg.files&&tg.files[0];tg.value='';if(f)vSetPic(+tg.dataset.pfile,f);return;}if(/^pm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].pmode=pMode(tg.value);return;}if(/^vt[0-5]$/.test(tg.name||'')){const x=VE.slots[+tg.name.slice(2)],t=OWNT.some(o=>o[0]===tg.value)?tg.value:'txt';x.t=t;vFocus=`[name=vt${tg.name.slice(2)}]:checked`;render();return;}}if(e.target.name==='secs'){S.secs=+e.target.value;save();}if(e.target.name==='host'){ACT.hostm({v:e.target.value});return;}if(e.target.name==='glen'){S.short=e.target.value==='short';save();render();return;}if(e.target.name==='mode'){S.mode=e.target.value==='buzz'?'buzz':'turn';save();const n=document.getElementById('modenote');if(n)n.textContent=modeNote();}});
 document.addEventListener('pointerdown',e=>{const pk=e.target.closest&&e.target.closest('[data-peek]');if(!pk)return;e.preventDefault();pk.classList.add('show');
  const off=()=>{pk.classList.remove('show');removeEventListener('pointerup',off);removeEventListener('pointercancel',off);};addEventListener('pointerup',off);addEventListener('pointercancel',off);});
 document.addEventListener('click',e=>{const pk=e.target.closest&&e.target.closest('[data-peek]');if(pk&&e.detail===0){pk.classList.add('show');clearTimeout(pk._t);pk._t=setTimeout(()=>pk.classList.remove('show'),2500);}});
