@@ -11,8 +11,8 @@ r = subprocess.run(['node', os.path.join(ROOT, 'tests', 'check_hrf.js'), os.path
 check('problems 0' in r.stdout and 'letters 28' in r.stdout, 'every answer starts with its letter, 28 letters: ' + r.stdout.strip().splitlines()[-1])
 INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1')}catch(e){}"
 async def claim(p, i, t):
-    await p.click(f'.hx[data-i="{i}"]'); await p.wait_for_timeout(80)
-    await p.click(f'[data-act=hwin][data-t="{t}"]'); await p.wait_for_timeout(80)
+    await p.wait_for_timeout(480); await p.click(f'.hx[data-i="{i}"]'); await p.wait_for_timeout(80)
+    await p.click(f'[data-act=hwin][data-t="{t}"]'); await p.wait_for_timeout(480)  # v60: 450ms tap lock after awarding
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8843', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.8); errs = []
@@ -37,7 +37,7 @@ async def run():
             check(await p.locator('.hqcard').count() == 0, 'Escape closes the host card')
             n = await p.evaluate('HF.n'); L = await p.evaluate('HF.L')
             check(n == 4 and len(L) == 16 and len(set(L)) == 16, f'4×4 board with 16 different letters ({n})')
-            check(await p.evaluate("!!localStorage.getItem('qatch-free1')"), 'starting حروف uses the free game')
+            check(not await p.evaluate("!!localStorage.getItem('qatch-free1')") and await p.evaluate('HF.freeRun') == 1, 'v60: starting حروف marks the free game, not used yet')
             check(await p.locator('.hx').count() == 16, '16 hex cells drawn')
             await p.click('.hx[data-i="5"]'); await p.wait_for_timeout(200)
             q = await p.inner_text('.hqt'); letter = L[5]
@@ -51,6 +51,7 @@ async def run():
             await p.click('[data-act=hnone]'); await p.wait_for_timeout(150)
             check(await p.evaluate('HF.own[5]') == 0 and await p.locator('.hq').count() == 0, '«محد جاوب» leaves the cell empty')
             await claim(p, 5, 1)
+            check(await p.evaluate("!!localStorage.getItem('qatch-free1')"), 'v60: the first won letter uses the free game')
             check(await p.evaluate('HF.own[5]') == 2 and await p.evaluate('HF.turn') == 1, 'pink takes the cell and chooses next')
             check(await p.locator('.hx[data-i="5"]').is_disabled(), 'taken cell cannot be opened again')
             # a non-connecting set for cyan: row 0 except the last cell

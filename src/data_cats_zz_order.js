@@ -31,6 +31,10 @@
   ['flm','أفلام','من هوليوود لين الكوميديا المصرية',['movies','egc','hp','mcu']],
   ['an','أنمي وكرتون','كل أنمي فئة بروحه',['sbob','tomj','mbean','majed','grend','tayeb','conan','dball','poke','op','naruto','hunter','aot','demon','jjk','dn','bl','cn','pix']],
   ['vg','ألعاب فيديو','من ماريو لين فورتنايت',['games','nin','mine','bat']]];
+ // v60: اللاعب من دول الخليج (حسب توقيت جهازه) يشوف قسم «دول الخليج» ثاني قسم، وفئات بلده أول
+ {let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  const pre={'Asia/Riyadh':'ksa','Asia/Kuwait':'kw','Asia/Dubai':'uae','Asia/Qatar':'qat','Asia/Bahrain':'bah'}[tz];
+  if(pre){const i=G.findIndex(g=>g[0]==='khlj');if(i>1){const g=G.splice(i,1)[0];g[3]=g[3].filter(x=>x.startsWith(pre)).concat(g[3].filter(x=>!x.startsWith(pre)));G.splice(1,0,g);}}}
  const order=[];
  G.forEach(([k,n,s,ids])=>{ids.forEach(id=>{const c=find(id);if(c&&!order.includes(c)){c.g=k;order.push(c);}});});
  // أي فئة ما انذكرت تبقى في قسم قريب منها بدل ما تضيع

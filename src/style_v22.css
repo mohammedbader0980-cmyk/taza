@@ -179,3 +179,37 @@ body.hostmode{background:#0E0B1F}
 .hrs button.on{background:#29E3FF;color:#0E0B1F;box-shadow:none}
 .hwarn svg path,.hqbtn svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .hwarn svg circle,.hqbtn svg circle{fill:currentColor;stroke:none}
+
+/* v60: زر يكمّل اللعبة لو اللوحة خلصت (مثلاً بعد ما انقفلت الصفحة) */
+.fullcta{display:flex;justify-content:center;padding:.6rem 1rem calc(.8rem + var(--safe-area-inset-bottom,0px))}
+.fullcta .btn{min-width:min(320px,90vw);font-size:1.15rem}
+/* v60: نتيجة المواجهة كانت تنقص تحت الشاشة في 1080 */
+@media (max-height:1100px) and (min-width:900px){.fress{margin-top:.35rem}.fress .fres{padding:.2rem .7rem;font-size:.95em}.tapbox .taphint{margin-top:.15rem}}
+.qfree{display:inline-block;margin:.5rem auto 0;padding:.35rem .9rem;border-radius:999px;background:var(--mango,#ffc83d);color:#1d1b16;font-weight:700;font-size:.95rem}
+.shop .shwhat{margin:.1rem 0 .55rem;font-size:.9rem;color:var(--mute,#6b6b75)}
+.shop .shwa{margin:.5rem 0 0;font-size:.88rem;color:var(--mute,#6b6b75);text-align:center}
+.end .endoffer{margin:1rem auto 0;max-width:34rem;padding:.8rem 1rem;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);text-align:center}
+.end .endoffer p{margin:0 0 .6rem;line-height:1.6}
+
+/* v60: نص غامق على ألوان الفرق الفاتحة (السماوي والوردي)؛ الأبيض كان تباينه 1.4 */
+.pad,.pad b,.pad span{color:#14112a}
+.stamp,.stamp b,.stamp span{color:#14112a;text-shadow:none}
+.tm .badge,.award .badge{color:#14112a}
+.tm.on .badge{color:#14112a;background:#fff}
+/* v60: أهداف لمس 44 بكسل على الأقل */
+.qrep,.lch,.qcol{min-height:44px}
+.qrep{padding-block:10px}
+.slot{min-height:40px}
+/* v60: كرت السؤال على آيباد بالعرض: يتمرر بدل ما ينقص */
+@media (min-width:900px) and (max-height:820px) and (orientation:landscape){.qwrap .card,.ov .card.q,.qcard{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}}
+/* v60: شاشة 320: شارة الباقة ما تركب على الشعار */
+@media (max-width:360px){.qnav .qbal span,.qnav .qbal em{display:none}.qnav .qbal{padding-inline:8px}.qnav{gap:6px}}
+.srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v60: على الجوال كرت سؤال حروف أصغر، واللوحة تقدر تتمرر فوقه عشان تبان كلها */
+@media (max-width:860px) and (not ((orientation:landscape) and (max-height:520px))){
+ .hqin{padding:12px 14px;gap:8px;max-height:52dvh}
+ .hql{display:inline-flex;align-items:center;gap:8px}.hql b{width:44px;font-size:28px}
+ .hqt{font-size:1.05rem;line-height:1.5;margin:0}
+ .hqw{margin:0;font-size:.9rem}
+ .hstage:has(.hq){padding-bottom:min(52dvh,430px)}
+}

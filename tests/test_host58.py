@@ -27,18 +27,23 @@ async def run():
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
                 p = await c.new_page(); p.on('pageerror', lambda e: errs.append(str(e))); return p
             def local(u):
-                return BASE + u[u.index('#'):]
+                return BASE.replace('index.html', 'host.html') + u[u.index('#'):]
             # ---- حروف ----
             tv = await ctx(1280, 800); await tv.goto(BASE); await tv.wait_for_timeout(900)
             await tv.click('.lcard.lhrf'); await tv.click('#hform button[type=submit]'); await tv.wait_for_timeout(500)
             check(await tv.locator('.hqcard .qrsvg').count() == 1, 'حروف: host QR shows when the match starts')
             u = decode(await tv.locator('.hqbox').screenshot())
-            check(u.startswith('https://mohammedbader0980-cmyk.github.io/taza/#host=H.'), f'حروف: QR decodes to the host link ({u[:60]}…, {len(u)} chars)')
+            check(u.startswith('https://mohammedbader0980-cmyk.github.io/taza/host.html#host=H.'), f'حروف: QR decodes to the host link ({u[:60]}…, {len(u)} chars)')
             await tv.click('[data-act=hostqrx]'); await tv.wait_for_timeout(200)
             check(await tv.locator('.hqcard').count() == 0 and await tv.locator('.hmid .hqbtn').count() == 1, 'closes, and a «بطاقة المقدّم» button stays on the board')
             L = await tv.evaluate('HF.L')
             ph = await ctx(390, 844, True); await ph.goto(local(u)); await ph.wait_for_timeout(900)
             check(await ph.locator('.hostpg').count() == 1 and await ph.locator('.gate').count() == 0, 'host page opens on the phone without sign-in')
+            check(await ph.locator('.qnav, .shop, .qbal, [data-act=pwopen]').count() == 0, 'v60: host.html shows only the host card (no shop, prices or nav)')
+            check(await ph.locator('.hrs [role=tab]').count() == 3, f'v60: one card holds every round of a best-of-3 ({await ph.locator(".hrs [role=tab]").count()} tabs)')
+            for bad in ('#host=H', '#host=H.99.zz.1.abc', '#host=H.5.%E0%A4%A', '#host=F.'):
+                bp = await ctx(390, 844, True); await bp.goto(BASE.replace('index.html', 'host.html') + bad); await bp.wait_for_timeout(700)
+                check('الرابط ناقص' in await bp.inner_text('body'), f'v60: broken link {bad} says «الرابط ناقص»')
             hl = await ph.locator('.hlL').all_inner_texts()
             check(sorted(hl) == sorted(L), 'host card lists exactly the letters on the board')
             await tv.click('.hx[data-i="3"]'); await tv.wait_for_timeout(200)

@@ -26,7 +26,9 @@ async def run():
                 check(await p.locator('#g-kidm .cat').count() == 8, f'{vp[0]}: «عالم الصغار» section has 8 categories')
                 for cid in ('kvoc', 'kvcn', 'kanm'):
                     check(await p.locator(f'#g-kidm [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in «عالم الصغار»')
-                for cid in ('sbob', 'tomj', 'mbean'):
+                for cid in ('tomj', 'mbean'):
+                    check(await p.locator(f'#g-an [data-act="pick"][data-id="{cid}"]').count() == 1 and await p.locator(f'#g-kid [data-act="pick"][data-id="{cid}"]').count() == 0, f'{vp[0]}: v60 {cid} in cartoons only (adult trivia, not kids)')
+                for cid in ('sbob',):
                     check(await p.locator(f'#g-an [data-act="pick"][data-id="{cid}"]').count() == 1 and await p.locator(f'#g-kid [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in cartoons and kids sections')
                 for k in ('kshd', 'kcnt', 'kodd', 'khol', 'kzm', 'cn'):
                     await p.locator(f'[data-act="pick"][data-id="{k}"]').first.click(); await p.wait_for_timeout(40)

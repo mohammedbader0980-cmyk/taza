@@ -65,8 +65,9 @@ async def run():
             FLAG['paidfail']=False
             # discount rate limit message
             w3=await page(await ctx())
-            await w3.fill('#dccode','LIMIT'); await w3.press('#dccode','Enter'); await w3.wait_for_timeout(500)
-            check('محاولات كثيرة' in await w3.inner_text('#dcmsg'),'rate limited discount shows «محاولات كثيرة»')
+            await w3.click('[data-act=pwopen] >> nth=0'); await w3.wait_for_timeout(200)
+            await w3.fill('#pwcodef [name=code]','LIMIT'); await w3.click('#pwcodef button'); await w3.wait_for_timeout(600)
+            check('محاولات كثيرة' in await w3.inner_text('.shop'),'rate limited discount shows «محاولات كثيرة» (shop code box)')
             # store build never calls paid_fetch
             n0=len(CALLS); sc=await ctx(); await page(sc,BASE+'?store=1')
             check(not any(p=='/rest/v1/rpc/paid_fetch' for p,_ in CALLS[n0:]),'store build does not call paid_fetch')

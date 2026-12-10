@@ -71,5 +71,7 @@ css, _nfb = add_fallbacks(css)
 css += '\n@supports not (overflow:clip){html,body{overflow-x:hidden}}'
 html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
 OUT.write_text(html, encoding='utf-8')
+# v60: host.html = the same app locked to the host card (no shop, prices or links); the QR points here
+(SRC.parent / 'host.html').write_text(html.replace('<script>\n', '<script>\nwindow.HOSTONLY=1;\n', 1).replace('<title>QAtch', '<title>QAtch: بطاقة المقدّم', 1), encoding='utf-8')
 (SRC / 'check.js').write_text(js, encoding='utf-8')
 print('wrote', OUT, len(html.encode('utf-8')), 'bytes')

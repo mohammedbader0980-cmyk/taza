@@ -5,7 +5,12 @@ var HF=(()=>{try{const x=JSON.parse(localStorage.getItem(HFK)||'null');if(x&&typ
 function hfSave(){if(MODE()!=='tv')return;try{localStorage.setItem(HFK,JSON.stringify(HF));}catch(e){}}
 function hfSeen(){try{return JSON.parse(localStorage.getItem(HSEENK)||'{}')||{};}catch(e){return {};}}
 function hfShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function hfBoard(n){let L=hfShuffle(HLET);while(L.length<n*n)L=L.concat(hfShuffle(HLET));return L.slice(0,n*n);}
+// v60: مع «فيه أطفال معنا» نشيل الحروف الصعبة، وبرا عُمان نتجنب الأسئلة اللي تخص عُمان بس
+const HHARD=['ظ','ض','ذ','غ','ث'],HKIDNO=/^(ضرير|ضاحية|ضمير|ضغط الدم|غانا|أديس أبابا)$/,HOMQ=/عُمان|عمان|ظفار|الظاهرة|صحار|بهلاء|خصب|نزوى|الباطنة|صلالة|عبري|مسندم|الرستاق|سمائل|إبراء|جعلان|البريمي|الدقم|مطرح|قريات|السيب|بوشر|المصنعة|شناص|لوى|ينقل|أدم|منح|إزكي/;
+function hfKids(){return !!(S&&S.kids);}
+function hfLets(){return hfKids()?HLET.filter(L=>!HHARD.includes(L)):HLET;}
+function hfOkQ(L,k){const q=(HQ[L]||[])[k];if(!q)return false;if(hfKids()&&(HKIDNO.test(q[1])||/^(دولة|عاصمة)/.test(q[0])))return false;if(typeof INOM!=='undefined'&&!INOM&&HOMQ.test(q[0]+' '+q[1]))return false;return true;}
+function hfBoard(n){const A=hfLets();let L=hfShuffle(A);while(L.length<n*n)L=L.concat(hfShuffle(A));return L.slice(0,n*n);}
 function hfNb(n,i){const r=Math.floor(i/n),c=i%n,d=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
  return d.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n).map(([a,b])=>a*n+b);}
 // يرجّع خلايا الطريق الفائز للفريق t (0 يمين↔يسار، 1 فوق↔تحت) أو null
@@ -19,11 +24,11 @@ const hfNeed=()=>Math.ceil((HF.best||1)/2);
 const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));
 // v58: كل ألواح المباراة وأسئلتها تنجهز من البداية (سؤال أساسي وبديل لكل خلية) عشان بطاقة المقدّم تطابق الشاشة
 function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}}
-function hfPlanKs(L,avoid){const all=(HQ[L]||[]).map((_,k)=>k),seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
+function hfPlanKs(L,avoid){const all0=(HQ[L]||[]).map((_,k)=>k),ok=all0.filter(k=>hfOkQ(L,k)),all=ok.length>=3?ok:all0,seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
  let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;const pick=hfShuffle(fresh).slice(0,2);while(pick.length<2&&all.length)pick.push(all[Math.floor(Math.random()*all.length)]);pick.forEach(k=>avoid.add(L+':'+k));return pick;}
 function hfMakePlan(n,best){const avoid=new Set(),out=[];for(let r=0;r<best;r++)out.push(hfBoard(n).map(L=>({L:L,k:hfPlanKs(L,avoid)})));return out;}
 function hfNewRound(first){const pl=Array.isArray(HF.plan)&&HF.plan[(HF.rnd||1)-1];if(pl&&pl.length===HF.n*HF.n){HF.L=pl.map(c=>c.L);HF.K=pl.map(c=>c.k);}else{HF.L=hfBoard(HF.n);HF.K=null;}HF.own=HF.L.map(()=>0);HF.cur=null;HF.win=-1;HF.path=[];HF.turn=first;HF.ph='board';}
-function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));
+function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));{const ok=free.filter(k=>hfOkQ(L,k));if(ok.length)free=ok;}
  if(!free.length){seen[L]=[];free=all.map((_,k)=>k);}
  const k=free[Math.floor(Math.random()*free.length)];seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);
  try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}return k;}
@@ -68,8 +73,8 @@ function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed
 function hrfView(){if(!HF)return '<main class="hrf"></main>';return HF.ph==='setup'||!Array.isArray(HF.L)?hfSetup():hfBoardView();}
 function hfStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
  [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
- if(pd)spendGame();else useFree();
- HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);if(mcOn())HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}
+ if(pd)spendGame();else HF.freeRun=1;
+ HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);if(mcOn()&&hostAuto())HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}
 Object.assign(ACT,{
  hsz(d){HF.n=[4,5,6].includes(+d.n)?+d.n:5;hfSave();render();},
  hbest(d){HF.best=[1,3,5].includes(+d.b)?+d.b:3;hfSave();render();},
@@ -82,7 +87,7 @@ Object.assign(ACT,{
   const p=hfPath(HF.own,HF.n,t);
   if(p){HF.path=p;HF.win=t;HF.wins[t]++;HF.ph=HF.wins[t]>=hfNeed()?'end':'round';snd('fan');}else snd('ding');
   hfSave();render();},
- hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);if(mcOn()&&(HF.rnd-1)%3===0&&Array.isArray(HF.plan)&&HF.plan.length>=HF.rnd)HOSTQR={open:true,kind:'H',note:'هذي بطاقة الجولات الجاية. المقدّم يصوّر الرمز من جديد.'};snd('deal');hfSave();render();window.scrollTo(0,0);},
+ hnext(){if(HF.ph!=='round')return;const lost=HF.win?0:1;HF.rnd++;hfNewRound(lost);snd('deal');hfSave();render();window.scrollTo(0,0);},
  hagain(){HF.ph='setup';HF.L=null;hfSave();if(!canPlay()){openWhy();return;}render();window.scrollTo(0,0);},
  hquit(){HF.ask=true;render();},
  hquitno(){HF.ask=false;render();},
@@ -99,3 +104,6 @@ app.addEventListener('submit',e=>{if(e.target&&e.target.id==='hform'){e.preventD
 
 // أول رسم للصفحة يصير قبل هذا الكود، فلو كانوا داخل «حروف» نرسم من جديد
 if(S&&S.screen==='hrf')render();
+
+// v60: اللعبة المجانية في حروف تنحسب أول ما يفوز فريق بحرف
+freeHook(['hwin','hnone']);
