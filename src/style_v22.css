@@ -225,3 +225,40 @@ body.hostmode{background:#0E0B1F}
 .vedit .vtype .seg{flex-wrap:wrap}
 .vedit .vtxt .fld:first-of-type{margin-top:.2rem}
 @media (prefers-reduced-motion:reduce){.picst .fz,.picst .fz.full{transition:none}}
+
+/* v62: قسم الهدايا */
+.giftband{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:1.2rem;align-items:center;padding:1.2rem;border-radius:24px;background:linear-gradient(135deg,rgba(255,63,164,.16),rgba(255,210,63,.14));border:1px solid rgba(255,255,255,.12)}
+.giftband h2{margin:0 0 .3rem;font-size:clamp(1.5rem,4vw,2.2rem);color:#FFD23F}
+.giftband p{margin:0 0 .8rem;line-height:1.7}
+.gfart{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.gfart .gfbox{display:grid;place-items:center;width:78%;aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 30% 25%,#ff7cc2,#FF3FA4 60%,#b8226f);box-shadow:0 12px 32px rgba(255,63,164,.35)}
+.gfart .gfbox svg{width:62%;height:62%;stroke:#fff;fill:none;stroke-width:1.6}
+.gfart i{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFD23F}
+.gfart i:nth-child(2){top:6%;left:10%}.gfart i:nth-child(3){bottom:10%;right:4%;background:#29E3FF}.gfart i:nth-child(4){top:14%;right:8%;width:8px;height:8px}
+@media (max-width:560px){.giftband{grid-template-columns:1fr;text-align:center}.gfart{max-width:150px;margin:auto}.giftband .row{justify-content:center}}
+.gift .gfhead{display:flex;align-items:center;gap:.5rem}.gift .gfhead svg{width:28px;height:28px;stroke:#FFD23F;fill:none;stroke-width:1.8}.gift .gfhead h2{margin:0}
+.gftabs{display:flex;gap:6px;padding:4px;margin:.8rem 0;border-radius:999px;background:rgba(255,255,255,.08);overflow-x:auto}
+.gftabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-weight:700;white-space:nowrap;padding:0 .8rem;cursor:pointer}
+.gftabs button.on{background:#FF3FA4;color:#14112a}
+.gfb .bund{min-height:56px}
+.gflist{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.gflist li{padding:.8rem;border-radius:16px;background:rgba(255,255,255,.06);display:grid;gap:.4rem}
+.gflist small{display:block;opacity:.7}
+.gfform{display:grid;gap:.6rem}
+
+/* v62: رسمات الفئات (إيموجي الجهاز فوق مشهد بلون الفئة) */
+.qgrp .cat .ic.cart{position:relative;overflow:hidden;background:
+ radial-gradient(120% 80% at 50% 108%,rgba(0,0,0,.35),transparent 60%),
+ radial-gradient(90% 75% at 50% 30%,color-mix(in srgb,var(--cc) 75%,#fff 25%),color-mix(in srgb,var(--cc) 55%,#0E0B1F) 72%,#120e26)}
+.qgrp .cat .ic.cart::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:55%;border-radius:50%;background:color-mix(in srgb,var(--cc) 35%,#0E0B1F);opacity:.7}
+.qgrp .cat .ic.cart::after{opacity:.5}
+.cart i{position:absolute;font-style:normal;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;user-select:none}
+.cart .ca1{font-size:clamp(46px,8.5vw,72px);left:50%;top:50%;transform:translate(-50%,-46%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));z-index:2}
+.cart .ca2{font-size:clamp(22px,3.6vw,32px);right:9%;top:10%;transform:rotate(12deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));z-index:1}
+.cart .ca3{font-size:clamp(20px,3.2vw,28px);left:9%;bottom:13%;transform:rotate(-10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));z-index:3}
+.cart .cfl{position:absolute;left:50%;bottom:9%;width:46%;height:9%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:1}
+@media (hover:hover){.qgrp .cat:hover .cart .ca1{transform:translate(-50%,-52%) scale(1.06);transition:transform .35s cubic-bezier(.2,.9,.25,1.2)}}
+@media (prefers-reduced-motion:reduce){.qgrp .cat:hover .cart .ca1{transform:translate(-50%,-46%)}}
+@supports not (color:color-mix(in srgb,red,blue)){.qgrp .cat .ic.cart{background:radial-gradient(90% 75% at 50% 30%,var(--cc),#120e26 80%)}}
+.gfart .gfbox b{font-size:clamp(64px,10vw,110px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4));transform:rotate(-6deg)}
+.gfart .gfbox{background:radial-gradient(circle at 30% 25%,rgba(255,124,194,.55),rgba(255,63,164,.35) 60%,rgba(184,34,111,.25))}

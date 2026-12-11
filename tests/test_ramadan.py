@@ -29,7 +29,7 @@ async def run():
                 check(await pg.locator('[data-act="jump"][data-id="rmd"]').count()==1,f'@{w}: Ramadan section in the picker')
                 found=[k for k in RMD if await pg.locator(f'[data-act="pick"][data-id="{k}"]').count()==1]
                 check(found==RMD,f'@{w}: all 8 Ramadan categories listed'+('' if found==RMD else f' (missing {sorted(set(RMD)-set(found))})'))
-                check(await pg.locator('[data-act="pick"][data-id="rmd1"] svg').count()>=1,f'@{w}: crescent icon renders')
+                check(await pg.locator('[data-act="pick"][data-id="rmd1"] .cart').count()>=1 and '🌙' in await pg.locator('[data-act="pick"][data-id="rmd1"] .cart').text_content(),f'@{w}: v62 Ramadan card shows its crescent picture')
                 over=await pg.evaluate("document.documentElement.scrollWidth>innerWidth+1")
                 check(not over,f'@{w}: no horizontal overflow in picker')
                 for k in ('rmd1','rmd2','rmd3','rmd4','rmd5','rmdt'):

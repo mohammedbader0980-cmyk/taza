@@ -43,4 +43,7 @@ game:'<path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.5l-.8 3.6a2.2 2.2 0 0 1-3.8 1L14.4 1
 block:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
 tvold:'<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 3.5L12 7l3-3.5"/><circle cx="17" cy="11" r=".8"/><path d="M6.5 10.5h7v5.5h-7z"/>'
 ,
-moon:'<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/><path d="M18.5 6.5v3M17 8h3"/>'
+moon:'<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/><path d="M18.5 6.5v3M17 8h3"/>',
+pit:'<path d="M3 15h18"/><path d="M6 15c0 3 2.7 5 6 5s6-2 6-5"/><path d="M12 4v7M9 8l3 3 3-3"/>',
+trap:'<path d="M4 18h16"/><path d="M6 18l2-6 2 3 2-6 2 6 2-3 2 6"/><circle cx="12" cy="5" r="1.5"/>',
+gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3H3zM12 9v11"/><path d="M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zM12 9c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/>'
