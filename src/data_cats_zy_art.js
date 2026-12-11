@@ -33,7 +33,7 @@ tash:'😂 📺 🇸🇦',tayeb:'📼 📺 🧸',tech:'📱 🤖 💾',tf1:'✅ 
 trv:'✈️ 🧳 🌍',uaec:'🇦🇪 🏙️ 🐪',uaef:'🍛 🇦🇪 🍯',uaes:'🎤 🌟 🇦🇪',und1:'⭐ 🚫 •',und2:'📺 🚫 •',und3:'🏙️ 🚫 •',
 und4:'⚽ 🚫 •',und5:'🍕 🚫 •',wc:'🏆 ⚽ 🌎',wch:'🏆 📜 ⚽',wed:'🖤 ✋ 🎻',wfood:'🍣 🌮 🍝',whist:'🏛️ 📜 🌍',
 who1:'🌟 ❓ 🎤',who2:'⚽ ❓ 👕',who3:'🗼 ❓ 📍',who4:'🦸 ❓ ✨',who5:'👑 ❓ 📜',wly:'🏞️ 🇴🇲 🏰',wnd:'🗿 🏯 🌋',
-ww:'🪖 ✈️ 💣',y26:'📰 2️⃣ 🗓️',zeer:'🗡️ 🏜️ 🐎',zom1:'🔍 🖼️ 👀',zom2:'🔎 🖼️ 👀'
+ww:'🪖 ✈️ 💣',dc:'🦇 🦸 🌃',kpop:'🎤 💜 🇰🇷',avia:'✈️ 🛫 🧳',wthr:'⛈️ 🌈 🌪️',enrg:'⚡ 🛢️ ☀️',comp:'🏢 📈 💼',art:'🖼️ 🎨 🏛️',wwe:'🤼 🏆 💪',bdor:'🏆 ⚽ ✨',ucl:'🏆 ⭐ ⚽',oldtoy:'🕹️ 🪀 🧩',y26:'📰 2️⃣ 🗓️',zeer:'🗡️ 🏜️ 🐎',zom1:'🔍 🖼️ 👀',zom2:'🔎 🖼️ 👀'
 };
 
 // v63: صورة حقيقية لكل فئة من ويكيميديا كومنز (صور برخصة حرّة بس). اسم صفحة ويكيبيديا الإنجليزية اللي صورتها تمثّل الفئة.
@@ -153,4 +153,11 @@ const CWIKI={
 'stars': 'Football boot',
 'cr7': 'Football boot',
 'lm10': 'Football (ball)',
-'bat': 'Gaming computer'};
+'bat': 'Gaming computer',
+'avia': 'Airliner',
+'wthr': 'Cumulonimbus cloud',
+'enrg': 'Wind turbine',
+'comp': 'Skyscraper',
+'art': 'Louvre Pyramid',
+'ucl': 'Football (ball)',
+'oldtoy': 'Rubik\'s Cube'};

@@ -20,17 +20,17 @@
   ['media','صوت ومقاطع','فئات تسمعونها وتشوفونها على الشاشة',['sfx','mel','eye']],
   ['khlj','دول الخليج','السعودية والكويت والإمارات وقطر والبحرين: أكلهم ومطاعمهم ومشاهيرهم',['rstr','ksaf','ksas','ksac','kwf','kws','kwc','uaef','uaes','uaec','qatf','qats','qatc','bahf','bahc']],
   ['gulf','الخليج وثقافتنا','تاريخنا وأكلنا ولهجتنا وأمثالنا',['gcc','hist','food','dial','prov','sea','arab','lit','cof']],
-  ['know','معلومات عامة','ألغاز وأرقام وتقنية وماركات',['riddle','num','nick','inv','eng','tech','code','social','brands','cars','mus','wfood']],
-  ['scin','علوم وطبيعة','من جسم الإنسان لين الفضاء',['sci','space','body','med','chem','phy','animals','bird','ins','ocn']],
-  ['world','دول وتاريخ','عواصم وأعلام وعملات، وتاريخ العالم',['geo','caps','flags','flagw','flagz','money','arc','wnd','ctry','lang','trv','whist','ww']],
+  ['know','معلومات عامة','ألغاز وأرقام وتقنية وماركات',['riddle','num','nick','inv','eng','tech','code','social','brands','cars','mus','wfood','comp','avia']],
+  ['scin','علوم وطبيعة','من جسم الإنسان لين الفضاء',['sci','space','body','med','chem','phy','animals','bird','ins','ocn','wthr','enrg']],
+  ['world','دول وتاريخ','عواصم وأعلام وعملات، وتاريخ العالم',['geo','caps','flags','flagw','flagz','money','arc','wnd','ctry','lang','trv','whist','ww','art']],
   ['isla','إسلامي','القرآن والأنبياء والسيرة والصحابة',['qrn','anb','sira','shb','isl','ihist','hjj']],
-  ['sport','كورة ورياضة','الكورة وكأس العالم والنجوم والرياضات الثانية',['foot','wch','epl','cr7','lm10','sports','oly','nba','f1','tns','box']],
+  ['sport','كورة ورياضة','الكورة وكأس العالم والنجوم والرياضات الثانية',['foot','wch','epl','cr7','lm10','sports','oly','nba','f1','tns','box','bdor','ucl','wwe']],
   ['clb','أندية خليجية وعالمية','الهلال والنصر والاتحاد والأهلي والسد والعين، وأندية أوروبا',['hil','nsr','itt','ahl','ain','sadd','kwsc','rma','fcb','lfc','mun','fcbay','ita','eur2']],
   ['gs','مسلسلات خليجية وعربية','من درب الزلق لين شارع الأعشى',['darb','tash','freej','bomb','kwd','msr','asha','ghm','khy','asf','rsh','mnw','dfq','sbm','shk','bab','hajan','zeer','haiba','dayaa']],
-  ['ws','مسلسلات عالمية','كل مسلسل فئة بروحه',['friends','breaking','prison','got','paper','squid','stranger','wed','peaky','sherlock','ertu','osman']],
-  ['flm','أفلام','من هوليوود لين الكوميديا المصرية',['movies','egc','hp','mcu']],
+  ['ws','مسلسلات عالمية','كل مسلسل فئة بروحه',['friends','breaking','prison','got','paper','squid','stranger','wed','peaky','sherlock','ertu','osman','kpop']],
+  ['flm','أفلام','من هوليوود لين الكوميديا المصرية',['movies','egc','hp','mcu','dc']],
   ['an','أنمي وكرتون','كل أنمي فئة بروحه',['sbob','tomj','mbean','majed','grend','tayeb','conan','dball','poke','op','naruto','hunter','aot','demon','jjk','dn','bl','cn','pix']],
-  ['vg','ألعاب فيديو','من ماريو لين فورتنايت',['games','nin','mine','bat']]];
+  ['vg','ألعاب فيديو','من ماريو لين فورتنايت',['games','nin','mine','bat','oldtoy']]];
  // v60: اللاعب من دول الخليج (حسب توقيت جهازه) يشوف قسم «دول الخليج» ثاني قسم، وفئات بلده أول
  {let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
   const pre={'Asia/Riyadh':'ksa','Asia/Kuwait':'kw','Asia/Dubai':'uae','Asia/Qatar':'qat','Asia/Bahrain':'bah'}[tz];

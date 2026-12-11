@@ -330,3 +330,12 @@ body.hostmode{background:#0E0B1F}
  .tpform .ain{min-height:46px}.tpform .row .btn{min-height:46px}}
 @media (prefers-reduced-motion:reduce){.tps.new{animation:none}}
 @supports not (color:color-mix(in srgb,red,blue)){.tpt.on{background:rgba(255,255,255,.12)}.tps.g.t0,.tps.g.t1{background:#2a2450}}
+/* v64: أربع ألعاب: 4 أعمدة على الشاشات الكبيرة، 2×2 على الآيباد والكمبيوتر الصغير */
+@media (min-width:1000px){.qsec .lcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1440px){.qsec .lcards{grid-template-columns:repeat(4,minmax(0,1fr));width:min(1360px,100%)}}
+@media (min-width:761px) and (max-width:999px){.qsec .lcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ltop .lart{gap:6px;padding:14px 22px}
+.ltop .lart i{height:auto;min-height:15px;color:#FFD23F;background:none;font-size:13px;gap:10px}
+.ltop .lart i::after{content:"";flex:1;height:10px;border-radius:5px;background:rgba(255,210,63,.22)}
+.ltop .lart i.a::after{background:#FFD23F}.ltop .lart i:nth-child(3)::after{background:var(--t0)}.ltop .lart i:nth-child(5)::after{background:var(--t1)}
+.ltop .lart i:nth-child(n+6){display:none}
