@@ -47,3 +47,8 @@ moon:'<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/><path d="M18
 pit:'<path d="M3 15h18"/><path d="M6 15c0 3 2.7 5 6 5s6-2 6-5"/><path d="M12 4v7M9 8l3 3 3-3"/>',
 trap:'<path d="M4 18h16"/><path d="M6 18l2-6 2 3 2-6 2 6 2-3 2 6"/><circle cx="12" cy="5" r="1.5"/>',
 gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3H3zM12 9v11"/><path d="M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zM12 9c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/>'
+,
+call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ggl:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+gam:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/><circle cx="8.5" cy="15.5" r="1.1"/>',
+jail:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 3v18M16 3v18"/>'

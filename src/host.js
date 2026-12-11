@@ -12,6 +12,7 @@ function hostPayload(kind){
  if(kind==='M'){const f=S.fm;if(!f||!f.qs)return '';return 'M.'+f.qs.map(i=>qh(byId.fdg.pool[i])).join('.');}
  if(kind==='H'){if(!HF||!Array.isArray(HF.plan))return '';const s=Math.max(0,(HF.rnd||1)-1),rs=HF.plan.slice(s);
   return 'H.'+HF.n+'.'+HQN().toString(36)+'.'+(s+1)+'.'+rs.map(r=>r.map(c=>HLET.indexOf(c.L).toString(36)+c.k.map(k=>k.toString(36)).join('')).join('')).join('.');}
+ if(kind==='T'){if(typeof TP==='undefined'||!TP||!Array.isArray(TP.ids))return '';return 'T.'+TP.ids.slice(TP.ri||0).join('.');}
  return '';}
 function hostLink(kind){const p=hostPayload(kind);return p?hostBase()+'#host='+p:'';}
 function hostSheet(){if(!HOSTQR.open)return '';const u=hostLink(HOSTQR.kind);if(!u)return '';let q='';try{q=QR.svg(u,u.length>380?'L':'M');}catch(e){q='';}
@@ -60,6 +61,8 @@ function hostView(){const {kind,p}=hostParse();let body='',sub='';
   body=(bad?'<p class="hmiss">نسخة الأسئلة في جوالك غير الشاشة. حدّثوا الصفحة في الجوال والشاشة.</p>':'')+
    (rs.length>1?`<div class="seg hrs" role="tablist">${rs.map((_,k)=>`<button type="button" role="tab" aria-selected="${k===r}" class="${k===r?'on':''}" data-act="hostr" data-r="${k}">الجولة ${s0+k}</button>`).join('')}</div>`:`<p class="hrs1">الجولة ${s0}</p>`)+
    `<div class="hlist">${list.map(x=>{const a=HQ[x.L]||[],q0=a[x.ks[0]],q1=a[x.ks[1]];return `<section class="hl"><b class="hlL">${x.L}</b><div><p class="hcq">${q0?esc(q0[0]):''}</p><p class="hans">${q0?esc(q0[1]):''}</p>${q1?`<p class="halt">لو غيّرتوا السؤال: ${esc(q1[0])} <b>${esc(q1[1])}</b></p>`:''}</div></section>`;}).join('')}</div>`;}}
+ else if(kind==='T'){const ls=p.map(id=>TOPL.find(l=>l.id===id)).filter(Boolean);sub='توب 10 · الأجوبة بالترتيب. قولوا «صح» واضغطوا رقمه على الشاشة';
+  body=ls.length?ls.map((l,k)=>`<section class="hc"><h3>الجولة ${k+1}</h3><p class="hcq">${esc(l.t)}</p><ol class="hca">${l.a.map((a,i)=>`<li><b>${l.r?i+1:'•'}</b><span>${esc(a[0])}</span><em>${l.r?(i+1)*10:50}</em></li>`).join('')}</ol></section>`).join(''):'<p class="hmiss">هذا الرابط ناقص. صوّروا الرمز من الشاشة مرة ثانية.</p>';}
  else body='<p class="hmiss">هذا الرابط ناقص. صوّروا الرمز من الشاشة مرة ثانية.</p>';
  return `<main class="hostpg" aria-labelledby="hph"><header class="hph"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><div><h1 id="hph">بطاقة المقدّم</h1><p>${sub}</p></div></header>
  <p class="hwarn">${icon('eye')}هذي الشاشة لك بس، لا توريها أحد.</p>${body}</main>`;}

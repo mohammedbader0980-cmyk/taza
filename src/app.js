@@ -45,8 +45,8 @@ function newDeal(){S.deal={};CATS.forEach(c=>{c.q=c.pool;});const tk=[];S.picks.
 function hardPick(c){const seen=qsGet(),cand=c.q.map((q,i)=>({i:i,t:TIER(q[0]),s:seen[qh(q)]||0,r:Math.random()})).filter(x=>x.t===2).sort((a,b)=>a.s-b.s||a.r-b.r);return cand.length?cand[0].i:c.q.length-1;}
 const nQ=n=>n===1?'سؤال واحد':n===2?'سؤالين':n<=10?n+' أسئلة':n+' سؤالًا';
 let QSC={};
-const LIFE=[{k:'hint',b:'تلميح'},{k:'dbl',b:'دبل النقاط'},{k:'time',b:'30 ثانية زيادة'},{k:'swap',b:'بدّل السؤال'},{k:'two',b:'جوابين'},{k:'pit',b:'الحفرة'},{k:'trap',b:'الفخ'}];
-const LD={hint:'يكشف أول حرف من الجواب',dbl:'السؤال بضعف نقاطه',time:'نص دقيقة زيادة',swap:'سؤال ثاني من نفس المستوى',two:'تجاوبون مرتين',pit:'لو جاوبتوا صح، تنخصم نفس النقاط من الفريق الثاني',trap:'ما تعرفونه؟ عطوه الفريق الثاني، ولو غلطوا تنخصم نقاطه منهم'},LDEF=['hint','dbl','time'];
+const LIFE=[{k:'hint',b:'تلميح'},{k:'dbl',b:'دبل النقاط'},{k:'time',b:'30 ثانية زيادة'},{k:'swap',b:'بدّل السؤال'},{k:'two',b:'جوابين'},{k:'pit',b:'الحفرة'},{k:'trap',b:'الفخ'},{k:'call',b:'اتصال بصديق'},{k:'ggl',b:'جوجلها'},{k:'gam',b:'يا تصيب يا تخيب'},{k:'jail',b:'السجن'}];
+const LD={hint:'يكشف أول حرف من الجواب',dbl:'السؤال بضعف نقاطه',time:'نص دقيقة زيادة',swap:'سؤال ثاني من نفس المستوى',two:'تجاوبون مرتين',pit:'لو جاوبتوا صح، تنخصم نفس النقاط من الفريق الثاني',trap:'ما تعرفونه؟ عطوه الفريق الثاني، ولو غلطوا تنخصم نقاطه منهم',call:'اتصلوا بأي أحد يساعدكم، وعندكم نص دقيقة زيادة',ggl:'دوّروا الجواب في جوجل، 15 ثانية بس',gam:'لو صح تاخذون 3 أضعاف النقاط، ولو غلط تنخصم منكم ضعفها',jail:'لاعب من الفريق الثاني ينسجن: ما يشارك في هالسؤال'},LDEF=['hint','dbl','time'];
 const lifeOf=i=>LIFE.filter(l=>!LOFF[l.k]&&(S.teams[i].life||LDEF).includes(l.k));
 const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
@@ -517,7 +517,7 @@ function render(){
  if(MYG.on){app.innerHTML=mygView()+ovs();return;}
  const k=sig(document.activeElement);
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
- const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
+ const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),top:()=>topView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
  app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
@@ -695,7 +695,7 @@ function fmtStage(cu,q,m){const k=m.k,a=ansText(cu,q);
  if(k==='ord'){const it=Array.isArray(q[5].it)?q[5].it:[];return `<div class="stage ordst" id="stage"><ol class="ordl">${it.map((x,j)=>`<li><span class="cn">${'أبجدهوزح'[j]||j+1}</span>${esc(x)}</li>`).join('')}</ol></div>`;}
  return '';}
 // وسائل المساعدة اللي ما لها معنى في بعض الأسئلة
-function lifeNo(cu,k){const q=byId[cu.c].q[cu.i],f=qk(q);if(k==='pit')return f==='feud'||isFeud();if(k==='trap')return f==='feud'||isFeud()||!STEAL_ON||S.mode==='buzz'||!!(cu.m&&cu.m.k==='near')||cu.sp==='steal';if(k==='swap')return !swapPool(cu).length;if(k==='two')return f==='tf'||f==='near'||f==='feud';if(k==='hint')return f==='tf'||f==='feud';return false;}
+function lifeNo(cu,k){const q=byId[cu.c].q[cu.i],f=qk(q);if(k==='gam')return isFeud()||f==='feud'||!!cu.dbl;if(k==='dbl')return !!cu.gam;if(k==='jail')return !(S.players[1-S.turn]||[]).length;if(k==='pit')return f==='feud'||isFeud();if(k==='trap')return f==='feud'||isFeud()||!STEAL_ON||S.mode==='buzz'||!!(cu.m&&cu.m.k==='near')||cu.sp==='steal';if(k==='swap')return !swapPool(cu).length;if(k==='two')return f==='tf'||f==='near'||f==='feud';if(k==='hint')return f==='tf'||f==='feud';return false;}
 function swapPool(cu){const c=byId[cu.c],cur=c.q[cu.i],have=new Set(c.q.map(qh)),rest=c.q.filter((x,i)=>i!==cu.i),all=(c.pool||c.q).filter(x=>TIER(x[0])===TIER(cur[0])&&!have.has(qh(x))),ok=all.filter(x=>!rest.some(y=>clash(x,y)));return ok.length?ok:all;}
 function mmOf(mq){return mq&&typeof mq==='object'&&mq.k?{k:mq.k,s:mq.s||'',f:mq.f||'',t:mq.t||'',v:mq.v||'',a:+mq.a||0,b:+mq.b||0,mode:mq.mode||'',l:mq.l||'',e:mq.e||'',o:Array.isArray(mq.o)?mq.o:null,x:mq.x||'',n:+mq.n||0,g:mq.g||''}:null;}
 // بدّل السؤال: سؤال ما انلعب من نفس المستوى، والوقت يرجع كامل
@@ -880,7 +880,7 @@ function snapshot(){
   tm:t.map((x,i)=>({n:x.name,s:x.score,u:LIFE.filter(l=>x.used[l.k]).map(l=>l.k),l:(x.life||LDEF).slice(0,3),k:S.stk.t===i?S.stk.n:0})),
   b:S.picks.filter(id=>byId[id]).map(id=>{const c=byId[id];return {id,n:unesc(c.n),pt:c.q.map(q=>q[0]),p:c.q.map((q,i)=>{const w=S.played[id+':'+i];return w===undefined?9:w;})};})};
  if(S.screen==='board'&&S.cur){const cu=S.cur,c=byId[cu.c],q=c.q[cu.i];
-  o.cur={k:cu.c+':'+cu.i,c:unesc(c.n),col:colOf(cu.c),p:q[0],q:unesc(qText(cu,q)),a:ansText(cu,q),m:cu.m?{k:cu.m.k,f:cu.m.f||''}:null,mp:!!cu.mplay,md:!!cu.mdone,n:unesc(q[3]||''),ai:!!c.ai,ph:cu.phase,rev:!!cu.rev,up:!!cu.up,pa:!!cu.paused,dbl:!!cu.dbl,two:!!cu.two,pit:!!cu.pit,trap:!!cu.trap,hint:!!cu.hint,ex:!!cu.extra,rem:Math.ceil(Math.max(0,cu.endAt?(cu.endAt-Date.now())/1000:cu.rem)),sp:cu.sp||'',it:!!cu.intro,bz:typeof cu.buzz==='number'?cu.buzz:-1,lk:Array.isArray(cu.lock)?cu.lock.slice(0,2):[false,false],win:typeof cu.win==='number'?cu.win:-1,pl:cu.pl||''};if(cu.m&&cu.m.k==='feud'){o.cur.fa=fdAns(q).map(a=>[unesc(a[0]).slice(0,30),+a[1]||0]);o.cur.fd=(cu.fd||[]).slice(0,8);o.cur.fx=cu.fx||0;}}
+  o.cur={k:cu.c+':'+cu.i,c:unesc(c.n),col:colOf(cu.c),p:q[0],q:unesc(qText(cu,q)),a:ansText(cu,q),m:cu.m?{k:cu.m.k,f:cu.m.f||''}:null,mp:!!cu.mplay,md:!!cu.mdone,n:unesc(q[3]||''),ai:!!c.ai,ph:cu.phase,rev:!!cu.rev,up:!!cu.up,pa:!!cu.paused,dbl:!!cu.dbl,two:!!cu.two,pit:!!cu.pit,trap:!!cu.trap,call:!!cu.call,ggl:!!cu.ggl,gam:!!cu.gam,jail:!!cu.jail,hint:!!cu.hint,ex:!!cu.extra,rem:Math.ceil(Math.max(0,cu.endAt?(cu.endAt-Date.now())/1000:cu.rem)),sp:cu.sp||'',it:!!cu.intro,bz:typeof cu.buzz==='number'?cu.buzz:-1,lk:Array.isArray(cu.lock)?cu.lock.slice(0,2):[false,false],win:typeof cu.win==='number'?cu.win:-1,pl:cu.pl||''};if(cu.m&&cu.m.k==='feud'){o.cur.fa=fdAns(q).map(a=>[unesc(a[0]).slice(0,30),+a[1]||0]);o.cur.fd=(cu.fd||[]).slice(0,8);o.cur.fx=cu.fx||0;}}
  if(S.screen==='final'&&S.fin){const f=S.fin,c=byId[f.c],q=c.q[f.i];o.fin={c:unesc(c.n),ph:f.ph,lk:f.lock.slice(0,2),ok:f.ok.slice(0,2),q:f.ph==='bet'?'':unesc(q[1]),a:unesc(q[2]),n:unesc(q[3]||'').slice(0,160),rem:Math.ceil(Math.max(0,f.endAt?(f.endAt-Date.now())/1000:f.rem)),up:!!f.up};}
  if(S.screen==='end'){const m=mvp();if(m)o.mvp={n:m.n,t:m.t,p:m.p};if(Array.isArray(S.lastFin))o.lf=S.lastFin.map(x=>({b:+x.bet||0,ok:!!x.ok}));}
  if(S.screen==='end'){o.w=winner();if(S.tb){const c=byId[S.tb.c],q=c.q[S.tb.i];o.tb={c:unesc(c.n),p:q[0],q:unesc(q[1]),a:unesc(q[2]),n:unesc(q[3]||''),rev:!!S.tb.rev};}}
@@ -989,7 +989,7 @@ function rQ(cu,t,turn){
  if(cu.rev)ctr=`<div class="racts"><span class="lab">${win>=0?'صح! النقاط من نصيب '+nm(win):'مين جاوب صح؟'}</span><div class="two">${[0,1].map(i=>`<button type="button" class="btn team" style="${tcs(i)}" data-act="rc" data-a="award" data-t="${i}">${nm(i)} <span class="ltr">+${p*g*(i===turn&&cu.dbl?2:1)}</span></button>`).join('')}</div>${win>=0?'':'<button type="button" class="btn ghost" data-act="rc" data-a="award" data-t="-1">ولا أحد</button>'}</div>`;
  else if(bz&&bzT>=0)ctr=`<div class="rbz" style="${tcs(bzT)}"><span>ضغطوا الجرس</span><b>${nm(bzT)}</b></div><div class="racts"><div class="two"><button type="button" class="btn dark go" data-act="rc" data-a="bok">صح</button><button type="button" class="btn ghost" data-act="rc" data-a="bno">غلط</button></div></div>`;
  else ctr=`<div class="racts">${mbtn}${bz?`<p class="rwait">${cu.up?'خلص الوقت.':'بانتظار الجرس…'}${lk[0]!==lk[1]?' '+nm(lk[0]?0:1)+' جاوبوا غلط.':''}</p>`:''}<button type="button" class="btn dark go" data-act="rc" data-a="reveal">أظهر الجواب على الشاشة</button>${!bz&&cu.ph==='main'&&mk!=='near'?`<button type="button" class="btn team" style="${tcs(o)}" data-act="rc" data-a="steal">فرصة الرد: ${nm(o)}</button>`:''}${life}<div class="two">${cu.up?'':`<button type="button" class="btn ghost" data-act="rc" data-a="pause">${cu.pa?'كمّل الوقت':'وقّف الوقت'}</button>`}${R.tts?`<button type="button" class="btn ghost" data-act="rc" data-a="readq">${icon('vol')}اقرأ السؤال</button>`:''}</div><button type="button" class="btn ghost" data-act="rc" data-a="cancel">رجوع للوحة</button></div>`;
- return `<article class="rq" style="--cc:${col}">${band}<p class="rwho" style="${tcs(at)}">${lab}: ${nm(at)}${!bz&&cu.ph==='main'&&cu.pl?' ('+esc(cu.pl)+')':''}${cu.dbl?' (دبل النقاط)':''}${cu.two?' (جوابين)':''}${cu.pit?' (الحفرة)':''}${cu.trap?' (الفخ)':''}${spn?' ('+spn+')':''}</p><p class="rqq">${esc(cu.q||'')}</p>${fdl||ans}${cu.up&&!bz?'<p class="timeup">خلص الوقت!</p>':''}${ctr}</article>`;}
+ return `<article class="rq" style="--cc:${col}">${band}<p class="rwho" style="${tcs(at)}">${lab}: ${nm(at)}${!bz&&cu.ph==='main'&&cu.pl?' ('+esc(cu.pl)+')':''}${cu.dbl?' (دبل النقاط)':''}${cu.two?' (جوابين)':''}${cu.pit?' (الحفرة)':''}${cu.trap?' (الفخ)':''}${cu.gam?' (يا تصيب يا تخيب)':''}${cu.jail?' (في السجن: '+esc(cu.jail)+')':''}${spn?' ('+spn+')':''}</p><p class="rqq">${esc(cu.q||'')}</p>${fdl||ans}${cu.up&&!bz?'<p class="timeup">خلص الوقت!</p>':''}${ctr}</article>`;}
 function rFinal(f,t){
  const nm=i=>esc(t[i]&&t[i].n||''),lk=Array.isArray(f.lk)?f.lk:[],ok=Array.isArray(f.ok)?f.ok:[];
  const band=x=>`<div class="rband"><b>رهان الختام: ${esc(f.c||'')}</b>${x||''}</div>`;
@@ -1137,7 +1137,9 @@ function launcher(){
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا ${esc(GCFG.taza.n)}</span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا ${esc(GCFG.feud.n)}</span></button>`}
   <button type="button" class="lcard lhrf" data-act="pickgame" data-g="hrf"><span class="lart" aria-hidden="true">${['ح','ر','و','ف','ع','م','ب','ق'].map((x,i)=>`<i class="${i===1||i===4?'a':i===6?'b':''}">${x}</i>`).join('')}</span><b>حروف</b><span class="ld">لوحة حروف سداسية: كل حرف وراه سؤال جوابه يبدأ فيه. جاوبوا وخذوا الخلايا، وأول فريق يوصّل بين جهتيه يفوز.</span><span class="lgo">العبوا حروف</span></button>
+  <button type="button" class="lcard ltop" data-act="pickgame" data-g="top"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<i class="${n===1?'a':n===10?'b':''}">${n}</i>`).join('')}</span><b>توب 10</b><span class="ld">قائمة مخفية من 10، مثل «أطول 10 أنهار» أو «أطول 10 سور». الفريقين يتناوبون يخمّنون عناصرها، والأصعب نقاطه أكثر.</span><span class="lgo">العبوا توب 10</span></button>
  </div></section>
+ ${lifeBand()}
  ${!STORE&&!PREVIEW?giftBand():''}
  ${STORE?(packs().length?'<section class="qsec"><p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p></section>':''):`<section class="qsec" aria-labelledby="levh"><h2 class="qpill" id="levh">رمز فعالية</h2><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز من مسابقة أو مناسبة؟ اكتبوه هني.</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form></section>`}
  ${qfoot(nFeud)}</main>`;}
@@ -2070,6 +2072,7 @@ function hwBack(){
  const k=()=>JSON.stringify([S.screen,S.menu,!!S.cur,S.cur&&S.cur.phase,TOUR,GSEL,!!S.tb,!!(VE&&VE.sel>=0)]),b=k();
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  if(k()!==b)return;
+ if(S.screen==='top'&&typeof TP!=='undefined'){if(TP.ask)ACT.tpquitno();else if(TP.ph==='play')ACT.tpquit();else ACT.tolaunch();return;}
  if(S.screen==='hrf'){if(HF.ask)ACT.hquitno();else if(HF.cur)ACT.hnone();else if(HF.ph==='play')ACT.hquit();else ACT.tolaunch();return;}
  if(S.screen==='board'&&!S.cur){ACT.menu();return;}
  if(S.screen==='pick'||S.screen==='end'){ACT.home();return;}
@@ -2077,7 +2080,7 @@ function hwBack(){
  const A=CAPN().App;if(A&&A.minimizeApp)A.minimizeApp();}
 try{const A=CAPN().App;if(A&&A.addListener)A.addListener('backButton',hwBack);}catch(e){}
 // v60: زر الرجوع في المتصفح وسط اللعبة كان يطلّعكم من الصفحة كلها. الحين يرجع خطوة داخل اللعبة (نفس زر الرجوع في أندرويد)
-function inGame(){return MODE()==='tv'&&S&&(S.screen==='board'||S.screen==='hrf'&&HF&&HF.ph==='play');}
+function inGame(){return MODE()==='tv'&&S&&(S.screen==='board'||S.screen==='hrf'&&HF&&HF.ph==='play'||S.screen==='top'&&typeof TP!=='undefined'&&TP&&TP.ph==='play');}
 function dlgFocus(){try{const ds=app.querySelectorAll('[role=dialog][aria-modal=true]'),d=ds[ds.length-1];if(!d||d.contains(document.activeElement))return;const f=d.querySelector('[autofocus]')||d.querySelector('button:not([disabled]),a[href]');if(f)f.focus({preventScroll:true});}catch(e){}}
 function backGuard(){try{if(inGame()&&!(history.state&&history.state.qg))history.pushState({qg:1},'',location.href);}catch(e){}}
 window.addEventListener('popstate',()=>{if(!S||MODE()!=='tv')return;if(S.screen==='board'||S.screen==='hrf'){const was=S.screen;try{if(S.screen==='board'&&!S.cur&&!S.menu)ACT.menu();else hwBack();}catch(e){}if(S.screen===was||inGame())backGuard();}});
@@ -2279,6 +2282,9 @@ function credView(){const W=wimgs(),rows=Object.keys(W).filter(id=>wikOk(W[id].u
  return `<div class="ov sheetov" role="dialog" aria-modal="true" aria-labelledby="crh"><div class="sheet shop cred"><button type="button" class="x" data-act="credx" aria-label="سكّروا">✕</button><h2 id="crh">مصادر الصور</h2><p class="sub">صور الفئات من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a>، وكلها برخص حرّة (مثل CC BY-SA). اسم المصوّر ورخصة كل صورة في صفحتها. الرسمات بالإيموجي من خطوط الجهاز نفسه.</p>${rows?`<ul class="credl">${rows}</ul>`:'<p class="sub">ما انحملت صور للحين.</p>'}</div></div>`;}
 function giftList(){try{const L=JSON.parse(localStorage.getItem(GIFTK)||'[]');return Array.isArray(L)?L.filter(g=>g&&typeof g.ref==='string').slice(0,30):[];}catch(e){return [];}}
 function giftSave(L){try{localStorage.setItem(GIFTK,JSON.stringify(L.slice(0,30)));}catch(e){}}
+// v64: عرض وسائل المساعدة في الصفحة الرئيسية
+const LCOL={hint:'#3d6fd8',dbl:'#c9922f',time:'#2f8f86',swap:'#7a54d6',two:'#4f8a3a',pit:'#a0643a',trap:'#c4a020',call:'#2e7d4f',ggl:'#2f5fa8',gam:'#b3264a',jail:'#4a4a52'};
+function lifeBand(){return `<section class="qsec lifeband" aria-labelledby="lbh"><div class="lbtx"><h2 id="lbh">وسائل <span>المساعدة</span></h2><p>كل فريق يختار ${LDEF.length} وسائل من ${LIFE.length} قبل اللعبة. استخدموها صح، وقلبوا النتيجة!</p></div><div class="lbgrid">${LIFE.map(l=>`<div class="lbc" style="--lc:${LCOL[l.k]||'#555'}"><span class="lbi" aria-hidden="true">${icon(l.k)}</span><div><b>${l.b}</b><small>${LD[l.k]||''}</small></div></div>`).join('')}</div></section>`;}
 function giftBand(){return `<section class="qsec giftband" aria-labelledby="gfh"><div class="gfart" aria-hidden="true"><span class="gfbox"><b>🎁</b></span><i></i><i></i><i></i></div><div class="gftx"><h2 id="gfh">اهدوا أحبابكم</h2><p>اشتروا كود ألعاب وارسلوه لأي أحد تحبونه: عيد، تخرّج، أو بس عشان تسهرون مع بعض.</p><div class="row"><button type="button" class="btn go" data-act="giftopen">${icon('gift')}قسم الهدايا</button><button type="button" class="btn ghost" data-act="giftopen" data-tab="take">عندي كود هدية</button></div></div></section>`;}
 function giftView(){if(!GF.open)return '';const L=giftList(),t=GF.tab;
  const tabs=`<div class="gftabs" role="tablist">${[['give','اهدوا ألعاب'],['take','استلموا هديتكم'],['mine','هداياي'+(L.length?' ('+L.length+')':'')]].map(([k,n])=>`<button type="button" role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-act="gftab" data-tab="${k}">${n}</button>`).join('')}</div>`;
@@ -2583,20 +2589,23 @@ const ACT={
   if(d.k==='swap'){swapQ(cu);return;}
   if(d.k==='two')cu.two=true;
   if(d.k==='pit')cu.pit=true;
+  if(d.k==='call'||d.k==='ggl'){const add=d.k==='call'?30:15;cu[d.k]=true;if(cu.endAt)cu.endAt+=add*1000;else cu.rem+=add;say([{text:d.k==='call'?'اتصلوا بصديق! عندكم نص دقيقة زيادة':'جوجلوها! عندكم 15 ثانية تدوّرون',mine:true}]);}
+  if(d.k==='gam')cu.gam=true;
+  if(d.k==='jail'){const L=S.players[1-S.turn]||[],n=L.length?L[(S.pi[1-S.turn]||0)%L.length]:'';cu.jail=n;say([{text:'في السجن: '+n+' (ما يشارك في هالسؤال)',mine:true}]);}
   if(d.k==='trap'){cu.trap=true;cu.dbl=false;ACT.steal();say([{text:'الفخ! '+S.teams[1-S.turn].name+' يجاوبون، ولو غلطوا تنخصم منهم '+byId[cu.c].q[cu.i][0]+' نقطة',mine:true}]);return;}
   if(d.k==='hint')cu.hint=true;
   if(d.k==='dbl')cu.dbl=true;
   if(d.k==='time'){cu.extra=true;if(cu.endAt)cu.endAt+=30000;else cu.rem+=30;}
   const run=!!timer;stopTimer();render();if(run)startTimer();},
  award(d){const cu=S.cur;if(!cu||!cu.rev)return;const t=+d.t;if(t!==-1&&t!==0&&t!==1)return;mediaStop();
-  const q=byId[cu.c].q[cu.i];let p=isFeud()?fdBank(cu):q[0];if(cu.sp==='gold')p*=2;if(t===S.turn&&cu.dbl)p*=2;if(isFeud()&&t>=0){S.fdg=S.fdg||{};S.fdg[cu.i]=p;}
+  const q=byId[cu.c].q[cu.i];let p=isFeud()?fdBank(cu):q[0];if(cu.sp==='gold')p*=2;if(t===S.turn&&cu.dbl)p*=2;if(t===S.turn&&cu.gam)p*=3;if(isFeud()&&t>=0){S.fdg=S.fdg||{};S.fdg[cu.i]=p;}
   const before=t>=0?S.teams[t].score:0;let took=0,oBefore=0;
   if(t>=0){S.teams[t].score+=p;
    if(cu.sp==='steal'){const ot=S.teams[1-t];oBefore=ot.score;took=Math.min(q[0],Math.max(0,ot.score));ot.score-=took;}
    if(t===S.turn&&cu.pl){const k=t+'|'+cu.pl;S.pp[k]=(S.pp[k]||0)+p;}}
   // v62: الحفرة (صح = تنخصم من الثاني) والفخ (ولا أحد = تنخصم من الفريق اللي انعطى السؤال)
-  let pen=0,pt=-1,pB=0;const pitHit=cu.pit&&t===S.turn,trapHit=cu.trap&&t===-1;if(pitHit)pt=1-t;if(trapHit)pt=1-S.turn;
-  if(pt>=0){const o=S.teams[pt];pB=o.score;pen=Math.min(q[0],Math.max(0,o.score));o.score-=pen;}
+  let pen=0,pt=-1,pB=0;const pitHit=cu.pit&&t===S.turn,trapHit=cu.trap&&t===-1;if(pitHit)pt=1-t;if(trapHit)pt=1-S.turn;const gamHit=cu.gam&&t!==S.turn&&pt<0;if(gamHit)pt=S.turn;
+  if(pt>=0){const o=S.teams[pt];pB=o.score;pen=Math.min(gamHit?q[0]*2:q[0],Math.max(0,o.score));o.score-=pen;}
   if(S.players[S.turn].length)S.pi[S.turn]=(S.pi[S.turn]+1)%S.players[S.turn].length;
   const was=S.stk.t>=0?{t:S.stk.t,n:S.stk.n}:null;
   if(t>=0){S.stk=S.stk.t===t?{t:t,n:S.stk.n+1}:{t:t,n:1};if(S.stk.n>S.bst.n)S.bst={t:t,n:S.stk.n};}else S.stk={t:-1,n:0};
@@ -2609,7 +2618,7 @@ const ACT={
   if(t>=0){snd('ding');if(hot)setTimeout(()=>snd('fire'),260);countUp(t,before,S.teams[t].score);stamp('+'+p,hot?'ولّعت! '+hot+' ورا بعض':ln+' '+S.teams[t].name,TC[t],true,hot>0);
    if(took){const ot=1-t,el=app.querySelector(`.tm[data-t="${ot}"] .sc`);if(el)el.textContent=oBefore;setTimeout(()=>{snd('steal');countUp(ot,oBefore,S.teams[ot].score);if(!S.cur&&S.screen==='board')stamp('−'+took,'انسرقت من '+S.teams[ot].name,TC[ot],true);},1350);}}
   else{snd('none');stamp('ولا أحد',ln,'#9fb5aa',false);}
-  if(pen){const el=app.querySelector(`.tm[data-t="${pt}"] .sc`);if(el)el.textContent=pB;setTimeout(()=>{snd('steal');countUp(pt,pB,S.teams[pt].score);if(!S.cur&&S.screen==='board')stamp('−'+pen,(trapHit?'وقعوا في الفخ: ':'طاحوا في الحفرة: ')+S.teams[pt].name,TC[pt],true);},took?2600:1350);}
+  if(pen){const el=app.querySelector(`.tm[data-t="${pt}"] .sc`);if(el)el.textContent=pB;setTimeout(()=>{snd('steal');countUp(pt,pB,S.teams[pt].score);if(!S.cur&&S.screen==='board')stamp('−'+pen,(trapHit?'وقعوا في الفخ: ':gamHit?'ما صابت: ':'طاحوا في الحفرة: ')+S.teams[pt].name,TC[pt],true);},took?2600:1350);}
   if(toFinal)setTimeout(()=>{if(S.screen==='board'&&!S.cur&&Object.keys(S.played).length>=TOT())startFinal();},took?2900:1600);
   else if(done&&!isFeud())setTimeout(()=>{snd('fan');endVoice();},t>=0?950:550);
   else say([{text:(t>=0?`${ln} ${p} نقطة لـ${S.teams[t].name}`:ln)+(hot?`. ولّعت! ${nQ(hot)} ورا بعض`:'')+(out?`. وانطفت نار ${S.teams[out.t].name}`:''),mine:true}]);},
