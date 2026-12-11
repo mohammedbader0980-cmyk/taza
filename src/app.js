@@ -263,7 +263,21 @@ function home(){
   <div class="vrow"${cap('room')}><button type="button" class="btn ghost sm" data-act="toremote">${icon('phone')}هذا جوال المقدّم</button><p class="note">افتحوا الرابط في جوال المقدّم واضغطوا هنا: يشوف الأجوبة قبل الكل ويتحكّم باللعبة.</p></div>
  </div></div></main>`;}
 // v62: رسمة الفئة: إيموجي كبير في النص واثنين صغار على الجنب فوق خلفية بلون الفئة
-function artOf(c){const a=typeof CART!=='undefined'&&CART[c.id];if(!a)return `<span class="ic" style="--cc:${c.cc}">${icon(c.ic)}</span>`;const e=a.split(' ');return `<span class="ic cart" style="--cc:${c.cc}" aria-hidden="true"><i class="ca1">${e[0]}</i>${e[1]?`<i class="ca2">${e[1]}</i>`:''}${e[2]&&e[2]!=='•'?`<i class="ca3">${e[2]}</i>`:''}<span class="cfl"></span></span>`;}
+// v63: صورة حقيقية من ويكيميديا كومنز (برخصة حرّة بس) فوق الرسمة؛ لو ما وصلت الصورة تظل الرسمة
+const WIK='qatch-wimg2';let WIMG=null,wikBusy=false,wikTried=false;
+function wimgs(){if(!WIMG){try{WIMG=JSON.parse(localStorage.getItem(WIK)||'{}');}catch(e){WIMG={};}if(!WIMG||typeof WIMG!=='object'||Array.isArray(WIMG))WIMG={};}return WIMG;}
+const wikOk=u=>typeof u==='string'&&/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[^"'<>\s]+$/.test(u);
+function wikImg(id){const w=wimgs()[id];return w&&wikOk(w.u)?w.u:'';}
+function wikLoad(){if(wikBusy||wikTried||typeof CWIKI==='undefined'||typeof fetch!=='function')return;const W=wimgs(),now=Date.now(),need=Object.keys(CWIKI).filter(id=>!W[id]||now-(+W[id].ts||0)>30*864e5);if(!need.length)return;wikBusy=true;wikTried=true;
+ const titles=[...new Set(need.map(id=>CWIKI[id]))],chunks=[];for(let i=0;i<titles.length;i+=40)chunks.push(titles.slice(i,i+40));
+ Promise.all(chunks.map(ch=>fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=480&pilicense=free&titles='+encodeURIComponent(ch.join('|'))).then(r=>r.ok?r.json():null).catch(()=>null))).then(rs=>{
+  const map={};rs.forEach(r=>{if(!r||!r.query)return;const back={};(r.query.normalized||[]).forEach(n=>{back[n.to]=n.from;});(r.query.redirects||[]).forEach(n=>{back[n.to]=back[n.from]||n.from;});
+   Object.values(r.query.pages||{}).forEach(pg=>{const from=back[pg.title]||pg.title,u=pg.thumbnail&&pg.thumbnail.source;map[from]={u:wikOk(u)?u:'',f:typeof pg.pageimage==='string'?pg.pageimage.slice(0,200):''};});});
+  need.forEach(id=>{const m=map[CWIKI[id]];if(m)W[id]={u:m.u,f:m.f,ts:now};});
+  try{localStorage.setItem(WIK,JSON.stringify(W));}catch(e){}wikBusy=false;wikPaint();}).catch(()=>{wikBusy=false;});}
+function wikPaint(){document.querySelectorAll('.cart[data-wid]').forEach(el=>{const u=wikImg(el.dataset.wid);if(u&&!el.querySelector('.cwi')){el.insertAdjacentHTML('beforeend',`<img class="cwi" src="${esc(u)}" alt="" loading="lazy" decoding="async">`);el.classList.add('hasimg');}});}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('cwi')){const p=t.parentNode;t.remove();if(p)p.classList.remove('hasimg');}},true);
+function artOf(c){const a=typeof CART!=='undefined'&&CART[c.id];if(!a)return `<span class="ic" style="--cc:${c.cc}">${icon(c.ic)}</span>`;const e=a.split(' '),wu=wikImg(c.id);return `<span class="ic cart${wu?' hasimg':''}" style="--cc:${c.cc}" data-wid="${c.id}" aria-hidden="true"><i class="ca1">${e[0]}</i>${e[1]?`<i class="ca2">${e[1]}</i>`:''}${e[2]&&e[2]!=='•'?`<i class="ca3">${e[2]}</i>`:''}<span class="cfl"></span>${wu?`<img class="cwi" src="${esc(wu)}" alt="" loading="lazy" decoding="async">`:''}</span>`;}
 function catCard(c,sn,p,t){
  const k=p.indexOf(c.id),o=k<0?-1:k<3?0:1;
  return `<button type="button" class="cat${k>=0?' sel':''}${c.ai?' ai':''}${c.media?' media':''}" data-act="pick" data-id="${c.id}" data-name="${esc(unesc(c.n)+' '+(c.t||''))}" aria-pressed="${k>=0}" style="${o>=0?tcs(o):''}">${o>=0?`<span class="own" aria-label="اختيار ${esc(t[o].name)}">${esc(ini(t[o].name))}</span>`:''}<span class="cinfo" aria-hidden="true" title="${esc((c.t||'')+(c.t?'، ':'')+nQ((c.pool||c.q).length))}">i</span>${c.img?`<span class="ic cimg" style="--cc:${c.cc}"><img src="${esc(c.img)}" alt=""></span>`:artOf(c)}<b>${c.n}</b><span class="meta">${c.f?`<span class="new">محدّثة ${c.f}</span>`:c.t?`<span>${c.t}</span>`:''}${(()=>{const pl=c.pool||c.q,fr=pl.filter(q=>!QSC[qh(q)]).length;return `<span class="qc${fr<pl.length?' part':''}">${fr===pl.length?nQ(pl.length):fr?'باقي '+fr+' جديدة':'لعبتوها كلها'}</span>`;})()}</span></button>`;}
@@ -497,6 +511,7 @@ function render(){
  if(MODE()==='admin'){renderAdmin();return;}
  if(WEB&&!STORE)setTimeout(backGuard,0);
  setTimeout(dlgFocus,0);
+ if(S.screen==='pick')setTimeout(wikLoad,400);
  if(GATE.on&&S.screen==='home'&&!GSEL){app.innerHTML=gateView();return;}
  if(DLY.on){app.innerHTML=dailyView()+ovs();return;}
  if(MYG.on){app.innerHTML=mygView()+ovs();return;}
@@ -504,7 +519,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -1135,7 +1150,7 @@ function qfoot(nFeud){const L=STORE?[]:BRAND.links,wa=String(BRAND.sup||SUPWA),i
  const mailIc='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  return `<footer class="qfoot"><div class="qfr"><div class="qfb"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></div>
  <div class="qfc" aria-label="تواصلوا معنا"><a class="qfbtn" href="${esc(wa)}" target="_blank" rel="noopener">${icon('chat')}<span>${isWa?'واتساب الدعم':'الدعم والتواصل'}</span></a><a class="qfbtn" href="mailto:${SUPMAIL}">${mailIc}<span>راسلونا بالإيميل</span></a></div></div>
- <nav class="qfl" aria-label="روابط">${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="privacy.html#terms" target="_blank" rel="noopener">شروط الاستخدام</a>':''}${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':''}${!STORE?`<span class="qstores">${icon('phone')}قريباً على App Store وGoogle Play</span>`:''}</nav>
+ <nav class="qfl" aria-label="روابط">${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="privacy.html#terms" target="_blank" rel="noopener">شروط الاستخدام</a>':''}<button type="button" class="alink" data-act="credopen">مصادر الصور</button>${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':''}${!STORE?`<span class="qstores">${icon('phone')}قريباً على App Store وGoogle Play</span>`:''}</nav>
  <p class="note lfoot">${NQ.toLocaleString('en')} سؤال في 3 ألعاب. أجوبة «وش قالوا الناس؟» ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p><p class="qcopy" dir="ltr">© 2026 QAtch</p></footer>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
  return `<div class="fdrounds">${c.q.map((q,i)=>{const w=S.played[id+':'+i],m=fdMult(q),lab=`الجولة ${i+1}`;
@@ -2259,6 +2274,9 @@ function isIOSApp(){try{return !!(window.Capacitor&&Capacitor.getPlatform&&Capac
 function balChip(){if(!WEB||PREVIEW||freeAll())return '';const u=passUntil(),n=credits();
  return `<button type="button" class="qbal${n||u>Date.now()?' on':''}" data-act="pwopen" aria-label="رصيد الألعاب، اشتروا ألعاب">${icon('game')}<b>${u>Date.now()?'سهرة':!n&&freeLeft()?'1':n}</b><span>${u>Date.now()?'شغّالة':!n&&freeLeft()?'مجانية':n===1?'لعبة':'ألعاب'}</span><em>+</em></button>`;}
 const GF={open:0,tab:'give',sel:'g2',msg:'',bad:0,busy:0},GIFTK='qatch-gifts';
+const CRED={open:0};
+function credView(){const W=wimgs(),rows=Object.keys(W).filter(id=>wikOk(W[id].u)&&W[id].f&&byId[id]).map(id=>`<li><b>${byId[id].n}</b>: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(W[id].f)}" target="_blank" rel="noopener" dir="ltr">${esc(W[id].f.replace(/_/g,' '))}</a></li>`).join('');
+ return `<div class="ov sheetov" role="dialog" aria-modal="true" aria-labelledby="crh"><div class="sheet shop cred"><button type="button" class="x" data-act="credx" aria-label="سكّروا">✕</button><h2 id="crh">مصادر الصور</h2><p class="sub">صور الفئات من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a>، وكلها برخص حرّة (مثل CC BY-SA). اسم المصوّر ورخصة كل صورة في صفحتها. الرسمات بالإيموجي من خطوط الجهاز نفسه.</p>${rows?`<ul class="credl">${rows}</ul>`:'<p class="sub">ما انحملت صور للحين.</p>'}</div></div>`;}
 function giftList(){try{const L=JSON.parse(localStorage.getItem(GIFTK)||'[]');return Array.isArray(L)?L.filter(g=>g&&typeof g.ref==='string').slice(0,30):[];}catch(e){return [];}}
 function giftSave(L){try{localStorage.setItem(GIFTK,JSON.stringify(L.slice(0,30)));}catch(e){}}
 function giftBand(){return `<section class="qsec giftband" aria-labelledby="gfh"><div class="gfart" aria-hidden="true"><span class="gfbox"><b>🎁</b></span><i></i><i></i><i></i></div><div class="gftx"><h2 id="gfh">اهدوا أحبابكم</h2><p>اشتروا كود ألعاب وارسلوه لأي أحد تحبونه: عيد، تخرّج، أو بس عشان تسهرون مع بعض.</p><div class="row"><button type="button" class="btn go" data-act="giftopen">${icon('gift')}قسم الهدايا</button><button type="button" class="btn ghost" data-act="giftopen" data-tab="take">عندي كود هدية</button></div></div></section>`;}
@@ -2402,7 +2420,7 @@ function mygView(){const g=dGet(),st=dStats(),np=Object.keys(S.played||{}).lengt
  <section class="qsec"><h2 class="qpill">سجل ألعابكم</h2>${!WEB?'<p class="anote">السجل يشتغل في الموقع والتطبيق.</p>':!SBS?'<div class="mrow"><div><b>سجّلوا دخول عشان تنحفظ ألعابكم</b><span>وتشوفونها من أي جهاز.</span></div><button type="button" class="btn go" data-act="acc">تسجيل الدخول</button></div>':games==null?'<p class="anote">نحمّل…</p>':!games.length?'<p class="anote">للحين ما فيه ألعاب محفوظة. العبوا وبتطلع هني.</p>':`<ul class="mlist">${games.map(x=>`<li><span class="mg">${x.game==='feud'?'وش قالوا الناس':x.game==='daily'?'تحدي اليوم':'طازة'}</span><b>${x.game==='daily'?x.score0+' نقطة':esc(x.team0||'الفريق الأول')+' '+x.score0+' : '+x.score1+' '+esc(x.team1||'الفريق الثاني')}</b><small>${new Date(x.created_at).toLocaleDateString('ar-OM',{day:'numeric',month:'short'})}</small></li>`).join('')}</ul>`}</section>
  ${qfoot(0)}</main>`;}
 
-function ovs(){return ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'');}
+function ovs(){return ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'');}
 
 // v44: الحركة والسلاسة: دخول ناعم بين الشاشات، تموّج تحت الإصبع، عدّاد نقاط يطلع بالتدريج، وإحساس نابض للأزرار. كله يتوقف لو الجهاز مختار «تقليل الحركة».
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
@@ -2458,6 +2476,7 @@ const ACT={
  ownx(){OWN.open=0;render();},
  owndel(){const id=OWN.id;if(!id)return;S.custom=(S.custom||[]).filter(x=>x.id!==id);S.picks=S.picks.filter(x=>x!==id);delete byId[id];OWN.open=0;OWNMSG='انحذفت الفئة.';save();render();},
  pwx(){PW.open=0;PW.why=0;PW.msg='';render();},
+ credopen(){CRED.open=1;render();},credx(){CRED.open=0;render();},
  // v62: قسم الهدايا (الموقع بس): تشترون كود ألعاب لغيركم، أو تستلمون هدية
  giftopen(d){if(STORE)return;GF.open=1;GF.tab=d&&d.tab||'give';GF.msg='';GF.bad=0;render();},
  gfx(){GF.open=0;GF.msg='';render();},
@@ -2742,6 +2761,7 @@ document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest(
 document.addEventListener('keydown',e=>{
  if(PW.open&&e.key==='Escape'){e.preventDefault();ACT.pwx();return;}
  if(GF.open&&e.key==='Escape'){e.preventDefault();ACT.gfx();return;}
+ if(CRED.open&&e.key==='Escape'){e.preventDefault();ACT.credx();return;}
  if(OWN.open&&e.key==='Escape'){e.preventDefault();ACT.ownx();return;}
  if(MODE()==='admin'){if(e.key==='Escape'&&ADM.ed){e.preventDefault();ADM.ed=null;renderAdmin();}return;}
  if(S&&S.fin&&e.key==='Enter'&&e.target.dataset&&e.target.dataset.bet!==undefined){e.preventDefault();ACT.flock({t:e.target.dataset.bet});return;}

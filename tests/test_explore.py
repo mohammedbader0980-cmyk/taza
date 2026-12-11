@@ -76,6 +76,7 @@ async def run():
                 await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}));localStorage.setItem('taza-tour-feud','1')}catch(e){}")
                 await c.route('**/fonts.googleapis.com/**', lambda r: r.abort()); await c.route('**/fonts.gstatic.com/**', lambda r: r.abort())
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', handler)
+                await c.route('https://en.wikipedia.org/**', lambda r: r.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body='{"query":{"pages":{}}}'))  # v63: category photos (offline here)
                 pg = await c.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:300]))
                 pg.on('console', lambda m: errs.append('console: ' + m.text[:200]) if m.type == 'error' and 'ERR_FAILED' not in m.text and 'status of 500' not in m.text else None)

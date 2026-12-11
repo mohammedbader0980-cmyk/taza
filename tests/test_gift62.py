@@ -58,6 +58,38 @@ async def run():
             missing = await p.evaluate("[...document.querySelectorAll('.qgrp .cat')].filter(e=>!e.querySelector('.cart,.cimg')).map(e=>e.dataset.id).filter(id=>!/^(ai|vc|u_)/.test(id))")
             check(not missing, f'every built-in category has art ({missing[:8]})')
 
+            # ---- real photos from Wikimedia Commons (mocked) ----
+            import base64, io
+            from PIL import Image
+            buf = io.BytesIO(); Image.new('RGB', (480, 320), (200, 120, 40)).save(buf, 'PNG'); png = buf.getvalue()
+            ctxw = await b.new_context(viewport={'width': 1280, 'height': 800})
+            await ctxw.add_init_script(SEEN)
+            await ctxw.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
+            async def wiki(r):
+                from urllib.parse import urlparse, parse_qs
+                q = parse_qs(urlparse(r.request.url).query); ts = q['titles'][0].split('|')
+                pages = {}
+                for i, t in enumerate(ts):
+                    if t == 'Kabsa': pages[str(-i-1)] = {'title': t, 'thumbnail': {'source': 'https://upload.wikimedia.org/wikipedia/en/x/xx/Poster.jpg'}, 'pageimage': 'Poster.jpg'}
+                    else: pages[str(i+1)] = {'title': t, 'thumbnail': {'source': f'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/T{i}.jpg/480px-T{i}.jpg'}, 'pageimage': f'T{i}.jpg'}
+                await r.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps({'query': {'pages': pages}}))
+            await ctxw.route('https://en.wikipedia.org/w/api.php**', wiki)
+            await ctxw.route('https://upload.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='image/png', body=png))
+            wp = await ctxw.new_page(); wp.on('pageerror', lambda e: errs.append(str(e)))
+            await wp.goto(BASE); await wp.wait_for_timeout(800)
+            await wp.click('[data-act=pickgame][data-g=taza]'); await wp.wait_for_timeout(300); await wp.click('[data-act=go]'); await wp.wait_for_timeout(2000)
+            n = await wp.locator('.cart.hasimg .cwi').count()
+            check(n > 50, f'category cards show real photos from Commons ({n})')
+            check(await wp.locator('[data-id=ksaf] .cwi').count() == 0, 'a non-free (en.wikipedia) image is refused and the drawing stays')
+            await wp.reload(); await wp.wait_for_timeout(1000)
+            if await wp.locator('.qgrp .cat').count() == 0:
+                await wp.click('[data-act=pickgame][data-g=taza]'); await wp.wait_for_timeout(300); await wp.click('[data-act=go]'); await wp.wait_for_timeout(400)
+            check(await wp.locator('.cart.hasimg .cwi').count() > 50, 'photos come from the cache on the next visit')
+            await wp.evaluate("(()=>{const w=localStorage.getItem('qatch-wimg2');localStorage.clear();localStorage.setItem('qatch-wimg2',w);})()"); await wp.reload(); await wp.wait_for_timeout(900)
+            await wp.locator('[data-act=credopen]').first.click(); await wp.wait_for_timeout(300)
+            check(await wp.locator('.cred .credl li').count() > 50 and 'commons.wikimedia.org/wiki/File:' in (await wp.locator('.cred .credl a').first.get_attribute('href')), '«مصادر الصور» credits every photo with its Commons page')
+            await ctxw.close()
+
             # ---- lifelines: الحفرة ----
             g = await page()
             await g.click('[data-act=pickgame][data-g=taza]'); await g.wait_for_timeout(300)

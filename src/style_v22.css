@@ -262,3 +262,13 @@ body.hostmode{background:#0E0B1F}
 @supports not (color:color-mix(in srgb,red,blue)){.qgrp .cat .ic.cart{background:radial-gradient(90% 75% at 50% 30%,var(--cc),#120e26 80%)}}
 .gfart .gfbox b{font-size:clamp(64px,10vw,110px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4));transform:rotate(-6deg)}
 .gfart .gfbox{background:radial-gradient(circle at 30% 25%,rgba(255,124,194,.55),rgba(255,63,164,.35) 60%,rgba(184,34,111,.25))}
+
+/* v63: صور حقيقية للفئات (ويكيميديا كومنز) */
+.cart .cwi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;animation:cwIn .4s ease both}
+.cart.hasimg::after{content:"";position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--cc) 55%,transparent));opacity:1;pointer-events:none}
+.cart.hasimg i,.cart.hasimg .cfl{opacity:0}
+@keyframes cwIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cart .cwi{animation:none}}
+.cred .credl{margin:0;padding:0 1rem 0 0;display:grid;gap:.35rem;max-height:55vh;overflow:auto;font-size:.9rem}
+.cred .credl a{color:#29E3FF;word-break:break-word}
+.qfoot .alink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
