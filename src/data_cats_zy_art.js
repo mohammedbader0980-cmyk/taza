@@ -33,7 +33,14 @@ tash:'😂 📺 🇸🇦',tayeb:'📼 📺 🧸',tech:'📱 🤖 💾',tf1:'✅ 
 trv:'✈️ 🧳 🌍',uaec:'🇦🇪 🏙️ 🐪',uaef:'🍛 🇦🇪 🍯',uaes:'🎤 🌟 🇦🇪',und1:'⭐ 🚫 •',und2:'📺 🚫 •',und3:'🏙️ 🚫 •',
 und4:'⚽ 🚫 •',und5:'🍕 🚫 •',wc:'🏆 ⚽ 🌎',wch:'🏆 📜 ⚽',wed:'🖤 ✋ 🎻',wfood:'🍣 🌮 🍝',whist:'🏛️ 📜 🌍',
 who1:'🌟 ❓ 🎤',who2:'⚽ ❓ 👕',who3:'🗼 ❓ 📍',who4:'🦸 ❓ ✨',who5:'👑 ❓ 📜',wly:'🏞️ 🇴🇲 🏰',wnd:'🗿 🏯 🌋',
-ww:'🪖 ✈️ 💣',dc:'🦇 🦸 🌃',kpop:'🎤 💜 🇰🇷',avia:'✈️ 🛫 🧳',wthr:'⛈️ 🌈 🌪️',enrg:'⚡ 🛢️ ☀️',comp:'🏢 📈 💼',art:'🖼️ 🎨 🏛️',wwe:'🤼 🏆 💪',bdor:'🏆 ⚽ ✨',ucl:'🏆 ⭐ ⚽',oldtoy:'🕹️ 🪀 🧩',y26:'📰 2️⃣ 🗓️',zeer:'🗡️ 🏜️ 🐎',zom1:'🔍 🖼️ 👀',zom2:'🔎 🖼️ 👀'
+ww:'🪖 ✈️ 💣',dc:'🦇 🦸 🌃',kpop:'🎤 💜 🇰🇷',avia:'✈️ 🛫 🧳',wthr:'⛈️ 🌈 🌪️',enrg:'⚡ 🛢️ ☀️',comp:'🏢 📈 💼',art:'🖼️ 🎨 🏛️',wwe:'🤼 🏆 💪',bdor:'🏆 ⚽ ✨',ucl:'🏆 ⭐ ⚽',oldtoy:'🕹️ 🪀 🧩',y26:'📰 2️⃣ 🗓️',zeer:'🗡️ 🏜️ 🐎',zom1:'🔍 🖼️ 👀',zom2:'🔎 🖼️ 👀',
+sqr:'🦅 🏜️ 🧤',hjn:'🐪 🐎 🏁',shbg:'🪀 🔵 🪁',bkh:'🪔 🌫️ 🌹',ars:'💍 🎉 🌿',nbt:'📜 🎙️ 🐪',omp:'👑 🇴🇲 📜',bahs:'🇧🇭 🦪 🏎️',
+fd4:'💼 🗣️ 📊',fd5:'✈️ 🗣️ 📊',fd6:'💍 🗣️ 📊',fd7:'🧸 🗣️ 📊',fd8:'📱 🗣️ 📊',
+ktch:'🍳 🔪 🥘',swt:'🍰 🥤 🍯',frt:'🍌 🥕 🍇',fash:'👗 🧵 👞',gadg:'📱 ⌚ 🎧',hmf:'🛋️ 🏠 🪑',
+anc:'🏛️ 🗿 📜',dino:'🦖 🦕 🥚',plnt:'🌴 🌱 🌻',volc:'🌋 🌊 🪨',mth:'🧮 ➕ 🤔',
+asma:'✨ 📖 🕌',adhk:'📿 🤲 🌙',fiqh:'🕌 💧 🧎',
+gflm:'🎬 🏜️ 🍿',bly:'🎬 💃 🇮🇳',trk:'📺 🇹🇷 🌉',qshow:'🎙️ 💰 ❓',
+kabc:'🔤 🔢 ✏️',kclr:'🎨 🔺 🌈',kstr:'📖 🧞 🐢',kjob:'👩‍🚒 👨‍⚕️ 👩‍🏫'
 };
 
 // v63: صورة حقيقية لكل فئة من ويكيميديا كومنز (صور برخصة حرّة بس). اسم صفحة ويكيبيديا الإنجليزية اللي صورتها تمثّل الفئة.
@@ -160,4 +167,28 @@ const CWIKI={
 'comp': 'Skyscraper',
 'art': 'Louvre Pyramid',
 'ucl': 'Football (ball)',
-'oldtoy': 'Rubik\'s Cube'};
+'oldtoy': 'Rubik\'s Cube',
+'sqr': 'Falconry',
+'hjn': 'Camel racing',
+'shbg': 'Marble (toy)',
+'bkh': 'Frankincense',
+'ars': 'Henna',
+'omp': 'Nizwa Fort',
+'bahs': 'Qal\'at al-Bahrain',
+'ktch': 'Kitchen',
+'swt': 'Baklava',
+'frt': 'Fruit',
+'gadg': 'Smartwatch',
+'hmf': 'Majlis',
+'anc': 'Giza pyramid complex',
+'dino': 'Tyrannosaurus',
+'plnt': 'Phoenix dactylifera',
+'volc': 'Volcano',
+'adhk': 'Misbaha',
+'fiqh': 'Prayer rug',
+'gflm': 'Movie theater',
+'bly': 'Mumbai',
+'trk': 'Bosphorus',
+'kclr': 'Rainbow',
+'kstr': 'Book',
+'kjob': 'Fire engine'};

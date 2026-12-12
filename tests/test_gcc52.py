@@ -39,7 +39,7 @@ async def run():
                     await p.locator('[data-act="pickgame"][data-g="taza"]').first.click(); await p.wait_for_timeout(300)
                     if await p.locator('[data-act="opt"][data-k="surp"].on').count(): await p.locator('[data-act="opt"][data-k="surp"]').click()
                     await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
-                    check(await p.locator('#g-khlj .cat').count() == 15, '«دول الخليج» section shows 15 categories')
+                    check(await p.locator('#g-khlj .cat').count() == 16, '«دول الخليج» section shows 16 categories (v67: + البحرين: مشاهير وفن)')
                 await c.close()
             await b.close()
     finally:
