@@ -73,7 +73,7 @@ async def run():
             b = await pw.chromium.launch(**LAUNCH)
             async def page(url, w, h):
                 c = await b.new_context(viewport={'width': w, 'height': h}, has_touch=w < 500)
-                await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}));localStorage.setItem('taza-tour-feud','1')}catch(e){}")
+                await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}));localStorage.setItem('taza-tour-feud','1')}catch(e){}")
                 await c.route('**/fonts.googleapis.com/**', lambda r: r.abort()); await c.route('**/fonts.gstatic.com/**', lambda r: r.abort())
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', handler)
                 await c.route('https://en.wikipedia.org/**', lambda r: r.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body='{"query":{"pages":{}}}'))  # v63: category photos (offline here)

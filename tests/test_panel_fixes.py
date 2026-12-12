@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');}catch(e){}"
+SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');}catch(e){}"
 PAID = "try{localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8832', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

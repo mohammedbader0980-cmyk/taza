@@ -20,7 +20,7 @@ async def run():
             b=await pw.chromium.launch(**LAUNCH)
             for w,h in ((360,740),(1280,800)):
                 c=await b.new_context(viewport={'width':w,'height':h})
-                await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}));localStorage.setItem('taza-tour-feud','1')}catch(e){}")
+                await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}));localStorage.setItem('taza-tour-feud','1')}catch(e){}")
                 await c.route('**/fonts.googleapis.com/**',lambda r:r.abort())
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',lambda r:r.fulfill(status=200,content_type='application/json',body='[]'))
                 pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(BASE); await pg.wait_for_timeout(1000)

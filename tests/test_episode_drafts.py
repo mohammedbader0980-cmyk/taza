@@ -41,7 +41,7 @@ async def run():
     try:
         async with async_playwright() as pw:
             b=await pw.chromium.launch(**LAUNCH); c=await b.new_context(viewport={'width':1280,'height':800})
-            await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}))}catch(e){}")
+            await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}))}catch(e){}")
             await c.route('**/fonts.googleapis.com/**',lambda r:r.abort()); await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',handler)
             pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto(BASE); await pg.wait_for_timeout(1500)
             await pg.locator('[data-act="pickgame"]').first.click(); await pg.wait_for_timeout(200)
@@ -53,7 +53,7 @@ async def run():
             # كل الأسئلة مسودات: الفئة ما تطلع للاعبين أبد
             for x in d['add']: x['dr']=1
             c2=await b.new_context(viewport={'width':1280,'height':800})
-            await c2.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}))}catch(e){}")
+            await c2.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:Date.now()+864e5}))}catch(e){}")
             await c2.route('**/fonts.googleapis.com/**',lambda r:r.abort()); await c2.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',handler)
             pg2=await c2.new_page(); pg2.on('pageerror',lambda e:errs.append(str(e))); await pg2.goto(BASE); await pg2.wait_for_timeout(1500)
             await pg2.locator('[data-act="pickgame"]').first.click(); await pg2.wait_for_timeout(200)

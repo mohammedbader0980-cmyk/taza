@@ -33,17 +33,17 @@ function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);
  const k=free[Math.floor(Math.random()*free.length)];seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);
  try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}return k;}
 function hfSetup(){const sz=[4,5,6],bs=[[1,'جولة وحدة'],[3,'أفضل من 3'],[5,'أفضل من 5']];
- return `<main class="hrf hsetup" aria-labelledby="hh">${qnav('hrf')}
- <section class="hsin"><div class="hlogo" aria-hidden="true">${['ح','ر','و','ف'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div>
- <h1 id="hh" class="hti">حروف</h1>
- <p class="hsub">لوحة حروف، وكل حرف وراه سؤال جوابه يبدأ فيه. اللي يجاوب صح ياخذ الخلية، وأول فريق يسوي طريق متصل بين جهتيه يفوز بالجولة.</p>
+ return `<main class="hrf hsetup setup1" aria-labelledby="hh">${qnav('hrf')}
+ <section class="hsin">
+ <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="hh" class="ght">حروف</h1><p class="gsub1">كل حرف وراه سؤال جوابه يبدأ فيه. اللي يجاوب صح ياخذ الخلية.</p></div>
  <div class="hrules"><div class="hr0"><b>${icon('target')}</b><span><strong>${hfName(0)}</strong> يوصّل من اليمين لليسار</span></div><div class="hr1"><b>${icon('target')}</b><span><strong>${hfName(1)}</strong> يوصّل من فوق لتحت</span></div></div>
  <form class="hform" id="hform" autocomplete="off">
   <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="hn0" maxlength="22" value="${hfName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="hn1" maxlength="22" value="${hfName(1)}"></label></div>
+  <details class="hmore" id="hmore"${SETMORE?' open':''}><summary><b>إعدادات إضافية</b><span>لوحة ${HF.n}×${HF.n}، ${(bs.find(x=>x[0]===HF.best)||[0,''])[1]}</span></summary><div class="hmin">
   <div class="fld" role="radiogroup" aria-label="حجم اللوحة">حجم اللوحة<div class="seg">${sz.map(n=>`<label><input type="radio" name="hsz" value="${n}"${HF.n===n?' checked':''}><span>${n}×${n}${n===5?' (العادي)':''}</span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="عدد الجولات">عدد الجولات<div class="seg">${bs.map(([b,t])=>`<label><input type="radio" name="hbest" value="${b}"${HF.best===b?' checked':''}><span>${t}</span></label>`).join('')}</div></div>
-  ${mcSeg()}
-  <div class="hgo"><button type="submit" class="btn go big">ابدأوا</button><button type="button" class="btn ghost" data-act="tolaunch">رجوع</button></div>
+  ${mcSeg()}</div></details>
+  <div class="row cta"><button type="submit" class="btn go">ابدأوا</button></div>
  </form>${trialNote()}</section></main>`;}
 function hfCell(i){const n=HF.n,r=Math.floor(i/n),c=i%n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,x=(c*1.7320508+(r%2?.8660254:0))/W*100,y=1.5*r/H*100,o=HF.own[i],win=HF.path&&HF.path.includes(i),cur=HF.cur&&HF.cur.i===i;
  return `<button type="button" class="hx${o?' o'+(o-1):''}${win?' win':''}${cur?' cur':''}" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;width:${(1.7320508/W*100).toFixed(3)}%;height:${(2/H*100).toFixed(3)}%"${o||HF.ph!=='board'||HF.cur?' disabled':''} data-act="hcell" data-i="${i}" aria-label="حرف ${HF.L[i]}${o?'، ل'+hfName(o-1):''}"><span>${HF.L[i]}</span></button>`;}
@@ -62,7 +62,7 @@ function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed
  if(HF.ph==='round'||HF.ph==='end'){const w=HF.win,end=HF.ph==='end';
   over=`<section class="hend${end?' hfin':''}" role="status"><div class="hendin" style="--tc:var(--t${w})"><p class="hek">${end?'فازوا باللعبة':'فازوا بالجولة '+HF.rnd}</p><h2>${hfName(w)}</h2><p class="hes">${hfName(0)} ${HF.wins[0]} · ${HF.wins[1]} ${hfName(1)}</p>
   <div class="hfbt">${end?`<button type="button" class="btn go" data-act="hagain">العبوا مرة ثانية</button><button type="button" class="btn ghost" data-act="tolaunch">الصفحة الأولى</button>`:`<button type="button" class="btn go" data-act="hnext">الجولة الجاية</button>`}</div></div></section>`;}
- return `<main class="hrf hplay" aria-label="لوحة حروف">${qnav('hrf')}
+ return `<main class="hrf hplay" aria-label="لوحة حروف">
  <div class="hbar">${sc(0)}<div class="hmid"><b>الجولة ${HF.rnd}</b>${Array.isArray(HF.plan)?hostBtn('H'):''}<small>${HF.ph==='board'&&!HF.cur?`دور <strong class="tc${HF.turn}">${hfName(HF.turn)}</strong> يختار حرف`:'&nbsp;'}</small></div>${sc(1)}</div>
  <div class="hstage"><div class="hbw"><i class="he he-l" aria-hidden="true"></i><i class="he he-r" aria-hidden="true"></i><i class="he he-t" aria-hidden="true"></i><i class="he he-b" aria-hidden="true"></i>
   <div class="hb" style="aspect-ratio:${W.toFixed(4)}/${H.toFixed(4)}">${HF.L.map((_,i)=>hfCell(i)).join('')}</div></div>

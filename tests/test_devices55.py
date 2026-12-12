@@ -15,7 +15,7 @@ decls = re.findall(r'([a-z-]+):[^;{}]*color-mix\(', css)
 fb = len(re.findall(r'(?:^|[;{])([a-z-]+):((?:(?!color-mix)[^;{}])*);\1:[^;{}]*color-mix\(', css))
 check(fb >= len([d for d in decls if not d.startswith('--')]) * 0.9, f'plain-colour fallbacks before color-mix for old Safari ({fb}/{len(decls)})')
 check('@supports not (overflow:clip)' in css and '@supports not (color:color-mix' in css, 'old Safari fallbacks for overflow:clip and color-mix custom properties')
-INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
+INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8849', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.8); errs = []

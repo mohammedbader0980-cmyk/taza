@@ -21,6 +21,8 @@
 1. **إيميل الدعم:** `qatch.app1@gmail.com` (محطوط في `privacy.html` وأسفل صفحات اللعبة). استخدمه في Support/Contact Email في App Store Connect وGoogle Play. رقم الدعم (واتساب): +968 7783 4673، ويصلح لخانة Phone في App Review Information.
 2. **معرّف التطبيق:** في `capacitor.config.json` القيمة `com.qatchgame.app`. غيّرها قبل أول رفع لو تبي، لأنها ما تتغيّر بعد النشر.
 3. **إعدادات Supabase:** Authentication ← URL Configuration ← Site URL يكون رابط الموقع.
+4. **إلغاء ربط Apple عند حذف الحساب (Apple 5.1.1(v)):** الكود جاهز في `supabase/functions/apple-revoke`. من developer.apple.com سوّ مفتاح «Sign in with Apple» (ملف .p8)، وبعدها في Supabase ← Edge Functions ← Secrets حط: `APPLE_TEAM_ID` و`APPLE_KEY_ID` و`APPLE_PRIVATE_KEY` (محتوى ملف .p8) و`APPLE_CLIENT_ID` (نفس Services ID المستخدم لدخول Apple). وبعدها انشر الدالة: `supabase functions deploy apple-revoke`. لين ما تنشرها، حذف الحساب يشتغل عادي بس ما يلغي ربط Apple.
+5. **المشتريات داخل التطبيق:** ارفع كل المنتجات (`qatch_games_1/2/5/10` و`qatch_night`) للمراجعة مع أول نسخة، واكتب في ملاحظات المراجعة كيف يوصلون صفحة الباقات (الصفحة الأولى ← «الباقات»).
 
 ## بناء أندرويد (بدون كمبيوتر)
 

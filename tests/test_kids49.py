@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
+INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8834', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.8); errs = []
@@ -23,9 +23,9 @@ async def run():
                 await p.locator('[data-act="pickgame"][data-g="taza"]').first.click(); await p.wait_for_timeout(300)
                 if await p.locator('[data-act="opt"][data-k="surp"].on').count(): await p.locator('[data-act="opt"][data-k="surp"]').click()
                 await p.locator('[data-act="go"]').click(); await p.wait_for_timeout(300)
-                check(await p.locator('#g-kidm .cat').count() == 8, f'{vp[0]}: «عالم الصغار» section has 8 categories')
+                check(await p.locator('#g-kidm').count() == 0 and await p.locator('#g-kid .cat').count() >= 8, f'{vp[0]}: one kids section «للأطفال» holds the 8 «عالم الصغار» categories')
                 for cid in ('kvoc', 'kvcn', 'kanm'):
-                    check(await p.locator(f'#g-kidm [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in «عالم الصغار»')
+                    check(await p.locator(f'#g-kid [data-act="pick"][data-id="{cid}"]').count() == 1, f'{vp[0]}: {cid} in «عالم الصغار»')
                 for cid in ('tomj', 'mbean'):
                     check(await p.locator(f'#g-an [data-act="pick"][data-id="{cid}"]').count() == 1 and await p.locator(f'#g-kid [data-act="pick"][data-id="{cid}"]').count() == 0, f'{vp[0]}: v60 {cid} in cartoons only (adult trivia, not kids)')
                 for cid in ('sbob',):

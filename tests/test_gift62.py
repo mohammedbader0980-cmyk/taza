@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
+SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8864', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.8); errs = []
@@ -93,6 +93,7 @@ async def run():
             # ---- lifelines: الحفرة ----
             g = await page()
             await g.click('[data-act=pickgame][data-g=taza]'); await g.wait_for_timeout(300)
+            await g.click('[data-act=lifeopen] >> nth=0'); await g.wait_for_timeout(200)
             check(await g.locator('[data-act=lpick][data-k=pit]').count() >= 1 and await g.locator('[data-act=lpick][data-k=trap]').count() >= 1, 'setup offers «الحفرة» and «الفخ»')
             await g.evaluate("(()=>{const S=__qa().S;S.teams[0].life=['pit','trap','hint'];S.teams[1].life=['pit','trap','hint'];})()")
             await g.click('[data-act=go]'); await g.wait_for_timeout(400)

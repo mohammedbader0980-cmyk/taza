@@ -9,7 +9,7 @@ def check(c, m):
     if not c: fails.append(m)
 r = subprocess.run(['node', os.path.join(ROOT, 'tests', 'check_hrf.js'), os.path.join(ROOT, 'src', 'data_hrf.js')], capture_output=True, text=True)
 check('problems 0' in r.stdout and 'letters 28' in r.stdout, 'every answer starts with its letter, 28 letters: ' + r.stdout.strip().splitlines()[-1])
-INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1')}catch(e){}"
+INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1')}catch(e){}"
 async def claim(p, i, t):
     await p.wait_for_timeout(480); await p.click(f'.hx[data-i="{i}"]'); await p.wait_for_timeout(80)
     await p.click(f'[data-act=hwin][data-t="{t}"]'); await p.wait_for_timeout(480)  # v60: 450ms tap lock after awarding
@@ -93,7 +93,7 @@ async def run():
                 await m.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
                 mp = await m.new_page(); mp.on('pageerror', lambda e: errs.append(str(e)))
                 await mp.goto(BASE); await mp.wait_for_timeout(900); await mp.click('.lcard.lhrf'); await mp.wait_for_timeout(300)
-                await mp.click('input[name=hsz][value="6"]', force=True); await mp.click('#hform button[type=submit]'); await mp.wait_for_timeout(400); await mp.keyboard.press('Escape'); await mp.wait_for_timeout(150)
+                await mp.evaluate("document.querySelector('input[name=hsz][value=\"6\"]').click()"); await mp.click('#hform button[type=submit]'); await mp.wait_for_timeout(400); await mp.keyboard.press('Escape'); await mp.wait_for_timeout(150)
                 ov = await mp.evaluate('document.documentElement.scrollWidth > innerWidth')
                 check(not ov, f'{w}px: no sideways scroll with a 6×6 board')
                 await mp.tap('.hx[data-i="0"]'); await mp.wait_for_timeout(300)

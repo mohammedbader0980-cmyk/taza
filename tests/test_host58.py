@@ -8,7 +8,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
+INIT = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 def decode(png):
     img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_GRAYSCALE)
     for d in (cv2.QRCodeDetectorAruco(), cv2.QRCodeDetector()):
@@ -86,7 +86,7 @@ async def run():
             n = await ctx(1280, 800); await n.goto(BASE); await n.wait_for_timeout(900)
             await n.click('.lcard.lhrf'); await n.wait_for_timeout(300)
             check(await n.locator('input[name=mc][value="1"]').is_checked(), 'حروف setup: «فيه مقدّم بجواله» is the default')
-            await n.fill('#hn0', 'الصقور'); await n.click('input[name=mc][value="0"]', force=True); await n.wait_for_timeout(200)
+            await n.fill('#hn0', 'الصقور'); await n.evaluate("document.querySelector('input[name=mc][value=\"0\"]').click()"); await n.wait_for_timeout(200)
             check(await n.input_value('#hn0') == 'الصقور', 'switching the host option keeps the typed team name')
             await n.click('#hform button[type=submit]'); await n.wait_for_timeout(500)
             check(await n.locator('.hqcard').count() == 0 and await n.locator('.hmid .hqbtn').count() == 1, 'حروف without host: no card pops up, button still there')

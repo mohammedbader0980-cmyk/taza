@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
+SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8866', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(.8); errs = []
@@ -24,8 +24,10 @@ async def run():
             for vp in [(1280, 800), (390, 844)]:
                 p = await page(vp)
                 check(await p.locator('.lcard.ltop').count() == 1, f'{vp[0]}: launcher has the «توب 10» card')
-                n = await p.locator('.lifeband .lbc').count()
-                check(n == 11, f'{vp[0]}: launcher shows all 11 lifelines ({n})')
+                await p.click('.lcard.ltaza'); await p.wait_for_timeout(300); await p.click('[data-act=lifeopen] >> nth=0'); await p.wait_for_timeout(200)
+                n = await p.locator('.tcol:first-child .lch').count()
+                check(n == 11 and await p.locator('.lch small').count() >= 11, f'{vp[0]}: setup shows all 11 lifelines with what each does ({n})')
+                await p.click('.gback'); await p.wait_for_timeout(300)
                 await p.click('.lcard.ltop'); await p.wait_for_timeout(400)
                 check(await p.locator('#tpform0').count() == 1, f'{vp[0]}: Top 10 setup opens')
                 await p.check('input[name=tpg][value=geo]'); await p.check('input[name=tpn][value="3"]')

@@ -51,7 +51,7 @@ const lifeOf=i=>LIFE.filter(l=>!LOFF[l.k]&&(S.teams[i].life||LDEF).includes(l.k)
 const TC=['var(--t0)','var(--t1)'];
 const PTS=[200,200,400,400,600,600];
 // v48: قسم للأطفال (الفئات نفسها تبقى في أقسامها بعد)
-const KIDS=['kvoc','kvcn','kanm','kshd','kcnt','kodd','khol','kzm','sbob','cn','pix','poke','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات وألغاز تناسب الصغار'},KTRIAL=['kvoc','kshd','kcnt','kodd','khol','sbob'];
+const KIDS=['kvoc','kvcn','kanm','kshd','kcnt','kodd','khol','kzm','sbob','cn','pix','poke','majed','grend','animals','bird','ins','ocn','space','riddle','act7','let5','emof'],KIDG={k:'kid',n:'للأطفال',s:'كرتون وحيوانات، وصور تتحرك، وأصوات تقلّدونها، وألغاز تناسب الصغار'},KTRIAL=['kvoc','kshd','kcnt','kodd','khol','sbob'];
 const AIG={k:'ai',n:'فئاتكم',s:'اللي سوّيتوها بأيديكم (نص وصور وفيديو)، أو كتبها Claude، أو وصلتكم من ربعكم'};
 const VG={k:'vid',n:'فئاتكم بالفيديو',s:'مقاطع من جهازكم، محفوظة في هذا الجهاز بس'};
 const VMODES=[['clear','واضح'],['blur','مغبّش'],['audio','صوت بس']],VMAX=8,VSEG=90;
@@ -242,25 +242,31 @@ function demo(){
  const st={now:[0,1,-1,-2,-2,-2],asha:[1,-2,0,-2,-2,-2],paper:[-2,0,-2,-2,-2,-2]};
  const b=Object.keys(st).map((id,k)=>{const c=byId[id];return crateHTML(c,BC[k],PTS.map((pt,i)=>{const w=st[id][i];return w===-2?`<span class="tile">${pt}</span>`:w<0?`<span class="tile lost">${pt}</span>`:`<span class="tile won" style="${tcs(w)}"><i class="tst">${esc(ini(S.teams[w].name))}</i></span>`;}).join(''),true,k);}).join('');
  return `<div class="demo" aria-hidden="true"><div class="dboard">${b}</div><div class="dq" style="--cc:${BC[0]}"><div class="band"><span class="pts">400</span><span class="who2" style="${tcs(0)}">الدور على: فريق الرمّان</span><span class="dring">42</span></div><p>كم دقيقة في الشوط الواحد من مباراة كرة القدم؟</p></div></div>`;}
+let SETMORE=false,LIFEOPEN=false;try{SETMORE=localStorage.getItem('qatch-setmore')==='1';}catch(e){}
+// v66: «إعدادات إضافية» تبقى مفتوحة أو مسكّرة مثل ما خلّيتوها آخر مرة
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.id==='hmore'){SETMORE=t.open;try{localStorage.setItem('qatch-setmore',t.open?'1':'0');}catch(x){}}},true);
 function home(){
  const t=S.teams,np=Object.keys(S.played).length,resume=S.picks.length===6&&np&&np<36,top=hallTop();
  const on=k=>k==='voice'?!!S.voice:!!S[k];
  const opt=(k,n,d,act,c)=>`<button type="button" class="opt${on(k)?' on':''}" data-act="${act||'opt'}" data-k="${k}" role="switch" aria-checked="${on(k)}"${c||''}><span class="tgl sm" aria-hidden="true"><span class="knob"></span></span><span><b>${n}</b><small>${d}</small></span></button>`;
- return `${awning(true)}${qnav('home')}<main class="home qsite">
- <div class="ht"><h1 class="ght">${isFeud()?esc(GCFG.feud.n):esc(GCFG.taza.n)}</h1>${isFeud()?`<p class="tag">${esc(GCFG.feud.n)}: سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.</p><p class="sub">${(byId.fdg&&byId.fdg.pool?byId.fdg.pool.length:0)||''} سؤال، ${S.short?3:6} جولات في كل لعبة، وجولة سريعة في النهاية. ${feudTap()?'تجاوبون بصوت عالي، وواحد منكم يكون المقدّم.':'اللعبة هي الحكم، فما تحتاجون مقدّم.'}</p>`:`<p class="tag">لوحة أسئلة من ${NC} فئة: كل فريق يختار 3 فئات، والأسئلة من 200 لين 600.</p><p class="sub">سمّوا الفريقين واختاروا وسائل المساعدة، وبعدها «اختاروا الفئات».</p>`}</div>
- <div class="hp">${demo()}${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}</div>
- <div class="hc"><div class="paper">
-  <h2 class="psec">الفريقين</h2>
-  <div class="teams">${t.map((x,i)=>`<div class="tcol"><label class="fld" style="${tcs(i)}">اسم الفريق ${i?'الثاني':'الأول'}<input id="n${i}" data-team="${i}" maxlength="22" value="${esc(x.name)}" autocomplete="off"></label><input class="pin" data-players="${i}" maxlength="1000" value="${esc(S.players[i].join('، '))}" placeholder="${isFeud()?'أسماء اللاعبين: فهد، سارة، علي':'اللاعبين، اختياري: فهد، سارة'}" autocomplete="off" aria-label="لاعبين الفريق ${i?'الثاني':'الأول'}">${isFeud()?'':`<div class="lpick" role="group" aria-label="وسائل مساعدة ${esc(x.name)}"><span class="lpl">وسائل المساعدة: ${x.life.filter(k=>!LOFF[k]).length>=3?'اخترتوا 3':'اختاروا '+(3-x.life.filter(k=>!LOFF[k]).length)+' بعد'}</span>${LIFE.filter(l=>!LOFF[l.k]).map(l=>`<button type="button" class="lch${x.life.includes(l.k)?' on':''}" style="${tcs(i)}" data-act="lpick" data-t="${i}" data-k="${l.k}" aria-pressed="${x.life.includes(l.k)}" title="${LD[l.k]}">${icon(l.k)}<span>${l.b}</span></button>`).join('')}</div>`}</div>`).join('')}</div>
-  <div class="qsplit"><button type="button" class="btn ghost sm" data-act="split">${icon('swap')}قسّملي الفرق</button><span id="splitmsg" class="sub" role="status">اكتبوا أسماء الكل في أي خانة، واللعبة تقسّمهم بالقرعة.</span></div>
-  <h2 class="psec">طريقة اللعب</h2>${isFeud()?fdRules():`
-  ${glenSeg()}
+ const life=(x,i)=>{const mine=x.life.filter(k=>!LOFF[k]),left=3-mine.length;
+  if(!LIFEOPEN)return `<div class="lsum" style="${tcs(i)}"><span class="lpl">وسائل المساعدة</span><span class="lsv">${mine.length?mine.map(k=>{const l=LIFE.find(z=>z.k===k);return `<i>${icon(k)}${l?l.b:k}</i>`;}).join(''):'<i>ما اخترتوا للحين</i>'}</span><button type="button" class="alink" data-act="lifeopen">${left>0?'اختاروا':'غيّروها'}</button></div>`;
+  return `<div class="lpick open" role="group" aria-label="وسائل مساعدة ${esc(x.name)}"><span class="lpl">وسائل المساعدة: ${left<=0?'اخترتوا 3':'اختاروا '+left+' بعد'}</span>${LIFE.filter(l=>!LOFF[l.k]).map(l=>`<button type="button" class="lch${x.life.includes(l.k)?' on':''}" style="${tcs(i)}" data-act="lpick" data-t="${i}" data-k="${l.k}" aria-pressed="${x.life.includes(l.k)}">${icon(l.k)}<span>${l.b}<small>${LD[l.k]}</small></span></button>`).join('')}</div>`;};
+ const more=isFeud()?fdRules():`${glenSeg()}
   <div class="fld" role="radiogroup" aria-label="وقت السؤال">وقت كل سؤال<div class="seg">${SECS.map(s=>`<label><input type="radio" name="secs" value="${s}"${S.secs===s?' checked':''}><span>${s} ثانية</span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="طريقة الجواب">طريقة الجواب<div class="seg">${[['human','بالكلام، بدون كتابة'],['auto','كل فريق يكتب جوابه']].map(([v,n])=>`<label><input type="radio" name="host" value="${v}"${S.host===v?' checked':''}><span>${n}</span></label>`).join('')}</div><span class="note" id="hostnote">${hostNote()}</span></div>
-  <div class="opts">${opt('kids','فيه أطفال معنا','قسم الأطفال يطلع أول، والعشوائي يختار من فئاتهم')}${opt('surp','خانات المفاجآت','خانة ذهبية وخانة سرقة مخبّاة في اللوحة')}${opt('final','رهان الختام','سؤال أخير تراهنون فيه بنقاطكم')}${opt('voice','المقدّم الصوتي','Claude يقرأ الأسئلة بصوته','voice',cap('tts'))}</div>`}
-  <div class="row cta">${isFeud()?'<button type="button" class="btn go" data-act="fstart">ابدأوا وش قالوا الناس</button>':'<button type="button" class="btn go" data-act="go">اختاروا الفئات</button>'}<button type="button" class="btn ghost" data-act="tolaunch">غيّروا اللعبة</button>${resume?'<button type="button" class="btn ghost" data-act="resume">كمّلوا اللعبة</button>':''}</div>
-  <p class="note"${isFeud()?' hidden':''}>كل فريق يختار 3 وسائل مساعدة من ${LIFE.length}. شرحها كامل في الصفحة الأولى تحت «وسائل المساعدة».</p>
+  <div class="opts">${opt('kids','فيه أطفال معنا','قسم الأطفال يطلع أول، والعشوائي يختار من فئاتهم')}${opt('surp','خانات المفاجآت','خانة ذهبية وخانة سرقة مخبّاة في اللوحة')}${opt('final','رهان الختام','سؤال أخير تراهنون فيه بنقاطكم')}${opt('voice','المقدّم الصوتي','Claude يقرأ الأسئلة بصوته','voice',cap('tts'))}</div>`;
+ const sumTxt=isFeud()?`${S.short?3:6} جولات، ${feudTap()?'بالكلام مع مقدّم':'كل فريق يكتب'}`:`${S.short?'قصيرة':'كاملة'}، ${S.secs} ثانية، ${S.host==='auto'?'بالكتابة':'بالكلام'}`;
+ return `${awning(true)}${qnav('home')}<main class="home qsite setup1">
+ <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 class="ght">${isFeud()?esc(GCFG.feud.n):esc(GCFG.taza.n)}</h1><p class="gsub1">${isFeud()?`سألنا ${SURVEY} شخص، وانتو خمّنوا وش قالوا.`:`كل فريق يختار 3 فئات من ${NC}، والأسئلة من 200 لين 600.`}</p></div>
+ ${top.length?`<section class="hall" aria-label="سجل الأبطال"><h3>${icon('crown')}أبطال البيت</h3><ol>${top.map(x=>`<li>${esc(x.n)} <b>${x.w===1?'فوز واحد':x.w===2?'فوزين':x.w+' مرات فوز'}</b></li>`).join('')}</ol></section>`:''}
+ <div class="hc"><div class="paper">
+  <h2 class="psec">الفريقين</h2>
+  <div class="teams">${t.map((x,i)=>`<div class="tcol"><label class="fld" style="${tcs(i)}">اسم الفريق ${i?'الثاني':'الأول'}<input id="n${i}" data-team="${i}" maxlength="22" value="${esc(x.name)}" autocomplete="off"></label><input class="pin" data-players="${i}" maxlength="1000" value="${esc(S.players[i].join('، '))}" placeholder="${isFeud()?'أسماء اللاعبين: فهد، سارة، علي':'اللاعبين، اختياري: فهد، سارة'}" autocomplete="off" aria-label="لاعبين الفريق ${i?'الثاني':'الأول'}">${isFeud()?'':life(x,i)}</div>`).join('')}</div>
+  <div class="qsplit"><button type="button" class="btn ghost sm" data-act="split">${icon('swap')}قسّملي الفرق</button><span id="splitmsg" class="sub" role="status">اكتبوا أسماء الكل في أي خانة، واللعبة تقسّمهم بالقرعة.</span></div>
+  <details class="hmore" id="hmore"${SETMORE?' open':''}><summary><b>إعدادات إضافية</b><span>${esc(sumTxt)}</span></summary><div class="hmin">${more}</div></details>
   <div class="vrow"${cap('room')}><button type="button" class="btn ghost sm" data-act="toremote">${icon('phone')}هذا جوال المقدّم</button><p class="note">افتحوا الرابط في جوال المقدّم واضغطوا هنا: يشوف الأجوبة قبل الكل ويتحكّم باللعبة.</p></div>
+  <div class="row cta">${isFeud()?'<button type="button" class="btn go" data-act="fstart">ابدأوا</button>':'<button type="button" class="btn go" data-act="go">التالي: اختاروا الفئات</button>'}${resume?'<button type="button" class="btn ghost" data-act="resume">كمّلوا اللعبة</button>':''}</div>
  </div></div></main>`;}
 // v62: رسمة الفئة: إيموجي كبير في النص واثنين صغار على الجنب فوق خلفية بلون الفئة
 // v63: صورة حقيقية من ويكيميديا كومنز (برخصة حرّة بس) فوق الرسمة؛ لو ما وصلت الصورة تظل الرسمة
@@ -314,18 +320,23 @@ function pick(){
  const left=who<0?0:3-(who?n-3:n),need=left===3?'اختاروا 3 فئات':left===2?'باقي فئتين':'باقي فئة وحدة';
  const tray=`<div class="tray" role="group" aria-label="الفئات المختارة">${[0,1].map(tm=>`<div class="tgrp${who===tm?' now':''}" style="${tcs(tm)}"><span class="tlab">${esc(t[tm].name)}</span>${[0,1,2].map(j=>{const id=p[tm*3+j],c=id&&byId[id];return c?`<button type="button" class="slot on" data-act="pick" data-id="${id}" aria-label="شيلوا ${c.n} من اختيار ${esc(t[tm].name)}"><span>${c.n}</span></button>`:'<span class="slot"></span>';}).join('')}</div>`).join('')}</div>`;
  const status=who<0?'<span class="who">جاهزين، يلا نبدأ</span>':`<span class="who" style="${tcs(who)}"><span class="dot"></span><span>دور <b>${esc(t[who].name)}</b>: ${need}</span></span>`;
- const gs=(S.kids?[KIDG]:[]).concat(S.custom.length||S.vcats.length?[AIG]:[]).concat(GROUPS).concat(S.kids?[]:[KIDG]);
- const listOf=g=>g.k==='kid'?KIDS.map(id=>byId[id]).filter(c=>c&&!c.hidden):g.k==='ai'?S.vcats.concat(S.custom).map(x=>byId[x.id]).filter(Boolean):CATS.filter(c=>c.g===g.k&&!c.hidden);
- const groups=gs.map(g=>{const shut=GCOL.has(g.k);return `<section class="grp qgrp${shut?' shut':''}" id="g-${g.k}"><h3 class="qpill">${g.n}</h3><button type="button" class="qcol" data-act="gcol" data-id="${g.k}" aria-expanded="${!shut}" aria-label="${shut?'افتحوا':'سكّروا'} قسم ${esc(g.n)}">${shut?'+':'−'}</button>${g.s?`<p class="qgs">${g.s}</p>`:''}<div class="cats"${shut?' hidden':''}>${listOf(g).map(c=>catCard(c,sn,p,t)).join('')}</div></section>`;}).join('');
+ // v66: «فئاتكم» أول شي، قسم أطفال واحد (عالم الصغار + للأطفال)، والأقسام بعد أول قسمين مسكّرة لين تفتحونها
+ const reg0=GROUPS.filter(g=>g.k!=='kidm'),ki=GROUPS.findIndex(g=>g.k==='kidm');
+ const gs=[AIG].concat(S.kids?[KIDG]:[]).concat(reg0.slice(0,Math.max(0,ki)),S.kids?[]:[KIDG],reg0.slice(Math.max(0,ki)));
+ const kidList=()=>[...new Set(CATS.filter(c=>c.g==='kidm'&&!c.hidden).map(c=>c.id).concat(KIDS))].map(id=>byId[id]).filter(c=>c&&!c.hidden);
+ const regIdx=k=>gs.filter(g=>g.k!=='ai').findIndex(g=>g.k===k);
+ const isShut=k=>GCOL.has(k)||(!GALL&&!GOPEN.has(k)&&k!=='ai'&&regIdx(k)>=2);
+ const listOf=g=>g.k==='kid'?kidList():g.k==='ai'?S.vcats.concat(S.custom).map(x=>byId[x.id]).filter(Boolean):CATS.filter(c=>c.g===g.k&&!c.hidden);
+ const groups=gs.map(g=>{const shut=isShut(g.k),L=listOf(g);return `<section class="grp qgrp${shut?' shut':''}${g.k==='ai'?' mine':''}" id="g-${g.k}"><h3 class="qpill">${g.n}</h3><button type="button" class="qcol" data-act="gcol" data-id="${g.k}" aria-expanded="${!shut}" aria-label="${shut?'افتحوا':'سكّروا'} قسم ${esc(g.n)}">${shut?'+':'−'}</button>${g.s?`<p class="qgs">${g.s}</p>`:''}${shut?`<button type="button" class="qmore" data-act="gcol" data-id="${g.k}">${L.length} فئة، افتحوا القسم</button>`:''}<div class="cats"${shut?' hidden':''}>${L.map(c=>catCard(c,sn,p,t)).join('')}</div>${g.k==='ai'?ownBox():''}</section>`;}).join('');
  return `${awning(false)}<main class="wrap pick qsite">${qnav('pick')}<div class="ph qph"><h2>اختاروا الفئات</h2><p class="sub">3 فئات لفريقكم و3 للفريق الثاني، يعني ${S.short?18:36} سؤال مختلف. اختاروها بعناية عشان تكون فرصتكم أكبر للفوز.</p></div>
  <div class="qtools"><div class="chips qchips" role="group" aria-label="روحوا لقسم"><button type="button" class="chip on" data-act="evtop">الكل</button>${gs.map(g=>`<button type="button" class="chip" data-act="jump" data-id="${g.k}">${g.n}</button>`).join('')}</div>
  <div class="qtrow"><button type="button" class="btn go qrnd" data-act="rnd"${n>=6?' disabled':''}>${icon('dice')}اختاروا فئات عشوائية</button><label class="qfind">${icon('zoom')}<input class="find" id="find" type="search" placeholder="البحث باسم الفئة" value="${esc(S.find)}" autocomplete="off" aria-label="البحث باسم الفئة"></label></div></div>
  ${groups}<p class="none" id="none" hidden></p>
- <div class="makes">${ownBox()}${aiBox()}</div>
+ <div class="makes">${aiBox()}</div>
  <div class="dock pdock">${tray}<div class="drow">${status}<div class="row"><button type="button" class="btn ghost" data-act="back">رجوع</button>${n?'<button type="button" class="btn ghost" data-act="clr">مسح الاختيار</button>':''}${n<6?`<button type="button" class="btn ghost" data-act="rnd">${icon('dice')}${n<3?'عشوائي':'عشوائي للباقي'}</button>`:''}<button type="button" class="btn go" data-act="start"${n===6?'':' disabled'}>ابدأ اللعب</button></div></div></div></main>`;}
 function applyFind(){
  const raw=(S.find||'').trim(),nq=norm(raw);let any=0;
- app.querySelectorAll('.grp').forEach(g=>{let c=0;g.querySelectorAll('.cat').forEach(b=>{const ok=!nq||norm(b.dataset.name).includes(nq);b.hidden=!ok;if(ok)c++;});g.hidden=!c;any+=c;});
+ app.querySelectorAll('.grp').forEach(g=>{let c=0;g.querySelectorAll('.cat').forEach(b=>{const ok=!nq||norm(b.dataset.name).includes(nq);b.hidden=!ok;if(ok)c++;});const cs=g.querySelector('.cats'),mb=g.querySelector('.qmore');if(cs)cs.hidden=nq?false:g.classList.contains('shut');if(mb)mb.hidden=!!nq;g.hidden=!c&&!g.classList.contains('mine');any+=c;});
  const none=document.getElementById('none');if(!none)return;none.hidden=!!any;
  if(!any)none.innerHTML='ما فيه فئة بهالاسم.'+(CAP.sample&&raw&&!aiBusy?`<button type="button" class="btn go sm" data-act="aifrom">خلّوا Claude يسوّي فئة «${esc(raw.slice(0,60))}»</button>`:'');}
 let VE=null,vFocus='';
@@ -1002,7 +1013,7 @@ function rFinal(f,t){
 // شرح سريع للمقدّم: يطلع أول مرة بس، ويرجع من القائمة
 let TOUR=-1;const TOURK='taza-tour';
 const TSTEPS=[
- {ic:'smile',h:'هلا في طازة',b:'سمّوا الفريقين، وكل فريق يختار 3 وسائل مساعدة من 11. بعدها اضغطوا «اختاروا الفئات» وكل فريق ياخذ 3 فئات.'},
+ {ic:'smile',h:'هلا في طازة',b:'سمّوا الفريقين، وكل فريق يختار 3 وسائل مساعدة من 11. بعدها اضغطوا «التالي: اختاروا الفئات» وكل فريق ياخذ 3 فئات.'},
  {ic:'game',h:'على اللوحة',b:'الفريق اللي عليه الدور يختار مربع. لما تبون الجواب اضغطوا <kbd>مسافة</kbd>، وبعدها <kbd>1</kbd> أو <kbd>2</kbd> للفريق اللي جاوب صح، أو <kbd>0</kbd> إذا ما أحد جاوب. <kbd>Esc</kbd> يرجعكم للوحة.'},
  {ic:'phone',h:'جوال المقدّم',b:'افتحوا الرابط في جوال المقدّم واضغطوا «هذا جوال المقدّم»، واكتبوا الرمز اللي فوق اللوحة. يشوف الجواب قبل الكل، ويفتح الأسئلة ويوزّع النقاط من الجوال.'}];
 const FSTEPS_T=[
@@ -1122,24 +1133,23 @@ const fdBank=cu=>{const q=byId[cu.c]&&byId[cu.c].q[cu.i];if(!q)return 0;const L=
 function launcher(){
  const nFeud=(byId.fdg&&byId.fdg.q.length)||0;
  return `<main class="launch qsite" aria-labelledby="lh">${qnav('launch')}${ntBanner()}${spBanner('launch')}
- <section class="qhero v2"><div class="qhin">
+ <section class="qhero v3" aria-labelledby="lh"><div class="qhin">
   <h1 class="qh1" id="lh">وش تلعبون <span>الليلة؟</span></h1>
-  <p class="qhs">${esc(BRAND.tag&&BRAND.tag!=='وش تلعبون الليلة؟'?BRAND.tag+' ':'')}أربع ألعاب جماعية على شاشة وحدة: فريقين، وأسئلة، وضحك. على التلفزيون أو الآيباد أو الجوال.</p>
-  ${!PREVIEW&&!freeAll()&&!paid()&&freeLeft()?'<p class="qfree">أول لعبة عليكم مجانية، وتختارون الفئات اللي تبونها</p>':''}
-  <div class="qcta"><button type="button" class="btn go big" data-act="gojump">ابدأوا لعبة</button><button type="button" class="qtab t-daily qcta2" data-act="daily"><span class="qti">${icon('flame')}</span><b>تحدي اليوم</b><small>${dDone()?'خلّصتوه اليوم':'7 أسئلة، مجاني'}</small></button></div>
-  <dl class="qstats"><div><dt>فئة</dt><dd>${NC}</dd></div><div><dt>سؤال</dt><dd>${NQ.toLocaleString('en')}</dd></div><div><dt>قائمة «توب 10»</dt><dd>${(()=>{try{return topLists().length;}catch(e){return 75;}})()}</dd></div></dl></div>
-  <svg class="qwave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 1080 0 1440 70 L1440 120 L0 120 Z"/></svg></section>
- <section class="qsec" id="games" aria-labelledby="lgames"><h2 class="qpill" id="lgames">اختاروا لعبتكم</h2><div class="lcards">
+  <p class="qhs">${esc(BRAND.tag&&BRAND.tag!=='وش تلعبون الليلة؟'?BRAND.tag+' ':'')}أربع ألعاب لفريقين على شاشة وحدة. اختاروا وحدة وابدأوا.</p>
+  ${!PREVIEW&&!freeAll()&&!paid()&&freeLeft()?'<p class="qfree">أول لعبة عليكم مجانية، وتختارون الفئات اللي تبونها</p>':''}</div></section>
+ <section class="qsec qgames" id="games" aria-label="الألعاب">${contChip()}<div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="lsh">لوحة فئات وأسئلة 200 لين 600</span><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا<span class="lgn"> ${esc(GCFG.taza.n)}</span></span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="lsh">خمّنوا أكثر شي قاله الناس</span><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا<span class="lgn"> ${esc(GCFG.feud.n)}</span></span></button>`}
   <button type="button" class="lcard lhrf" data-act="pickgame" data-g="hrf"><span class="lart" aria-hidden="true">${['ح','ر','و','ف','ع','م','ب','ق'].map((x,i)=>`<i class="${i===1||i===4?'a':i===6?'b':''}">${x}</i>`).join('')}</span><b>حروف</b><span class="lsh">خذوا الحروف ووصّلوا طريقكم</span><span class="ld">لوحة حروف سداسية: كل حرف وراه سؤال جوابه يبدأ فيه. جاوبوا وخذوا الخلايا، وأول فريق يوصّل بين جهتيه يفوز.</span><span class="lgo">العبوا<span class="lgn"> حروف</span></span></button>
   <button type="button" class="lcard ltop" data-act="pickgame" data-g="top"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<i class="${n===1?'a':n===10?'b':''}">${n}</i>`).join('')}</span><b>توب 10</b><span class="lsh">اكشفوا القائمة المخفية</span><span class="ld">قائمة مخفية من 10، مثل «أطول 10 أنهار» أو «أطول 10 سور». الفريقين يتناوبون يخمّنون عناصرها، والأصعب نقاطه أكثر.</span><span class="lgo">العبوا<span class="lgn"> توب 10</span></span></button>
  </div>
- <nav class="qquick" aria-label="روابط سريعة"><button type="button" class="qtab t-mine" data-act="mygopen"><span class="qti">${icon('list')}</span><b>ألعابي</b><small>كمّلوا لعبتكم وشوفوا سجلكم</small></button>${WEB&&!PREVIEW?`<button type="button" class="qtab t-plans" data-act="pwopen"><span class="qti">${icon('crown')}</span><b>الباقات</b><small>${paid()?'شغّالة':'ألعاب أو سهرة كاملة'}</small></button>`:''}${!STORE?'<button type="button" class="qtab t-ev" data-act="evfocus"><span class="qti">'+icon('tag')+'</span><b>رمز فعالية</b><small>للمسابقات والمناسبات</small></button>':''}</nav></section>
- ${lifeBand()}
+ <nav class="qquick v3" aria-label="روابط سريعة"><button type="button" class="qchip2 t-daily" data-act="daily"><span class="qti">${icon('flame')}</span><b>تحدي اليوم</b><small>${dDone()?'خلّصتوه اليوم':'7 أسئلة، مجاني'}</small></button><button type="button" class="qchip2 t-mine" data-act="mygopen"><span class="qti">${icon('list')}</span><b>ألعابي</b><small>سجلكم وفئاتكم</small></button>${WEB&&!PREVIEW?`<button type="button" class="qchip2 t-plans" data-act="pwopen"><span class="qti">${icon('crown')}</span><b>الباقات</b><small>${paid()?'شغّالة':'ألعاب أو سهرة كاملة'}</small></button>`:''}</nav></section>
  ${!STORE&&!PREVIEW?giftBand():''}
  ${STORE?(packs().length?'<section class="qsec"><p class="lacc"><button type="button" class="btn go sm" data-act="pkopen">الحزم والفئات الجديدة</button></p></section>':''):`<section class="qsec" aria-labelledby="levh"><h2 class="qpill" id="levh">رمز فعالية</h2><form class="evf" id="evf" autocomplete="off"><label for="evcode">عندكم رمز من مسابقة أو مناسبة؟ اكتبوه هني.</label><div class="arow"><input id="evcode" class="ain ltr" maxlength="8" placeholder="ABC12" autocapitalize="characters"><button type="submit" class="btn ghost">ادخلوا</button></div><p id="evmsg" class="evmsg" role="alert" hidden></p></form></section>`}
  ${qfoot(nFeud)}</main>`;}
+// v66: «كمّلوا لعبتكم» فوق الألعاب لو فيه لعبة طازة/وش قالوا ناقصة
+function contChip(){try{const np=Object.keys(S.played||{}).length;if(!(S.picks&&S.picks.length===6&&np&&np<TOT()))return '';const g=isFeud()?'وش قالوا الناس؟':'طازة';
+ return `<button type="button" class="qcont" data-act="mygresume"><span class="qti">${icon('list')}</span><span><b>كمّلوا لعبتكم</b><small>${esc(g)}: ${np} من ${TOT()}</small></span><i aria-hidden="true">‹</i></button>`;}catch(e){return '';}}
 function qnav(where){const sup=BRAND.sup&&!STORE?BRAND.sup:'';
  return `<header class="qnav"><button type="button" class="qnb" data-act="${where==='launch'?'evtop':'tolaunch'}" aria-label="QAtch، الصفحة الأولى"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></button>
  <nav class="qnl" aria-label="القائمة">${where!=='launch'?'<button type="button" class="qlk" data-act="tolaunch">العب</button>':'<button type="button" class="qlk on" data-act="evtop">العب</button>'}<button type="button" class="qlk${where==='daily'?' on':''}" data-act="daily">تحدي اليوم</button><button type="button" class="qlk${where==='myg'?' on':''}" data-act="mygopen">ألعابي</button>${WEB&&!PREVIEW?'<button type="button" class="qlk" data-act="pwopen">الباقات</button>':''}${sup?`<a class="qlk" href="${esc(sup)}" target="_blank" rel="noopener">تواصل معنا</a>`:''}</nav>
@@ -2170,7 +2180,10 @@ function admPackSubmit(f){const E=ADM.ed,g=n=>f.elements[n]?String(f.elements[n]
  const o=g('o'),doc={n:cmsTxt(g('n'),40),d:cmsTxt(g('d'),140),pid,cats,o:o===''?null:clampN(o,0,999,null),on:!!(f.elements.on&&f.elements.on.checked),at:Date.now()};if(!doc.n){admToast('اكتب اسم الحزمة',1);return;}
  const id=E.id||('p'+Date.now().toString(36));docSave('pk_'+id,doc,PKD,id,{a:'pk',n:doc.n});}
 // v39: شاشة دخول أول ما تنفتح اللعبة: Apple، وGoogle، ورقم الجوال (رمز SMS). وفيها «العب بدون حساب» لأن Apple ما تقبل تطبيق يجبر على الدخول وهو ما يحتاجه.
-const GCOL=new Set();
+const GCOL=new Set(),GOPEN=new Set();let GALL=false;
+// v66: الأقسام اللي فتحتوها تبقى مفتوحة المرة الجاية ('*' = كلها مفتوحة)
+try{const g=localStorage.getItem('qatch-gopen');if(g==='*')GALL=true;else if(g)JSON.parse(g).forEach(k=>GOPEN.add(String(k)));}catch(e){}
+function gopenSave(){try{if(!GALL)localStorage.setItem('qatch-gopen',JSON.stringify([...GOPEN].slice(0,40)));}catch(e){}}
 const AUTH_SEEN='qatch-auth-seen',AUTH_SCHEME='com.qatchgame.app://auth';
 const GATE={on:false,step:'start',phone:'',cc:'+968',busy:0,msg:'',bad:0,cfg:null};
 const NATIVE=()=>!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
@@ -2483,7 +2496,7 @@ const ACT={
  gback(){GATE.step='start';GATE.msg='';render();},
  gresend(){phoneSend(null);},
  gskip(){gateDone();render();},
- gcol(d){if(GCOL.has(d.id))GCOL.delete(d.id);else GCOL.add(d.id);render();},
+ gcol(d){const el=document.getElementById('g-'+d.id),shut=el?el.classList.contains('shut'):GCOL.has(d.id);if(shut){GCOL.delete(d.id);GOPEN.add(d.id);}else{GCOL.add(d.id);GOPEN.delete(d.id);}gopenSave();render();},
  evtop(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
  evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
  pwopen(){PW.open=1;PW.why=0;PW.msg='';iapSetup();if(IAP.ready)iapSync();else render();},
@@ -2512,6 +2525,7 @@ const ACT={
  dnext(){const n=dGet().ans.length;if(n>=DLY_N){DLY.phase='done';dFinish();snd('fan');}else{DLY.i=n;DLY.phase='q';DLY.t0=Date.now();}render();scrollTo(0,0);},
  async dshare(){const t=dShareTxt();try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(t);}catch(e){}const b=document.querySelector('[data-act=dshare]');if(b)b.textContent='انسخت النتيجة، الصقوها وين ما تبون';},
  mygopen(){MYG.on=true;DLY.on=false;render();scrollTo(0,0);if(WEB&&SBS&&ACC.games==null)accLoad().then(()=>{if(MYG.on)render();});},
+ lifeopen(){LIFEOPEN=true;render();},
  mygresume(){MYG.on=false;ACT.resume();},
  split(){const all=[...document.querySelectorAll('[data-players]')].flatMap(i=>String(i.value||'').split(/[،,\n]+/)).map(x=>x.trim().slice(0,22)).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).slice(0,80);const m=document.getElementById('splitmsg');
   if(all.length<2){if(m)m.textContent='اكتبوا اسمين على الأقل، مفصولة بفاصلة.';const i=document.querySelector('[data-players]');if(i)i.focus();return;}
@@ -2537,7 +2551,7 @@ const ACT={
  evleave(){S.ev=null;save();render();},
  admexit(){location.hash='';},
  toadmin(){location.hash='admin';},
- pickgame(d){S.game=d.g==='feud'?'feud':'taza';GSEL=true;try{TOUR=localStorage.getItem(tKey())?-1:0;}catch(e){TOUR=-1;}save();render();window.scrollTo(0,0);},
+ pickgame(d){S.game=d.g==='feud'?'feud':'taza';GSEL=true;LIFEOPEN=false;try{TOUR=localStorage.getItem(tKey())?-1:0;}catch(e){TOUR=-1;}save();render();window.scrollTo(0,0);},
  tolaunch(){GSEL=false;S.menu=null;render();window.scrollTo(0,0);},
  fstart(){if(!byId.fdg)return;S.game='feud';S.picks=['fdg'];const t0=S.t0;ACT.start();if(S.t0!==t0&&feudTap())HOSTQR={open:false,pend:'F',kind:'F',note:''};},
  go(){S.game='taza';if(S.picks.includes('fdg'))S.picks=[];S.screen='pick';render();window.scrollTo(0,0);},
@@ -2548,7 +2562,7 @@ const ACT={
   for(let j=0;j<left&&pool.length;j++)S.picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id);snd('pop');render();},
  pick(d){if(!byId[d.id])return;const k=S.picks.indexOf(d.id);if(k>=0)S.picks.splice(k,1);else if(S.picks.length<6)S.picks.push(d.id);render();},
  clr(){S.picks=[];render();},
- jump(d){let el=document.getElementById('g-'+d.id);if(el&&el.hidden){S.find='';render();el=document.getElementById('g-'+d.id);}if(el)el.scrollIntoView({block:'start'});},
+ jump(d){let el=document.getElementById('g-'+d.id);if(el&&(el.hidden||el.classList.contains('shut'))){if(el.hidden)S.find='';GCOL.delete(d.id);GOPEN.add(d.id);render();el=document.getElementById('g-'+d.id);}if(el)el.scrollIntoView({block:'start'});},
  start(){if(isFeud()){if(S.picks.length!==1||S.picks[0]!=='fdg')return;}else if(S.picks.length!==6)return;S.fdg={};newDeal();const sn=seen();S.picks.forEach(id=>{sn[id]=1;});try{localStorage.setItem(SEEN,JSON.stringify(sn));}catch(e){}
   S.teams.forEach(x=>{x.score=0;x.used={};});S.t0=Date.now();S.played={};S.turn=START_T===2?(Math.random()<.5?0:1):START_T;S.cur=null;S.tb=null;S.tbSeen=[];S.find='';S.screen='board';
   S.gid=Date.now();S.rec=0;S.pp={};S.pi=[0,0];S.fin=null;S.lastFin=null;S.sp={};S.stk={t:-1,n:0};S.bst={t:-1,n:0};
@@ -2834,7 +2848,7 @@ if(H&&typeof H.snapshot==='function')H.snapshot(()=>{if(S&&S.cur&&S.cur.endAt)S.
 function freeHook(keys){keys.forEach(k=>{const f=ACT[k];if(!f)return;ACT[k]=function(){const r=f.apply(this,arguments);try{if(S&&S.freeRun&&S.screen!=='hrf'){S.freeRun=0;useFree();save();}if(S&&S.screen==='hrf'&&typeof HF!=='undefined'&&HF&&HF.freeRun){HF.freeRun=0;useFree();hfSave();}}catch(e){}return r;};});}
 freeHook(['award','tbaward','fdo','fdpass','fdx']);
 pick=(p0=>function(){const tp=!canPlay();return p0().replace(/(<main class="wrap pick qsite">[\s\S]*?<\/header>)/,m=>(tp?m.replace('<main class="wrap pick qsite">','<main class="wrap pick qsite trialp">'):m)+trialNote());})(pick);
-home=(h0=>function(){return h0().replace('<main class="home qsite">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
+home=(h0=>function(){return h0().replace('<main class="home qsite setup1">',m=>'<div class="qnote">'+(paid()?passChip():trialNote())+'</div>'+m);})(home);
 {const tl=ACT.tolaunch;ACT.tolaunch=function(){DLY.on=false;MYG.on=false;return tl.apply(this,arguments);};const pg=ACT.pickgame;ACT.pickgame=function(){DLY.on=false;MYG.on=false;return pg.apply(this,arguments);};}
 const boot=d=>{S=load(d);curMode=MODE();if(curMode==='remote'){document.title='QAtch: جوال المقدّم';renderRemote();}else if(curMode==='admin'){document.title='مركز التحكم: QAtch';renderAdmin();}else{try{if(!localStorage.getItem(TOURK)&&S.screen==='home')TOUR=0;}catch(e){}render();if(S.screen==='final'&&S.fin&&S.fin.ph==='q'&&!S.fin.up)fStart();}initCaps();if(curMode==='tv')setTimeout(vGC,4000);
  if(PREVIEW){TOUR=-1;const pg=(location.search.match(/pg=(taza|feud)/)||[])[1];if(pg&&S.screen==='home'&&!GSEL)setTimeout(()=>{ACT.pickgame({g:pg});TOUR=-1;render();},300);}

@@ -7,7 +7,7 @@ fails = []
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');}catch(e){}"
+SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('taza-tour-feud','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');}catch(e){}"
 PAID = "try{localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 CATS6 = ['om', 'cars', 'tech', 'sci', 'geo', 'food']
 def lum(rgb):
