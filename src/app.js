@@ -519,7 +519,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),top:()=>topView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(MAILS.open?mailView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -1148,7 +1148,7 @@ const SUPMAIL='qatch.app1@gmail.com';
 function qfoot(nFeud){const L=STORE?[]:BRAND.links,wa=String(BRAND.sup||SUPWA),isWa=/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(wa);
  const mailIc='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  return `<footer class="qfoot"><div class="qfr"><div class="qfb"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></div>
- <div class="qfc" aria-label="تواصلوا معنا"><a class="qfbtn" href="${esc(wa)}" target="_blank" rel="noopener">${icon('chat')}<span>${isWa?'واتساب الدعم':'الدعم والتواصل'}</span></a><a class="qfbtn" href="mailto:${SUPMAIL}">${mailIc}<span>راسلونا بالإيميل</span></a></div></div>
+ <div class="qfc" aria-label="تواصلوا معنا"><a class="qfbtn" href="${esc(wa)}" target="_blank" rel="noopener">${icon('chat')}<span>${isWa?'واتساب الدعم':'الدعم والتواصل'}</span></a><button type="button" class="qfbtn" data-act="mailopen">${mailIc}<span>راسلونا بالإيميل</span></button></div></div>
  <nav class="qfl" aria-label="روابط">${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="privacy.html#terms" target="_blank" rel="noopener">شروط الاستخدام</a>':''}<button type="button" class="alink" data-act="credopen">مصادر الصور</button>${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':''}${!STORE?`<span class="qstores">${icon('phone')}قريباً على App Store وGoogle Play</span>`:''}</nav>
  <p class="note lfoot">${NQ.toLocaleString('en')} سؤال في 4 ألعاب. أجوبة «وش قالوا الناس؟» ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p><p class="qcopy" dir="ltr">© 2026 QAtch</p></footer>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
@@ -2274,7 +2274,12 @@ function isIOSApp(){try{return !!(window.Capacitor&&Capacitor.getPlatform&&Capac
 function balChip(){if(!WEB||PREVIEW||freeAll())return '';const u=passUntil(),n=credits();
  return `<button type="button" class="qbal${n||u>Date.now()?' on':''}" data-act="pwopen" aria-label="رصيد الألعاب، اشتروا ألعاب">${icon('game')}<b>${u>Date.now()?'سهرة':!n&&freeLeft()?'1':n}</b><span>${u>Date.now()?'شغّالة':!n&&freeLeft()?'مجانية':n===1?'لعبة':'ألعاب'}</span><em>+</em></button>`;}
 const GF={open:0,tab:'give',sel:'g2',msg:'',bad:0,busy:0},GIFTK='qatch-gifts';
-const CRED={open:0};
+const CRED={open:0},MAILS={open:0,msg:''};
+function mailView(){const su=encodeURIComponent('QAtch: '),gm='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(SUPMAIL)+'&su='+su;
+ return `<div class="ov sheetov" role="dialog" aria-modal="true" aria-labelledby="mlh"><div class="sheet shop mailsh"><button type="button" class="x" data-act="mailx" aria-label="سكّروا">✕</button><h2 id="mlh">راسلونا بالإيميل</h2>
+ <p class="mladdr" dir="ltr">${SUPMAIL}</p>
+ <div class="mlbtns"><a class="btn go" href="mailto:${SUPMAIL}?subject=${su}" target="_top">افتحوه في تطبيق البريد</a><a class="btn ghost" href="${gm}" target="_blank" rel="noopener">افتحوه في Gmail</a><button type="button" class="btn ghost" data-act="mailcopy">انسخوا الإيميل</button></div>
+ <p class="aimsg" role="status">${MAILS.msg}</p><p class="sub">نرد عليكم بأسرع وقت. وللرد الأسرع، راسلونا واتساب.</p></div></div>`;}
 function credView(){const W=wimgs(),rows=Object.keys(W).filter(id=>wikOk(W[id].u)&&W[id].f&&byId[id]).map(id=>`<li><b>${byId[id].n}</b>: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(W[id].f)}" target="_blank" rel="noopener" dir="ltr">${esc(W[id].f.replace(/_/g,' '))}</a></li>`).join('');
  return `<div class="ov sheetov" role="dialog" aria-modal="true" aria-labelledby="crh"><div class="sheet shop cred"><button type="button" class="x" data-act="credx" aria-label="سكّروا">✕</button><h2 id="crh">مصادر الصور</h2><p class="sub">صور الفئات من <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a>، وكلها برخص حرّة (مثل CC BY-SA). اسم المصوّر ورخصة كل صورة في صفحتها. الرسمات بالإيموجي من خطوط الجهاز نفسه.</p>${rows?`<ul class="credl">${rows}</ul>`:'<p class="sub">ما انحملت صور للحين.</p>'}</div></div>`;}
 function giftList(){try{const L=JSON.parse(localStorage.getItem(GIFTK)||'[]');return Array.isArray(L)?L.filter(g=>g&&typeof g.ref==='string').slice(0,30):[];}catch(e){return [];}}
@@ -2423,7 +2428,7 @@ function mygView(){const g=dGet(),st=dStats(),np=Object.keys(S.played||{}).lengt
  <section class="qsec"><h2 class="qpill">سجل ألعابكم</h2>${!WEB?'<p class="anote">السجل يشتغل في الموقع والتطبيق.</p>':!SBS?'<div class="mrow"><div><b>سجّلوا دخول عشان تنحفظ ألعابكم</b><span>وتشوفونها من أي جهاز.</span></div><button type="button" class="btn go" data-act="acc">تسجيل الدخول</button></div>':games==null?'<p class="anote">نحمّل…</p>':!games.length?'<p class="anote">للحين ما فيه ألعاب محفوظة. العبوا وبتطلع هني.</p>':`<ul class="mlist">${games.map(x=>`<li><span class="mg">${x.game==='feud'?'وش قالوا الناس':x.game==='daily'?'تحدي اليوم':'طازة'}</span><b>${x.game==='daily'?x.score0+' نقطة':esc(x.team0||'الفريق الأول')+' '+x.score0+' : '+x.score1+' '+esc(x.team1||'الفريق الثاني')}</b><small>${new Date(x.created_at).toLocaleDateString('ar-OM',{day:'numeric',month:'short'})}</small></li>`).join('')}</ul>`}</section>
  ${qfoot(0)}</main>`;}
 
-function ovs(){return ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'');}
+function ovs(){return ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(MAILS.open?mailView():'');}
 
 // v44: الحركة والسلاسة: دخول ناعم بين الشاشات، تموّج تحت الإصبع، عدّاد نقاط يطلع بالتدريج، وإحساس نابض للأزرار. كله يتوقف لو الجهاز مختار «تقليل الحركة».
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
@@ -2481,6 +2486,9 @@ const ACT={
  pwx(){PW.open=0;PW.why=0;PW.msg='';render();},
  gojump(){const g=document.getElementById('games');if(g)g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const b=g&&g.querySelector('.lcard');if(b)setTimeout(()=>b.focus({preventScroll:true}),400);},
  credopen(){CRED.open=1;render();},credx(){CRED.open=0;render();},
+ // v65: زر الإيميل: mailto ما يفتح شي لو ما فيه تطبيق بريد (أو داخل Claude)، فنعرض الإيميل مع خيارات
+ mailopen(){MAILS.open=1;MAILS.msg='';render();},mailx(){MAILS.open=0;render();},
+ mailcopy(){const done=()=>{MAILS.msg='انتسخ الإيميل. الصقوه في أي تطبيق بريد.';render();};try{navigator.clipboard.writeText(SUPMAIL).then(done,()=>{MAILS.msg='انسخوه من فوق: '+SUPMAIL;render();});}catch(e){MAILS.msg='انسخوه من فوق: '+SUPMAIL;render();}},
  // v62: قسم الهدايا (الموقع بس): تشترون كود ألعاب لغيركم، أو تستلمون هدية
  giftopen(d){if(STORE)return;GF.open=1;GF.tab=d&&d.tab||'give';GF.msg='';GF.bad=0;render();},
  gfx(){GF.open=0;GF.msg='';render();},
@@ -2769,6 +2777,7 @@ document.addEventListener('keydown',e=>{
  if(PW.open&&e.key==='Escape'){e.preventDefault();ACT.pwx();return;}
  if(GF.open&&e.key==='Escape'){e.preventDefault();ACT.gfx();return;}
  if(CRED.open&&e.key==='Escape'){e.preventDefault();ACT.credx();return;}
+ if(MAILS.open&&e.key==='Escape'){e.preventDefault();ACT.mailx();return;}
  if(OWN.open&&e.key==='Escape'){e.preventDefault();ACT.ownx();return;}
  if(MODE()==='admin'){if(e.key==='Escape'&&ADM.ed){e.preventDefault();ADM.ed=null;renderAdmin();}return;}
  if(S&&S.fin&&e.key==='Enter'&&e.target.dataset&&e.target.dataset.bet!==undefined){e.preventDefault();ACT.flock({t:e.target.dataset.bet});return;}
