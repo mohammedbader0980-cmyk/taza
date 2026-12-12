@@ -57,7 +57,7 @@ function hfQBox(){const cu=HF.cur;if(!cu)return '';const q=(HQ[cu.L]||[])[cu.k]|
  <div class="hqx"><button type="button" class="btn ghost sm" data-act="hskip">سؤال ثاني بنفس الحرف</button><button type="button" class="btn ghost sm" data-act="hnone">محد جاوب</button></div>
  </div></section>`;}
 function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed();
- const sc=t=>`<div class="hsc s${t}${HF.ph==='board'&&!HF.cur&&HF.turn===t?' turn':''}"><b>${hfName(t)}</b><span class="hpips" aria-label="${HF.wins[t]} من ${need}">${Array.from({length:need},(_,k)=>`<i class="${k<HF.wins[t]?'on':''}"></i>`).join('')}</span></div>`;
+ const sc=t=>`<div class="hsc s${t}${HF.ph==='board'&&!HF.cur&&HF.turn===t?' turn':''}"><b>${hfName(t)}</b><span class="hpips" role="img" aria-label="${HF.wins[t]} من ${need}">${Array.from({length:need},(_,k)=>`<i class="${k<HF.wins[t]?'on':''}"></i>`).join('')}</span></div>`;
  let over='';
  if(HF.ph==='round'||HF.ph==='end'){const w=HF.win,end=HF.ph==='end';
   over=`<section class="hend${end?' hfin':''}" role="status"><div class="hendin" style="--tc:var(--t${w})"><p class="hek">${end?'فازوا باللعبة':'فازوا بالجولة '+HF.rnd}</p><h2>${hfName(w)}</h2><p class="hes">${hfName(0)} ${HF.wins[0]} · ${HF.wins[1]} ${hfName(1)}</p>

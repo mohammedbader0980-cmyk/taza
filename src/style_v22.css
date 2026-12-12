@@ -419,3 +419,15 @@ body.hostmode{background:#0E0B1F}
 .ov .sheet.mailsh{max-width:440px;width:calc(100% - 28px);margin:auto;padding:24px 20px 18px;border-radius:26px;background:linear-gradient(180deg,#221b47,#1A1533);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;height:auto;max-height:calc(100dvh - 40px);overflow:auto}
 .ov .sheet.mailsh h2{text-align:center;margin:0}.ov .sheet.mailsh .x{position:absolute;top:10px;left:10px}
 .ov .sheet.mailsh .sub,.ov .sheet.mailsh .aimsg{text-align:center}
+
+/* v66: اجتماع المختصين — أولاً */
+html,body{overscroll-behavior:none}
+.intro{background:radial-gradient(80% 70% at 50% 42%,#2A1F5C 0,#0E0B1F 78%)}
+.cnt{min-height:clamp(110px,19vh,210px)}
+.cnt b{color:#FFD23F;font:800 clamp(84px,15vh,180px)/1 var(--fd),Changa,sans-serif;text-shadow:0 6px 0 #FF3FA4,0 0 40px rgba(255,210,63,.45)}
+.skip{position:relative;z-index:1;color:#BDB6E0}
+.qgrp{content-visibility:visible;contain-intrinsic-size:none}
+.qcopy{color:#9A93C4}
+.tile.lost{color:#A39CCB;opacity:1}
+.qlk,.qacc,.qbal{min-height:44px}
+.qfl a,.qfl .alink,.gfoot a,.shfoot .alink,.adelrow .alink{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}

@@ -1221,7 +1221,7 @@ function feudEnd(cu){const t=S.teams,w=cu.win===0||cu.win===1?cu.win:S.turn,b=fd
  return `${cu.fb?`<p class="afb">${cu.fb}</p>`:''}<div class="fdend" style="${tcs(w)}"><span>${why}</span><b>${esc(t[w].name)} <span class="ltr">+${b}</span></b></div><div class="acts"><button type="button" class="btn go" data-act="award" data-t="${w}">${last?'للجولة السريعة':'الجولة التالية'}</button></div>`;}
 function faceBox(cu,q){const t=S.teams,f=cu.face||[null,null];
  const res=i=>{const v=f[i];return v===null?'':`<span class="fres${v>=0?'':' no'}" style="${tcs(i)}">${esc(t[i].name)}: ${v>=0?'جابوا رقم '+(v+1):'ما جابوا'}</span>`;},rs=`<div class="fress">${res(0)}${res(1)}</div>`;
- if(cu.fw===0||cu.fw===1){const w=cu.fw;return `<div class="fwin" style="${tcs(w)}"><b>${esc(t[w].name)}</b><span>${f[w]===0?'جابوا الجواب الأول!':'جوابهم أعلى!'} تلعبون الجولة ولا تمرّرونها؟</span><div class="two"><button type="button" class="btn team" data-act="fplay" data-v="play">نلعب</button><button type="button" class="btn ghost" data-act="fplay" data-v="pass">نمرّرها لـ${esc(t[1-w].name)}</button></div></div>`;}
+ if(cu.fw===0||cu.fw===1){const w=cu.fw;return `<div class="fwin" style="${tcs(w)}"><b>${esc(t[w].name)}</b><span>${cu.fauto?'ثلاث مواجهات وما أحد جاب، فالجولة لصاحب الدور.':f[w]===0?'جابوا الجواب الأول!':'جوابهم أعلى!'} تلعبون الجولة ولا تمرّرونها؟</span><div class="two"><button type="button" class="btn team" data-act="fplay" data-v="play">نلعب</button><button type="button" class="btn ghost" data-act="fplay" data-v="pass">نمرّرها لـ${esc(t[1-w].name)}</button></div></div>`;}
  const msg=`<p class="fhint">${cu.fmsg?esc(cu.fmsg):'المواجهة: لاعب من كل فريق قدّام الشاشة. أول واحد يضغط الجرس يجاوب. الجواب الأول على اللوحة يحسمها على طول.'}</p>`;
  if(cu.fq>=0&&feudTap()){const a=cu.fq,pl=facePl(cu,a);return msg+`<div class="abox tapbox" style="${tcs(a)}"><p class="alab">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: قول جوابك بصوت عالي</p><p class="taphint">لو جوابه على اللوحة، اضغطوا مكانه. ولو مو موجود اضغطوا ✕.</p></div><div class="acts"><button type="button" class="btn bad" data-act="fdx">✕ مو على اللوحة</button><button type="button" class="btn ghost" data-act="pause">${cu.paused?'كمّل الوقت':'وقّف الوقت'}</button></div>${rs}`;}
  if(cu.fq>=0){const a=cu.fq,pl=facePl(cu,a);return msg+`<form class="abox aform" id="faf" autocomplete="off" style="${tcs(a)}"><label class="alab" for="fain">${pl?`<b>${esc(pl)}</b> من ${esc(t[a].name)}`:esc(t[a].name)}: وش قالوا؟</label><div class="arow"><input id="fain" class="ain" maxlength="60" placeholder="اكتب الجواب" enterkeyhint="send"><button type="submit" class="btn team">جاوب</button></div></form>${rs}`;}
@@ -1230,7 +1230,8 @@ function faceSet(t,i,why){const cu=S.cur;if(!cu||cu.phase!=='face'||cu.rev||(t!=
  const L=fdAns(byId[cu.c].q[cu.i]);if(i>=L.length)i=-1;cu.fd=Array.isArray(cu.fd)?cu.fd:[];if(i>=0&&cu.fd.includes(i))i=-1;
  cu.face[t]=i;cu.fq=-1;cu.fmsg='';if(i>=0){cu.fd.push(i);cu.fdt=Date.now();snd('reveal');}else{snd('none');}
  const w=faceWinner(cu.face),o=1-t;
- if(w===-1){cu.face=[null,null];cu.fz=-1;cu.fr=(cu.fr||0)+1;cu.farm=Date.now()+900;cu.fmsg='ولا أحد جاب جواب من اللوحة. مواجهة ثانية بلاعبين جدد!';render();}
+ if(w===-1&&(cu.fr||0)>=2){cu.face=[null,null];cu.fauto=1;cu.fw=S.turn;cu.fmsg='';setTimeout(()=>snd('go'),300);render();}
+ else if(w===-1){cu.face=[null,null];cu.fz=-1;cu.fr=(cu.fr||0)+1;cu.farm=Date.now()+900;cu.fmsg='ولا أحد جاب جواب من اللوحة. مواجهة ثانية بلاعبين جدد!';render();}
  else if(w===0||w===1){cu.fw=w;setTimeout(()=>snd('go'),300);say([{text:S.teams[w].name+(cu.face[w]===0?' جابوا الجواب الأول':' جوابهم أعلى'),mine:true}]);render();}
  else{cu.fmsg=(why?why+'. ':'')+(i>=0?`${S.teams[t].name} جابوا رقم ${i+1}. الحين ${S.teams[o].name}: جيبوا جواب أعلى منه`:`${S.teams[t].name} ما جابوا. الحين ${S.teams[o].name}: أي جواب على اللوحة ياخذ الجولة`);cu.fq=o;fdGo(cu,FACE_T);}
  save();bcast(true);}
@@ -2070,17 +2071,17 @@ function hwBack(){
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  if(k()!==b)return;
  if(S.screen==='top'&&typeof TP!=='undefined'){if(TP.ask)ACT.tpquitno();else if(TP.ph==='play')ACT.tpquit();else ACT.tolaunch();return;}
- if(S.screen==='hrf'){if(HF.ask)ACT.hquitno();else if(HF.cur)ACT.hnone();else if(HF.ph==='play')ACT.hquit();else ACT.tolaunch();return;}
+ if(S.screen==='hrf'){if(HF.ask)ACT.hquitno();else if(HF.cur)ACT.hnone();else if(HF.ph==='board')ACT.hquit();else ACT.tolaunch();return;}
  if(S.screen==='board'&&!S.cur){ACT.menu();return;}
  if(S.screen==='pick'||S.screen==='end'){ACT.home();return;}
  if(S.screen==='home'&&GSEL){ACT.tolaunch();return;}
  const A=CAPN().App;if(A&&A.minimizeApp)A.minimizeApp();}
 try{const A=CAPN().App;if(A&&A.addListener)A.addListener('backButton',hwBack);}catch(e){}
 // v60: زر الرجوع في المتصفح وسط اللعبة كان يطلّعكم من الصفحة كلها. الحين يرجع خطوة داخل اللعبة (نفس زر الرجوع في أندرويد)
-function inGame(){return MODE()==='tv'&&S&&(S.screen==='board'||S.screen==='hrf'&&HF&&HF.ph==='play'||S.screen==='top'&&typeof TP!=='undefined'&&TP&&TP.ph==='play');}
+function inGame(){return MODE()==='tv'&&S&&(S.screen==='board'||S.screen==='hrf'&&HF&&HF.ph==='board'||S.screen==='top'&&typeof TP!=='undefined'&&TP&&TP.ph==='play');}
 function dlgFocus(){try{const ds=app.querySelectorAll('[role=dialog][aria-modal=true]'),d=ds[ds.length-1];if(!d||d.contains(document.activeElement))return;const f=d.querySelector('[autofocus]')||d.querySelector('button:not([disabled]),a[href]');if(f)f.focus({preventScroll:true});}catch(e){}}
 function backGuard(){try{if(inGame()&&!(history.state&&history.state.qg))history.pushState({qg:1},'',location.href);}catch(e){}}
-window.addEventListener('popstate',()=>{if(!S||MODE()!=='tv')return;if(S.screen==='board'||S.screen==='hrf'){const was=S.screen;try{if(S.screen==='board'&&!S.cur&&!S.menu)ACT.menu();else hwBack();}catch(e){}if(S.screen===was||inGame())backGuard();}});
+window.addEventListener('popstate',()=>{if(!S||MODE()!=='tv')return;if(S.screen==='board'||S.screen==='hrf'||S.screen==='top'){const was=S.screen;try{if(S.screen==='board'&&!S.cur&&!S.menu)ACT.menu();else hwBack();}catch(e){}if(S.screen===was||inGame())backGuard();}});
 
 // صورة النتيجة للستوري والواتساب
 const SHR={open:0,url:'',busy:0,msg:''};
@@ -2186,6 +2187,8 @@ async function authFromHash(h){const q=new URLSearchParams(String(h||'').replace
  if(q.get('error')||q.get('error_description'))return {err:'ما كمل الدخول. جرّب مرة ثانية.'};
  const at=q.get('access_token');if(!at)return null;let user=null;
  try{const r=await fetch(SUPA_URL+'/auth/v1/user',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+at}});if(r.ok)user=await r.json();}catch(e){}
+ // v66: نحفظ رمز Apple عشان نلغيه عند حذف الحساب (شرط Apple 5.1.1)
+ try{const prt=q.get('provider_refresh_token')||q.get('provider_token');const prov=user&&user.app_metadata&&user.app_metadata.provider;if(prt&&prov==='apple')localStorage.setItem('qatch-apple-rt',JSON.stringify({t:prt,k:q.get('provider_refresh_token')?'refresh_token':'access_token'}));}catch(e){}
  sbSetSession({access_token:at,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,expires_at:+q.get('expires_at')||0,user});return {ok:1};}
 async function authAfter(){gateDone();ACC.msg='';ACC.games=null;render();await accLoad();isOwn=await sbIsAdmin();render();}
 function authBack(r){if(r&&r.ok)authAfter();else if(r&&r.err){if(!SBS)GATE.on=true;GATE.msg=r.err;GATE.bad=1;render();}}
@@ -2222,7 +2225,7 @@ function authOptions(){
  return `<div class="gopts"><button type="button" class="gbtn gapple" data-act="gapple">${APPLE_SVG}<span>المتابعة مع Apple</span></button><button type="button" class="gbtn ggoogle" data-act="ggoogle">${GOOGLE_SVG}<span>المتابعة مع Google</span></button><button type="button" class="gbtn gphonebtn" data-act="gphone">${PHONE_SVG}<span>المتابعة برقم الجوال</span></button></div>`;}
 function gateMsg(){return GATE.msg?`<p class="${GATE.bad?'timeup':'anote'} gmsg" role="alert">${esc(GATE.msg)}</p>`:'';}
 function gateView(){return `<main class="gate" aria-labelledby="gth"><div class="gcard"><div class="qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="gth" aria-label="QAtch"><span>QA</span>tch</h1></div>
- <p class="gsub">سجّل دخولك عشان تنحفظ ألعابك ومشترياتك على كل أجهزتك.</p>${authOptions()}${gateMsg()}
+ <p class="gsub">${STORE?'سجّل دخولك عشان ينحفظ سجل ألعابك على كل أجهزتك. المشتريات داخل التطبيق تنحفظ في جهازك وترجع لو حدّثت التطبيق.':'سجّل دخولك عشان تنحفظ ألعابك ومشترياتك على كل أجهزتك.'}</p>${authOptions()}${gateMsg()}
  <button type="button" class="gskip" data-act="gskip">العب بدون حساب</button>
  <p class="gfoot">بالدخول توافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="${isIOSApp()?'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/':'privacy.html#terms'}" target="_blank" rel="noopener">شروط الاستخدام</a>.</p></div></main>`;}
 
@@ -2230,7 +2233,7 @@ function gateView(){return `<main class="gate" aria-labelledby="gth"><div class=
 const PASSK='qatch-pass',HOUR=3600e3;
 const TRIAL0=(()=>{const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}})();const m={'Asia/Riyadh':'ksac','Asia/Kuwait':'kwc','Asia/Dubai':'uaec','Asia/Qatar':'qatc','Asia/Bahrain':'bahc'};return [!tz||tz==='Asia/Muscat'?'om':m[tz]||'gcc','foot','food','geo','sci','riddle'];})();
 function passGet(){try{const o=JSON.parse(localStorage.getItem(PASSK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
-function passSet(o){try{localStorage.setItem(PASSK,JSON.stringify(Object.assign(passGet(),o)));}catch(e){}}
+function passSet(o){try{localStorage.setItem(PASSK,JSON.stringify(Object.assign(passGet(),o)));}catch(e){}natPut('qatch-pass');}
 function passUntil(){const p=passGet();return Math.max(+p.until||0,+p.srv||0);}
 function trialCats(){const ok=id=>byId[id]&&!byId[id].hidden&&!fdCat(id)&&id!=='fdg';const pref=(S&&S.kids?KTRIAL:[]).concat(Array.isArray(TRIAL_CFG)?TRIAL_CFG:[]).concat(TRIAL0).filter((id,i,a)=>ok(id)&&a.indexOf(id)===i);
  return pref.concat(CATS.filter(c=>ok(c.id)&&!c.emo&&!c.media&&!pref.includes(c.id)).map(c=>c.id)).slice(0,6);}
@@ -2242,7 +2245,11 @@ const PW={open:0,msg:'',bad:0,busy:'',sel:'g5',disc:null,why:0};
 const CREDK='qatch-credits';let SRVC=0;
 const BUNDLES=[{k:'g10',n:10,pid:'qatch_games_10',c:'b10',best:1},{k:'g5',n:5,pid:'qatch_games_5',c:'b5'},{k:'g2',n:2,pid:'qatch_games_2',c:'b2'},{k:'g1',n:1,pid:'qatch_games_1',c:'b1'},{k:'night',n:0,pid:PLAN.night,c:'bnt'}];
 function credGet(){try{const o=JSON.parse(localStorage.getItem(CREDK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
-function credSet(o){try{localStorage.setItem(CREDK,JSON.stringify(Object.assign(credGet(),o)));}catch(e){}}
+function credSet(o){try{localStorage.setItem(CREDK,JSON.stringify(Object.assign(credGet(),o)));}catch(e){}natPut('qatch-credits');}
+// v66: داخل التطبيق، iOS ممكن يمسح localStorage. ننسخ الرصيد والسهرة والمجانية في Preferences ونرجّعها لو انمسحت
+function natPut(k){try{const P=CAPN().Preferences;if(P&&P.set)P.set({key:k,value:localStorage.getItem(k)||''}).catch(()=>{});}catch(e){}}
+async function natRestore(){let P;try{P=CAPN().Preferences;}catch(e){}if(!P||!P.get)return;let ch=0;for(const k of ['qatch-credits','qatch-pass','qatch-free1']){try{const r=await P.get({key:k});if(r&&r.value&&!localStorage.getItem(k)){localStorage.setItem(k,r.value);ch=1;}else if(!(r&&r.value)&&localStorage.getItem(k))natPut(k);}catch(e){}}if(ch)try{render();}catch(e){}}
+setTimeout(()=>{try{natRestore();}catch(e){}},0);
 function credits(){return Math.max(0,+credGet().n||0)+(SBS?Math.max(0,SRVC):0);}
 function passOn(){return passUntil()>Date.now()||subOn();}
 function subOn(){const st=iapSt();try{return !!(STORE&&st&&IAP.reg[PLAN.month]&&st.owned(PLAN.month));}catch(e){return false;}}
@@ -2252,7 +2259,7 @@ function paid(){return freeAll()||passOn()||credits()>0;}
 const FREEK='qatch-free1';
 function freeLeft(){if(freeAll())return false;try{return !localStorage.getItem(FREEK);}catch(e){return true;}}
 function canPlay(){return paid()||freeLeft();}
-function useFree(){try{localStorage.setItem(FREEK,String(Date.now()));}catch(e){}}
+function useFree(){try{localStorage.setItem(FREEK,String(Date.now()));}catch(e){}natPut('qatch-free1');}
 function openWhy(){PW.open=1;PW.why=1;PW.msg='';PW.bad=0;iapSetup();render();}
 function grantGames(n,tx){const c=credGet(),seen=Array.isArray(c.tx)?c.tx:[];if(tx&&seen.includes(tx))return false;credSet({n:Math.max(0,+c.n||0)+n,tx:seen.concat(tx?[tx]:[]).slice(-40)});return true;}
 function grantNight(tx){const p=passGet(),seen=Array.isArray(p.tx)?p.tx:[];if(tx&&seen.includes(tx))return false;passSet({until:Math.max(Date.now(),passUntil())+24*HOUR,tx:seen.concat(tx?[tx]:[]).slice(-30)});return true;}
@@ -2314,7 +2321,8 @@ function giftCopy(ref){const L=giftList(),g=L.find(x=>x.ref===ref);if(!g)return;
  if(navigator.share){navigator.share({text:txt}).then(done).catch(()=>{});return;}
  try{navigator.clipboard.writeText(txt).then(done,()=>{GF.msg=txt;GF.bad=0;render();});}catch(e){GF.msg=txt;GF.bad=0;render();}}
 async function giftRedeem(code){code=String(code||'').trim().toUpperCase();if(code.length<4){GF.msg='اكتبوا الكود كامل.';GF.bad=1;render();return;}
- GF.busy=1;GF.msg='';render();let r=null;try{r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){r=undefined;}GF.busy=0;
+ GF.busy=1;GF.msg='';render();let r=null;try{r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){r=e&&e.message==='rate_limited'?'limit':undefined;}GF.busy=0;
+ if(r==='limit'){GF.msg='محاولات كثيرة. انتظروا دقيقة وجرّبوا مرة ثانية.';GF.bad=1;render();return;}
  if(r===undefined){GF.msg='ما فيه اتصال الحين، أو الكود مب صحيح. جرّبوا مرة ثانية.';GF.bad=1;render();return;}
  if(!r){GF.msg='الكود مب صحيح، أو انستخدم قبل.';GF.bad=1;render();return;}
  GF.msg='🎁 '+(codeApply(r)||'انضافت الهدية.');GF.bad=0;render();}
@@ -2516,8 +2524,10 @@ const ACT={
  pwrestore(){const st=iapSt();if(!st||PW.busy)return;PW.busy='restore';PW.msg='';render();Promise.resolve(st.restorePurchases()).then(()=>{PW.busy='';iapSync();PW.msg=paid()?'رجّعنا باقتكم.':'ما لقينا باقة شغّالة على هذا الحساب.';PW.bad=!paid();render();}).catch(()=>{PW.busy='';PW.msg='ما قدرنا نرجّع المشتريات الحين.';PW.bad=1;render();});},
  accdel(){ACC.del=1;ACC.msg='';render();},
  accdelno(){ACC.del=0;render();},
- async accdelyes(){if(!SBS||ACC.busy)return;ACC.busy=1;render();let r=null;try{r=await sbFetch('/rest/v1/rpc/delete_my_account',{method:'POST',body:'{}'});}catch(e){r=null;}ACC.busy=0;
-  if(r&&r.ok){sbSetSession(null);isOwn=false;ACC.del=0;ACC.games=null;ACC.prof=null;ACC.msg='انحذف حسابك وكل بياناته.';ACC.bad=0;render();return;}
+ async accdelyes(){if(!SBS||ACC.busy)return;ACC.busy=1;render();let r=null;
+  try{const a=JSON.parse(localStorage.getItem('qatch-apple-rt')||'null');if(a&&a.t){await sbFetch('/functions/v1/apple-revoke',{method:'POST',body:JSON.stringify({token:a.t,hint:a.k})}).catch(()=>{});}}catch(e){}
+  try{r=await sbFetch('/rest/v1/rpc/delete_my_account',{method:'POST',body:'{}'});}catch(e){r=null;}ACC.busy=0;
+  if(r&&r.ok){try{localStorage.removeItem('qatch-apple-rt');}catch(e){}sbSetSession(null);isOwn=false;ACC.del=0;ACC.games=null;ACC.prof=null;ACC.msg='انحذف حسابك وكل بياناته.';ACC.bad=0;render();return;}
   ACC.msg=r&&r.why==='admin'?'حسابات المديرين ما تنحذف من هني. شيل صلاحية الإدارة أول من مركز التحكم.':'ما قدرنا نحذف الحساب الحين. جرّب مرة ثانية.';ACC.bad=1;render();},
  accout(){sbLogout().then(()=>{ACC.games=null;ACC.prof=null;render();});},
  accup(){accAuth('up');},
@@ -2765,7 +2775,7 @@ app.addEventListener('input',e=>{
  if(VE&&S.screen==='vedit'){const d=el.dataset||{};if(el.id==='vname'){VE.n=el.value;return;}if(d.vq!==undefined||d.va!==undefined){const x=VE.slots[+(d.vq!==undefined?d.vq:d.va)];if(d.vq!==undefined)x.q=el.value;else x.ans=el.value;const r=vReady(VE),w=document.getElementById('vready');if(w)w.textContent=r+' من 6 جاهزة';if(VE.err){VE.err='';const fe=app.querySelector('.vferr');if(fe)fe.remove();}return;}}
  if(el.id==='rcode'){const v=el.value.replace(/\D/g,'').slice(0,4);if(v!==el.value)el.value=v;rDraft=v;if(v.length===4)rConnect(v);return;}
  if(el.dataset&&el.dataset.players!==undefined){const i=+el.dataset.players;S.players[i]=el.value.split(/[،,\n]+/).map(x=>x.trim().slice(0,22)).filter(Boolean).slice(0,40);S.pi[i]=0;save();return;}
- if(el.dataset&&el.dataset.bet!==undefined&&S.fin){const i=+el.dataset.bet,v=digits(el.value).slice(0,6);if(el.value!==v)el.value=v;S.fin.draft[i]=v;const er=document.getElementById('ferr'+i);if(er)er.textContent='';save();return;}
+ if(el.dataset&&el.dataset.bet!==undefined&&S.fin){const i=+el.dataset.bet,neg=/[-−]/.test(el.value),v=digits(el.value).slice(0,6);if(el.value!==v)el.value=v;S.fin.draft[i]=v;const er=document.getElementById('ferr'+i);if(er)er.textContent=neg?'الرهان ما يكون بالسالب. اكتبوا رقمًا من 0.':'';save();return;}
  if(el.dataset&&el.dataset.team!==undefined){const i=+el.dataset.team;S.teams[i].name=el.value.trim()||(i?'الفريق الثاني':'الفريق الأول');save();}});
 app.addEventListener('change',e=>{const tg=e.target;if(MODE()==='admin'&&tg.dataset&&tg.dataset.up){admUpload(tg);return;}if(MODE()==='admin'&&tg.dataset&&tg.dataset.restore){const f=tg.files&&tg.files[0];tg.value='';if(f)admRestore(f);return;}if(VE&&S.screen==='vedit'){if(tg.dataset&&tg.dataset.vfile!==undefined){const fs=[...(tg.files||[])];tg.value='';vFiles(+tg.dataset.vfile,fs);return;}if(/^vm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].mode=vMode(tg.value);return;}if(tg.dataset&&tg.dataset.pfile!==undefined){const f=tg.files&&tg.files[0];tg.value='';if(f)vSetPic(+tg.dataset.pfile,f);return;}if(/^pm[0-5]$/.test(tg.name||'')){VE.slots[+tg.name.slice(2)].pmode=pMode(tg.value);return;}if(/^vt[0-5]$/.test(tg.name||'')){const x=VE.slots[+tg.name.slice(2)],t=OWNT.some(o=>o[0]===tg.value)?tg.value:'txt';x.t=t;vFocus=`[name=vt${tg.name.slice(2)}]:checked`;render();return;}}if(e.target.name==='secs'){S.secs=+e.target.value;save();}if(e.target.name==='host'){ACT.hostm({v:e.target.value});return;}if(e.target.name==='glen'){S.short=e.target.value==='short';save();render();return;}if(e.target.name==='mode'){S.mode=e.target.value==='buzz'?'buzz':'turn';save();const n=document.getElementById('modenote');if(n)n.textContent=modeNote();}});
 document.addEventListener('pointerdown',e=>{const pk=e.target.closest&&e.target.closest('[data-peek]');if(!pk)return;e.preventDefault();pk.classList.add('show');
@@ -2804,7 +2814,7 @@ document.addEventListener('keydown',e=>{
  else if(cu.rev&&(e.key==='0'||e.key==='1'||e.key==='2')){e.preventDefault();ACT.award({t:e.key==='0'?-1:+e.key-1});}
  else if(e.key==='Escape'&&!cu.rev)ACT.cancel();});
 window.addEventListener('hashchange',()=>{
- const m=MODE();if(m===curMode)return;curMode=m;window.scrollTo(0,0);
+ const m=MODE();if(m===curMode){if(m==='host'){HOSTR=0;window.scrollTo(0,0);render();}return;}curMode=m;window.scrollTo(0,0);
  if(m!=='tv'){stopTimer();hush();if(S&&S.cur&&!S.cur.rev){S.cur.paused=true;S.cur.hold=false;}if(introSkip)introSkip();if(RMr){const x=RMr;RMr=null;rmPeers=0;x.leave().catch(()=>{});}}
  if(m!=='remote'&&RJ){const x=RJ;RJ=null;x.leave().catch(()=>{});R=null;rStatus='off';rErr='';}
  if(m==='host'){document.title='QAtch: بطاقة المقدّم';HOSTR=0;render();return;}

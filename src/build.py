@@ -41,7 +41,7 @@ icons = read('icons_base.js').rstrip()
 assert icons.endswith("'};"), icons[-20:]
 icons = icons[:-2] + ',\n' + read('icons_more.js').strip().rstrip(',') + '};'
 
-css = read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css') + '\n' + read('style_v21.css') + '\n' + read('style_v22.css')
+css = (SRC.parent / 'fonts' / 'fonts.css').read_text(encoding='utf-8') + '\n' + read('style_v3.css') + '\n' + read('style_v4.css') + '\n' + read('style_v5.css') + '\n' + read('style_v6.css') + '\n' + read('style_v7.css') + '\n' + read('style_v8.css') + '\n' + read('style_v10.css') + '\n' + read('style_v17.css') + '\n' + read('style_v18.css') + '\n' + read('style_v19a.css') + '\n' + read('style_v19.css') + '\n' + read('style_v20.css') + '\n' + read('style_v21.css') + '\n' + read('style_v22.css')
 app_src = read('app.js').rstrip()
 assert app_src.endswith('\n}'), 'app.js must end with a lone }'
 # v54: «حروف» (data + engine) goes inside the app block, before its last }
@@ -56,15 +56,27 @@ head = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0B1F">
 <title>QAtch</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Righteous&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="preload" href="fonts/changa-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 '''
 # v55 (devices): Android WebView < 140 gives wrong env(safe-area-inset-*) values in edge-to-edge apps;
 # Capacitor 8 injects the right ones as --safe-area-inset-*. Prefer them, fall back to env().
 import re as _re
 css = _re.sub(r'env\((safe-area-inset-(?:top|right|bottom|left))(\s*,[^()]*)?\)', lambda m: 'var(--' + m.group(1) + ',env(' + m.group(1) + (m.group(2) or '') + '))', css)
+# v66: hover effects stuck on after a tap on phones. Move :hover selectors of plain
+# one-line rules into @media (hover:hover); other selectors in the same list stay as they were.
+def _hoverwrap(css):
+    out=[];n=0
+    for ln in css.split('\n'):
+        t=ln.strip()
+        if ':hover' in t and not t.startswith('@') and t.count('{')==1 and t.endswith('}') and 'hover:hover' not in t:
+            sel,body=t.split('{',1)
+            parts=[x for x in sel.split(',')]
+            hv=[x for x in parts if ':hover' in x];rest=[x for x in parts if ':hover' not in x]
+            ln=(','.join(rest)+'{'+body+'\n' if rest else '')+'@media (hover:hover){'+','.join(hv)+'{'+body+'}';n+=1
+        out.append(ln)
+    return '\n'.join(out),n
+css,_nhv=_hoverwrap(css)
 from cssfallback import add_fallbacks
 css, _nfb = add_fallbacks(css)
 # Safari < 16 has no overflow:clip; hidden still stops sideways scrolling there
