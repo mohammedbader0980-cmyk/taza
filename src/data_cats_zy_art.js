@@ -40,7 +40,12 @@ ktch:'🍳 🔪 🥘',swt:'🍰 🥤 🍯',frt:'🍌 🥕 🍇',fash:'👗 🧵 
 anc:'🏛️ 🗿 📜',dino:'🦖 🦕 🥚',plnt:'🌴 🌱 🌻',volc:'🌋 🌊 🪨',mth:'🧮 ➕ 🤔',
 asma:'✨ 📖 🕌',adhk:'📿 🤲 🌙',fiqh:'🕌 💧 🧎',
 gflm:'🎬 🏜️ 🍿',bly:'🎬 💃 🇮🇳',trk:'📺 🇹🇷 🌉',qshow:'🎙️ 💰 ❓',
-kabc:'🔤 🔢 ✏️',kclr:'🎨 🔺 🌈',kstr:'📖 🧞 🐢',kjob:'👩‍🚒 👨‍⚕️ 👩‍🏫'
+kabc:'🔤 🔢 ✏️',kclr:'🎨 🔺 🌈',kstr:'📖 🧞 🐢',kjob:'👩‍🚒 👨‍⚕️ 👩‍🏫',
+ksam:'🏙️ 🇸🇦 🕋',ksah:'📜 🇸🇦 🗡️',ksat:'☕ 🇸🇦 🥁',ksak:'⚽ 🇸🇦 💚',ksap:'👑 🇸🇦 🚀',
+kwm:'🗼 🇰🇼 🌊',kwh:'📜 🇰🇼 🏰',kwt:'⛵ 🇰🇼 🦪',kwk:'⚽ 🇰🇼 💙',kwp:'🎭 🇰🇼 🔭',
+uaem:'🏙️ 🇦🇪 🌴',uaeh:'📜 🇦🇪 🚀',uaet:'🥁 🇦🇪 🧵',uaek:'⚽ 🇦🇪 🤍',uaep:'👑 🇦🇪 🛰️',
+qatm:'🏟️ 🇶🇦 🏙️',qath:'📜 🇶🇦 ⚔️',qatt:'⛵ 🇶🇦 🦅',qatk:'⚽ 🇶🇦 🏆',
+bahh:'📜 🇧🇭 🏰',baht:'⛵ 🇧🇭 🥁',bahk:'⚽ 🇧🇭 ❤️'
 };
 
 // v63: صورة حقيقية لكل فئة من ويكيميديا كومنز (صور برخصة حرّة بس). اسم صفحة ويكيبيديا الإنجليزية اللي صورتها تمثّل الفئة.
@@ -191,4 +196,18 @@ const CWIKI={
 'trk': 'Bosphorus',
 'kclr': 'Rainbow',
 'kstr': 'Book',
-'kjob': 'Fire engine'};
+'kjob': 'Fire engine',
+'ksam': 'Kingdom Centre',
+'ksah': 'Masmak fort',
+'ksat': 'Arabic coffee',
+'kwm': 'Kuwait Towers',
+'kwh': 'Red Fort (Kuwait)',
+'kwt': 'Dhow',
+'uaem': 'Burj Khalifa',
+'uaeh': 'Al Jahili Fort',
+'uaet': 'Barjeel',
+'qatm': 'Souq Waqif',
+'qath': 'Al Zubarah',
+'qatt': 'Dhow',
+'bahh': 'Qal\'at al-Bahrain',
+'baht': 'Bab Al Bahrain'};

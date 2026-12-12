@@ -67,8 +67,8 @@ async def run():
             await w.click('[data-act=pwx]'); await w.wait_for_timeout(200)
             await w.click('[data-act=pickgame][data-g=taza]'); await w.wait_for_timeout(300); await w.click('[data-act=go]'); await w.wait_for_timeout(400)
             chips = await w.locator('[data-act=jump]').evaluate_all('e=>e.map(x=>x.dataset.id)')
-            check(chips[:2] == ['fresh', 'khlj'] or (len(chips) > 1 and chips.index('khlj') <= 2), f'Riyadh: «دول الخليج» near the top ({chips[:4]})')
-            first = await w.locator('#g-khlj [data-act=pick]').first.get_attribute('data-id')
+            check(chips[:2] == ['fresh', 'ksa'] or (len(chips) > 1 and 'ksa' in chips and chips.index('ksa') <= 2), f'Riyadh: «السعودية» section near the top ({chips[:4]})')
+            first = await w.locator('#g-ksa [data-act=pick]').first.get_attribute('data-id')
             check(first.startswith('ksa'), f'Riyadh: Saudi categories first in the Gulf section ({first})')
 
             # ---- free game counted on first award; end-screen offer ----

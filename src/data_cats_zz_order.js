@@ -18,8 +18,12 @@
   ['puz','ألغاز وحروف','مين أنا، حروف، بدون نقاط، وإيموجي',['who1','who2','who3','who4','who5','let1','let2','let3','let4','let5','und1','und2','und3','und4','und5','rev1','emop','emos','emof']],
   ['fast','تخمين وسرعة','صح ولا غلط، الأقرب، رتّبها، والصور المقرّبة',['tf1','near1','lst1','ord1','zom1','blr1','mth']],
   ['media','صوت ومقاطع','فئات تسمعونها وتشوفونها على الشاشة',['sfx','mel','eye']],
-  ['khlj','دول الخليج','السعودية والكويت والإمارات وقطر والبحرين: أكلهم ومطاعمهم ومشاهيرهم',['rstr','ksaf','ksas','ksac','kwf','kws','kwc','uaef','uaes','uaec','qatf','qats','qatc','bahf','bahc','bahs']],
-  ['gulf','الخليج وثقافتنا','تاريخنا وأكلنا ولهجتنا وأمثالنا، والصقور والهجن وألعاب زمان والشعر النبطي',['gcc','hist','food','dial','prov','sea','arab','lit','cof','sqr','hjn','shbg','bkh','ars','nbt']],
+  ['ksa','السعودية','مدنها وتاريخها وتراثها وأكلها وكورتها ومشاهيرها',['ksac','ksam','ksah','ksat','ksaf','ksak','ksas','ksap']],
+  ['kw','الكويت','مدنها وتاريخها وتراث الغوص وأكلها وكورتها ومشاهيرها',['kwc','kwm','kwh','kwt','kwf','kwk','kws','kwp']],
+  ['uae','الإمارات','مدنها وتاريخها وتراثها وأكلها وكورتها ومشاهيرها',['uaec','uaem','uaeh','uaet','uaef','uaek','uaes','uaep']],
+  ['qat','قطر','مدنها وتاريخها وتراثها وأكلها وكورتها ومشاهيرها',['qatc','qatm','qath','qatt','qatf','qatk','qats']],
+  ['bah','البحرين','تاريخها وتراثها وأكلها وكورتها ومشاهيرها',['bahc','bahh','baht','bahf','bahk','bahs']],
+  ['gulf','الخليج وثقافتنا','تاريخنا وأكلنا ولهجتنا وأمثالنا، والصقور والهجن وألعاب زمان والشعر النبطي',['gcc','hist','food','dial','prov','sea','arab','lit','cof','rstr','sqr','hjn','shbg','bkh','ars','nbt']],
   ['know','معلومات عامة','ألغاز وأرقام وتقنية وماركات',['riddle','num','nick','inv','eng','tech','code','social','brands','cars','mus','wfood','comp','avia']],
   ['life','البيت والحياة','المطبخ والحلويات والفواكه، واللبس والأجهزة والبيت',['ktch','swt','frt','fash','gadg','hmf']],
   ['scin','علوم وطبيعة','من جسم الإنسان لين الفضاء',['sci','space','body','med','chem','phy','animals','bird','ins','ocn','wthr','enrg','dino','plnt','volc']],
@@ -35,7 +39,8 @@
  // v60: اللاعب من دول الخليج (حسب توقيت جهازه) يشوف قسم «دول الخليج» ثاني قسم، وفئات بلده أول
  {let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
   const pre={'Asia/Riyadh':'ksa','Asia/Kuwait':'kw','Asia/Dubai':'uae','Asia/Qatar':'qat','Asia/Bahrain':'bah'}[tz];
-  if(pre){const i=G.findIndex(g=>g[0]==='khlj');if(i>1){const g=G.splice(i,1)[0];g[3]=g[3].filter(x=>x.startsWith(pre)).concat(g[3].filter(x=>!x.startsWith(pre)));G.splice(1,0,g);}}}
+  // v68: كل دولة لها قسم مثل عُمان؛ قسم بلد اللاعب يطلع ثاني قسم
+  if(pre){const i=G.findIndex(g=>g[0]===pre);if(i>1){const g=G.splice(i,1)[0];G.splice(1,0,g);}}}
  const order=[];
  G.forEach(([k,n,s,ids])=>{ids.forEach(id=>{const c=find(id);if(c&&!order.includes(c)){c.g=k;order.push(c);}});});
  // أي فئة ما انذكرت تبقى في قسم قريب منها بدل ما تضيع
