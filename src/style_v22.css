@@ -339,3 +339,73 @@ body.hostmode{background:#0E0B1F}
 .ltop .lart i::after{content:"";flex:1;height:10px;border-radius:5px;background:rgba(255,210,63,.22)}
 .ltop .lart i.a::after{background:#FFD23F}.ltop .lart i:nth-child(3)::after{background:var(--t0)}.ltop .lart i:nth-child(5)::after{background:var(--t1)}
 .ltop .lart i:nth-child(n+6){display:none}
+
+/* v65: الصفحة الأولى بترتيب جديد: عنوان واحد واضح، زر يبدأ، أرقام، وبعدها الألعاب الأربع */
+.qhero.v2 .qhin{max-width:860px;margin:0 auto;text-align:center;padding:clamp(28px,6vw,72px) 18px clamp(40px,7vw,90px)}
+.qh1{margin:0 0 .5rem;font:900 clamp(2.4rem,7.5vw,4.6rem)/1.08 var(--fd);letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.qh1 span{color:#29E3FF;text-shadow:0 0 28px rgba(41,227,255,.45)}
+.qhero.v2 .qhs{max-width:620px;margin:0 auto 1rem;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.75;color:rgba(255,255,255,.86)}
+.qhero.v2 .qfree{margin:.2rem auto 1rem}
+.qcta{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap;margin:.6rem 0 1.4rem}
+.qcta .btn.big{min-width:220px;min-height:60px;font-size:1.2rem;border-radius:999px;box-shadow:0 12px 30px rgba(41,227,255,.3)}
+.qcta .qcta2{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:start;min-height:60px;padding:8px 18px 8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}
+.qcta .qcta2 .qti{grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,120,60,.2)}
+.qcta .qcta2 .qti svg{width:22px;height:22px;stroke:#ff9d5c;fill:none;stroke-width:2}
+.qcta .qcta2 b{font-size:1rem}.qcta .qcta2 small{opacity:.75;font-size:.8rem}
+.qstats{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:0;padding:0}
+.qstats div{min-width:92px;padding:10px 14px;border-radius:18px;background:rgba(14,11,31,.45);border:1px solid rgba(255,255,255,.1)}
+.qstats dd{margin:0;font:800 clamp(1.3rem,3.4vw,1.8rem)/1.1 var(--fd);color:#FFD23F;font-variant-numeric:tabular-nums}
+.qstats dt{order:2;font-size:.8rem;opacity:.75}.qstats div{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+.lcard .lsh{display:none}
+.qquick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px;width:min(1100px,100%)}
+.qquick .qtab{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:start;min-height:64px;padding:10px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer;transform:none;opacity:1;animation:none}
+.qquick .qtab .qti{grid-row:1/3;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(41,227,255,.14)}
+.qquick .qtab .qti svg{width:22px;height:22px;stroke:#29E3FF;fill:none;stroke-width:2}
+.qquick .qtab small{opacity:.72;font-size:.82rem}
+@media (hover:hover){.qquick .qtab:hover,.qcta .qcta2:hover{background:rgba(255,255,255,.1)}}
+/* جوال: الألعاب الأربع 2×2 ببطاقات قصيرة */
+@media (max-width:760px){
+ .qsec .lcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .lcard{padding:10px 10px 12px;border-radius:20px}
+ .lcard .lart{height:84px;margin-bottom:6px}
+ .lcard>b{font-size:1.25rem}
+ .lcard .ld{display:none}.lcard .lsh{display:block;font-size:.82rem;line-height:1.45;opacity:.8;margin:2px 0 8px;min-height:2.4em}
+ .lcard .lgo{min-height:40px;font-size:.9rem;padding:0 10px}
+ .qstats div{min-width:0;flex:1}
+ .qcta .btn.big{flex:1 1 100%}.qcta .qcta2{flex:1 1 100%;justify-content:center}
+}
+/* القائمة العلوية في الجوال: سطر واحد يتمرر بدل ما تنكسر الكلمات */
+@media (max-width:640px){.qnav .qnl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qnav .qnl::-webkit-scrollbar{display:none}.qnav .qlk{white-space:nowrap;flex:0 0 auto}}
+@media (max-width:760px){
+ .lcard .lart{height:84px;overflow:hidden;padding:8px;gap:5px}
+ .lfeud .lart i{height:auto;min-height:0;padding:3px 0}.lfeud .lart i em{width:20px;height:20px;font-size:11px}
+ .lfeud .lart i:nth-child(n+5){display:none}
+ .ltop .lart{padding:8px 14px;gap:4px}.ltop .lart i{min-height:11px;font-size:11px}.ltop .lart i:nth-child(n+5){display:none}
+ .lhrf .lart{transform:scale(.8);transform-origin:center}
+ .lcard .lgn{display:none}
+ .qstats dt{font-size:.72rem}
+}
+@media (max-width:760px){.lcard .lgo{display:flex;align-items:center;justify-content:center;width:100%;height:42px;min-height:42px;padding:0;line-height:1;margin-top:auto}.lcard{display:flex;flex-direction:column}}
+.qcta .qcta2{min-width:230px}.qcta .qcta2 b,.qcta .qcta2 small{white-space:nowrap}
+@media (min-width:761px){.qhero.v2 .qhin{padding-bottom:clamp(60px,8vw,110px)}}
+/* v65: عنوان صفحة تجهيز اللعبة = اسم اللعبة */
+.ght{margin:0 0 .3rem;font:900 clamp(2rem,6vw,3.2rem)/1.1 var(--fd);color:#fff}
+.ht .tag{font-size:clamp(1rem,2.6vw,1.25rem)}
+/* v65: شريط اختيار الفئات في الجوال أصغر عشان الفئات تبان */
+@media (max-width:640px){
+ .pdock{padding:8px 10px calc(8px + var(--safe-area-inset-bottom,0px))!important;gap:6px}
+ .pdock .tray{gap:6px}.pdock .tray>*{height:34px;min-height:34px}
+ .pdock .drow{gap:6px}.pdock .drow .who{font-size:.9rem}
+ .pdock .row{flex-wrap:nowrap;gap:6px}
+ .pdock .row .btn{min-height:44px;padding:0 12px;font-size:.9rem;white-space:nowrap}
+ .pdock .row .btn.go{flex:1}
+ .pick .qph .sub{display:none}
+ .pick .qrnd{display:none}
+}
+@media (max-width:640px){
+ .pdock .drow{flex-direction:column!important;align-items:stretch!important}
+ .pdock .drow .row{flex-wrap:nowrap!important;width:100%!important}
+ .pdock .drow .row .btn.go{flex:1 1 auto;order:3}
+ .pdock .drow .row .btn.ghost{flex:0 0 auto;white-space:nowrap;padding:0 12px}
+ .pdock .drow .row .btn[data-act=clr]{display:none}
+}
