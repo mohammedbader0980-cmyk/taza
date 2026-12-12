@@ -11,7 +11,7 @@ An Arabic party trivia game for family gatherings, played on one shared screen (
 - **طازة**: Jeopardy-style board. Each team picks 3 categories; questions worth 200/400/600; lifelines (hint, extra time, double points), steal, surprise question, final wager.
 - **وش قالوا الناس؟** (renamed from «صراع العائلات» for store trademark reasons, never bring the old name back): Family-Feud-style. 6 rounds with multipliers ×1/×1/×2/×2/×3/×3, buzzer face-off (keys L and A), 3 strikes then steal, built-in answer matching with Gulf-dialect stemming and synonym groups, "fast money" bonus.
 
-Content: 231 categories, 4,655 questions, plus 38 «توب 10» lists (validated by `src/validate.js`).
+Content: 231 categories, 4,655 questions, plus 75 «توب 10» lists in 7 groups (validated by `src/validate.js`).
 
 - **حروف** (v54): hexagon letter board like the TV quiz format (never use the show's name «مع عزيز», its logo or look). Each cell is a letter; the question's answer starts with that letter. Whoever answers right takes the cell and picks next. Team 1 (cyan) joins right↔left, team 2 (pink) top↔bottom; first connected path wins the round. Board 4×4/5×5/6×6, 1/3/5 rounds.
 
