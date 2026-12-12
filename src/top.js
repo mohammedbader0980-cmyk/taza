@@ -40,7 +40,7 @@ function tpBoard(){const l=tpL();if(!l){TP.ph='setup';return tpSetup();}const n=
  const slot=(a,i)=>{const t=TP.got[i],open=t!==undefined||TP.over;return `<li class="tps${t!==undefined?' g t'+t:TP.over?' miss':''}${TP.last===i?' fresh':''}"><span class="tpr">${l.r?i+1:'•'}</span>${open?`<b>${esc(a[0])}</b><em>${t!==undefined?'+'+tpPts(l,i):''}</em>`:`<button type="button" class="tph" data-act="tphit" data-i="${i}" aria-label="العنصر ${i+1}: اكشفوه لو المقدّم قال صح">${l.r?'؟':''}</button>`}</li>`;};
  const team=t=>`<div class="tpt t${t}${TP.turn===t&&!TP.over?' on':''}${TP.out[t]?' out':''}" style="${tcs(t)}"><span class="badge">${esc(ini(S.teams[t].name))}</span><b>${tpName(t)}</b><strong>${TP.sc[t]}</strong><span class="tpx" aria-label="${TP.st[t]} غلطات">${[0,1,2].map(k=>`<i class="${k<TP.st[t]?'on':''}">✕</i>`).join('')}</span></div>`;
  return `<main class="tpb" aria-labelledby="tpq">
- <div class="tphead"><span class="tpno">الجولة ${TP.ri+1} من ${TP.ids.length}</span>${hostBtn('T')}<button type="button" class="btn ghost sm" data-act="tpquit">إنهاء اللعبة</button></div>
+ <div class="tphead"><span class="tpno">الجولة ${TP.ri+1} من ${TP.ids.length}</span>${hostBtn('T')}${repBtn('t')}<button type="button" class="btn ghost sm" data-act="tpquit">إنهاء اللعبة</button></div>
  <div class="tpteams">${team(0)}${team(1)}</div>
  <h1 class="tpq" id="tpq">${esc(l.t)}</h1><p class="tpsub">${l.r?'مرتّبة: كل ما نزلتوا في القائمة النقاط أكثر':'بدون ترتيب: كل جواب 50 نقطة'} · لقيتوا ${found} من ${n}</p>
  <ol class="tplist c${cols}" style="--rows:${Math.ceil(n/2)}">${l.a.map(slot).join('')}</ol>
@@ -53,7 +53,7 @@ function tpEndView(){const [a,b]=TP.sc,w=a===b?-1:a>b?0:1;
  return `<main class="hrf tpend gend" aria-labelledby="tpeh" style="--tc:${w<0?'var(--mango)':TC[w]}"><section class="hsin">${w<0?'':conf()}${TROPHY}
  <p class="tag">${w<0?'تعادل':'الفايز'}</p><h1 id="tpeh" class="hti">${w<0?'تعادل!':tpName(w)}</h1>
  <div class="tpteams">${[0,1].map(t=>`<div class="tpt t${t}${t===w?' on':''}" style="${tcs(t)}"><span class="badge">${esc(ini(S.teams[t].name))}</span><b>${tpName(t)}</b><strong>${TP.sc[t]}</strong></div>`).join('')}</div>
- <div class="hgo"><button type="button" class="btn go big" data-act="tpagain">لعبة ثانية</button><button type="button" class="btn ghost" data-act="tolaunch">الصفحة الأولى</button></div></section></main>`;}
+ <div class="hgo"><button type="button" class="btn go big" data-act="tpagain">لعبة ثانية</button><button type="button" class="btn ghost" data-act="invite" data-g="top">${icon('chat')}تحدّوا ربعكم</button><button type="button" class="btn ghost" data-act="tolaunch">الصفحة الأولى</button></div></section></main>`;}
 // مطابقة: أول شي تطابق تام مع الجواب أو بدائله (بعد التطبيع)، وبعدين مطابقة «وش قالوا الناس؟» المرنة
 function tpMatch(said,l){const nz=x=>AN(String(x||'')).replace(/\s+/g,' ').trim().replace(/^ال/,'').replace(/ ال/g,' ');const sv=nz(said);
  const ex=l.a.map((a,i)=>[a[0]].concat(a[1]?String(a[1]).split('/'):[]).some(t=>nz(t)===sv)?i:-1).filter(i=>i>=0);if(ex.length===1)return ex[0];

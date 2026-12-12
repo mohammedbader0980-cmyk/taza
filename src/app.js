@@ -427,7 +427,7 @@ function qcard(){
  const pl=!bz&&cu.phase==='main'&&cu.pl?' ('+esc(cu.pl)+')':'';
  const lab=fdOn(cu)?(cu.phase==='face'?'المواجهة':cu.phase==='steal'?'فرصة السرقة':'الجولة مع'):cu.phase==='face'?'المواجهة':bz?(cu.buzz>=0?'الجرس':cu.phase==='main'?'اختيار':'فرصة الرد'):(cu.phase==='main'?'الدور على':cu.trap?'الفخ على':'فرصة الرد');
  const ptsFor=i=>(isFeud()?fdBank(cu):q[0]*g)*(i===S.turn&&cu.dbl?2:1);
- const band=`<div class="band"><span class="qcat"><span class="ic">${icon(c.ic)}</span>${c.n}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>${isFeud()?`<span class="pts" dir="ltr">×${fdMult(q)}</span><span class="lvl">الجولة ${cu.i+1} من ${PERC()}</span>${feudTap()?hostBtn('F'):''}`:`<span class="pts">${q[0]*g}</span><span class="lvl l${TIER(q[0])}">${LVL[TIER(q[0])]}</span>`}<span class="who2" style="${tcs(at)}">${lab}: ${esc(t[at].name)}${pl}</span>${cu.dbl?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">دبل النقاط</span>':''}${cu.two?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">جوابين</span>':''}${cu.sp&&!cu.intro?`<span class="who2 spc ${cu.sp}">${SPN[cu.sp].n}</span>`:''}${cu.rev||cu.intro||(cu.phase==='face'&&!(fdOn(cu)&&cu.fq>=0))?'':ring(total)}${cu.rev&&WEB&&!fdOn(cu)?'<button type="button" class="qrep" data-act="qreport">بلّغ عن السؤال</button>':''}</div>`;
+ const band=`<div class="band"><span class="qcat"><span class="ic">${icon(c.ic)}</span>${c.n}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>${isFeud()?`<span class="pts" dir="ltr">×${fdMult(q)}</span><span class="lvl">الجولة ${cu.i+1} من ${PERC()}</span>${feudTap()?hostBtn('F'):''}`:`<span class="pts">${q[0]*g}</span><span class="lvl l${TIER(q[0])}">${LVL[TIER(q[0])]}</span>`}<span class="who2" style="${tcs(at)}">${lab}: ${esc(t[at].name)}${pl}</span>${cu.dbl?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">دبل النقاط</span>':''}${cu.two?'<span class="who2" style="--tc:var(--ink);color:var(--paper)">جوابين</span>':''}${cu.sp&&!cu.intro?`<span class="who2 spc ${cu.sp}">${SPN[cu.sp].n}</span>`:''}${cu.rev||cu.intro||(cu.phase==='face'&&!(fdOn(cu)&&cu.fq>=0))?'':ring(total)}${cu.rev?repBtn('q'):''}</div>`;
  const hint=cu.hint?`<p class="hint">تلميح: ${hintOf(cu.gen?[q[0],q[1],esc(cu.gen.a)]:q)}</p>`:'';
  let body;
  if(fdOn(cu)){body=cu.rev?feudEnd(cu):cu.phase==='face'?(AJ&&AJ.key===cu.c+':'+cu.i?`<div class="aj"><span class="spin"></span>نشوف «${esc(AJ.said)}»…</div>`:faceBox(cu,q)):feudBox(cu);}
@@ -492,11 +492,23 @@ function end(){
  <div class="fin">${t.map((x,i)=>`<div style="${tcs(i)}">${esc(x.name)}<b class="ltr"${lf&&lf[i]&&endIn?` data-from="${+lf[i].before||0}"`:''}>${x.score}</b>${lf&&lf[i]?`<small>راهن بـ${+lf[i].bet||0} وجاوب ${lf[i].ok?'صح':'غلط'}</small>`:''}</div>`).join('')}</div>
  ${m&&t[m.t]?`<p class="mvp">${icon('crown')}<span>نجم اللعبة: <b>${esc(m.n)}</b> من ${esc(t[m.t].name)}، ${m.p} نقطة</span></p>`:''}${hl?`<p class="sub">${hl}</p>`:''}${S.bst.n>=3&&t[S.bst.t]?`<p class="mvp bst">${icon('flame')}<span>أطول سلسلة: <b>${esc(t[S.bst.t].name)}</b>، ${nQ(S.bst.n)} ورا بعض</span></p>`:''}
  ${w>=0&&!PREVIEW&&!freeAll()&&!paid()&&!freeLeft()?`<div class="endoffer"><p><b>هذي كانت لعبتكم المجانية.</b> عجبتكم؟ كمّلوا السهرة بباقة ألعاب، أو سهرة كاملة بدون حد.</p><button type="button" class="btn go" data-act="pwopen">شوفوا الباقات</button></div>`:''}
- <div class="acts">${w<0?'<button type="button" class="btn go" data-act="tb">سؤال الحسم</button>':''}<button type="button" class="btn ${w<0?'ghost':'go'}" data-act="again">لعبة ثانية بنفس الفرق</button><button type="button" class="btn ghost" data-act="home">الصفحة الأولى</button><button type="button" class="btn ghost" id="shimg" data-act="shimg">${icon('medal')}شاركوا صورة النتيجة</button><button type="button" class="btn ghost" id="share" data-act="shres">${icon('copy')}انسخوا النتيجة</button></div></main>`;}
+ <div class="acts">${w<0?'<button type="button" class="btn go" data-act="tb">سؤال الحسم</button>':''}<button type="button" class="btn ${w<0?'ghost':'go'}" data-act="again">لعبة ثانية بنفس الفرق</button><button type="button" class="btn ghost" data-act="home">الصفحة الأولى</button><button type="button" class="btn ghost" id="shimg" data-act="shimg">${icon('medal')}شاركوا صورة النتيجة</button><button type="button" class="btn ghost" data-act="invite" data-g="taza">${icon('chat')}تحدّوا ربعكم</button><button type="button" class="btn ghost" id="share" data-act="shres">${icon('copy')}انسخوا النتيجة</button></div></main>`;}
 function rollFin(){
  app.querySelectorAll('.fin b[data-from]').forEach(el=>{const from=+el.dataset.from,to=+el.textContent;if(from===to||reduced())return;const t0=performance.now(),d=1300;
   const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f);};el.textContent=from;setTimeout(()=>requestAnimationFrame(f),500);});}
-function shareText(){const t=S.teams,w=winner(),m=mvp();return `نتيجة QAtch: ${t[0].name} ${t[0].score}، و${t[1].name} ${t[1].score}. ${w<0?'تعادل!':'الفايز '+t[w].name+' 🏆'}${m?' ونجم اللعبة '+m.n+'.':''}`;}
+function shareText(){const t=S.teams,w=winner(),m=mvp(),ww=w<0?0:w;return inviteText(isFeud()?'feud':'taza',t[ww].name,t[ww].score,`نتيجة QAtch: ${t[0].name} ${t[0].score}، و${t[1].name} ${t[1].score}. ${w<0?'تعادل!':'الفايز '+t[w].name+' 🏆'}${m?' ونجم اللعبة '+m.n+'.':''}`);}
+// v66b: المشاركة كدعوة: رابط فيه اسم الفايز ونقاطه، واللي يفتحه يشوف «فلان تحدّوكم» فوق الألعاب
+function siteURL(){try{if(WEB&&!STORE&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))return location.origin+location.pathname.replace(/[^/]*$/,'');}catch(e){}return 'https://mohammedbader0980-cmyk.github.io/taza/';}
+const b64u=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64u=x=>decodeURIComponent(escape(atob(String(x).replace(/-/g,'+').replace(/_/g,'/'))));
+const GNAME={taza:'طازة',feud:'وش قالوا الناس؟',hrf:'حروف',top:'توب 10'};
+function inviteURL(g,n,sc){const o={g:GNAME[g]?g:'taza',n:String(n||'').slice(0,22),s:Math.max(0,Math.min(999999,Math.round(+sc||0)))};return siteURL()+'?vs='+b64u(JSON.stringify(o));}
+function inviteText(g,n,sc,line){return `${line}\nتقدرون تغلبونا؟ العبوا QAtch وتحدّونا:\n${inviteURL(g,n,sc)}`;}
+let VS=null;try{const mm=/[?&]vs=([A-Za-z0-9_-]{4,300})/.exec(location.search);if(mm){const o=JSON.parse(ub64u(mm[1]));if(o&&typeof o.n==='string'&&o.n.trim()&&GNAME[o.g])VS={g:o.g,n:o.n.trim().slice(0,22),s:Math.max(0,Math.min(999999,Math.round(+o.s||0)))};try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}}}catch(e){VS=null;}
+function vsBand(){if(!VS)return '';return `<div class="vsband" role="note"><span class="vsic" aria-hidden="true">${icon('crown')}</span><div class="vst"><b>«${esc(VS.n)}» تحدّوكم!</b><span>${VS.g==='hrf'?'فازوا':'جابوا '+VS.s.toLocaleString('en')+' نقطة'} في ${GNAME[VS.g]}. تقدرون تغلبونهم؟</span></div><button type="button" class="btn go sm" data-act="pickgame" data-g="${VS.g}">العبوا ${GNAME[VS.g]}</button><button type="button" class="vsx" data-act="vsx" aria-label="سكّروا التحدي">✕</button></div>`;}
+async function shareInvite(txt){try{const C=CAPN();if(NATIVE()&&C.Share&&C.Share.share){await C.Share.share({text:txt});return;}}catch(e){}
+ try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(txt);repToast('انتسخت الدعوة. الصقوها في قروب الواتساب.');}catch(e){repToast('ما قدرنا ننسخ الدعوة.');}}
 function stamp(big,small,color,isNum,hot){
  const el=document.createElement('div');el.className='stamp'+(hot?' hot':'');el.style.setProperty('--tc',color);el.setAttribute('aria-hidden','true');
  el.innerHTML=`${hot?`<i class="sfl">${icon('flame')}</i>`:''}<b${isNum?' class="ltr"':''}>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;
@@ -530,7 +542,7 @@ function render(){
  if(VE&&S.screen!=='vedit')vDiscard();if(S.screen==='vedit'&&!VE)S.screen='pick';
  const v={home:()=>GSEL?home():launcher(),fm:()=>S.fm?fmView():end(),pick:pick,hrf:()=>hrfView(),top:()=>topView(),board:board,end:end,final:S.fin?finalView:end,vedit:vedit}[S.screen]||home;
  const ov=document.getElementById('vplay'),kv=ov&&S.cur&&S.screen==='board'&&ov.dataset.q===S.cur.c+':'+S.cur.i&&ov.getAttribute('src')?ov:null;
- app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+(ADMX.rep&&S.cur?qReportView():'')+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(MAILS.open?mailView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
+ app.innerHTML=(S.screen==='home'&&GSEL?(S.ev?evBanner():'')+spBanner('start'):'')+(S.screen==='end'?spBanner('end'):'')+v()+qReportView()+qrepToast()+ownView()+(ACC.open?accView():'')+(IAP.open?pkView():'')+(SHR.open?shrView():'')+(PW.open?pwView():'')+(GF.open?giftView():'')+(CRED.open?credView():'')+(MAILS.open?mailView():'')+(S.cur&&S.screen==='board'?qcard():'')+(S.tb&&S.screen==='end'?tbcard():'')+(S.menu?menu():'')+(TOUR>=0&&S.screen==='home'&&GSEL&&!S.menu?tourView():'');
  if(kv){const nv=document.getElementById('vplay');if(nv&&nv.dataset.q===kv.dataset.q)nv.replaceWith(kv);}
  popIn=false;flipIn=false;endIn=false;
  if(autoOn()&&S.cur&&!S.cur.rev&&S.screen==='board'){const ai=document.getElementById('aain');if(ai&&matchMedia('(hover:hover)').matches)setTimeout(()=>{if(document.activeElement!==ai){ai.focus({preventScroll:true});const n=ai.value.length;try{ai.setSelectionRange(n,n);}catch(e){}}},40);}
@@ -1137,7 +1149,7 @@ function launcher(){
   <h1 class="qh1" id="lh">وش تلعبون <span>الليلة؟</span></h1>
   <p class="qhs">${esc(BRAND.tag&&BRAND.tag!=='وش تلعبون الليلة؟'?BRAND.tag+' ':'')}أربع ألعاب لفريقين على شاشة وحدة. اختاروا وحدة وابدأوا.</p>
   ${!PREVIEW&&!freeAll()&&!paid()&&freeLeft()?'<p class="qfree">أول لعبة عليكم مجانية، وتختارون الفئات اللي تبونها</p>':''}</div></section>
- <section class="qsec qgames" id="games" aria-label="الألعاب">${contChip()}<div class="lcards">
+ <section class="qsec qgames" id="games" aria-label="الألعاب">${vsBand()}${contChip()}<div class="lcards">
   ${GCFG.taza.off?'':`<button type="button" class="lcard ltaza" data-act="pickgame" data-g="taza"><span class="lart" aria-hidden="true">${[200,200,400,400,600,600].map(p=>`<i>${p}</i>`).join('')}</span><b>${esc(GCFG.taza.n)}</b><span class="lsh">لوحة فئات وأسئلة 200 لين 600</span><span class="ld">${GCFG.taza.d?esc(GCFG.taza.d):`لوحة أسئلة: كل فريق يختار 3 فئات من ${NC} فئة، من المسلسلات والكورة لين عُمان والألغاز.`}</span><span class="lgo">العبوا<span class="lgn"> ${esc(GCFG.taza.n)}</span></span></button>`}
   ${GCFG.feud.off?'':`<button type="button" class="lcard lfeud" data-act="pickgame" data-g="feud"><span class="lart" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i><em>${n}</em></i>`).join('')}</span><b>${esc(GCFG.feud.n)}</b><span class="lsh">خمّنوا أكثر شي قاله الناس</span><span class="ld">${GCFG.feud.d?esc(GCFG.feud.d):`سألنا ${SURVEY} شخص… وانتو خمّنوا وش قالوا. 6 جولات، ونقاطكم على قد الأجوبة اللي تلقونها، والجولات الأخيرة دبل وتربل.`}</span><span class="lgo">العبوا<span class="lgn"> ${esc(GCFG.feud.n)}</span></span></button>`}
   <button type="button" class="lcard lhrf" data-act="pickgame" data-g="hrf"><span class="lart" aria-hidden="true">${['ح','ر','و','ف','ع','م','ب','ق'].map((x,i)=>`<i class="${i===1||i===4?'a':i===6?'b':''}">${x}</i>`).join('')}</span><b>حروف</b><span class="lsh">خذوا الحروف ووصّلوا طريقكم</span><span class="ld">لوحة حروف سداسية: كل حرف وراه سؤال جوابه يبدأ فيه. جاوبوا وخذوا الخلايا، وأول فريق يوصّل بين جهتيه يفوز.</span><span class="lgo">العبوا<span class="lgn"> حروف</span></span></button>
@@ -1869,10 +1881,32 @@ function ntBanner(){if(STORE)return '';let gone=[];try{gone=JSON.parse(localStor
 async function codeRedeem(code){if(!WEB||STORE)return null;code=String(code||'').trim().toUpperCase();try{const r=await sbFetch('/rest/v1/rpc/redeem_code_v3',{method:'POST',body:JSON.stringify({p_code:code})});if(!r||typeof r!=='object')return null;if(Array.isArray(r.cats)&&r.cats.length){const k=paidCodes();if(!k.includes(code)){k.push(code);try{localStorage.setItem(PCK,JSON.stringify(k.slice(-20)));}catch(e){}}await paidLoad(1);}return r;}catch(e){return e&&e.message==='rate_limited'?'limit':null;}}
 async function paidLoad(quiet){if(!WEB||STORE||PREVIEW||MODE()==='admin')return;const k=paidCodes();if(!k.length)return;let r;try{r=await sbFetch('/rest/v1/rpc/paid_fetch',{method:'POST',body:JSON.stringify({p_codes:k})});}catch(e){return;}
  if(!r||typeof r!=='object'||Array.isArray(r))return;const o={};Object.keys(r).forEach(id=>{if(/^[A-Za-z0-9_]{1,40}$/.test(id)&&r[id]&&typeof r[id]==='object')o[id]=r[id];});PAIDD=o;try{localStorage.setItem(PDK,JSON.stringify(o));}catch(e){}cmsApply();if(!quiet)cmsRender();}
-// بلاغ عن سؤال
-function qReportView(){const cu=S.cur;if(!cu||!ADMX.rep)return '';return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="بلّغ عن السؤال"><div class="card aed"><h2>بلّغ عن السؤال</h2><form id="qrepf" class="aform"><label>وش المشكلة؟<select name="reason" class="asel"><option value="wrong">الجواب غلط</option><option value="typo">خطأ إملائي</option><option value="old">المعلومة قديمة</option><option value="other">شي ثاني</option></select></label><label>ملاحظة (اختياري)<input name="note" class="ain" maxlength="300"></label><div class="aacts"><button type="submit" class="btn go">أرسل</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form></div></div>`;}
-async function qReportSend(f){const cu=S.cur;if(!cu)return;const q=byId[cu.c]&&byId[cu.c].q[cu.i];ADMX.rep=0;render();if(!q)return;
- try{await sbFetch('/rest/v1/reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({cat:cu.c,qtext:unesc(q[1]).slice(0,300),answer:unesc(q[2]).slice(0,200),reason:f.elements.reason.value,note:cmsTxt(f.elements.note.value,300)})});say([{text:'وصل البلاغ، شكراً',mine:true}]);}catch(e){say([{text:'ما وصل البلاغ',mine:true}]);}}
+// بلاغ عن سؤال (v66b: في الألعاب الأربع، بأسباب واضحة، ورسالة تأكيد، وبلاغ واحد لكل سؤال من هذا الجهاز)
+let REPQ=null,REPOK='',REPT=0;const REPK='qatch-reported';
+const REPR=[['wrong','الجواب غلط'],['unclear','السؤال مو واضح'],['typo','فيه خطأ إملائي'],['old','المعلومة قديمة'],['other','شي ثاني']];
+function repSeen(){try{const a=JSON.parse(localStorage.getItem(REPK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+const repKey=o=>o?String(o.cat)+'|'+String(o.qtext).slice(0,80):'';
+function repBtn(k){if(!WEB||PREVIEW)return '';return `<button type="button" class="qrep" data-act="qreport" data-k="${k}" aria-label="بلّغوا عن مشكلة في هذا السؤال">${icon('flag')}<span>بلّغوا</span></button>`;}
+function repFrom(k){try{
+ if(k==='h'&&typeof HF!=='undefined'&&HF&&HF.cur){const cu=HF.cur,q=(HQ[cu.L]||[])[cu.k];if(q)return {cat:'hrf:'+cu.L,qtext:q[0],answer:q[1],g:'حروف'};}
+ if(k==='t'&&typeof TP!=='undefined'&&TP&&TP.ids){const l=TOPL.find(x=>x.id===TP.ids[TP.ri]);if(l)return {cat:'top:'+l.id,qtext:l.t,answer:l.a.map(x=>x[0]).join('، '),g:'توب 10'};}
+ const cu=S.cur,q=cu&&byId[cu.c]&&byId[cu.c].q[cu.i];if(q)return {cat:cu.c,qtext:unesc(q[1]),answer:isFeud()?fdAns(q).map(x=>x[0]).join('، '):unesc(q[2]),g:isFeud()?'وش قالوا الناس':'طازة'};}catch(e){}return null;}
+function qReportView(){if(!REPQ)return '';const done=repSeen().includes(repKey(REPQ));
+ return `<div class="ov sheet qrepov" role="dialog" aria-modal="true" aria-labelledby="qreph"><div class="card aed qrepsh"><div class="shh"><h2 id="qreph">${icon('flag')}بلّغوا عن السؤال</h2><button type="button" class="btn ghost sm" data-act="qrepx" aria-label="سكّروا">✕</button></div>
+ <p class="qrepq">«${esc(String(REPQ.qtext).slice(0,160))}»</p>
+ ${done?'<p class="anote">بلّغتوا عن هذا السؤال قبل، وبنراجعه. شكراً لكم.</p><div class="aacts"><button type="button" class="btn go" data-act="qrepx">تمام</button></div>':`<form id="qrepf" class="aform" autocomplete="off"><fieldset class="qrepr"><legend>وش المشكلة؟</legend>${REPR.map(([v,n],i)=>`<label><input type="radio" name="reason" value="${v}"${i?'':' checked'}><span>${n}</span></label>`).join('')}</fieldset>
+ <label class="fld">تبون تقولون شي؟ (اختياري)<input name="note" class="ain" maxlength="200" placeholder="مثلًا: الجواب الصح هو…"></label>
+ <div class="aacts"><button type="submit" class="btn go">أرسلوا البلاغ</button><button type="button" class="btn ghost" data-act="qrepx">إلغاء</button></div></form>`}</div></div>`;}
+function repToast(m){REPOK=m;clearTimeout(REPT);try{announce(m);}catch(e){}render();REPT=setTimeout(()=>{REPOK='';render();},3800);}
+function qrepToast(){return REPOK?`<div class="qtoast" role="status">${esc(REPOK)}</div>`:'';}
+async function qReportSend(f){const o=REPQ;if(!o)return;const rv=(f.elements.reason&&f.elements.reason.value)||'other',note=cmsTxt(f.elements.note.value,200);
+ // جدول البلاغات يقبل wrong / typo / old / other، فـ«مو واضح» تنحفظ other مع ملاحظة
+ const reason=rv==='unclear'?'other':rv,nt=(rv==='unclear'?'السؤال مو واضح. ':'')+(o.g&&String(o.cat).includes(':')?'['+o.g+'] ':'')+note;
+ REPQ=null;render();
+ try{await sbFetch('/rest/v1/reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({cat:String(o.cat).slice(0,40),qtext:String(o.qtext).slice(0,300),answer:String(o.answer||'').slice(0,200),reason,note:nt.slice(0,300)})});
+  try{const a=repSeen();a.push(repKey(o));localStorage.setItem(REPK,JSON.stringify(a.slice(-300)));}catch(e){}
+  repToast('وصل بلاغكم، شكراً! بنراجع السؤال ونصلّحه.');}
+ catch(e){repToast('ما وصل البلاغ. تأكدوا من النت وجرّبوا مرة ثانية.');}}
 // صفحات الإدارة
 const ADMQ={};async function admQuery(key,path,force){const o=ADMQ[key];if(!force&&o&&(o.busy||Date.now()-o.at<20000))return o.data;ADMQ[key]={busy:1,at:Date.now(),data:o?o.data:null};
  try{const d=await sbFetch(path);ADMQ[key]={at:Date.now(),data:d};}catch(e){ADMQ[key]={at:Date.now(),data:{err:e&&e.message||1}};}if(MODE()==='admin'&&!ADM.ed)renderAdmin();return ADMQ[key].data;}
@@ -2076,7 +2110,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&WL&&WL!=='
 // زر الرجوع في أندرويد: يسكّر اللي مفتوح، أو يرجع خطوة، وما يطلع من اللعبة فجأة
 function hwBack(){
  if((DLY.on||MYG.on)&&!SHR.open&&!IAP.open&&!ACC.open&&!PW.open){ACT.tolaunch();return;}
- if(SHR.open){ACT.shrx();return;}if(IAP.open){ACT.pkx();return;}if(ACC.open){ACT.accx();return;}if(ADMX.rep){ACT.qrepx();return;}
+ if(SHR.open){ACT.shrx();return;}if(IAP.open){ACT.pkx();return;}if(ACC.open){ACT.accx();return;}if(REPQ){ACT.qrepx();return;}
  const k=()=>JSON.stringify([S.screen,S.menu,!!S.cur,S.cur&&S.cur.phase,TOUR,GSEL,!!S.tb,!!(VE&&VE.sel>=0)]),b=k();
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  if(k()!==b)return;
@@ -2120,7 +2154,10 @@ async function resultCard(){const t=S.teams,w=winner(),m=mvp(),W=1080,H=1920;
   c.textAlign='right';c.fillStyle='#EAF4F1';fitTxt(c,t[i].name,58,W-560,FD);c.fillText(t[i].name,W-230,y+116);
   c.textAlign='left';c.direction='ltr';c.fillStyle=i===w?col[i]:'#EAF4F1';c.font=FD.replace('#',84);c.fillText(String(t[i].score),170,y+124);c.direction='rtl';c.textAlign='center';});
  if(m&&t[m.t]){c.fillStyle=gold;c.font=FB.replace('#',42);const s='نجم اللعبة: '+m.n+'، '+m.p+' نقطة';fitTxt(c,s,42,W-160,FB);c.fillText(s,W/2,1560);}
- c.fillStyle='rgba(234,244,241,.55)';c.font=FB.replace('#',38);c.fillText(STORE?'حمّلوا QAtch من المتجر وتحدّونا':'العبوها مع ربعكم: '+location.host+(location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')),W/2,1790);
+ try{const ww=w<0?0:w,u=inviteURL(isFeud()?'feud':'taza',t[ww].name,t[ww].score),q=QR.encode(u,'M'),n=q.size,sz=260,cell=sz/(n+8),qx=140,qy=1610;
+  c.fillStyle='#FFFFFF';rr(qx,qy,sz,sz,26);c.fill();c.fillStyle='#0E0B1F';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.mods[y][x])c.fillRect(qx+(x+4)*cell,qy+(y+4)*cell,cell+.6,cell+.6);
+  c.textAlign='right';c.fillStyle='#FFFFFF';c.font=FD.replace('#',62);c.fillText('تقدرون تغلبونا؟',W-140,1715);c.fillStyle='rgba(234,244,241,.72)';c.font=FB.replace('#',38);c.fillText('صوّروا الرمز والعبوا QAtch',W-140,1785);c.textAlign='center';}
+ catch(e){c.fillStyle='rgba(234,244,241,.55)';c.font=FB.replace('#',38);c.fillText('العبوها مع ربعكم: '+siteURL().replace(/^https:\/\//,'').replace(/\/$/,''),W/2,1790);}
  return await new Promise(r=>cv.toBlob(b=>r(b),'image/png'));}
 function blobB64(b){return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b);});}
 async function shareImg(){if(SHR.busy)return;SHR.busy=1;const btn=document.getElementById('shimg');if(btn)btn.disabled=true;
@@ -2416,7 +2453,7 @@ function dFinish(){const g=dGet(),st=dStats(),today=dToday();if(st.last===today)
  try{localStorage.setItem(DLYS,JSON.stringify({last:today,streak,best:Math.max(+st.best||0,streak),played:(+st.played||0)+1,top:Math.max(+st.top||0,score),hist:(Array.isArray(st.hist)?st.hist:[]).concat([{d:today,s:score,r:right}]).slice(-60)}));}catch(e){}
  if(WEB)sbFetch('/rest/v1/game_sessions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({game:'daily',daily_date:today,score0:score,questions:DLY_N,finished:true,duration_s:Math.round(g.ans.reduce((s,x)=>s+x.s,0))})}).catch(()=>{});}
 function dGrid(ans){return ans.map(x=>x.ok?(x.s<=6?'🟩':'🟨'):'🟥').join('');}
-function dShareTxt(){const g=dGet(),r=g.ans.filter(x=>x.ok).length;return `تحدي اليوم في QAtch ${dToday()}\n${dGrid(g.ans)}\n${r}/${DLY_N}، ${dScore(g.ans)} نقطة${dStreak()>1?'، سلسلة '+dStreak()+' أيام 🔥':''}`;}
+function dShareTxt(){const g=dGet(),r=g.ans.filter(x=>x.ok).length;return `تحدي اليوم في QAtch ${dToday()}\n${dGrid(g.ans)}\n${r}/${DLY_N}، ${dScore(g.ans)} نقطة${dStreak()>1?'، سلسلة '+dStreak()+' أيام 🔥':''}\nتقدرون تجيبون أكثر؟ نفس الأسئلة للكل اليوم:\n${siteURL()}`;}
 function dLeft(){const now=new Date(),parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now),v=k=>+(parts.find(p=>p.type===k)||{}).value||0;const s=86400-(v('hour')*3600+v('minute')*60+v('second'));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
 function dTick(){clearInterval(DLY.timer);DLY.timer=setInterval(()=>{if(!DLY.on){clearInterval(DLY.timer);return;}
  if(DLY.phase==='q'){const left=Math.max(0,DLY_T-(Date.now()-DLY.t0)/1000),el=document.getElementById('dtime'),bar=document.getElementById('dbar');if(el){el.textContent=Math.ceil(left);el.parentElement.classList.toggle('hurry',left<=5);}if(bar)bar.style.transform='scaleX('+(left/DLY_T)+')';if(left<=0)dAnswer(-1);}
@@ -2546,8 +2583,12 @@ const ACT={
  accout(){sbLogout().then(()=>{ACC.games=null;ACC.prof=null;render();});},
  accup(){accAuth('up');},
  ntx(d){let g=[];try{g=JSON.parse(localStorage.getItem('taza-nt')||'[]');}catch(e){}if(!g.includes(d.id))g.push(d.id);try{localStorage.setItem('taza-nt',JSON.stringify(g.slice(-50)));}catch(e){}render();},
- qreport(){if(!WEB||!S.cur)return;ADMX.rep=1;render();},
- qrepx(){ADMX.rep=0;render();},
+ qreport(d){if(!WEB||PREVIEW)return;const o=repFrom(d&&d.k||'q');if(!o)return;REPQ=o;render();},
+ qrepx(){REPQ=null;render();},
+ vsx(){VS=null;render();},
+ invite(d){let txt='';try{if(d.g==='hrf'){const w=HF.win>=0?HF.win:0;txt=inviteText('hrf',hfName(w),HF.wins[w],`فاز «${hfName(w)}» في حروف ${HF.wins[w]}–${HF.wins[1-w]} 🏆`);}
+  else if(d.g==='top'){const [a,b]=TP.sc,w=a===b?0:a>b?0:1;txt=inviteText('top',tpName(w),TP.sc[w],`نتيجة توب 10: ${tpName(0)} ${a}، و${tpName(1)} ${b}. ${a===b?'تعادل!':'الفايز '+tpName(w)+' 🏆'}`);}
+  else txt=shareText();}catch(e){txt=inviteText('taza','',0,'العبوا QAtch معنا');}shareInvite(txt);},
  evleave(){S.ev=null;save();render();},
  admexit(){location.hash='';},
  toadmin(){location.hash='admin';},
@@ -2802,6 +2843,7 @@ document.addEventListener('keydown',e=>{
  if(GF.open&&e.key==='Escape'){e.preventDefault();ACT.gfx();return;}
  if(CRED.open&&e.key==='Escape'){e.preventDefault();ACT.credx();return;}
  if(MAILS.open&&e.key==='Escape'){e.preventDefault();ACT.mailx();return;}
+ if(REPQ&&e.key==='Escape'){e.preventDefault();ACT.qrepx();return;}
  if(OWN.open&&e.key==='Escape'){e.preventDefault();ACT.ownx();return;}
  if(MODE()==='admin'){if(e.key==='Escape'&&ADM.ed){e.preventDefault();ADM.ed=null;renderAdmin();}return;}
  if(S&&S.fin&&e.key==='Enter'&&e.target.dataset&&e.target.dataset.bet!==undefined){e.preventDefault();ACT.flock({t:e.target.dataset.bet});return;}

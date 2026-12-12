@@ -135,6 +135,64 @@ async def run():
             check(w > 1400, f'توب 10 uses the TV width ({int(w)}px)')
             await r.close()
 
+
+            # ---------- part 3: report a question, share as an invite ----------
+            posts = []
+            async def sbrec(r):
+                if r.request.method == 'POST' and '/rest/v1/reports' in r.request.url:
+                    posts.append(json.loads(r.request.post_data or '{}')); await r.fulfill(status=201, body='')
+                else: await r.fulfill(status=200, content_type='application/json', body='[]')
+            x = await page((1280, 800), sb=sbrec)
+            await x.click('.lcard.ltaza'); await x.wait_for_timeout(300); await x.click('[data-act=go]'); await x.wait_for_timeout(300)
+            await x.evaluate("(()=>{for(let k=0;k<3;k++){const b=document.querySelector('.pdock [data-act=rnd]');if(b)b.click();}})()"); await x.wait_for_timeout(200)
+            await x.click('.pdock [data-act=start]'); await x.wait_for_timeout(400)
+            if await x.locator('.intro').count(): await x.click('.intro'); await x.wait_for_timeout(300)
+            await x.click('button.tile >> nth=0'); await x.wait_for_timeout(400)
+            if await x.locator('[data-act=spgo]').count(): await x.click('[data-act=spgo]'); await x.wait_for_timeout(300)
+            check(await x.locator('.band [data-act=qreport]').count() == 0, 'report button waits for the answer (Taza)')
+            await x.click('#rv'); await x.wait_for_timeout(400)
+            await x.click('.band [data-act=qreport]'); await x.wait_for_timeout(300)
+            check(await x.locator('.qrepsh .qrepr input').count() == 5, 'report sheet has 5 clear reasons')
+            await x.click('.qrepr input[value=unclear] + span'); await x.fill('#qrepf [name=note]', 'الصح هو كذا'); await x.click('#qrepf button[type=submit]'); await x.wait_for_timeout(500)
+            check(len(posts) == 1 and posts[0]['reason'] == 'other' and 'مو واضح' in posts[0]['note'] and posts[0]['qtext'], f'report saved to Supabase ({posts[:1]})')
+            check('وصل بلاغكم' in await x.inner_text('.qtoast'), 'players see «وصل بلاغكم»')
+            await x.click('.band [data-act=qreport]'); await x.wait_for_timeout(300)
+            check('بلّغتوا عن هذا السؤال قبل' in await x.inner_text('.qrepsh') and await x.locator('#qrepf').count() == 0, 'the same question is reported once per device')
+            await x.keyboard.press('Escape'); await x.wait_for_timeout(200)
+            # result card with QR, invite text
+            txt = await x.evaluate('shareText()')
+            check('?vs=' in txt and 'تحدّونا' in txt, 'shared result carries an invite link')
+            await x.evaluate("(()=>{const S=__qa().S;S.teams[0].score=1200;S.teams[1].score=800;S.cur=null;S.screen='end';render();})()"); await x.wait_for_timeout(400)
+            check(await x.locator('.end [data-act=invite]').count() == 1, 'Taza end screen has «تحدّوا ربعكم»')
+            await x.click('#shimg'); await x.wait_for_timeout(1500)
+            check(await x.locator('.shrimg').count() == 1, 'result image with the QR builds without errors')
+            await x.screenshot(path='/tmp/v66_card.png')
+            link = (await x.evaluate('shareText()')).strip().split('\n')[-1]
+            await x.close()
+            # opening the invite
+            y = await page((390, 844), url=link.replace('https://mohammedbader0980-cmyk.github.io/taza/', BASE.replace('index.html', '')))
+            band = await y.inner_text('.vsband') if await y.locator('.vsband').count() else ''
+            check('تحدّوكم' in band and '1,200' in band, f'invite link shows who challenged and their score ({band[:60]})')
+            check('vs=' not in y.url, 'the challenge code is removed from the address after opening')
+            await y.click('.vsband [data-act=pickgame]'); await y.wait_for_timeout(300)
+            check(await y.locator('.setup1').count() == 1, 'the challenge button opens that game')
+            await y.close()
+            # حروف and توب 10
+            z = await page((1280, 800), sb=sbrec)
+            await z.click('.lcard.lhrf'); await z.wait_for_timeout(300); await z.click('#hform button[type=submit]'); await z.wait_for_timeout(500)
+            if await z.locator('[data-act=hostqrx]').count(): await z.click('[data-act=hostqrx]'); await z.wait_for_timeout(200)
+            await z.click('.hx:not([disabled]) >> nth=0'); await z.wait_for_timeout(400)
+            await z.click('.hqx [data-act=qreport]'); await z.wait_for_timeout(300); await z.click('#qrepf button[type=submit]'); await z.wait_for_timeout(500)
+            check(posts[-1]['cat'].startswith('hrf:') and posts[-1]['reason'] == 'wrong', f'حروف question can be reported ({posts[-1]["cat"]})')
+            await z.click('[data-act=hnone]'); await z.wait_for_timeout(600)
+            await z.evaluate('hwBack()'); await z.wait_for_timeout(200)
+            if await z.locator('[data-act=hquitok]').count(): await z.click('[data-act=hquitok]'); await z.wait_for_timeout(300)
+            await z.click('.lcard.ltop'); await z.wait_for_timeout(300); await z.click('#tpform0 button[type=submit]'); await z.wait_for_timeout(500)
+            if await z.locator('[data-act=hostqrx]').count(): await z.click('[data-act=hostqrx]'); await z.wait_for_timeout(200)
+            await z.click('.tphead [data-act=qreport]'); await z.wait_for_timeout(300); await z.click('#qrepf button[type=submit]'); await z.wait_for_timeout(500)
+            check(posts[-1]['cat'].startswith('top:') and len(posts[-1]['answer']) > 5, f'Top 10 list can be reported ({posts[-1]["cat"]})')
+            await z.close()
+
             check(not errs, f'no page errors ({errs[:3]})')
             await b.close()
     finally:

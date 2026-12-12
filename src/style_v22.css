@@ -519,3 +519,25 @@ html,body{overscroll-behavior:none}
 /* أزرار وش قالوا الناس على التلفزيون */
 @media (min-width:1400px){.fxs i{width:clamp(64px,6vw,120px);height:clamp(64px,6vw,120px);font-size:clamp(36px,3.4vw,70px)}}
 @media (min-width:1400px){.tpb .tplist{max-width:min(1400px,100%);width:100%}.tpb .tpt strong{font-size:clamp(2.4rem,3.4vw,4rem)}.tpb .tpt b{font-size:clamp(1.1rem,1.4vw,1.6rem)}.tpb .tpform{max-width:1100px}}
+
+/* v66b: بلّغوا عن السؤال، ودعوة التحدي */
+.qrep{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#BDB6E0;font:600 .88rem/1 var(--fb,inherit);cursor:pointer;margin-inline-start:auto}
+.qrep svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+@media (hover:hover){.qrep:hover{color:#fff;background:rgba(255,255,255,.1)}}
+.hqx .qrep,.tphead .qrep{margin-inline-start:0;min-height:44px}
+.qrepsh h2{display:flex;align-items:center;gap:8px}.qrepsh h2 svg{width:22px;height:22px;stroke:#FF3FA4;fill:none;stroke-width:2}
+.qrepq{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:#E6E1FF;line-height:1.6}
+.qrepr{border:0;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qrepr legend{font-weight:700;margin-bottom:8px;color:#fff}
+.qrepr label{cursor:pointer}.qrepr input{position:absolute;opacity:0;pointer-events:none}
+.qrepr span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#E6E1FF}
+.qrepr input:checked+span{background:#29E3FF;color:#0E0B1F;border-color:#29E3FF;font-weight:700}
+.qrepr input:focus-visible+span{outline:2px solid #FFD23F;outline-offset:2px}
+.qtoast{position:fixed;inset-inline:0;bottom:calc(20px + var(--safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:min(92vw,520px);z-index:90;padding:12px 18px;border-radius:16px;background:#1A1533;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(41,227,255,.5);font-weight:600;text-align:center;animation:fadeIn .25s ease-out both}
+.vsband{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:min(1100px,100%);margin:0 auto 14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,210,63,.16),rgba(255,63,164,.14));box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
+.vsband .vsic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,210,63,.2);flex:0 0 auto}
+.vsband .vsic svg{width:26px;height:26px;stroke:#FFD23F;fill:none;stroke-width:2}
+.vsband .vst{flex:1 1 220px;display:flex;flex-direction:column;gap:2px}
+.vsband .vst b{font:800 1.1rem/1.3 var(--fd);color:#fff}.vsband .vst span{color:#E6E1FF;font-size:.95rem}
+.vsband .vsx{min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#BDB6E0;font-size:18px;cursor:pointer}
+.ov.qrepov{z-index:85}
