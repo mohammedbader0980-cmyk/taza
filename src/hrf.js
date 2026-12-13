@@ -23,7 +23,7 @@ function hfPath(own,n,t){const me=t+1,start=[],goal=i=>t===0?i%n===n-1:Math.floo
 const hfNeed=()=>Math.ceil((HF.best||1)/2);
 const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));
 // v58: كل ألواح المباراة وأسئلتها تنجهز من البداية (سؤال أساسي وبديل لكل خلية) عشان بطاقة المقدّم تطابق الشاشة
-function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}}
+function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}if(typeof seenSoon==='function')seenSoon();}
 function hfPlanKs(L,avoid){const all0=(HQ[L]||[]).map((_,k)=>k),ok=all0.filter(k=>hfOkQ(L,k)),all=ok.length>=3?ok:all0,seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
  let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;const pick=hfShuffle(fresh).slice(0,2);while(pick.length<2&&all.length)pick.push(all[Math.floor(Math.random()*all.length)]);pick.forEach(k=>avoid.add(L+':'+k));return pick;}
 function hfMakePlan(n,best){const avoid=new Set(),out=[];for(let r=0;r<best;r++)out.push(hfBoard(n).map(L=>({L:L,k:hfPlanKs(L,avoid)})));return out;}
@@ -31,7 +31,7 @@ function hfNewRound(first){const pl=Array.isArray(HF.plan)&&HF.plan[(HF.rnd||1)-
 function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));{const ok=free.filter(k=>hfOkQ(L,k));if(ok.length)free=ok;}
  if(!free.length){seen[L]=[];free=all.map((_,k)=>k);}
  const k=free[Math.floor(Math.random()*free.length)];seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);
- try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}return k;}
+ try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}if(typeof seenSoon==='function')seenSoon();return k;}
 function hfSetup(){const sz=[4,5,6],bs=[[1,'جولة وحدة'],[3,'أفضل من 3'],[5,'أفضل من 5']];
  return `<main class="hrf hsetup setup1" aria-labelledby="hh">${qnav('hrf')}
  <section class="hsin">

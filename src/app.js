@@ -25,7 +25,7 @@ CATS.forEach(c=>{c.pool=c.q;});
 const CMS0={};CATS.forEach(c=>{CMS0[c.id]={n:c.n,t:c.t||'',g:c.g,hidden:!!c.hidden,ic:c.ic,pool:c.pool};});
 const qh=q=>{const x=q[1]+'|'+q[2];let h=7;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return (h>>>0).toString(36);};
 function qsGet(){try{const o=JSON.parse(localStorage.getItem(QSK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
-function qsMark(q){if(!q||MODE()!=='tv')return;try{const o=qsGet();o[qh(q)]=Date.now();const k=Object.keys(o);if(k.length>4000)k.sort((a,b)=>o[a]-o[b]).slice(0,k.length-3500).forEach(x=>{delete o[x];});localStorage.setItem(QSK,JSON.stringify(o));}catch(e){}}
+function qsMark(q){if(!q||MODE()!=='tv')return;try{const o=qsGet();o[qh(q)]=Date.now();const k=Object.keys(o);if(k.length>4000)k.sort((a,b)=>o[a]-o[b]).slice(0,k.length-3500).forEach(x=>{delete o[x];});localStorage.setItem(QSK,JSON.stringify(o));}catch(e){}seenSoon();}
 // سؤال يكشف جواب سؤال ثاني في نفس الفئة ما ينسحبون مع بعض
 const nrmQ=x=>' '+String(x).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[«»"'؟?!.,،:؛()\-–]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()+' ';
 const gives=(a,b)=>{const n=nrmQ(b[2]).trim();return n.length>=4&&!/^[\d\s-]+$/.test(n)&&nrmQ(a[1]).includes(' '+n+' ');};
@@ -2189,7 +2189,26 @@ function printReport(){document.body.classList.add('printing');setTimeout(()=>{t
 
 // v33: حسابات اللاعبين، صفحة المستخدمين، ومعاينة اللعبة كاملة من مركز التحكم
 const ACC={open:0,msg:'',bad:0,games:null,prof:null,busy:0,del:0};
-async function accLoad(){if(!WEB||!SBS)return;try{const p=await sbFetch('/rest/v1/profiles?select=*');ACC.prof=p&&p[0]||null;SRVC=ACC.prof&&+ACC.prof.credits||0;if(ACC.prof&&ACC.prof.pass_until){const t=Date.parse(ACC.prof.pass_until)||0;if(t>(+passGet().srv||0))passSet({srv:t});}if(!ACC.prof){await sbFetch('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:'{}'}).catch(()=>{});ACC.prof={banned:false};}
+// v73: الأسئلة اللي انلعبت تتبع حساب اللاعب: نسحبها لما يدخل، ندمجها مع الجهاز، ونرفعها بعد كل لعبة
+const SEENS={t:0,busy:false};
+function seenLocal(){const g=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
+ const q=g(QSK,{}),h=g('qatch-hrf-seen',{}),t=g('qatch-top-seen',[]);return {qs:q&&typeof q==='object'&&!Array.isArray(q)?q:{},hrf:h&&typeof h==='object'&&!Array.isArray(h)?h:{},top:Array.isArray(t)?t:[]};}
+function seenMerge(a,b){a=a||{};b=b||{};const qs={},A=a.qs&&typeof a.qs==='object'?a.qs:{},B=b.qs&&typeof b.qs==='object'?b.qs:{};
+ [A,B].forEach(o=>Object.keys(o).forEach(k=>{const v=+o[k]||0;if(/^[\w-]{1,24}$/.test(k)&&v>(qs[k]||0))qs[k]=v;}));
+ const ks=Object.keys(qs);if(ks.length>4000)ks.sort((x,y)=>qs[x]-qs[y]).slice(0,ks.length-3500).forEach(x=>{delete qs[x];});
+ const lst=(x,y,cap)=>{x=Array.isArray(x)?x:[];y=Array.isArray(y)?y:[];return x.filter(v=>!y.includes(v)).concat(y).slice(-cap);};
+ const hrf={},HA=a.hrf&&typeof a.hrf==='object'?a.hrf:{},HB=b.hrf&&typeof b.hrf==='object'?b.hrf:{};
+ Object.keys(HA).concat(Object.keys(HB)).forEach(L=>{if(L.length<=2&&!hrf[L])hrf[L]=lst(HA[L],HB[L],120).filter(v=>Number.isInteger(v)&&v>=0);});
+ return {qs,hrf,top:lst(a.top,b.top,200).filter(v=>typeof v==='string'&&v.length<=40)};}
+function seenWrite(m){try{localStorage.setItem(QSK,JSON.stringify(m.qs));localStorage.setItem('qatch-hrf-seen',JSON.stringify(m.hrf));localStorage.setItem('qatch-top-seen',JSON.stringify(m.top));}catch(e){}}
+const seenOn=()=>WEB&&!!SBS&&!PREVIEW&&MODE()==='tv';
+function seenSync(push){return (async()=>{if(!seenOn()||SEENS.busy)return;SEENS.busy=true;
+ try{const r=await sbFetch('/rest/v1/player_seen?select=data');const srv=r&&r[0]&&r[0].data||{};const loc=seenLocal(),m=seenMerge(srv,loc);seenWrite(m);if(JSON.stringify(m.qs)!==JSON.stringify(loc.qs)&&S&&S.screen==='pick'&&!document.querySelector('input:focus'))render();
+  const same=JSON.stringify(seenMerge(srv,{}))===JSON.stringify(m);
+  if(push||!same)await sbFetch('/rest/v1/player_seen?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUid(),data:m,updated_at:new Date().toISOString()})});}
+ catch(e){}SEENS.busy=false;})();}
+function seenSoon(){if(!seenOn())return;clearTimeout(SEENS.t);SEENS.t=setTimeout(()=>seenSync(true),4000);}
+async function accLoad(){if(!WEB||!SBS)return;seenSync(false);try{const p=await sbFetch('/rest/v1/profiles?select=*');ACC.prof=p&&p[0]||null;SRVC=ACC.prof&&+ACC.prof.credits||0;if(ACC.prof&&ACC.prof.pass_until){const t=Date.parse(ACC.prof.pass_until)||0;if(t>(+passGet().srv||0))passSet({srv:t});}if(!ACC.prof){await sbFetch('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:'{}'}).catch(()=>{});ACC.prof={banned:false};}
  else sbFetch('/rest/v1/profiles?user_id=eq.'+encodeURIComponent(ACC.prof.user_id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({last_seen:new Date().toISOString()})}).catch(()=>{});
  if(ACC.prof&&ACC.prof.banned){await sbLogout();ACC.msg='هذا الحساب موقوف. تواصل مع صاحب اللعبة.';ACC.bad=1;}
  ACC.games=await sbFetch('/rest/v1/game_sessions?select=game,team0,team1,score0,score1,winner,created_at,finished,duration_s&order=created_at.desc&limit=30')||[];}catch(e){}}

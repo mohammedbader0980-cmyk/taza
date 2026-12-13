@@ -9,7 +9,7 @@ function tpPts(l,i){return l.r?(i+1)*10:50;}
 function tpName(t){return esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));}
 function tpPick(g,n){let seen=[];try{seen=JSON.parse(localStorage.getItem(TPSEEN)||'[]');}catch(e){}if(!Array.isArray(seen))seen=[];
  let pool=TOPL.filter(l=>!l.x&&(g==='all'||l.g===g)),fresh=pool.filter(l=>!seen.includes(l.id));if(fresh.length<n){seen=seen.filter(id=>!pool.some(l=>l.id===id));fresh=pool;}
- const out=hfShuffle(fresh).slice(0,n).map(l=>l.id);try{localStorage.setItem(TPSEEN,JSON.stringify(seen.concat(out).slice(-200)));}catch(e){}return out;}
+ const out=hfShuffle(fresh).slice(0,n).map(l=>l.id);try{localStorage.setItem(TPSEEN,JSON.stringify(seen.filter(x=>!out.includes(x)).concat(out).slice(-200)));}catch(e){}if(typeof seenSoon==='function')seenSoon();return out;}
 function tpSetup(){const gs=TOPG.map(([k,n])=>[k,n,TOPL.filter(l=>!l.x&&(k==='all'||l.g===k)).length]);
  return `<main class="hrf hsetup tpset setup1" aria-labelledby="tph">${qnav('top')}
  <section class="hsin">
