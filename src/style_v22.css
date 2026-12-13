@@ -116,9 +116,10 @@
  .hqt{font-size:16px}.hql b{width:44px;font-size:28px}.hqb .btn{min-height:44px}
  .hbar{padding:6px 12px}.hsc{padding:6px 10px}
 }
-/* v55: short landscape screens (phones turned sideways): the top bar scrolls away and the pick dock is one compact line */
+/* v55: short landscape screens (phones turned sideways): the pick dock is one compact line.
+   v74: the top bar scrolls away only on touch phones turned sideways; on a laptop with a short window it stays fixed */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){.qnav{position:relative!important;top:auto!important}}
 @media (orientation:landscape) and (max-height:520px){
- .qnav{position:relative!important;top:auto!important}
  .pdock{gap:6px!important;padding:6px 0 8px!important}
  .pdock .drow{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
  .pdock .drow>:first-child{flex:1 1 auto;min-width:0;font-size:14px!important}
