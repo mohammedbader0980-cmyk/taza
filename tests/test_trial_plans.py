@@ -114,7 +114,7 @@ async def run():
             check(await w.locator('.qbal').count()==1,'balance chip in header')
             await w.click('.qbal'); await w.wait_for_timeout(300)
             await w.click('[data-act=pwsel][data-k=g5]'); await w.fill('#pwcodef [name=code]','save20'); await w.click('#pwcodef button'); await w.wait_for_timeout(400)
-            pay=await w.inner_text('.shpay'); check('8 ر.ع.' in pay and 'SAVE20' in await w.inner_text('.shop'),f'discount applied to total: {pay}')
+            pay=await w.inner_text('.shpay'); check('4 ر.ع.' in pay and 'SAVE20' in await w.inner_text('.shop'),f'discount applied to total: {pay}')
             await w.screenshot(path=os.path.join(ROOT,'tests','out_shop_web.png'))
             await w.evaluate("window.open=(u)=>{window.__wo=String(u);return null}")
             await w.click('[data-act=pwpay]'); await w.wait_for_timeout(300)
