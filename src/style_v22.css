@@ -562,3 +562,26 @@ html,body{overscroll-behavior:none}
  .anavsel span{font-weight:700;white-space:nowrap}
  .anavsel select{flex:1;min-height:48px;font-size:16px}
 }
+
+/* v71 الفريق والموافقات */
+.adraft{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.adraft .alog{margin:6px 0 0;padding:0;list-style:none;font-size:.85rem;max-height:220px;overflow:auto}
+.adraft .alog li{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)}
+.awarn{display:block;color:#FFD23F;margin-top:4px}
+.ainfo{border:1px solid rgba(41,227,255,.35);background:rgba(41,227,255,.08);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.ateam{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.atm{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:#1A1533;border:1px solid rgba(255,255,255,.08);min-width:0;max-width:100%}
+.atm b{overflow-wrap:anywhere;font-size:.9rem}.atm small{color:#8F88BC}.atm.me{border-color:rgba(41,227,255,.5)}
+.aboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media (max-width:860px){.aboard{grid-template-columns:minmax(0,1fr)}}
+.acol{background:rgba(255,255,255,.03);border-radius:14px;padding:10px;min-width:0}
+.acol h3{margin:0 0 8px;font-size:.95rem;display:flex;justify-content:space-between}
+.atask{background:#1A1533;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.atask b{overflow-wrap:anywhere}.atask p{margin:0;font-size:.88rem;color:#C9C4EA;overflow-wrap:anywhere}.atask small{color:#8F88BC;overflow-wrap:anywhere}
+.atask.mine{border-color:rgba(41,227,255,.45)}.atask.late{border-color:rgba(255,63,164,.6)}.atask.late small{color:#FF8CC6}
+.atkb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ack{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}.ack.sm{font-size:.85rem}
+.ack input{width:20px;height:20px;accent-color:#29E3FF}
+.atabs{margin:-4px 0 10px;padding:12px;border-radius:12px;background:rgba(41,227,255,.06)}
+.achecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 12px}
+.arow{display:flex;flex-wrap:wrap;gap:8px}.arow>*{flex:1 1 180px;min-width:0}
