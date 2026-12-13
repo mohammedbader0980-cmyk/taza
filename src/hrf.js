@@ -24,9 +24,14 @@ const hfNeed=()=>Math.ceil((HF.best||1)/2);
 const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));
 // v58: كل ألواح المباراة وأسئلتها تنجهز من البداية (سؤال أساسي وبديل لكل خلية) عشان بطاقة المقدّم تطابق الشاشة
 function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}if(typeof seenSoon==='function')seenSoon();}
-function hfPlanKs(L,avoid){const all0=(HQ[L]||[]).map((_,k)=>k),ok=all0.filter(k=>hfOkQ(L,k)),all=ok.length>=3?ok:all0,seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
- let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;const pick=hfShuffle(fresh).slice(0,2);while(pick.length<2&&all.length)pick.push(all[Math.floor(Math.random()*all.length)]);pick.forEach(k=>avoid.add(L+':'+k));return pick;}
-function hfMakePlan(n,best){const avoid=new Set(),out=[];for(let r=0;r<best;r++)out.push(hfBoard(n).map(L=>({L:L,k:hfPlanKs(L,avoid)})));return out;}
+// v75: حد لأسئلة عُمان في اللوحة الوحدة (وحدة في 4×4، اثنتين في 5×5 و6×6) عشان اللعبة ما تصير كلها عن عُمان
+const HOMX=/مسقط|قابوس|السلطنة|عرسية|كمة|ولاية|هرمز|رأس الجنز/;
+function hfIsOm(L,k){const q=(HQ[L]||[])[k];return !!q&&(HOMQ.test(q[0]+' '+q[1])||HOMX.test(q[0]+' '+q[1]));}
+function hfPlanKs(L,avoid,bud){const all0=(HQ[L]||[]).map((_,k)=>k),ok=all0.filter(k=>hfOkQ(L,k)),all=ok.length>=3?ok:all0,seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
+ let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;
+ if(bud){const gen=fresh.filter(k=>!hfIsOm(L,k));if(bud.om<=0&&gen.length>=2)fresh=gen;else if(gen.length>=2&&Math.random()<0.6)fresh=gen;}
+ const pick=hfShuffle(fresh).slice(0,2);if(bud&&pick.length&&hfIsOm(L,pick[0]))bud.om--;while(pick.length<2&&all.length)pick.push(all[Math.floor(Math.random()*all.length)]);pick.forEach(k=>avoid.add(L+':'+k));return pick;}
+function hfMakePlan(n,best){const avoid=new Set(),out=[];for(let r=0;r<best;r++){const bud={om:n<=4?1:2};out.push(hfBoard(n).map(L=>({L:L,k:hfPlanKs(L,avoid,bud)})));}return out;}
 function hfNewRound(first){const pl=Array.isArray(HF.plan)&&HF.plan[(HF.rnd||1)-1];if(pl&&pl.length===HF.n*HF.n){HF.L=pl.map(c=>c.L);HF.K=pl.map(c=>c.k);}else{HF.L=hfBoard(HF.n);HF.K=null;}HF.own=HF.L.map(()=>0);HF.cur=null;HF.win=-1;HF.path=[];HF.turn=first;HF.ph='board';}
 function hfPickQ(L){const all=HQ[L]||[],seen=hfSeen(),used=new Set(seen[L]||[]);let free=all.map((_,k)=>k).filter(k=>!used.has(k));{const ok=free.filter(k=>hfOkQ(L,k));if(ok.length)free=ok;}
  if(!free.length){seen[L]=[];free=all.map((_,k)=>k);}
