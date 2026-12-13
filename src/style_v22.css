@@ -585,3 +585,4 @@ html,body{overscroll-behavior:none}
 .atabs{margin:-4px 0 10px;padding:12px;border-radius:12px;background:rgba(41,227,255,.06)}
 .achecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 12px}
 .arow{display:flex;flex-wrap:wrap;gap:8px}.arow>*{flex:1 1 180px;min-width:0}
+button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm:focus-visible{outline:2px solid #29E3FF;outline-offset:2px}

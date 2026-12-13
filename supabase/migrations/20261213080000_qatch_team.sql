@@ -105,3 +105,56 @@ create policy tt_update on public.team_tasks for update to authenticated
 create policy tt_delete on public.team_tasks for delete to authenticated
   using ((select public.admin_role()) = 'super' or created_by = (select auth.uid()));
 grant select, insert, update, delete on public.team_tasks to authenticated;
+
+-- v71b: الموافقة لكل الأقسام: الأكواد والخصومات والأسئلة المدفوعة وحالة الطلبات تحتاج نشر مباشر (مو موظف «يحتاج موافقة»)
+drop policy if exists codes_insert on public.codes;
+drop policy if exists codes_update on public.codes;
+drop policy if exists codes_delete on public.codes;
+create policy codes_insert on public.codes for insert to authenticated with check ((select public.can_publish()));
+create policy codes_update on public.codes for update to authenticated using ((select public.can_publish())) with check ((select public.can_publish()));
+create policy codes_delete on public.codes for delete to authenticated using ((select public.can_publish()));
+drop policy if exists disc_insert on public.discounts;
+drop policy if exists disc_update on public.discounts;
+drop policy if exists disc_delete on public.discounts;
+create policy disc_insert on public.discounts for insert to authenticated with check ((select public.can_publish()));
+create policy disc_update on public.discounts for update to authenticated using ((select public.can_publish())) with check ((select public.can_publish()));
+create policy disc_delete on public.discounts for delete to authenticated using ((select public.can_publish()));
+drop policy if exists paid_writer_insert on public.paid_content;
+drop policy if exists paid_writer_update on public.paid_content;
+drop policy if exists paid_writer_delete on public.paid_content;
+create policy paid_writer_insert on public.paid_content for insert to authenticated with check ((select public.can_publish()));
+create policy paid_writer_update on public.paid_content for update to authenticated using ((select public.can_publish())) with check ((select public.can_publish()));
+create policy paid_writer_delete on public.paid_content for delete to authenticated using ((select public.can_publish()));
+drop policy if exists orders_admin_update on public.orders;
+create policy orders_admin_update on public.orders for update to authenticated
+  using (public.admin_role() in ('super','marketing','support') and (public.admin_role() = 'support' or public.can_publish()))
+  with check (public.admin_role() in ('super','marketing','support') and (public.admin_role() = 'support' or public.can_publish()));
+create or replace function public.paid_protect(p_cat text) returns int
+language plpgsql security definer set search_path = '' as $$
+declare d jsonb; pub jsonb; rest jsonb;
+begin
+  if not coalesce(public.can_publish(), false) then raise exception 'forbidden'; end if;
+  select data into d from public.docs where path = 'cms/c_' || p_cat for update;
+  if d is null or jsonb_typeof(d->'add') is distinct from 'array' then return 0; end if;
+  select coalesce(jsonb_agg(e) filter (where coalesce(e->>'dr','') in ('','false','0') and coalesce(e->>'x','') in ('','false','0')), '[]'::jsonb),
+         coalesce(jsonb_agg(e) filter (where not (coalesce(e->>'dr','') in ('','false','0') and coalesce(e->>'x','') in ('','false','0'))), '[]'::jsonb)
+    into pub, rest from jsonb_array_elements(d->'add') e;
+  if jsonb_array_length(pub) = 0 then return 0; end if;
+  insert into public.paid_content(cat, data) values (p_cat, jsonb_build_object('add', pub))
+    on conflict (cat) do update set data = jsonb_build_object('add', coalesce(public.paid_content.data->'add', '[]'::jsonb) || excluded.data->'add'), updated_at = now();
+  update public.docs set data = jsonb_set(d, '{add}', rest) where path = 'cms/c_' || p_cat;
+  return jsonb_array_length(pub);
+end $$;
+create or replace function public.paid_unprotect(p_cat text) returns int
+language plpgsql security definer set search_path = '' as $$
+declare a jsonb; d jsonb;
+begin
+  if not coalesce(public.can_publish(), false) then raise exception 'forbidden'; end if;
+  select data->'add' into a from public.paid_content where cat = p_cat for update;
+  if a is null or jsonb_typeof(a) <> 'array' then return 0; end if;
+  select data into d from public.docs where path = 'cms/c_' || p_cat for update;
+  if d is null then insert into public.docs(path, data) values ('cms/c_' || p_cat, jsonb_build_object('add', a));
+  else update public.docs set data = jsonb_set(d, '{add}', coalesce(case when jsonb_typeof(d->'add') = 'array' then d->'add' end, '[]'::jsonb) || a) where path = 'cms/c_' || p_cat; end if;
+  delete from public.paid_content where cat = p_cat;
+  return jsonb_array_length(a);
+end $$;

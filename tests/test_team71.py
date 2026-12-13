@@ -5,9 +5,9 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8871/index.html'
 fails = []; DOCS = {}; TASKS = []; RPC = []
-SUP = 'aaaaaaaa-1111-1111-1111-111111111111'; STF = 'bbbbbbbb-2222-2222-2222-222222222222'
+SUP = 'aaaaaaaa-1111-1111-1111-111111111111'; STF = 'bbbbbbbb-2222-2222-2222-222222222222'; MKT = 'cccccccc-3333-3333-3333-333333333333'; DISC = []
 def jwt(sub): return 'h.' + base64.urlsafe_b64encode(json.dumps({'sub': sub}).encode()).decode().rstrip('=') + '.s'
-TOK = {jwt(SUP): ('super', SUP), jwt(STF): ('content', STF)}
+TOK = {jwt(SUP): ('super', SUP), jwt(STF): ('content', STF), jwt(MKT): ('marketing', MKT)}
 STAFF = {'tabs': ['hrf'], 'review': True}
 def check(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -18,10 +18,15 @@ async def handler(route):
     async def j(o, st=200): await route.fulfill(status=st, content_type='application/json', body=json.dumps(o))
     if p == '/auth/v1/token':
         b = json.loads(req.post_data or '{}'); em = b.get('email', 'o@x.com')
-        return await j({'access_token': jwt(STF if em.startswith('s') else SUP), 'refresh_token': 'r', 'expires_in': 3600, 'user': {'email': em}})
+        return await j({'access_token': jwt(STF if em.startswith('s') else MKT if em.startswith('m') else SUP), 'refresh_token': 'r', 'expires_in': 3600, 'user': {'email': em}})
     if p == '/rest/v1/rpc/is_admin': return await j(bool(who))
     if p == '/rest/v1/rpc/admin_role': return await j(who[0] if who else None)
-    if p == '/rest/v1/admins': return await j([STAFF] if who and who[1] == STF else [])
+    if p == '/rest/v1/admins': return await j([STAFF] if who and who[1] == STF else [{'tabs': None, 'review': True}] if who and who[1] == MKT else [])
+    if p == '/rest/v1/discounts':
+        if req.method == 'POST':
+            if who and who[1] != SUP: return await j({'message': 'denied'}, 403)
+            bb = json.loads(req.post_data); DISC.extend(bb if isinstance(bb, list) else [bb]); return await route.fulfill(status=201, body='')
+        return await j(DISC)
     if p == '/rest/v1/rpc/admin_list': return await j([{'user_id': SUP, 'email': 'o@x.com', 'role': 'super', 'disabled': False, 'tabs': None, 'review': False},
                                                        {'user_id': STF, 'email': 's@x.com', 'role': 'content', 'disabled': False, 'tabs': STAFF['tabs'], 'review': STAFF['review']}])
     if p == '/rest/v1/rpc/team_list': return await j([{'user_id': SUP, 'email': 'o@x.com', 'role': 'super'}, {'user_id': STF, 'email': 's@x.com', 'role': 'content'}])
@@ -40,7 +45,7 @@ async def handler(route):
             return await j(rows)
         if req.method == 'POST':
             b = json.loads(req.post_data)
-            if b['path'].startswith('cms/') and who and who[1] == STF: return await j({'message': 'denied'}, 403)
+            if b['path'].startswith('cms/') and who and who[1] in (STF, MKT): return await j({'message': 'denied'}, 403)
             DOCS[b['path']] = b['data']; return await route.fulfill(status=201, body='')
         if req.method == 'DELETE': DOCS.pop(q['path'][0][3:], None); return await route.fulfill(status=204, body='')
     return await j([])
@@ -57,6 +62,7 @@ async def run():
                 p = await c.new_page(); p.on('pageerror', lambda e: errs.append(str(e))); await p.goto(BASE + '#admin'); await p.wait_for_timeout(900)
                 await p.fill('#admlogin [name=email]', email); await p.fill('#admlogin [name=pw]', 'secret123'); await p.click('#admlogin button[type=submit]'); await p.wait_for_timeout(1500)
                 return c, p
+            DOCS['log/d_20261213'] = {'day': 20261213, 'e': [{'t': 1765600000000, 'by': 's@x.com', 'a': 'add', 'n': 'سؤال 1'}, {'t': 1765600001000, 'by': 'm@x.com', 'a': 'disc', 'n': 'كود'}, {'t': 1765600002000, 'by': 's@x.com', 'a': 'edit', 'n': 'سؤال 2'}]}
             # ---- staff with «يحتاج موافقة» and only «أسئلة حروف»
             cs, st = await login('s@x.com')
             tabs = await st.eval_on_selector_all('.anav .anb', 'L=>L.map(x=>x.dataset.t)')
@@ -114,7 +120,31 @@ async def run():
             check(TASKS[0]['status'] == 'doing', 'staff changes the status of their task')
             ov = await st.evaluate('document.documentElement.scrollWidth-innerWidth')
             check(ov <= 1, f'team page fits a phone ({ov}px overflow)')
-            await cs.close(); await b.close()
+            await cs.close()
+            # ---- marketing staff with review: a discount code and a notice become drafts too
+            cm, mk = await login('m@x.com')
+            await mk.click('[data-t=discounts]'); await mk.wait_for_timeout(500)
+            await mk.fill('#admdcf [name=code]', 'EID50'); await mk.fill('#admdcf [name=value]', '50'); await mk.click('#admdcf button[type=submit]'); await mk.wait_for_timeout(900)
+            rk = [k for k in DOCS if k.startswith('draft/r')]
+            check(not DISC and len(rk) == 1 and DOCS[rk[0]]['method'] == 'POST' and 'EID50' in DOCS[rk[0]]['body'], f'approval for all sections: a discount code waits for approval ({rk})')
+            await mk.click('[data-t=home]'); await mk.wait_for_timeout(400)
+            check('أكواد الخصم' in await mk.inner_text('.adm') and 'تنتظر' in await mk.inner_text('.adm'), 'staff home lists their pending edits')
+            await cm.close()
+            co, ow = await login('o@x.com')
+            await ow.click('[data-t=approve]'); await ow.wait_for_timeout(400)
+            check('EID50' in await ow.inner_text('.adm'), 'approval page shows the code details')
+            await ow.click('[data-do=dapok]'); await ow.wait_for_timeout(900)
+            check(DISC and DISC[0].get('code') == 'EID50' and not [k for k in DOCS if k.startswith('draft/')], 'approving replays the discount as the owner')
+            # log by person
+            await ow.click('[data-t=team]'); await ow.wait_for_timeout(600)
+            await ow.click('.atm[data-email="s@x.com"]'); await ow.wait_for_timeout(500)
+            n = await ow.locator('.alog li').count(); v = await ow.input_value('#admlby'); txt = await ow.inner_text('.adm')
+            check(v == 's@x.com' and n >= 2 and 'm@x.com' not in await ow.inner_text('.alog'), f'clicking a member opens the log filtered to their work ({v}, {n})')
+            check('شغل' in txt and 'عملية' in txt, 'log shows a summary of that person\'s work')
+            await ow.select_option('#admlby', ''); await ow.wait_for_timeout(300)
+            check(await ow.locator('.alog li').count() > n, 'clearing the person filter shows everyone again')
+            await co.close()
+            await b.close()
             check(not errs, f'no page errors ({errs[:2]})')
     finally:
         srv.terminate()
