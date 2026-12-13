@@ -9,7 +9,7 @@ function hfShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 const HHARD=['ظ','ض','ذ','غ','ث'],HKIDNO=/^(ضرير|ضاحية|ضمير|ضغط الدم|غانا|أديس أبابا)$/,HOMQ=/عُمان|عمان|ظفار|الظاهرة|صحار|بهلاء|خصب|نزوى|الباطنة|صلالة|عبري|مسندم|الرستاق|سمائل|إبراء|جعلان|البريمي|الدقم|مطرح|قريات|السيب|بوشر|المصنعة|شناص|لوى|ينقل|أدم|منح|إزكي/;
 function hfKids(){return !!(S&&S.kids);}
 function hfLets(){return hfKids()?HLET.filter(L=>!HHARD.includes(L)):HLET;}
-function hfOkQ(L,k){const q=(HQ[L]||[])[k];if(!q)return false;if(hfKids()&&(HKIDNO.test(q[1])||/^(دولة|عاصمة)/.test(q[0])))return false;if(typeof INOM!=='undefined'&&!INOM&&HOMQ.test(q[0]+' '+q[1]))return false;return true;}
+function hfOkQ(L,k){const q=(HQ[L]||[])[k];if(!q)return false;if(HQHID[L+'|'+k])return false;if(hfKids()&&(HKIDNO.test(q[1])||/^(دولة|عاصمة)/.test(q[0])))return false;if(typeof INOM!=='undefined'&&!INOM&&HOMQ.test(q[0]+' '+q[1]))return false;return true;}
 function hfBoard(n){const A=hfLets();let L=hfShuffle(A);while(L.length<n*n)L=L.concat(hfShuffle(A));return L.slice(0,n*n);}
 function hfNb(n,i){const r=Math.floor(i/n),c=i%n,d=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
  return d.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n).map(([a,b])=>a*n+b);}
@@ -107,3 +107,12 @@ if(S&&S.screen==='hrf')render();
 
 // v60: اللعبة المجانية في حروف تنحسب أول ما يفوز فريق بحرف
 freeHook(['hwin','hnone']);
+
+// v69: تعديلات مركز التحكم على أسئلة حروف (cms/c__hrf): ed تعديل بالمكان، add يضاف آخر الحرف، hid يخفي بدون ما يغيّر الترقيم
+var HQ0=null,HQHID={};
+function hrfCms(){const d=(typeof CMSD!=='undefined'&&CMSD['_hrf'])||{};if(!HQ0){HQ0={};Object.keys(HQ).forEach(L=>{HQ0[L]=HQ[L].map(x=>x.slice());});}
+ Object.keys(HQ0).forEach(L=>{HQ[L]=HQ0[L].map(x=>x.slice());});
+ const ed=d.ed&&typeof d.ed==='object'?d.ed:{};Object.keys(ed).forEach(k=>{const p=k.split('|'),L=p[0],i=+p[1],v=ed[k];if(HQ[L]&&HQ[L][i]&&Array.isArray(v)&&v[0]&&v[1])HQ[L][i]=[cmsTxt(v[0],200),cmsTxt(v[1],60)];});
+ (Array.isArray(d.add)?d.add:[]).forEach(x=>{if(x&&HQ[x.L]&&x.q&&x.a)HQ[x.L].push([cmsTxt(x.q,200),cmsTxt(x.a,60)]);});
+ HQHID=d.hid&&typeof d.hid==='object'?d.hid:{};}
+function hrfData(){return {HQ,HQHID};}

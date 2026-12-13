@@ -541,3 +541,11 @@ html,body{overscroll-behavior:none}
 .vsband .vst b{font:800 1.1rem/1.3 var(--fd);color:#fff}.vsband .vst span{color:#E6E1FF;font-size:.95rem}
 .vsband .vsx{min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#BDB6E0;font-size:18px;cursor:pointer}
 .ov.qrepov{z-index:85}
+
+/* v69: مركز التحكم: حروف وتوب 10 */
+.hletters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.hlb{min-width:46px;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:700 1.1rem/1 var(--fd);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 8px}
+.hlb small{font:500 .7rem/1 var(--fb,inherit);color:#BDB6E0}
+.hlb.wide{font-size:.95rem}
+.hlb.on{background:#29E3FF;color:#0E0B1F;border-color:#29E3FF}.hlb.on small{color:#0E0B1F}
+.aitem.off{opacity:.55}

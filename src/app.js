@@ -1356,10 +1356,11 @@ function cmsApply(){
   const out=[];(CMS0[id]?CMS0[id].pool:[]).forEach(q=>{const k=qh(q);if(hid[k])return;const e=ed[k];out.push(e&&typeof e==='object'?cmsRow(q,e,fmt):q);});
   add.forEach(x=>{if(x&&typeof x==='object'&&!x.x&&!x.dr&&x.e&&typeof x.e==='object')out.push(cmsRow(null,x.e,fmt));});
   c.pool=out;if(m.isNew&&!out.length)c.hidden=1;});
- if(byId.fdg)byId.fdg.pool=[].concat(...['fd1','fd2','fd3'].map(id=>byId[id]?byId[id].pool:[]));
+ if(byId.fdg)byId.fdg.pool=[].concat(...['fd1','fd2','fd3','fd4','fd5','fd6','fd7','fd8'].map(id=>byId[id]?byId[id].pool:[]));
  const live=S&&S.screen!=='home'&&S.screen!=='pick'&&Array.isArray(S.picks)?S.picks:[];
  cmsOrder();
  CATS.forEach(c=>{if(!live.includes(c.id))c.q=c.pool;});
+ try{hrfCms();topCms();}catch(e){}
  cmsCounts();cmsStamp++;}
 async function cmsInit(){const W=window.claude;let db=null;if(WEB){db=sbDB();paidLoad();}else{try{db=await W.use('db');}catch(e){db=null;}}DBX=db||null;CAPD.db=true;
  if(DBX){const tm=setTimeout(()=>{if(!cmsOn){cmsErr='slow';cmsRender();}},10000);
@@ -1412,10 +1413,10 @@ function adminView(){
  if(isOwn===false)return box('هذي الصفحة لصاحب اللعبة بس','تقدرون تلعبون عادي، بس التعديل على الأسئلة لصاحب اللعبة.');
  if(!cmsOn)return box(cmsErr?'القاعدة ما ترد':'لحظة…',cmsErr?'ما قدرنا نوصل لقاعدة البيانات للحين. تأكدوا من الاتصال، والصفحة بتكمل لحالها لما ترد.':'نحمّل التعديلات المحفوظة.');
  const iss=admIssues();
- const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','وش قالوا الناس','chat'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['discounts','أكواد الخصم','coin'],['packs','حزم المتجر','medal'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['users','المستخدمين','smile'],['preview','معاينة اللعبة','eye'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
+ const nav=[['home','الرئيسية','spark'],['cats','الفئات','list'],['qs','بنك الأسئلة','book'],['feud','وش قالوا الناس','chat'],['hrf','أسئلة حروف','target'],['top','قوائم توب 10','list'],['review','المراجعة','target'],['events','الفعاليات','crown'],['set','إعدادات اللعب','gear'],['reports','التقارير','list'],['sponsors','الرعايات','medal'],['notes','الإشعارات','note'],['codes','أكواد الفئات','tag'],['discounts','أكواد الخصم','coin'],['packs','حزم المتجر','medal'],['support','البلاغات','flag'],['judge','سجل التحكيم','target'],['users','المستخدمين','smile'],['preview','معاينة اللعبة','eye'],['admins','المديرين','shield'],['groups','الأقسام','tag'],['tools','استيراد وتصدير','swap'],['log','سجل العمليات','scroll']];
  const navOk=nav.filter(n=>tabOk(n[0]));if(!tabOk(ADM.tab))ADM.tab=navOk[0]?navOk[0][0]:'home';
  const side=`<aside class="anav" aria-label="أقسام مركز التحكم">${WEB&&AROLE?`<p class="arole">${esc(ROLES[AROLE]||'')}</p>`:''}${navOk.map(([t,n,ic])=>`<button type="button" class="anb${ADM.tab===t?' on':''}" data-act="adm" data-do="tab" data-t="${t}"${ADM.tab===t?' aria-current="page"':''}>${icon(ic)}<span>${n}</span>${t==='review'&&iss.length?`<em>${iss.length}</em>`:''}</button>`).join('')}${WEB?'':'<p class="anote">هذي نسخة Claude: البيانات محفوظة داخلها. الإحصائيات والمستخدمين والبلاغات في نسخة الموقع.</p>'}</aside>`;
- const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools()+admBackupBlock():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='discounts'?admDiscounts():ADM.tab==='packs'?admPacks():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():ADM.tab==='users'?admUsers():ADM.tab==='preview'?admPreviewPage():admHome(iss);
+ const body=ADM.tab==='cats'?admCats():ADM.tab==='qs'?admQs(false):ADM.tab==='feud'?admQs(true):ADM.tab==='hrf'?admHrf():ADM.tab==='top'?admTop():ADM.tab==='review'?admReview(iss):ADM.tab==='log'?admLogView():ADM.tab==='set'?admSettings():ADM.tab==='groups'?admGroups():ADM.tab==='tools'?admTools()+admBackupBlock():ADM.tab==='events'?admEvents():ADM.tab==='reports'?admReports():ADM.tab==='sponsors'?admSponsors():ADM.tab==='notes'?admNotes():ADM.tab==='codes'?admCodes():ADM.tab==='discounts'?admDiscounts():ADM.tab==='packs'?admPacks():ADM.tab==='support'?admSupport():ADM.tab==='judge'?admJudge():ADM.tab==='admins'?admAdmins():ADM.tab==='users'?admUsers():ADM.tab==='preview'?admPreviewPage():admHome(iss);
  return `<main class="adm">${head}<div class="agrid">${side}<section class="amain">${body}</section></div>${ADM.ed?admEditor():''}${ADM.toast?`<p class="atoast${ADM.bad?' bad':''}" id="admtoast" role="status">${esc(ADM.toast)}</p>`:''}</main>`;}
 function admHome(iss){const it=admItems(),vis=CATS.filter(c=>!c.hidden&&c.id!=='fdg'),hidC=CATS.filter(c=>c.hidden&&c.id!=='fdg').length;
  const nEd=it.filter(x=>x.st==='edit').length,nNew=it.filter(x=>x.st==='new').length,nHid=it.filter(x=>x.hid).length,nFd=byId.fdg?byId.fdg.pool.length:0;
@@ -1519,6 +1520,8 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
   const lk=[0,1,2].map(i=>({n:cmsTxt(g('bln'+i),20),u:String(g('blu'+i)).trim()})).filter(x=>x.u);if(lk.some(x=>!httpsOk(x.u))||(g('bsup').trim()&&!httpsOk(g('bsup')))){admToast('الروابط لازم تبدأ بـ https://',1);return;}
   Object.assign(nc,{games:{taza:{n:cmsTxt(g('gn_taza'),30),d:cmsTxt(g('gd_taza'),200),off:ck('goff_taza')},feud:{n:cmsTxt(g('gn_feud'),30),d:cmsTxt(g('gd_feud'),200),off:ck('goff_feud')}},startT:+g('startT'),stealOn:ck('stealOn'),sound0:ck('sound0'),survey:+g('survey'),brand:{tag:cmsTxt(g('btag'),60),sup:g('bsup').trim(),links:lk}});
   cfgSave(d=>Object.assign(d,nc),'إعدادات اللعب');return;}
+ if(f.id==='admhf'){admHrfSubmit(f);return;}
+ if(f.id==='admtf'){admTopSubmit(f);return;}
  if(f.id==='admef'){admEvSubmit(f);return;}
  if(f.id==='admspf'||f.id==='admntf'){admDocSubmit(f);return;}
  if(f.id==='admpkf'){admPackSubmit(f);return;}
@@ -1558,6 +1561,17 @@ async function admDoLogin(kind,f){const email=String(f.elements.email.value||'')
  if(r.confirm){ADM.login={email,msg:'وصلك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع هني وسجّل دخول.'};renderAdmin();return;}
  ADM.login=null;isOwn=await sbIsAdmin();if(isOwn){try{AROLE=await sbFetch('/rest/v1/rpc/admin_role',{method:'POST',body:'{}'});}catch(e){AROLE=null;}}admStatAt=0;ADMSTAT=null;if(isOwn){admLogSub=null;admLogSub2();}renderAdmin();}
 function admAct(d){const t=d.do;
+ // v69: صفحات «حروف» و«توب 10»
+ if(t==='hL'){ADM.hL=d.l;ADM.hed=null;renderAdmin();return;}
+ if(t==='hedit'){ADM.hed=d.k;renderAdmin();const f=document.getElementById('admhf');if(f)f.scrollIntoView({block:'center'});return;}
+ if(t==='hnew'){ADM.hed='new';renderAdmin();return;}
+ if(t==='hx'){ADM.hed=null;renderAdmin();return;}
+ if(t==='hhide'||t==='hshow'){const k=d.k,on=t==='hhide';cmsSave('_hrf',cur=>{cur.hid=cur.hid||{};if(on)cur.hid[k]=1;else delete cur.hid[k];return cur;},{a:on?'hide':'show',c:'_hrf',x:k}).then(renderAdmin);return;}
+ if(t==='tg'){ADM.tg=d.g;ADM.ted=null;renderAdmin();return;}
+ if(t==='tedit'){ADM.ted=d.id;renderAdmin();window.scrollTo(0,0);return;}
+ if(t==='tnew'){ADM.ted='new';renderAdmin();window.scrollTo(0,0);return;}
+ if(t==='tx'){ADM.ted=null;renderAdmin();return;}
+ if(t==='thide'||t==='tshow'){const id=d.id,on=t==='thide';cmsSave('_top',cur=>{cur.hid=cur.hid||{};if(on)cur.hid[id]=1;else delete cur.hid[id];return cur;},{a:on?'hide':'show',c:'_top',x:id}).then(renderAdmin);return;}
  if(t==='signup'){const f=document.getElementById('admlogin');if(f)admDoLogin('up',f);return;}
  if(t==='logout'){sbLogout().then(()=>{ADM.login=null;renderAdmin();});return;}
  if(t==='cfgreset'){cfgSave(dd=>{const k={groups:dd.groups,gnew:dd.gnew,gorder:dd.gorder};return k;},'الإعدادات الافتراضية');return;}
@@ -1865,7 +1879,7 @@ function admLoginView(){const L=ADM.login||{};return `<main class="adm"><div cla
 // v31: الصلاحيات، التقارير، الرعايات، الإشعارات، أكواد فتح الفئات، البلاغات، سجل التحكيم (النسخة المستقلة)
 let SPD={},NTD={},AROLE=null,ADMX={};
 const ROLES={super:'مدير عام',content:'مدير محتوى',game:'مدير ألعاب',event:'مدير فعاليات',marketing:'مدير تسويق',support:'دعم'};
-const ROLE_TABS={content:['home','cats','qs','feud','review','groups','tools','judge','support','preview','log'],game:['home','set','preview','log'],event:['home','events','codes','preview','log'],marketing:['home','sponsors','notes','codes','discounts','packs','preview','log'],support:['home','support','reports','users','log']};
+const ROLE_TABS={content:['home','cats','qs','feud','hrf','top','review','groups','tools','judge','support','preview','log'],game:['home','set','preview','log'],event:['home','events','codes','preview','log'],marketing:['home','sponsors','notes','codes','discounts','packs','preview','log'],support:['home','support','reports','users','log']};
 const tabOk=t=>!WEB||AROLE==='super'||!AROLE||(ROLE_TABS[AROLE]||[]).includes(t);
 const UNK='taza-unlock';const unlocked=()=>{try{const a=JSON.parse(localStorage.getItem(UNK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
 const live=m=>m&&m.on!==false&&!seasonOut(m);
@@ -1970,6 +1984,46 @@ function admCodes(){if(!WEB)return webOnly('أكواد فتح الفئات');con
 // v69: اسم مفهوم لبلاغات حروف وتوب 10 (cat = hrf:<حرف> أو top:<id>)
 function repCatName(c){c=String(c||'');if(byId[c])return esc(byId[c].n);if(c.startsWith('hrf:'))return 'حروف، حرف «'+esc(c.slice(4))+'»';
  if(c.startsWith('top:')){let t='';try{const l=TOPL.find(x=>x.id===c.slice(4));if(l)t=l.t;}catch(e){}return 'توب 10'+(t?': '+esc(t):'');}return esc(c);}
+// v69: مركز التحكم: أسئلة «حروف» (cms/c__hrf) وقوائم «توب 10» (cms/c__top)
+function hfLetterOk(L,a){const n=String(a||'').trim().replace(/^ال/,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');const l=L.replace(/[أإآ]/g,'ا');return n.startsWith(l)||(l==='ا'&&/^[اأإآء]/.test(String(a).trim().replace(/^ال/,'')));}
+function admHrf(){const L=ADM.hL||'ا',d=CMSD['_hrf']||{},hid=d.hid||{},ed=d.ed||{},list=HQ[L]||[],base=(HQ0&&HQ0[L]?HQ0[L].length:list.length);
+ const E=ADM.hed,cur=E!=null&&E!=='new'?list[+String(E).split('|')[1]]:null;
+ const form=E!=null?`<form id="admhf" class="aform ablock" autocomplete="off"><h2>${E==='new'?'سؤال جديد لحرف «'+L+'»':'تعديل سؤال'}</h2>
+ <label class="fld">السؤال<input name="q" class="ain" maxlength="200" required value="${cur?esc(cur[0]):''}"></label>
+ <label class="fld">الجواب (لازم يبدأ بحرف «${L}» بعد شيل «ال»)<input name="a" class="ain" maxlength="60" required value="${cur?esc(cur[1]):''}"></label>
+ <input type="hidden" name="k" value="${esc(String(E))}"><p class="anote" id="hferr" role="alert"></p>
+ <div class="aacts"><button type="submit" class="btn go">احفظ</button><button type="button" class="btn ghost" data-act="adm" data-do="hx">إلغاء</button></div></form>`:'';
+ return `<div class="atop"><h1 class="atitle">أسئلة حروف</h1><button type="button" class="btn go" data-act="adm" data-do="hnew">${icon('plus')}سؤال جديد</button></div>
+ <p class="asub">${HLET.length} حرف، ${HLET.reduce((n,x)=>n+(HQ[x]||[]).length,0)} سؤال. الجواب لازم يبدأ بحرف الخلية. الأسئلة ما تنحذف عشان ما تتلخبط الألعاب المحفوظة: تقدر تخفيها.</p>
+ <div class="hletters" role="group" aria-label="اختاروا الحرف">${HLET.map(x=>`<button type="button" class="hlb${x===L?' on':''}" data-act="adm" data-do="hL" data-l="${x}" aria-pressed="${x===L}">${x}<small>${(HQ[x]||[]).length}</small></button>`).join('')}</div>
+ ${form}
+ <div class="alist">${list.map((q,i)=>{const k=L+'|'+i,h=!!hid[k];return `<div class="aitem${h?' off':''}"><span class="ap">${i+1}</span><span class="am"><b>${esc(q[0])}</b><small>${esc(q[1])}${ed[k]?' · معدّل':''}${i>=base?' · مضاف':''}${h?' · مخفي':''}</small></span><button type="button" class="btn ghost sm" data-act="adm" data-do="hedit" data-k="${k}">عدّل</button><button type="button" class="btn ghost sm" data-act="adm" data-do="${h?'hshow':'hhide'}" data-k="${k}">${h?'أظهر':'أخفِ'}</button></div>`;}).join('')}</div>`;}
+function admHrfSubmit(f){const L=ADM.hL||'ا',q=cmsTxt(f.elements.q.value,200).trim(),a=cmsTxt(f.elements.a.value,60).trim(),k=f.elements.k.value,er=document.getElementById('hferr');
+ if(!q||!a){if(er)er.textContent='اكتبوا السؤال والجواب.';return;}
+ if(!hfLetterOk(L,a)){if(er)er.textContent='الجواب لازم يبدأ بحرف «'+L+'».';return;}
+ if(nrmQ(q).includes(nrmQ(a))){if(er)er.textContent='الجواب مكتوب داخل السؤال.';return;}
+ cmsSave('_hrf',cur=>{if(k==='new'){cur.add=Array.isArray(cur.add)?cur.add:[];cur.add.push({L,q,a,at:Date.now()});}else{cur.ed=cur.ed||{};cur.ed[k]=[q,a];}return cur;},{a:k==='new'?'add':'edit',c:'_hrf',x:k==='new'?L:k}).then(ok=>{if(ok){ADM.hed=null;renderAdmin();}});}
+function admTop(){const g=ADM.tg||'all',d=CMSD['_top']||{},hid=d.hid||{},E=ADM.ted,cur=E&&E!=='new'?TOPL.find(l=>l.id===E):null;
+ const L=TOPL.filter(l=>g==='all'||l.g===g);
+ const form=E?`<form id="admtf" class="aform ablock" autocomplete="off"><h2>${E==='new'?'قائمة جديدة':'تعديل قائمة'}</h2>
+ <label class="fld">عنوان القائمة<input name="tt" class="ain" maxlength="90" required value="${cur?esc(cur.t):''}" placeholder="مثلًا: أكبر 10 دول مساحة"></label>
+ <label class="fld">الموضوع<select name="tgr" class="asel">${TOPG.filter(x=>x[0]!=='all').map(([k,n])=>`<option value="${k}"${(cur?cur.g:g)===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="ack"><input type="checkbox" name="trk"${!cur||cur.r?' checked':''}> مرتّبة (الأول أكثر نقاط)</label>
+ <label class="fld">الأجوبة: كل جواب في سطر، من 5 لين 13. تقدرون تكتبون أسماء ثانية بعد «|» مفصولة بـ«/»<textarea name="tans" class="ain" rows="10" required placeholder="روسيا | روسيا الاتحادية&#10;كندا">${cur?cur.a.map(x=>esc(x[0])+(x[1]?' | '+esc(x[1]):'')).join('\n'):''}</textarea></label>
+ <input type="hidden" name="lid" value="${esc(E)}"><p class="anote" id="tferr" role="alert"></p>
+ <div class="aacts"><button type="submit" class="btn go">احفظ</button><button type="button" class="btn ghost" data-act="adm" data-do="tx">إلغاء</button></div></form>`:'';
+ return `<div class="atop"><h1 class="atitle">قوائم توب 10</h1><button type="button" class="btn go" data-act="adm" data-do="tnew">${icon('plus')}قائمة جديدة</button></div>
+ <p class="asub">${TOPL.filter(l=>!l.x).length} قائمة ظاهرة. خلّوا القوائم معلومات ثابتة ما تتغيّر (مو «آخر فايز»).</p>
+ <div class="hletters" role="group" aria-label="الموضوع">${TOPG.map(([k,n])=>`<button type="button" class="hlb wide${k===g?' on':''}" data-act="adm" data-do="tg" data-g="${k}" aria-pressed="${k===g}">${n}</button>`).join('')}</div>
+ ${form}
+ <div class="alist">${L.map(l=>{const h=!!hid[l.id];return `<div class="aitem${h?' off':''}"><span class="ap">${l.a.length}</span><span class="am"><b>${esc(l.t)}</b><small>${esc((TOPG.find(x=>x[0]===l.g)||['',''])[1])}${l.r?' · مرتّبة':''}${/^u/.test(l.id)?' · مضافة':''}${h?' · مخفية':''}</small></span><button type="button" class="btn ghost sm" data-act="adm" data-do="tedit" data-id="${esc(l.id)}">عدّل</button><button type="button" class="btn ghost sm" data-act="adm" data-do="${h?'tshow':'thide'}" data-id="${esc(l.id)}">${h?'أظهر':'أخفِ'}</button></div>`;}).join('')}</div>`;}
+function admTopSubmit(f){const id=f.elements.lid.value,t=cmsTxt(f.elements.tt.value,90).trim(),g=f.elements.tgr.value,r=f.elements.trk.checked,er=document.getElementById('tferr');
+ const a=String(f.elements.tans.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const [m,alt]=x.split('|');return [cmsTxt(m,40).trim(),cmsTxt(alt||'',120).trim()];}).filter(x=>x[0]);
+ if(!t){if(er)er.textContent='اكتبوا عنوان القائمة.';return;}
+ if(a.length<5||a.length>13){if(er)er.textContent='لازم من 5 لين 13 جواب (كتبتوا '+a.length+').';return;}
+ const seen=new Set();for(const x of a){const n=nrmQ(x[0]);if(seen.has(n)){if(er)er.textContent='الجواب «'+x[0]+'» مكرر.';return;}seen.add(n);}
+ const L={id:id==='new'?'u'+Date.now().toString(36):id,g:TOPG.some(x=>x[0]===g&&g!=='all')?g:'gen',r,t,a};
+ cmsSave('_top',cur=>{if(id==='new'){cur.add=Array.isArray(cur.add)?cur.add:[];cur.add.push(L);}else if(/^u/.test(id)&&Array.isArray(cur.add)&&cur.add.some(x=>x.id===id)){cur.add=cur.add.map(x=>x.id===id?L:x);}else{cur.ed=cur.ed||{};cur.ed[id]=L;}return cur;},{a:id==='new'?'add':'edit',c:'_top',x:L.id}).then(ok=>{if(ok){ADM.ted=null;renderAdmin();}});}
 function admSupport(){if(!WEB)return webOnly('البلاغات');const st=ADM.rst||'open',key='rp'+st;const d=ADMQ[key]?ADMQ[key].data:null;if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/reports?select=*&order=created_at.desc&limit=500&status=eq.'+st);
  const R={wrong:'الجواب غلط',typo:'خطأ إملائي',old:'معلومة قديمة',other:'شي ثاني'};
  return `<h1 class="atitle">البلاغات والملاحظات</h1><p class="asub">اللاعبين يبلّغون عن أي سؤال بعد ما ينكشف جوابه. افتح السؤال وصلّحه، وبعدها علّم البلاغ إنه انحل.</p><div class="afilters"><select id="admrst" class="asel" aria-label="الحالة"><option value="open"${st==='open'?' selected':''}>مفتوحة</option><option value="done"${st==='done'?' selected':''}>انحلّت</option></select></div>

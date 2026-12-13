@@ -8,9 +8,9 @@ function tpL(){return TOPL.find(l=>l.id===TP.ids[TP.ri])||null;}
 function tpPts(l,i){return l.r?(i+1)*10:50;}
 function tpName(t){return esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني':'الفريق الأول'));}
 function tpPick(g,n){let seen=[];try{seen=JSON.parse(localStorage.getItem(TPSEEN)||'[]');}catch(e){}if(!Array.isArray(seen))seen=[];
- let pool=TOPL.filter(l=>g==='all'||l.g===g),fresh=pool.filter(l=>!seen.includes(l.id));if(fresh.length<n){seen=seen.filter(id=>!pool.some(l=>l.id===id));fresh=pool;}
+ let pool=TOPL.filter(l=>!l.x&&(g==='all'||l.g===g)),fresh=pool.filter(l=>!seen.includes(l.id));if(fresh.length<n){seen=seen.filter(id=>!pool.some(l=>l.id===id));fresh=pool;}
  const out=hfShuffle(fresh).slice(0,n).map(l=>l.id);try{localStorage.setItem(TPSEEN,JSON.stringify(seen.concat(out).slice(-200)));}catch(e){}return out;}
-function tpSetup(){const gs=TOPG.map(([k,n])=>[k,n,k==='all'?TOPL.length:TOPL.filter(l=>l.g===k).length]);
+function tpSetup(){const gs=TOPG.map(([k,n])=>[k,n,TOPL.filter(l=>!l.x&&(k==='all'||l.g===k)).length]);
  return `<main class="hrf hsetup tpset setup1" aria-labelledby="tph">${qnav('top')}
  <section class="hsin">
  <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="tph" class="ght">توب 10</h1><p class="gsub1">قائمة مخفية، والفريقين يتناوبون يكشفونها. ثلاث غلطات وتطلعون من الجولة.</p></div>
@@ -24,7 +24,7 @@ function tpStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
  [0,1].forEach(t=>{const el=document.getElementById('tn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
  const gEl=document.querySelector('input[name=tpg]:checked'),nEl=document.querySelector('input[name=tpn]:checked');
  TP.g=gEl&&TOPG.some(g=>g[0]===gEl.value)?gEl.value:'all';TP.n=nEl&&[3,5,7].includes(+nEl.value)?+nEl.value:5;
- const pool=TOPL.filter(l=>TP.g==='all'||l.g===TP.g);if(pool.length<TP.n)TP.n=pool.length;
+ const pool=TOPL.filter(l=>!l.x&&(TP.g==='all'||l.g===TP.g));if(pool.length<TP.n)TP.n=pool.length;
  if(pd)spendGame();else TP.freeRun=1;
  Object.assign(TP,{ph:'play',ids:tpPick(TP.g,TP.n),ri:0,sc:[0,0],turn:0,starter:0,msg:'',ask:false});tpRound();save();tpSave();render();window.scrollTo(0,0);
  if(typeof mcOn==='function'&&mcOn()&&typeof hostAuto==='function'&&hostAuto())HOSTQR={open:true,kind:'T',note:''};render();}
@@ -81,4 +81,13 @@ app.addEventListener('submit',e=>{const f=e.target;if(!f)return;
   if(j>=0)tpHit(j);else{tpMiss();TP.msg=(TP.msg?TP.msg+' · ':'')+'«'+esc(said.slice(0,40))+'» مو في القائمة';tpSave();render();}
   setTimeout(()=>{const x=document.getElementById('tpin');if(x)x.focus({preventScroll:true});},30);}},true);
 function topLists(){return TOPL;}
+// v69: تعديلات مركز التحكم على قوائم توب 10 (cms/c__top): ed تبديل قائمة، add قوائم جديدة (id يبدأ بـ u)، hid إخفاء (l.x)
+var TOPL0=null;
+function topOkL(l){return l&&typeof l==='object'&&typeof l.t==='string'&&Array.isArray(l.a)&&l.a.length>=5&&l.a.length<=13&&l.a.every(x=>Array.isArray(x)&&typeof x[0]==='string');}
+function topCms(){const d=(typeof CMSD!=='undefined'&&CMSD['_top'])||{};if(!TOPL0)TOPL0=TOPL.map(l=>Object.assign({},l));
+ const ed=d.ed&&typeof d.ed==='object'?d.ed:{},hid=d.hid&&typeof d.hid==='object'?d.hid:{};
+ const clean=l=>({id:String(l.id),g:TOPG.some(x=>x[0]===l.g)?l.g:'gen',r:!!l.r,t:cmsTxt(l.t,90),a:l.a.map(x=>[cmsTxt(x[0],40),cmsTxt(x[1]||'',120)])});
+ const out=TOPL0.map(l=>topOkL(ed[l.id])?Object.assign(clean(ed[l.id]),{id:l.id}):Object.assign({},l));
+ (Array.isArray(d.add)?d.add:[]).forEach(l=>{if(topOkL(l)&&/^u[a-z0-9]{4,14}$/.test(String(l.id))&&!out.some(x=>x.id===l.id))out.push(clean(l));});
+ out.forEach(l=>{if(hid[l.id])l.x=1;});TOPL.length=0;out.forEach(l=>TOPL.push(l));}
 if(typeof S!=='undefined'&&S&&S.screen==='top'&&MODE()==='tv')render();
