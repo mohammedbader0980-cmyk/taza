@@ -549,3 +549,16 @@ html,body{overscroll-behavior:none}
 .hlb.wide{font-size:.95rem}
 .hlb.on{background:#29E3FF;color:#0E0B1F;border-color:#29E3FF}.hlb.on small{color:#0E0B1F}
 .aitem.off{opacity:.55}
+.qvid{display:block;width:min(100%,720px);max-height:46vh;margin:12px auto;border-radius:16px;background:#000}
+.akid{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;margin:6px 0}.akid legend{font-weight:700;padding:0 6px}
+/* v70: مجموعات قائمة مركز التحكم، وقائمة منسدلة على الجوال */
+.anavsel{display:none}
+.angh{margin:12px 12px 2px;font-size:.78rem;font-weight:700;color:#8F88BC;letter-spacing:0}
+.angh:first-of-type{margin-top:4px}
+@media (max-width:860px){
+ .anav{display:block;overflow:visible}
+ .anav .anb,.anav .angh{display:none}
+ .anavsel{display:flex;align-items:center;gap:10px;width:100%}
+ .anavsel span{font-weight:700;white-space:nowrap}
+ .anavsel select{flex:1;min-height:48px;font-size:16px}
+}

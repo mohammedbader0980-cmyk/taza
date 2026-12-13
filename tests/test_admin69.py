@@ -21,7 +21,10 @@ async def handler(route):
             if 'path' in q: rows = [r for r in rows if r['path'] == q['path'][0][3:]]
             return await j(rows)
         if req.method == 'POST': b = json.loads(req.post_data); DOCS[b['path']] = b['data']; return await route.fulfill(status=201, body='')
+    if p == '/rest/v1/orders' and req.method == 'POST': ORDERS.append(json.loads(req.post_data)); return await route.fulfill(status=201, body='')
+    if p == '/rest/v1/game_sessions' and req.method == 'POST': SESS.append(json.loads(req.post_data)); return await route.fulfill(status=201, body='')
     return await j([])
+ORDERS = []; SESS = []
 SEEN = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-gopen','*');localStorage.setItem('qatch-setmore','1');localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}))}catch(e){}"
 async def run():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8869', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -77,6 +80,32 @@ async def run():
             check(tl['n'] and tl['h'], 'game: new Top 10 list is in play and the hidden one is out')
             fd = await g.evaluate("__qa().byId.fdg.pool.length")
             check(fd >= 180, f'«وش قالوا الناس» full game keeps all 180 rounds after the database loads ({fd})')
+
+            # v70: settings switch games and features; kids list; orders; daily challenge never breaks
+            g.set_default_timeout(15000)
+            days = await g.evaluate("(()=>{const bad=[];const d0=Date.parse('2026-12-01T12:00:00Z');for(let i=0;i<400;i++){const d=new Date(d0+i*864e5).toISOString().slice(0,10);try{if(dailySet(d).length!==7)bad.push(d)}catch(e){bad.push(d+' '+e.message)}}return bad})()")
+            check(not days, f'daily challenge builds 7 questions on each of the next 400 days ({days[:3]})')
+            await g.close()
+            DOCS['cms/cfg'] = {'games': {'hrf': {'n': 'حروف الخليج', 'd': '', 'off': False}, 'top': {'n': 'توب 10', 'd': '', 'off': True}}, 'freeOff': True, 'giftOff': True, 'dailyOff': True}
+            DOCS['cms/c_sqr'] = {'cat': {'kid': True}}
+            c2 = await b.new_context(viewport={'width': 1280, 'height': 900}); await c2.add_init_script("localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('taza-tour','1')")
+            await c2.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', handler); await c2.route('https://en.wikipedia.org/**', lambda r: r.abort())
+            h = await c2.new_page(); h.on('pageerror', lambda e: errs.append(str(e))); await h.goto(BASE); await h.wait_for_timeout(1500)
+            t = await h.inner_text('#games')
+            check('حروف الخليج' in t and await h.locator('.lcard.ltop').count() == 0, 'settings: renamed حروف and hid توب 10 on the launcher')
+            check(await h.locator('.giftband').count() == 0 and await h.locator('.qchip2.t-daily').count() == 0, 'settings: gifts and daily challenge switched off')
+            check(await h.evaluate('freeLeft()') is False and await h.locator('.qfree').count() == 0, 'settings: the free first game can be switched off')
+            check(await h.evaluate("__qa().byId.sqr&&(()=>{return document.querySelector('#app')&&true})()") is not None, 'page loads with the new settings')
+            await h.evaluate("localStorage.setItem('qatch-pass',JSON.stringify({until:9999999999999}));localStorage.setItem('qatch-gopen','*')"); await h.reload(); await h.wait_for_timeout(1500)
+            await h.click('.lcard.ltaza'); await h.wait_for_timeout(300); await h.click('[data-act=go]'); await h.wait_for_timeout(500)
+            check(await h.locator('#g-kid [data-act=pick][data-id=sqr]').count() == 1, 'category editor «تطلع في قسم للأطفال» puts a category in the kids section')
+            # orders are recorded when someone orders on the website
+            await h.evaluate("localStorage.removeItem('qatch-pass')"); await h.reload(); await h.wait_for_timeout(1200)
+            await h.evaluate("document.querySelector('[data-act=pwopen]')&&document.querySelector('[data-act=pwopen]').click()"); await h.wait_for_timeout(400)
+            if await h.locator('[data-act=pwsel]').count(): await h.locator('[data-act=pwsel]').first.click(); await h.wait_for_timeout(200)
+            if await h.locator('[data-act=pwpay]').count(): await h.locator('[data-act=pwpay]').first.click(); await h.wait_for_timeout(600)
+            check(len(ORDERS) >= 1 and ORDERS[-1]['ref'].startswith('Q') and ORDERS[-1]['kind'] == 'buy', f'a website order is saved for the «الطلبات» page ({ORDERS[-1:]})')
+            await c2.close()
             check(not errs, f'no page errors ({errs[:2]})')
             await b.close()
     finally:

@@ -13,7 +13,7 @@ function tpPick(g,n){let seen=[];try{seen=JSON.parse(localStorage.getItem(TPSEEN
 function tpSetup(){const gs=TOPG.map(([k,n])=>[k,n,TOPL.filter(l=>!l.x&&(k==='all'||l.g===k)).length]);
  return `<main class="hrf hsetup tpset setup1" aria-labelledby="tph">${qnav('top')}
  <section class="hsin">
- <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="tph" class="ght">توب 10</h1><p class="gsub1">قائمة مخفية، والفريقين يتناوبون يكشفونها. ثلاث غلطات وتطلعون من الجولة.</p></div>
+ <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="tph" class="ght">${esc(GCFG.top.n)}</h1><p class="gsub1">قائمة مخفية، والفريقين يتناوبون يكشفونها. ثلاث غلطات وتطلعون من الجولة.</p></div>
  <form class="hform" id="tpform0" autocomplete="off">
   <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="tn0" maxlength="22" value="${tpName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="tn1" maxlength="22" value="${tpName(1)}"></label></div>
   <div class="fld" role="radiogroup" aria-label="المواضيع">المواضيع<div class="seg tpg">${gs.map(([k,n,c])=>`<label><input type="radio" name="tpg" value="${k}"${TP.g===k?' checked':''}><span>${n} <small>(${c})</small></span></label>`).join('')}</div></div>
@@ -26,7 +26,7 @@ function tpStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
  TP.g=gEl&&TOPG.some(g=>g[0]===gEl.value)?gEl.value:'all';TP.n=nEl&&[3,5,7].includes(+nEl.value)?+nEl.value:5;
  const pool=TOPL.filter(l=>!l.x&&(TP.g==='all'||l.g===TP.g));if(pool.length<TP.n)TP.n=pool.length;
  if(pd)spendGame();else TP.freeRun=1;
- Object.assign(TP,{ph:'play',ids:tpPick(TP.g,TP.n),ri:0,sc:[0,0],turn:0,starter:0,msg:'',ask:false});tpRound();save();tpSave();render();window.scrollTo(0,0);
+ Object.assign(TP,{ph:'play',ids:tpPick(TP.g,TP.n),ri:0,sc:[0,0],turn:0,starter:0,msg:'',ask:false,t0:Date.now()});tpRound();save();tpSave();render();window.scrollTo(0,0);
  if(typeof mcOn==='function'&&mcOn()&&typeof hostAuto==='function'&&hostAuto())HOSTQR={open:true,kind:'T',note:''};render();}
 function tpRound(){Object.assign(TP,{got:{},st:[0,0],out:[false,false],over:false,msg:'',last:-1,turn:TP.starter||0});}
 function tpFree(){if(TP.freeRun){TP.freeRun=0;try{useFree();}catch(e){}}}
@@ -63,9 +63,9 @@ Object.assign(ACT,{
  tphit(d){const i=+d.i;if(TP.ph==='play'&&i>=0)tpHit(i);},
  tpmiss(){if(TP.ph==='play')tpMiss();},
  tpreveal(){if(TP.ph==='play')tpEnd();},
- tpnext(){if(TP.ph!=='play'||!TP.over)return;if(TP.ri+1>=TP.ids.length){TP.ph='end';snd('win');tpSave();render();return;}TP.ri++;tpRound();tpSave();render();window.scrollTo(0,0);if(typeof HOSTQR!=='undefined'&&HOSTQR&&HOSTQR.open)HOSTQR.open=false;},
+ tpnext(){if(TP.ph!=='play'||!TP.over)return;if(TP.ri+1>=TP.ids.length){TP.ph='end';snd('win');if(TP.t0){sbLogX('top',TP.sc,TP.t0,true,TP.ids.length);TP.t0=0;}tpSave();render();return;}TP.ri++;tpRound();tpSave();render();window.scrollTo(0,0);if(typeof HOSTQR!=='undefined'&&HOSTQR&&HOSTQR.open)HOSTQR.open=false;},
  tpquit(){TP.ask=true;render();},tpquitno(){TP.ask=false;render();},
- tpquitok(){TP.ask=false;TP.ph='end';tpSave();render();},
+ tpquitok(){TP.ask=false;if(TP.t0){sbLogX('top',TP.sc,TP.t0,false,TP.ri);TP.t0=0;}TP.ph='end';tpSave();render();},
  tpagain(){if(!canPlay()){openWhy();return;}TP.ph='setup';tpSave();render();window.scrollTo(0,0);}
 });
 {const pg=ACT.pickgame;ACT.pickgame=function(d){if(d&&d.g==='top'){
