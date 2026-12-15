@@ -7,10 +7,11 @@ const SECRET = 'pdl_ntfset_test_secret', NOW = 1765600000, UID = '11111111-2222-
 const env = { secret: SECRET, url: 'https://db.test', service: 'svc' };
 const sign = (body, ts = NOW, secret = SECRET) => `ts=${ts};h1=${createHmac('sha256', secret).update(ts + ':' + body).digest('hex')}`;
 const ev = (o = {}) => JSON.stringify({ event_type: 'transaction.completed', data: Object.assign({ id: 'txn_01abc', status: 'completed', currency_code: 'USD', custom_data: { user_id: UID }, details: { totals: { grand_total: '1300' } }, items: [{ price: { id: 'pri_g5' }, quantity: 1 }] }, o) });
-const granted = new Map(); const calls = [];
+const granted = new Map(); const calls = []; const orders = [];
 const f = async (u, o = {}) => {
   calls.push(u);
   if (u.includes('/rest/v1/docs')) return new Response(JSON.stringify([{ data: { paddle: { prices: { g1: 'pri_g1', g5: 'pri_g5', night: 'pri_n' } } } }]), { status: 200 });
+  if (u.endsWith('/rest/v1/orders')) { orders.push(JSON.parse(o.body)); return new Response('', { status: 201 }); }
   if (u.endsWith('/rpc/paddle_grant')) { const b = JSON.parse(o.body); const r = granted.has(b.p_tx) ? 'dup' : 'ok'; granted.set(b.p_tx, b); return new Response(JSON.stringify(r), { status: 200 }); }
   return new Response('[]', { status: 404 });
 };
@@ -33,9 +34,11 @@ check(r.status === 401, 'a changed body with the old signature is refused');
 b = ev({ id: 'txn_02', items: [{ price: { id: 'pri_unknown' }, quantity: 1 }] });
 r = await handle(req(b, sign(b)), env, f, NOW); j = await r.json();
 check(j.results[0] === 'unknown_price' && !granted.has('txn_02'), 'an unknown price adds nothing');
+check(orders.some(x => x.status === 'new' && x.note.includes('txn_02') && x.ref.length <= 20), 'an unknown price is logged as a new order for the owner');
 b = ev({ id: 'txn_03', custom_data: {} });
 r = await handle(req(b, sign(b)), env, f, NOW); j = await r.json();
 check(j.ignored === 'no_user' && !granted.has('txn_03'), 'a payment without a player account adds nothing');
+check(orders.some(x => x.note.includes('txn_03')), 'a payment without an account is logged as a new order');
 b = JSON.stringify({ event_type: 'transaction.created', data: { id: 'txn_04' } });
 r = await handle(req(b, sign(b)), env, f, NOW); j = await r.json();
 check(j.ignored === 'transaction.created', 'other events are ignored');

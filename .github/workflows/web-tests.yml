@@ -1,0 +1,40 @@
+name: فحص اللعبة
+
+# يشتغل مع كل تعديل على main: يبني الملف، يفحص المحتوى، ويشغّل اختبارات المتصفح الأساسية.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: بناء اللعبة وفحص المحتوى
+        run: |
+          cd src && python3 build.py && node --check check.js && node validate.js | tee /tmp/v.txt && rm check.js
+          grep -q 'problems 0' /tmp/v.txt
+          cd .. && git diff --exit-code index.html host.html || (echo 'index.html ما ينبني من src: شغّل build.py وارفعه' && exit 1)
+      - name: أسئلة حروف
+        run: node tests/check_hrf.js
+      - name: تثبيت المتصفح
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: اختبارات المتصفح
+        run: |
+          fail=0
+          for t in test_xss_fuzz test_store_account test_paid_codes test_trial_plans test_admin69 test_team71 test_paddle74 test_top64 test_hrf75 test_v66 test_devices55; do
+            echo "== $t"; out=$(timeout 900 python3 tests/$t.py 2>&1); echo "$out" | grep -E '^(FAIL|FAILS)'
+            echo "$out" | grep -q '^FAILS: none' || fail=1
+          done
+          exit $fail
+      - name: Paddle webhook
+        run: node --experimental-strip-types tests/test_paddle_webhook.mjs | tee /tmp/p.txt && grep -q 'FAILS: none' /tmp/p.txt
