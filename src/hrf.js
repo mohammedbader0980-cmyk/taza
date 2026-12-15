@@ -43,7 +43,7 @@ function hfSetup(){const sz=[4,5,6],bs=[[1,'جولة وحدة'],[3,'أفضل م�
  <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="hh" class="ght">${esc(GCFG.hrf.n)}</h1><p class="gsub1">كل حرف وراه سؤال جوابه يبدأ فيه. اللي يجاوب صح ياخذ الخلية.</p></div>
  <div class="hrules"><div class="hr0"><b>${icon('target')}</b><span><strong>${hfName(0)}</strong> يوصّل من اليمين لليسار</span></div><div class="hr1"><b>${icon('target')}</b><span><strong>${hfName(1)}</strong> يوصّل من فوق لتحت</span></div></div>
  <form class="hform" id="hform" autocomplete="off">
-  <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="hn0" maxlength="22" value="${hfName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="hn1" maxlength="22" value="${hfName(1)}"></label></div>
+  <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="hn0" data-gmax="22" maxlength="80" value="${hfName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="hn1" data-gmax="22" maxlength="80" value="${hfName(1)}"></label></div>
   <details class="hmore" id="hmore"${SETMORE?' open':''}><summary><b>إعدادات إضافية</b><span>لوحة ${HF.n}×${HF.n}، ${(bs.find(x=>x[0]===HF.best)||[0,''])[1]}</span></summary><div class="hmin">
   <div class="fld" role="radiogroup" aria-label="حجم اللوحة">حجم اللوحة<div class="seg">${sz.map(n=>`<label><input type="radio" name="hsz" value="${n}"${HF.n===n?' checked':''}><span>${n}×${n}${n===5?' (العادي)':''}</span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="عدد الجولات">عدد الجولات<div class="seg">${bs.map(([b,t])=>`<label><input type="radio" name="hbest" value="${b}"${HF.best===b?' checked':''}><span>${t}</span></label>`).join('')}</div></div>
@@ -77,7 +77,7 @@ function hfBoardView(){const n=HF.n,W=(n+.5)*1.7320508,H=1.5*(n-1)+2,need=hfNeed
  ${over}${HF.ask?`<div class="ov sheet" role="dialog" aria-modal="true" aria-label="إنهاء اللعبة"><div class="card aed hask"><h2>تنهون اللعبة الحين؟</h2><p class="twl">بتروح اللوحة والنتيجة.</p><div class="twb"><button type="button" class="btn bad" data-act="hquitok">إيه، أنهوها</button><button type="button" class="btn ghost" data-act="hquitno">لا، كمّلوا</button></div></div></div>`:''}</main>`;}
 function hrfView(){if(!HF)return '<main class="hrf"></main>';return HF.ph==='setup'||!Array.isArray(HF.L)?hfSetup():hfBoardView();}
 function hfStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
- [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
+ [0,1].forEach(t=>{const el=document.getElementById('hn'+t),v=el&&gcut(el.value.trim(),22);if(v&&S.teams[t])S.teams[t].name=v;});
  if(pd)spendGame();else HF.freeRun=1;
  HF.t0=Date.now();
  HF.wins=[0,0];HF.rnd=1;HF.plan=hfMakePlan(HF.n,HF.best);hfNewRound(Math.random()<.5?0:1);if(mcOn()&&hostAuto())HOSTQR={open:true,kind:'H',note:''};snd('go');save();hfSave();render();window.scrollTo(0,0);}

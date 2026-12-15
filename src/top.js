@@ -15,13 +15,13 @@ function tpSetup(){const gs=TOPG.map(([k,n])=>[k,n,TOPL.filter(l=>!l.x&&(k==='al
  <section class="hsin">
  <div class="ghead"><button type="button" class="gback" data-act="tolaunch" aria-label="رجوع للألعاب">‹ رجوع</button><h1 id="tph" class="ght">${esc(GCFG.top.n)}</h1><p class="gsub1">قائمة مخفية، والفريقين يتناوبون يكشفونها. ثلاث غلطات وتطلعون من الجولة.</p></div>
  <form class="hform" id="tpform0" autocomplete="off">
-  <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="tn0" maxlength="22" value="${tpName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="tn1" maxlength="22" value="${tpName(1)}"></label></div>
+  <div class="hnames"><label class="hn0"><span>الفريق الأول</span><input class="ain" id="tn0" data-gmax="22" maxlength="80" value="${tpName(0)}"></label><label class="hn1"><span>الفريق الثاني</span><input class="ain" id="tn1" data-gmax="22" maxlength="80" value="${tpName(1)}"></label></div>
   <div class="fld" role="radiogroup" aria-label="المواضيع">المواضيع<div class="seg tpg">${gs.map(([k,n,c])=>`<label><input type="radio" name="tpg" value="${k}"${TP.g===k?' checked':''}><span>${n} <small>(${c})</small></span></label>`).join('')}</div></div>
   <div class="fld" role="radiogroup" aria-label="عدد الجولات">عدد الجولات<div class="seg">${[3,5,7].map(n=>`<label><input type="radio" name="tpn" value="${n}"${TP.n===n?' checked':''}><span>${n} جولات</span></label>`).join('')}</div></div>
   <div class="row cta"><button type="submit" class="btn go">ابدأوا</button></div>
  </form>${trialNote()}</section></main>`;}
 function tpStart(){const pd=paid();if(!pd&&!freeLeft()){openWhy();return;}
- [0,1].forEach(t=>{const el=document.getElementById('tn'+t),v=el&&el.value.trim().slice(0,22);if(v&&S.teams[t])S.teams[t].name=v;});
+ [0,1].forEach(t=>{const el=document.getElementById('tn'+t),v=el&&gcut(el.value.trim(),22);if(v&&S.teams[t])S.teams[t].name=v;});
  const gEl=document.querySelector('input[name=tpg]:checked'),nEl=document.querySelector('input[name=tpn]:checked');
  TP.g=gEl&&TOPG.some(g=>g[0]===gEl.value)?gEl.value:'all';TP.n=nEl&&[3,5,7].includes(+nEl.value)?+nEl.value:5;
  const pool=TOPL.filter(l=>!l.x&&(TP.g==='all'||l.g===TP.g));if(pool.length<TP.n)TP.n=pool.length;
