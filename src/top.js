@@ -38,7 +38,7 @@ function tpNext(){const l=tpL();if(!l)return;if(Object.keys(TP.got).length>=l.a.
 function tpEnd(){TP.over=true;TP.starter=1-(TP.starter||0);tpSave();render();}
 function tpBoard(){const l=tpL();if(!l){TP.ph='setup';return tpSetup();}const n=l.a.length,cols=n>6?2:1,found=Object.keys(TP.got).length,last=TP.ri+1>=TP.ids.length;
  const slot=(a,i)=>{const t=TP.got[i],open=t!==undefined||TP.over;return `<li class="tps${t!==undefined?' g t'+t:TP.over?' miss':''}${TP.last===i?' fresh':''}"><span class="tpr">${l.r?i+1:'•'}</span>${open?`<b>${esc(a[0])}</b><em>${t!==undefined?'+'+tpPts(l,i):''}</em>`:`<button type="button" class="tph" data-act="tphit" data-i="${i}" aria-label="العنصر ${i+1}: اكشفوه لو المقدّم قال صح">${l.r?'؟':''}</button>`}</li>`;};
- const team=t=>`<div class="tpt t${t}${TP.turn===t&&!TP.over?' on':''}${TP.out[t]?' out':''}" style="${tcs(t)}"><span class="badge">${esc(ini(S.teams[t].name))}</span><b>${tpName(t)}</b><strong>${TP.sc[t]}</strong><span class="tpx" aria-label="${TP.st[t]} غلطات">${[0,1,2].map(k=>`<i class="${k<TP.st[t]?'on':''}">✕</i>`).join('')}</span></div>`;
+ const team=t=>`<div class="tpt t${t}${TP.turn===t&&!TP.over?' on':''}${TP.out[t]?' out':''}" style="${tcs(t)}"><span class="badge">${esc(ini(S.teams[t].name))}</span><b>${tpName(t)}</b><strong class="ltr">${fmtSc(TP.sc[t])}</strong><span class="tpx" aria-label="${TP.st[t]} غلطات">${[0,1,2].map(k=>`<i class="${k<TP.st[t]?'on':''}">✕</i>`).join('')}</span></div>`;
  return `<main class="tpb" aria-labelledby="tpq">
  <div class="tphead"><span class="tpno">الجولة ${TP.ri+1} من ${TP.ids.length}</span>${hostBtn('T')}${repBtn('t')}<button type="button" class="btn ghost sm" data-act="tpquit">إنهاء اللعبة</button></div>
  <div class="tpteams">${team(0)}${team(1)}</div>

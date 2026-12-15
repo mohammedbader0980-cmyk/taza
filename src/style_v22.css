@@ -605,3 +605,19 @@ button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm
  .qnav .qnb .qwm{display:none}.qnav .qbal span,.qnav .qbal em{display:none}.qnav .qbal{padding-inline:8px}.qnav{gap:8px}
  .qnav .qlk{font-size:12px;padding-inline:5px}
 }
+/* v81 break-ui: حقل + زر (رمز الفعالية، الأكواد) على الجوال: كل واحد بعرض الصف، ما يطلع برا الشاشة */
+@media (max-width:640px){.arow>*{flex:0 0 auto;width:100%;max-width:100%;box-sizing:border-box}}
+/* v81 break-ui: وصف الفئة الطويل ينلف داخل الكرت (كان يطلع برا الكرت على الجوالات الصغيرة)، وعدد الأسئلة يظل سطر واحد */
+.qgrp .cat .meta>span:not(.qc){white-space:normal;min-width:0;overflow-wrap:anywhere;text-align:center}
+.qgrp .cat .meta>.qc{white-space:nowrap}
+/* v81 break-ui: لوحة الفريق: الاسم ياخذ مكانه دايمًا (كان يختفي على التابلت مع نقاط كبيرة)، والنقاط الكبيرة أصغر */
+.tm .sc{direction:ltr;white-space:nowrap;flex:0 0 auto}
+.tm .tmi{flex:1 1 auto;min-width:0}
+@media(min-width:641px) and (max-width:1100px){.tm{flex-wrap:wrap;row-gap:2px;align-content:center}.tm .tmi{flex:1 1 calc(100% - 80px)}.tm .sc{flex:1 1 100%;text-align:end}}
+.tm .sc.lg{font-size:clamp(24px,3.4vw,44px)!important}
+@media(max-width:640px){.tm .sc.lg{font-size:clamp(22px,6.6vw,28px)!important}}
+/* توب 10 على الجوالات الصغيرة: أزرار الرأس ما تنقص ولا تنلف، والاسم الطويل سطرين بحد أقصى */
+.tphead{flex-wrap:wrap;row-gap:8px}
+.tphead .hqbtn,.tphead .qrep,.tphead .btn{white-space:nowrap;flex:0 0 auto}
+.tphead .tpno{white-space:nowrap}
+@media (max-width:480px){.tpt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:normal}}

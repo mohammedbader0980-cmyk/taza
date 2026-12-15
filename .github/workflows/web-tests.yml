@@ -25,13 +25,15 @@ jobs:
           grep -q 'problems 0' /tmp/v.txt
           cd .. && git diff --exit-code index.html host.html || (echo 'index.html ما ينبني من src: شغّل build.py وارفعه' && exit 1)
       - name: أسئلة حروف
-        run: node tests/check_hrf.js
+        run: |
+          node tests/check_hrf.js src/data_hrf.js | tee /tmp/h.txt
+          grep -q 'problems 0' /tmp/h.txt
       - name: تثبيت المتصفح
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: اختبارات المتصفح
         run: |
           fail=0
-          for t in test_xss_fuzz test_store_account test_paid_codes test_trial_plans test_admin69 test_team71 test_paddle74 test_top64 test_hrf75 test_v66 test_devices55; do
+          for t in test_xss_fuzz test_store_account test_paid_codes test_trial_plans test_admin69 test_team71 test_paddle74 test_top64 test_hrf75 test_v66 test_devices55 test_worst_ui; do
             echo "== $t"; out=$(timeout 900 python3 tests/$t.py 2>&1); echo "$out" | grep -E '^(FAIL|FAILS)'
             echo "$out" | grep -q '^FAILS: none' || fail=1
           done

@@ -9,7 +9,7 @@ function hfShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 const HHARD=['ظ','ض','ذ','غ','ث'],HKIDNO=/^(ضرير|ضاحية|ضمير|ضغط الدم|غانا|أديس أبابا)$/,HOMQ=/عُمان|عمان|ظفار|الظاهرة|صحار|بهلاء|خصب|نزوى|الباطنة|صلالة|عبري|مسندم|الرستاق|سمائل|إبراء|جعلان|البريمي|الدقم|مطرح|قريات|السيب|بوشر|المصنعة|شناص|لوى|ينقل|أدم|منح|إزكي/;
 function hfKids(){return !!(S&&S.kids);}
 function hfLets(){return hfKids()?HLET.filter(L=>!HHARD.includes(L)):HLET;}
-function hfOkQ(L,k){const q=(HQ[L]||[])[k];if(!q)return false;if(HQHID[L+'|'+k])return false;if(hfKids()&&(HKIDNO.test(q[1])||/^(دولة|عاصمة)/.test(q[0])))return false;if(typeof INOM!=='undefined'&&!INOM&&HOMQ.test(q[0]+' '+q[1]))return false;return true;}
+function hfOkQ(L,k){const q=(HQ[L]||[])[k];if(!q)return false;if(HQHID[L+'|'+k])return false;if(hfKids()&&(HKIDNO.test(q[1])||/^(دولة|عاصمة)/.test(q[0])))return false;if(typeof INOM!=='undefined'&&!INOM&&hfIsOm(L,k))return false;return true;}
 function hfBoard(n){const A=hfLets();let L=hfShuffle(A);while(L.length<n*n)L=L.concat(hfShuffle(A));return L.slice(0,n*n);}
 function hfNb(n,i){const r=Math.floor(i/n),c=i%n,d=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
  return d.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n).map(([a,b])=>a*n+b);}
@@ -25,7 +25,7 @@ const hfName=t=>esc((S.teams[t]&&S.teams[t].name)||(t?'الفريق الثاني
 // v58: كل ألواح المباراة وأسئلتها تنجهز من البداية (سؤال أساسي وبديل لكل خلية) عشان بطاقة المقدّم تطابق الشاشة
 function hfMarkSeen(L,k){const seen=hfSeen();seen[L]=(seen[L]||[]).filter(x=>x!==k).concat([k]);try{localStorage.setItem(HSEENK,JSON.stringify(seen));}catch(e){}if(typeof seenSoon==='function')seenSoon();}
 // v75: حد لأسئلة عُمان في اللوحة الوحدة (وحدة في 4×4، اثنتين في 5×5 و6×6) عشان اللعبة ما تصير كلها عن عُمان
-const HOMX=/مسقط|قابوس|السلطنة|عرسية|كمة|ولاية|هرمز|رأس الجنز/;
+const HOMX=/مسقط|قابوس|السلطنة|عرسية|(?<!ح)كمة|ولاية|هرمز|رأس الجنز/;
 function hfIsOm(L,k){const q=(HQ[L]||[])[k];return !!q&&(HOMQ.test(q[0]+' '+q[1])||HOMX.test(q[0]+' '+q[1]));}
 function hfPlanKs(L,avoid,bud){const all0=(HQ[L]||[]).map((_,k)=>k),ok=all0.filter(k=>hfOkQ(L,k)),all=ok.length>=3?ok:all0,seen=new Set(hfSeen()[L]||[]);let free=all.filter(k=>!avoid.has(L+':'+k));if(free.length<2)free=all.slice();
  let fresh=free.filter(k=>!seen.has(k));if(fresh.length<2)fresh=free;
