@@ -30,8 +30,8 @@ async def run():
             for name, w, h in [('iPhone SE landscape', 667, 375), ('iPhone 16 landscape', 852, 393), ('Android landscape', 915, 412)]:
                 p = await page(w, h)
                 await p.click('[data-act=pickgame][data-g=taza]'); await p.click('[data-act=go]'); await p.wait_for_timeout(400)
-                d = await p.evaluate("(()=>{const n=document.querySelector('.qnav'),k=document.querySelector('.pdock');return [getComputedStyle(n).position,k.getBoundingClientRect().height]})()")
-                check(d[0] != 'sticky' and d[1] < h * 0.3, f'{name}: pick screen keeps room for categories (dock {round(d[1])}px)')
+                d = await p.evaluate("(()=>{const n=document.querySelector('.qnav'),k=document.querySelector('.pdock');return [n.getBoundingClientRect().height,k.getBoundingClientRect().height]})()")
+                check(d[0] <= 60 and d[1] < h * 0.3, f'{name}: pick screen keeps room for categories (one-line sticky bar {round(d[0])}px, dock {round(d[1])}px)')
                 await p.locator('[data-act=rnd]').first.click(); await p.wait_for_timeout(150); await p.locator('[data-act=rnd]').first.click()
                 await p.click('[data-act=start]'); await p.wait_for_timeout(700); await p.keyboard.press('Escape'); await p.wait_for_timeout(500)
                 sh = await p.evaluate('document.documentElement.scrollHeight')

@@ -2149,7 +2149,7 @@ button,.btn,.qtab,.bund,.dopt,.lcard,.tile,.chip,.qlk,.qacc,.qbal,.gbtn,.shpay{-
 }
 /* v55: short landscape screens (phones turned sideways): the pick dock is one compact line.
    v74: the top bar scrolls away only on touch phones turned sideways; on a laptop with a short window it stays fixed */
-@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){.qnav{position:relative!important;top:auto!important}}
+
 @media (orientation:landscape) and (max-height:520px){
  .pdock{gap:6px!important;padding:6px 0 8px!important}
  .pdock .drow{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
@@ -2622,6 +2622,24 @@ html,body{overscroll-behavior:none}
 .achecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 12px}
 .arow{display:flex;flex-wrap:wrap;gap:8px}.arow>*{flex:1 1 180px;min-width:0}
 button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm:focus-visible{outline:2px solid #29E3FF;outline-offset:2px}
+/* v79: الشريط العلوي ثابت: الروابط ما تتمرر جنب ولا تتلفّ لأسطر، ونفس الشكل من الجوال لين 1000px */
+@media (max-width:1000px){
+ .qnav{grid-template-columns:auto auto;row-gap:6px}
+ .qnav .qnl{grid-column:1/-1;grid-row:2;display:flex;align-items:center;flex-wrap:nowrap;justify-content:space-around;gap:2px;overflow:hidden;mask-image:none;-webkit-mask-image:none;touch-action:pan-y}
+ .qnav .qlk{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;line-height:1;white-space:nowrap;font-size:clamp(12px,3.6vw,15px);padding-inline:clamp(6px,2.2vw,14px)}
+ .qnav .qacc{justify-self:end}
+}
+/* v79: الجوال بالعرض: نفس الشريط ثابت بس بسطر واحد صغير عشان ما ياكل الشاشة */
+@media (orientation:landscape) and (max-height:520px){
+ .qnav{grid-template-columns:auto 1fr auto;row-gap:0;padding-block:4px}
+ .qnav .qnl{grid-column:auto;grid-row:auto}
+ .qnav .qlk{font-size:13px;padding:8px clamp(5px,1vw,10px)}
+ .qnav .qnb .qwm{font-size:18px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:780px){
+ .qnav .qnb .qwm{display:none}.qnav .qbal span,.qnav .qbal em{display:none}.qnav .qbal{padding-inline:8px}.qnav{gap:8px}
+ .qnav .qlk{font-size:12px;padding-inline:5px}
+}
 
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
