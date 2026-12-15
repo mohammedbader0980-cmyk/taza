@@ -10830,12 +10830,13 @@ function admSubmit(f){const g=n=>f.elements[n]?f.elements[n].value:'',ck=n=>!!(f
   const trial=Array.isArray(TRIAL_CFG)?TRIAL_CFG:[];
   const prices={};['g1','g2','g5','g10','night'].forEach(k=>{const v=+g('pr_'+k);if(v>0&&v<1000)prices[k]=Math.round(v*1000)/1000;});
   const pdTok=String(g('pdTok')||'').trim(),pdP={};let pdBad='';['g1','g2','g5','g10','night'].forEach(k=>{const v=String(g('pdp_'+k)||'').trim();if(!v)return;if(/^pri_[a-z0-9]{10,40}$/.test(v))pdP[k]=v;else pdBad=v;});
+  if(AROLE&&AROLE!=='super')pdBad='';
   if(pdBad){admToast('رقم السعر في Paddle يبدأ بـ pri_ ، تأكد من: '+pdBad.slice(0,30),1);return;}
-  if(pdTok&&!/^(test|live)_[A-Za-z0-9]{10,60}$/.test(pdTok)){admToast('الـ token يبدأ بـ test_ أو live_ (مو المفتاح السري)',1);return;}
+  if((!AROLE||AROLE==='super')&&pdTok&&!/^(test|live)_[A-Za-z0-9]{10,60}$/.test(pdTok)){admToast('الـ token يبدأ بـ test_ أو live_ (مو المفتاح السري)',1);return;}
   const pdEnv=g('pdEnv')==='production'?'production':'sandbox';
-  if(ck('pdOn')&&(!pdTok||!Object.keys(pdP).length)){admToast('عشان تشغّل الدفع بالبطاقة: حط الـ token ورقم سعر واحد على الأقل',1);return;}
-  if(pdTok&&((pdEnv==='production')!==/^live_/.test(pdTok))){admToast('البيئة الحقيقية تحتاج token يبدأ بـ live_، والتجربة test_',1);return;}
-  const nc={paddle:{on:ck('pdOn'),env:pdEnv,token:pdTok,prices:pdP},prices,trial,secs,sdef:+g('sdef'),steal:+g('steal'),surp:ck('surp'),final:ck('final'),life,fdT:+g('fdT'),faceT:+g('faceT'),fdSteal:+g('fdSteal'),fdm:[+g('fdm0'),+g('fdm1'),+g('fdm2')],fmOn:ck('fmOn'),fmGoal:+g('fmGoal'),fmPrize:+g('fmPrize'),fmT:[+g('fmT0'),+g('fmT1')]};
+  if((!AROLE||AROLE==='super')&&ck('pdOn')&&(!pdTok||!Object.keys(pdP).length)){admToast('عشان تشغّل الدفع بالبطاقة: حط الـ token ورقم سعر واحد على الأقل',1);return;}
+  if((!AROLE||AROLE==='super')&&pdTok&&((pdEnv==='production')!==/^live_/.test(pdTok))){admToast('البيئة الحقيقية تحتاج token يبدأ بـ live_، والتجربة test_',1);return;}
+  const pdOwn=!AROLE||AROLE==='super',nc={paddle:pdOwn?{on:ck('pdOn'),env:pdEnv,token:pdTok,prices:pdP}:(CFGD&&CFGD.paddle),prices,trial,secs,sdef:+g('sdef'),steal:+g('steal'),surp:ck('surp'),final:ck('final'),life,fdT:+g('fdT'),faceT:+g('faceT'),fdSteal:+g('fdSteal'),fdm:[+g('fdm0'),+g('fdm1'),+g('fdm2')],fmOn:ck('fmOn'),fmGoal:+g('fmGoal'),fmPrize:+g('fmPrize'),fmT:[+g('fmT0'),+g('fmT1')]};
   if(['taza','feud','hrf','top'].every(k=>ck('goff_'+k))){admToast('لازم لعبة وحدة على الأقل تظهر',1);return;}
   const lk=[0,1,2].map(i=>({n:cmsTxt(g('bln'+i),20),u:String(g('blu'+i)).trim()})).filter(x=>x.u);if(lk.some(x=>!httpsOk(x.u))||(g('bsup').trim()&&!httpsOk(g('bsup')))){admToast('الروابط لازم تبدأ بـ https://',1);return;}
   Object.assign(nc,{games:Object.fromEntries(['taza','feud','hrf','top'].map(k=>[k,{n:cmsTxt(g('gn_'+k),30),d:cmsTxt(g('gd_'+k),200),off:ck('goff_'+k)}])),freeOff:!ck('freeOn'),dailyOff:!ck('dailyOn'),giftOff:!ck('giftOn'),startT:+g('startT'),stealOn:ck('stealOn'),sound0:ck('sound0'),survey:+g('survey'),brand:{tag:cmsTxt(g('btag'),60),sup:g('bsup').trim(),links:lk}});
@@ -11062,7 +11063,7 @@ function admSettings(){const c=CFGD||{},num=(n,v,a,b,l,u)=>`<label class="anum">
   <label class="achk"><input type="checkbox" name="surp"${SURP0?' checked':''}> أسئلة المفاجأة مفعّلة في اللعبة الجديدة</label>
   <label class="achk"><input type="checkbox" name="final"${FINAL0?' checked':''}> الجولة الأخيرة مفعّلة في اللعبة الجديدة</label></fieldset>
  <fieldset><legend>أسعار الألعاب في الموقع (ر.ع.)</legend><p class="asub">أسعار التطبيق تنحط في App Store وGoogle Play.</p><div class="anums">${[['g1','لعبة واحدة'],['g2','لعبتين'],['g5','5 ألعاب'],['g10','10 ألعاب'],['night','سهرة بدون حد']].map(([k,l])=>`<label>${l}<input name="pr_${k}" type="number" step="0.1" min="0.1" max="999" class="ain ltr" value="${PRICES[k]}"></label>`).join('')}</div></fieldset>
- <fieldset><legend>الدفع بالبطاقة (Paddle)</legend><p class="asub">لما يكون شغّال، زر «ادفع الآن» في الموقع يفتح صفحة الدفع، والألعاب تنضاف لحساب اللاعب بروحها بعد الدفع. اللاعب لازم يكون مسجّل دخول. الأسعار اللي يدفعها اللاعب تنحدد في Paddle نفسه.</p>
+ <fieldset${AROLE&&AROLE!=='super'?' disabled':''}><legend>الدفع بالبطاقة (Paddle)</legend>${AROLE&&AROLE!=='super'?'<p class="anote">إعدادات الدفع يغيّرها المدير العام بس.</p>':''}<p class="asub">لما يكون شغّال، زر «ادفع الآن» في الموقع يفتح صفحة الدفع، والألعاب تنضاف لحساب اللاعب بروحها بعد الدفع. اللاعب لازم يكون مسجّل دخول. الأسعار اللي يدفعها اللاعب تنحدد في Paddle نفسه.</p>
  <label class="ack"><input type="checkbox" name="pdOn"${PADDLE.on?' checked':''}> شغّل الدفع بالبطاقة</label>
  <div class="anums"><label>البيئة<select name="pdEnv" class="asel"><option value="sandbox"${PADDLE.env!=='production'?' selected':''}>تجربة (Sandbox)</option><option value="production"${PADDLE.env==='production'?' selected':''}>حقيقي</option></select></label><label>Client-side token<input name="pdTok" class="ain ltr" maxlength="70" placeholder="test_… أو live_…" value="${esc(PADDLE.token)}"></label></div>
  <div class="anums">${[['g1','لعبة واحدة'],['g2','لعبتين'],['g5','5 ألعاب'],['g10','10 ألعاب'],['night','سهرة بدون حد']].map(([k,l])=>`<label>${l} (Price ID)<input name="pdp_${k}" class="ain ltr" maxlength="50" placeholder="pri_…" value="${esc(PADDLE.prices[k]||'')}"></label>`).join('')}</div></fieldset>
@@ -11933,7 +11934,7 @@ async function pwRedeem(code){code=String(code||'').trim().toUpperCase();if(code
  if(d===undefined&&r===undefined){PW.msg='ما فيه اتصال الحين. جرّبوا بعدين.';PW.bad=1;render();return;}
  if(!r){PW.msg=d&&d.why==='expired'?'الكود انتهى.':d&&d.why==='used'?'الكود خلص عدد استخدامه.':d&&d.why==='early'?'الكود للحين ما بدأ.':d&&d.why==='off'?'الكود موقوف.':d&&d.why==='limit'?'محاولات كثيرة. جرّب بعد ربع ساعة.':'الكود مب صحيح.';PW.bad=1;render();return;}
  PW.msg=codeApply(r)||'تم.';PW.bad=0;render();}
-function codeApply(r){let m='';if(Array.isArray(r.cats)&&r.cats.length){const u=unlocked();r.cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e){}cmsApply();m='انفتحت لكم '+r.cats.length+' فئة. ';}
+function codeApply(r){let m='';if(r&&r.again&&!(Array.isArray(r.cats)&&r.cats.length))return 'استخدمتوا هذا الكود من قبل في حسابكم، وما ينضاف مرة ثانية.';if(Array.isArray(r.cats)&&r.cats.length){const u=unlocked();r.cats.forEach(c=>{if(!u.includes(c))u.push(c);});try{localStorage.setItem(UNK,JSON.stringify(u));}catch(e){}cmsApply();m='انفتحت لكم '+r.cats.length+' فئة. ';}
  if(+r.games>0){if(r.saved&&typeof r.credits==='number')SRVC=r.credits;else grantGames(+r.games);m+='انضاف لرصيدكم '+(r.games==1?'لعبة وحدة':r.games==2?'لعبتين':r.games+' ألعاب')+'. ';}
  if(+r.pass_hours>0){const t=r.until?Date.parse(r.until):Date.now()+r.pass_hours*HOUR;passSet({srv:Math.max(+passGet().srv||0,t)});m+='الباقة شغّالة لين '+passTxt(passUntil())+'.';}return m.trim();}
 // v74: الدفع بالبطاقة عن طريق Paddle (الموقع بس، مو التطبيق). الألعاب تنضاف من السيرفر (paddle-webhook) بعد ما يأكد Paddle الدفع.
