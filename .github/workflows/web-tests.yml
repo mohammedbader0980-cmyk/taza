@@ -37,4 +37,6 @@ jobs:
           done
           exit $fail
       - name: Paddle webhook
-        run: node --experimental-strip-types tests/test_paddle_webhook.mjs | tee /tmp/p.txt && grep -q 'FAILS: none' /tmp/p.txt
+        run: |
+          node --experimental-strip-types tests/test_paddle_webhook.mjs | tee /tmp/p.txt
+          grep -q 'FAILS: none' /tmp/p.txt
