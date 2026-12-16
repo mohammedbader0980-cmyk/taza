@@ -86,7 +86,10 @@ async def run():
                 await wp.click('[data-act=pickgame][data-g=taza]'); await wp.wait_for_timeout(300); await wp.click('[data-act=go]'); await wp.wait_for_timeout(400)
             check(await wp.locator('.cart.hasimg .cwi').count() > 50, 'photos come from the cache on the next visit')
             await wp.evaluate("(()=>{const w=localStorage.getItem('qatch-wimg2');localStorage.clear();localStorage.setItem('qatch-wimg2',w);})()"); await wp.reload(); await wp.wait_for_timeout(900)
-            await wp.locator('[data-act=credopen]').first.click(); await wp.wait_for_timeout(300)
+            check(await wp.locator('[data-act=credopen]').count() == 0, 'the footer has no «مصادر الصور» button any more')
+            await wp.evaluate("localStorage.setItem('qatch-auth-seen','1')")
+            await wp.goto(wp.url.split('#')[0].split('?')[0] + '#credits'); await wp.wait_for_timeout(1200)
+            check('#credits' not in wp.url, 'the #credits link is removed from the address after opening')
             check(await wp.locator('.cred .credl li').count() > 50 and 'commons.wikimedia.org/wiki/File:' in (await wp.locator('.cred .credl a').first.get_attribute('href')), '«مصادر الصور» credits every photo with its Commons page')
             await ctxw.close()
 
