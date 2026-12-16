@@ -56,6 +56,7 @@ head = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0B1F">
 <title>QAtch</title>
+<meta name="description" content="QAtch: ألعاب أسئلة عربية للجمعات العائلية على شاشة وحدة: طازة، وش قالوا الناس؟، حروف، توب 10. أول لعبة مجانية.">
 <link rel="preload" href="fonts/changa-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 '''
@@ -81,7 +82,7 @@ from cssfallback import add_fallbacks
 css, _nfb = add_fallbacks(css)
 # Safari < 16 has no overflow:clip; hidden still stops sideways scrolling there
 css += '\n@supports not (overflow:clip){html,body{overflow-x:hidden}}'
-html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><p class="wrap">جاري تحميل اللعبة…</p></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
+html = head + css.strip() + '\n</style>\n</head>\n<body>\n<div id="app"><main class="wrap seo" style="max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.8">\n<h1>QAtch: ألعاب أسئلة للجمعات العائلية</h1>\n<p>جاري تحميل اللعبة… QAtch لعبة أسئلة عربية تلعبونها على شاشة وحدة (تلفزيون، آيباد، لابتوب أو جوال) بفريقين. أكثر من 280 فئة و5,600 سؤال.</p>\n<h2>الألعاب</h2>\n<ul><li>طازة: لوحة فئات وأسئلة بنقاط 200 و400 و600 ووسائل مساعدة.</li><li>وش قالوا الناس؟ خمّنوا أشهر الأجوبة.</li><li>حروف: لوحة خلايا بالحروف، كل جواب يبدأ بحرف الخلية.</li><li>توب 10: خمّنوا قوائم العشرة الأوائل.</li></ul>\n<p>أول لعبة مجانية والتحدي اليومي مجاني دايمًا. باقات الألعاب تبدأ من 3.99 دولار. <a href="pricing.html">الأسعار</a></p>\n<p><a href="privacy.html#terms">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="privacy.html#refund">سياسة الاسترجاع</a> · <a href="mailto:info@qatch1.app">info@qatch1.app</a></p>\n<div lang="en" dir="ltr"><h2>QAtch: Arabic party trivia games</h2><p>Four trivia games for family gatherings, played by two teams on one shared screen. First game free; game bundles from $3.99 (one-time payments). <a href="pricing.html">Pricing</a> · <a href="privacy.html#terms">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#refund">Refunds</a> · <a href="mailto:info@qatch1.app">Contact</a></p></div>\n</main></div>\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
 OUT.write_text(html, encoding='utf-8')
 # v60: host.html = the same app locked to the host card (no shop, prices or links); the QR points here
 (SRC.parent / 'host.html').write_text(html.replace('<script>\n', '<script>\nwindow.HOSTONLY=1;\n', 1).replace('<title>QAtch', '<title>QAtch: بطاقة المقدّم', 1), encoding='utf-8')

@@ -4,7 +4,8 @@ from playwright.async_api import async_playwright
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAUNCH={'executable_path':os.environ['CHROME'],'args':['--no-sandbox']} if os.environ.get('CHROME') else {}
-BASE='http://127.0.0.1:8806/index.html'
+BASE='http://127.0.0.1:8806/index.html?store=1'
+WEB0='http://127.0.0.1:8806/index.html'
 fails=[]; CALLS=[]; CFG={'google':True,'apple':True,'phone':True}
 def check(c,m):
     print(('PASS ' if c else 'FAIL ')+m)
@@ -36,7 +37,7 @@ async def run():
         async with async_playwright() as pw:
             b=await pw.chromium.launch(**LAUNCH)
             async def ctx(w=390,h=844):
-                c=await b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True); await c.add_init_script("try{localStorage.setItem('taza-tour','1')}catch(e){}")
+                c=await b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True); await c.add_init_script("try{localStorage.setItem('taza-tour','1');localStorage.getItem('qatch-age')||localStorage.setItem('qatch-age','13')}catch(e){}")
                 await c.route('**/fonts.googleapis.com/**',lambda r:r.abort()); await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**',handler); return c
             c=await ctx(); pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto(BASE); await pg.wait_for_timeout(1000)
@@ -97,7 +98,12 @@ async def run():
             pu=[c for c in CALLS if c[0]=='PUT' and c[1]=='/auth/v1/user']
             check(pu and json.loads(pu[-1][2])['password']=='newpass1' and 'انحفظت' in await p7.inner_text('body'),'v89: new password saved')
             # store build also gates; admin/remote don't
-            c6=await ctx(1440,900); p6=await c6.new_page(); await p6.goto(BASE+'#admin'); await p6.wait_for_timeout(800); check(await p6.locator('.gate').count()==0,'admin has no gate')
+            c6=await ctx(1440,900); p6=await c6.new_page(); await p6.goto(WEB0+'#admin'); await p6.wait_for_timeout(800); check(await p6.locator('.gate').count()==0,'admin has no gate')
+            # v93: the website (not the store app) opens straight on the games: no sign-in wall for visitors or Paddle's reviewers
+            p8=await c6.new_page(); await p8.goto(WEB0); await p8.wait_for_timeout(1000)
+            check(await p8.locator('.gate').count()==0 and await p8.locator('.launch').count()==1,'v93: website has no sign-in wall')
+            raw=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
+            check('pricing.html' in raw.split('<script>')[0] and 'privacy.html#refund' in raw.split('<script>')[0] and 'name="description"' in raw,'v93: static html (no JS) has the product, prices and policy links')
     finally: srv.terminate()
     print('ERRORS:',errs or 'none'); print('FAILS:',fails or 'none')
 asyncio.run(run())

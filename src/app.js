@@ -2501,7 +2501,7 @@ function gopenSave(){try{if(!GALL)localStorage.setItem('qatch-gopen',JSON.string
 const AUTH_SEEN='qatch-auth-seen',AUTH_SCHEME='com.qatchgame.app://auth';
 const GATE={on:false,step:'start',phone:'',cc:'+968',busy:0,msg:'',bad:0,cfg:null};
 const NATIVE=()=>!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
-function gateNeeded(){if(!WEB||PREVIEW||SBS)return false;try{return !localStorage.getItem(AUTH_SEEN);}catch(e){return false;}}
+function gateNeeded(){if(!WEB||!STORE||PREVIEW||SBS)return false;try{return !localStorage.getItem(AUTH_SEEN);}catch(e){return false;}}
 GATE.on=MODE()==='tv'&&gateNeeded();
 function gateDone(){try{localStorage.setItem(AUTH_SEEN,'1');}catch(e){}GATE.on=false;GATE.step='start';GATE.msg='';}
 async function authCfg(){if(GATE.cfg)return GATE.cfg;try{const r=await fetch(SUPA_URL+'/auth/v1/settings',{headers:{apikey:SUPA_KEY}});if(r.ok){const j=await r.json();GATE.cfg={google:!!(j.external&&j.external.google),apple:!!(j.external&&j.external.apple),phone:!!(j.external&&j.external.phone)};}}catch(e){}return GATE.cfg;}
