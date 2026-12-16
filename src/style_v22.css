@@ -621,3 +621,7 @@ button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm
 .tphead .hqbtn,.tphead .qrep,.tphead .btn{white-space:nowrap;flex:0 0 auto}
 .tphead .tpno{white-space:nowrap}
 @media (max-width:480px){.tpt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:normal}}
+/* v83: سؤال العمر في نسخة المتاجر: زرين بنفس الشكل والحجم (محايد) */
+.gage{margin:14px 0 6px;text-align:center}.gage .glab{font-weight:800;margin-bottom:10px}
+.gagebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gagebtns .gbtn{width:100%}
+.gkid{margin:12px 0}

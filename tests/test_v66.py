@@ -170,7 +170,7 @@ async def run():
             link = (await x.evaluate('shareText()')).strip().split('\n')[-1]
             await x.close()
             # opening the invite
-            y = await page((390, 844), url=link.replace('https://mohammedbader0980-cmyk.github.io/taza/', BASE.replace('index.html', '')))
+            y = await page((390, 844), url=link.replace('https://qatch1.app/', BASE.replace('index.html', '')))
             band = await y.inner_text('.vsband') if await y.locator('.vsband').count() else ''
             check('تحدّوكم' in band and '1,200' in band, f'invite link shows who challenged and their score ({band[:60]})')
             check('vs=' not in y.url, 'the challenge code is removed from the address after opening')

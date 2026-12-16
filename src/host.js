@@ -3,7 +3,7 @@ var HOSTREADY=false;
 // ===== v58: «بطاقة المقدّم» — رمز QR على الشاشة، والمقدّم يشوف الأجوبة في جواله لحاله =====
 // الرابط يحمل أرقام الأسئلة بس (بصمة السؤال qh أو رقمه في HQ)، والجوال يبني البطاقة من نفس بيانات اللعبة.
 // صفحة المقدّم لحالها (host.html): ما فيها متجر ولا أسعار ولا روابط، عشان تصلح حتى من نسخة المتجر
-const HOSTURL='https://mohammedbader0980-cmyk.github.io/taza/host.html';
+const HOSTURL='https://qatch1.app/host.html';
 let HOSTQR={open:false,kind:'',note:''};
 function hostBase(){try{if(WEB&&!STORE&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))return location.origin+location.pathname.replace(/[^/]*$/,'')+'host.html';}catch(e){}return HOSTURL;}
 const HQN=()=>HLET.reduce((s,L)=>s+(HQ[L]||[]).length,0);

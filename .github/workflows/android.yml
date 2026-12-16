@@ -34,6 +34,11 @@ jobs:
           # رابط الرجوع بعد الدخول بـ Google وApple
           sed -i 's#</activity>#<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="com.qatchgame.app" android:host="auth"/></intent-filter></activity>#' android/app/src/main/AndroidManifest.xml
           grep -c 'com.qatchgame.app' android/app/src/main/AndroidManifest.xml
+          # ما فيه إعلانات: نشيل صلاحية معرّف الإعلانات لو أضافتها أي مكتبة (Google Play Data safety)
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'xmlns:tools' $M || sed -i 's#<manifest #<manifest xmlns:tools="http://schemas.android.com/tools" #' $M
+          sed -i 's#</manifest>#<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/></manifest>#' $M
+          grep -c 'AD_ID' $M
       - name: تأكد من متطلبات Google Play
         run: |
           # Google Play: الاستهداف API 36 أو أكثر، ومكتبة الدفع Billing 8 أو أحدث (من 31 أغسطس 2026)

@@ -33,7 +33,7 @@ async def run():
             await tv.click('.lcard.lhrf'); await tv.click('#hform button[type=submit]'); await tv.wait_for_timeout(500)
             check(await tv.locator('.hqcard .qrsvg').count() == 1, 'حروف: host QR shows when the match starts')
             u = decode(await tv.locator('.hqbox').screenshot())
-            check(u.startswith('https://mohammedbader0980-cmyk.github.io/taza/host.html#host=H.'), f'حروف: QR decodes to the host link ({u[:60]}…, {len(u)} chars)')
+            check(u.startswith('https://qatch1.app/host.html#host=H.'), f'حروف: QR decodes to the host link ({u[:60]}…, {len(u)} chars)')
             await tv.click('[data-act=hostqrx]'); await tv.wait_for_timeout(200)
             check(await tv.locator('.hqcard').count() == 0 and await tv.locator('.hmid .hqbtn').count() == 1, 'closes, and a «بطاقة المقدّم» button stays on the board')
             L = await tv.evaluate('HF.L')

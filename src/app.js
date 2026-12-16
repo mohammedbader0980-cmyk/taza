@@ -503,7 +503,7 @@ function rollFin(){
   const f=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmtSc(from+(to-from)*e);if(k<1)requestAnimationFrame(f);};el.textContent=fmtSc(from);setTimeout(()=>requestAnimationFrame(f),500);});}
 function shareText(){const t=S.teams,w=winner(),m=mvp(),ww=w<0?0:w;return inviteText(isFeud()?'feud':'taza',t[ww].name,t[ww].score,`نتيجة QAtch: ${t[0].name} ${t[0].score}، و${t[1].name} ${t[1].score}. ${w<0?'تعادل!':'الفايز '+t[w].name+' 🏆'}${m?' ونجم اللعبة '+m.n+'.':''}`);}
 // v66b: المشاركة كدعوة: رابط فيه اسم الفايز ونقاطه، واللي يفتحه يشوف «فلان تحدّوكم» فوق الألعاب
-function siteURL(){try{if(WEB&&!STORE&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))return location.origin+location.pathname.replace(/[^/]*$/,'');}catch(e){}return 'https://mohammedbader0980-cmyk.github.io/taza/';}
+function siteURL(){try{if(WEB&&!STORE&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))return location.origin+location.pathname.replace(/[^/]*$/,'');}catch(e){}return 'https://qatch1.app/';}
 const b64u=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64u=x=>decodeURIComponent(escape(atob(String(x).replace(/-/g,'+').replace(/_/g,'/'))));
 const GNAME={taza:'طازة',feud:'وش قالوا الناس؟',hrf:'حروف',top:'توب 10'};
@@ -2534,13 +2534,18 @@ async function phoneVerify(f){if(GATE.busy)return;const code=String(f.elements.c
 const APPLE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3.1.7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>';
 const GOOGLE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
 const PHONE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+// v83: نسخة المتاجر: سؤال عمر محايد قبل الحساب (سياسة العائلات في Google Play وCOPPA). أقل من 13: يلعبون بدون حساب، وما نجمع منهم أي بيانات.
+const AGEK='qatch-age';
+function ageGet(){try{return localStorage.getItem(AGEK)||'';}catch(e){return '';}}
+function ageView(){return `<div class="gage" role="group" aria-labelledby="gageh"><p class="glab" id="gageh">كم عمرك؟</p><div class="gagebtns"><button type="button" class="btn ghost gbtn" data-act="ageset" data-v="u13">أقل من 13 سنة</button><button type="button" class="btn ghost gbtn" data-act="ageset" data-v="13">13 سنة أو أكثر</button></div></div>`;}
 function authOptions(){
+ if(STORE&&!SBS){const ag=ageGet();if(!ag)return ageView();if(ag==='u13')return `<p class="gnote gkid">تقدرون تلعبون كل الألعاب بدون حساب. اطلبوا من أحد الكبار لو تبون تشترون شي.</p>`;}
  if(GATE.step==='phone')return `<form id="phf" class="gform" autocomplete="on"><label class="glab" for="ph">رقم جوالك</label><div class="gphone" dir="ltr"><select name="cc" class="ain" aria-label="رمز الدولة">${CCS.map(([c,n])=>`<option value="${c}"${c===GATE.cc?' selected':''}>${n} ${c}</option>`).join('')}</select><input id="ph" name="ph" class="ain" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9xxxxxxx" required value="${esc(GATE.phone?GATE.phone.replace(GATE.cc,''):'')}"></div><p class="gnote">بنرسل لك رمز من 6 أرقام في رسالة نصية.</p><button type="submit" class="btn go gbtn"${GATE.busy?' disabled':''}>${GATE.busy?'نرسل…':'أرسل الرمز'}</button><button type="button" class="alink gback" data-act="gback">رجوع</button></form>`;
  if(GATE.step==='code')return `<form id="otpf" class="gform" autocomplete="on"><label class="glab" for="otp">اكتب الرمز اللي وصلك على <bdi dir="ltr"><b>${esc(GATE.phone)}</b></bdi></label><input id="otp" name="code" class="ain gotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9٠-٩]{6}" placeholder="••••••" dir="ltr" required><button type="submit" class="btn go gbtn"${GATE.busy?' disabled':''}>${GATE.busy?'نتأكد…':'تأكيد'}</button><p class="grow"><button type="button" class="alink" data-act="gresend"${GATE.busy?' disabled':''}>أرسل الرمز مرة ثانية</button> · <button type="button" class="alink" data-act="gphone">غيّر الرقم</button></p></form>`;
  return `<div class="gopts"><button type="button" class="gbtn gapple" data-act="gapple">${APPLE_SVG}<span>المتابعة مع Apple</span></button><button type="button" class="gbtn ggoogle" data-act="ggoogle">${GOOGLE_SVG}<span>المتابعة مع Google</span></button><button type="button" class="gbtn gphonebtn" data-act="gphone">${PHONE_SVG}<span>المتابعة برقم الجوال</span></button></div>`;}
 function gateMsg(){return GATE.msg?`<p class="${GATE.bad?'timeup':'anote'} gmsg" role="alert">${esc(GATE.msg)}</p>`:'';}
 function gateView(){return `<main class="gate" aria-labelledby="gth"><div class="gcard"><div class="qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="gth" aria-label="QAtch"><span>QA</span>tch</h1></div>
- <p class="gsub">${STORE?'سجّل دخولك عشان ينحفظ سجل ألعابك على كل أجهزتك. المشتريات داخل التطبيق تنحفظ في جهازك وترجع لو حدّثت التطبيق.':'سجّل دخولك عشان تنحفظ ألعابك ومشترياتك على كل أجهزتك.'}</p>${authOptions()}${gateMsg()}
+ <p class="gsub">${STORE&&ageGet()==='u13'?'أهلًا فيكم! اختاروا لعبتكم وابدأوا.':STORE?'سجّل دخولك عشان ينحفظ سجل ألعابك على كل أجهزتك. المشتريات داخل التطبيق تنحفظ في جهازك وترجع لو حدّثت التطبيق.':'سجّل دخولك عشان تنحفظ ألعابك ومشترياتك على كل أجهزتك.'}</p>${authOptions()}${gateMsg()}
  <button type="button" class="gskip" data-act="gskip">العب بدون حساب</button>
  <p class="gfoot">بالدخول توافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="${isIOSApp()?'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/':'privacy.html#terms'}" target="_blank" rel="noopener">شروط الاستخدام</a>.</p></div></main>`;}
 
@@ -2563,7 +2568,7 @@ function credGet(){try{const o=JSON.parse(localStorage.getItem(CREDK)||'{}');ret
 function credSet(o){try{localStorage.setItem(CREDK,JSON.stringify(Object.assign(credGet(),o)));}catch(e){}natPut('qatch-credits');}
 // v66: داخل التطبيق، iOS ممكن يمسح localStorage. ننسخ الرصيد والسهرة والمجانية في Preferences ونرجّعها لو انمسحت
 function natPut(k){try{const P=CAPN().Preferences;if(P&&P.set)P.set({key:k,value:localStorage.getItem(k)||''}).catch(()=>{});}catch(e){}}
-async function natRestore(){let P;try{P=CAPN().Preferences;}catch(e){}if(!P||!P.get)return;let ch=0;for(const k of ['qatch-credits','qatch-pass','qatch-free1']){try{const r=await P.get({key:k});if(r&&r.value&&!localStorage.getItem(k)){localStorage.setItem(k,r.value);ch=1;}else if(!(r&&r.value)&&localStorage.getItem(k))natPut(k);}catch(e){}}if(ch)try{render();}catch(e){}}
+async function natRestore(){let P;try{P=CAPN().Preferences;}catch(e){}if(!P||!P.get)return;let ch=0;for(const k of ['qatch-credits','qatch-pass','qatch-free1','qatch-age']){try{const r=await P.get({key:k});if(r&&r.value&&!localStorage.getItem(k)){localStorage.setItem(k,r.value);ch=1;}else if(!(r&&r.value)&&localStorage.getItem(k))natPut(k);}catch(e){}}if(ch)try{render();}catch(e){}}
 setTimeout(()=>{try{natRestore();}catch(e){}},0);
 function credits(){return Math.max(0,+credGet().n||0)+(SBS?Math.max(0,SRVC):0);}
 function passOn(){return passUntil()>Date.now()||subOn();}
@@ -2633,7 +2638,7 @@ function giftBuy(){const b=BUNDLES.find(x=>x.k===GF.sel);if(!b)return;const to=(
  const sup=String(BRAND.sup||'');if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(sup)){const u=new URL(sup);u.searchParams.set('text',txt);window.open(u.toString(),'_blank','noopener');}else if(sup)window.open(sup,'_blank','noopener');
  GF.tab='mine';GF.msg='فتحنا لكم الواتساب برسالة الطلب. لما يوصلكم الكود اكتبوه هني، وانسخوا رسالة الهدية وارسلوها.';GF.bad=0;render();}
 function giftCopy(ref){const L=giftList(),g=L.find(x=>x.ref===ref);if(!g)return;if(!g.code){GF.msg='اكتبوا الكود اللي وصلكم أول.';GF.bad=1;render();return;}
- const url=(hostBase?String(hostBase()).replace(/host\.html$/,''):'https://mohammedbader0980-cmyk.github.io/taza/');
+ const url=(hostBase?String(hostBase()).replace(/host\.html$/,''):'https://qatch1.app/');
  const txt=`${g.to?g.to+'، ':''}وصلتك هدية من QAtch: ${g.name} 🎁${g.msg?'\n'+g.msg:''}\nافتح ${url} واضغط «عندي كود هدية» واكتب الكود: ${g.code}`;
  const done=()=>{GF.msg='انتسخت رسالة الهدية. ارسلوها في الواتساب أو أي مكان.';GF.bad=0;render();};
  if(navigator.share){navigator.share({text:txt}).then(done).catch(()=>{});return;}
@@ -3198,4 +3203,5 @@ render=(r0=>function(){const r=r0.apply(this,arguments);try{const cu=S&&S.cur;if
 document.addEventListener('visibilitychange',()=>{try{if(document.visibilityState!=='hidden'||MODE()!=='tv')return;const cu=S&&S.cur;if(cu&&!cu.rev&&!cu.up&&!cu.paused&&!cu.mplay&&ACT.pause){ACT.pause();save();}}catch(e){}});
 // للاختبارات فقط: يوصّل للحالة من Playwright (المتغيرات let/const ما تبان من page.evaluate)
 function __qa(){return {S:S,byId:byId,nrmQ:nrmQ,BUNDLES:BUNDLES,trialCats:trialCats};}
+ACT.ageset=d=>{const v=d&&d.v==='u13'?'u13':'13';try{localStorage.setItem(AGEK,v);}catch(e){}if(typeof natPut==='function')natPut(AGEK);render();};
 }
