@@ -2660,6 +2660,18 @@ button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm
 .gage{margin:14px 0 6px;text-align:center}.gage .glab{font-weight:800;margin-bottom:10px}
 .gagebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gagebtns .gbtn{width:100%}
 .gkid{margin:12px 0}
+/* v85: ترتيب صفحة الشراء: الطول على قد المحتوى، خانة الكود حبة وحدة مرتبة، فاصل «أو» قبل السهرة */
+.ov.sheet>.card.shop{height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:auto!important;max-height:calc(100dvh - 24px);overflow:auto}
+.shop .anote{margin:.2rem 0 .8rem}
+.shop .bundles{gap:10px}
+.shop .bor{display:flex;align-items:center;gap:10px;margin:2px 4px;color:var(--mute,#9a93c0);font-size:.85rem}
+.shop .bor::before,.shop .bor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.shcode{min-height:0!important;padding:5px!important;border:0!important;margin:14px 0 12px;background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;border-radius:999px!important;align-items:center;gap:6px!important;overflow:visible!important}
+.shcode .ain{background:transparent!important;height:44px!important;font:600 15px/1 inherit!important;font-family:inherit!important;padding:0 14px!important;letter-spacing:.06em}
+.shcode .ain::placeholder{letter-spacing:0;font-weight:500}
+.shcode .btn{border-radius:999px!important;height:42px;min-width:78px;flex:0 0 auto}
+.shop .shpay{margin-top:4px}
+.shop .shwa,.shop .shfoot{margin:.55rem 0 0;font-size:.85rem;line-height:1.6;text-align:center;color:var(--mute,#9a93c0)}
 
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
@@ -11988,16 +12000,15 @@ function pwView(){if(!PW.open)return '';if(PW.why){
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="خلصت لعبتكم المجانية"><div class="card aed shop trialwhy"><h2>خلصت لعبتكم المجانية</h2><p class="twl">إن شاء الله استانستوا! عشان تلعبون مرة ثانية، اختاروا باقة: لعبة وحدة، أو أكثر، أو سهرة بدون حد.</p><p class="twl">وتحدي اليوم يظل ببلاش كل يوم.</p><div class="twb"><button type="button" class="btn go" data-act="pwshow">شوفوا الباقات</button><button type="button" class="btn ghost" data-act="pwx">بعدين</button></div></div></div>`;}
 const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">✕ سكّروا</button></div>
- <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'كل لعبة أسئلتها جديدة ما تتكرر عليكم، في طازة ووش قالوا الناس؟ وحروف وتوب 10.'}${!STORE&&!INOM?(LOCC?' الدفع بالريال العُماني (ر.ع.)، والسعر بعملتكم تقريبي.':' الأسعار بالريال العُماني (ر.ع.).'):''}</p>
- <p class="shwhat">اللعبة الوحدة = لوحة كاملة من أولها لآخرها، في أي لعبة من الأربع: طازة، أو وش قالوا الناس؟، أو حروف، أو توب 10.</p>
- <div class="bundles" role="radiogroup" aria-label="الباقات">${BUNDLES.map(x=>`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
+ <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'اللعبة الوحدة = لوحة كاملة في أي لعبة من الأربع، وأسئلتها جديدة ما تكررت عليكم.'}${!STORE&&!INOM?(LOCC?' الدفع بالريال العُماني (ر.ع.)، والسعر بعملتكم تقريبي.':' الأسعار بالريال العُماني (ر.ع.).'):''}</p>
+ <div class="bundles" role="radiogroup" aria-label="الباقات">${['g1','g2','g5','g10','night'].map(k=>BUNDLES.find(x=>x.k===k)).filter(Boolean).concat(BUNDLES.filter(x=>!['g1','g2','g5','g10','night'].includes(x.k))).map(x=>(x.k==='night'?'<p class="bor" aria-hidden="true"><span>أو</span></p>':'')+`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
  ${STORE?'':`<form id="pwcodef" class="shcode" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="كود خصم أو كود ألعاب" aria-label="كود خصم أو كود ألعاب" autocapitalize="characters" value="${PW.disc?esc(PW.disc.code):''}"><button type="submit" class="btn ghost"${PW.busy?' disabled':''}>${PW.busy==='code'?'لحظة…':'أضف'}</button></form>${PW.disc?`<p class="shdisc">كود <b dir="ltr">${esc(PW.disc.code)}</b>: خصم ${PW.disc.kind==='percent'?fmtOMR(PW.disc.value)+'%':fmtOMR(PW.disc.value)+' ر.ع.'} <button type="button" class="alink" data-act="pwnodisc">شيلوه</button></p>`:''}`}
  ${PW.msg?`<p class="${PW.bad?'timeup':'anote'}" role="alert">${esc(PW.msg)}</p>`:''}
  <button type="button" class="shpay" data-act="pwpay"${PW.busy||(STORE&&(!st||!IAP.ready))?' disabled':''}><span>${PW.busy==='pay'?'لحظة…':'ادفع الآن'}</span><b dir="rtl">${STORE?esc(bPrice(b)||'…'):(PW.disc&&tot<(PRICES[b.k]||0)?`<s>${fmtOMR(PRICES[b.k])}</s> `:'')+fmtOMR(tot)+' ر.ع.'}</b></button>
- ${!STORE?'<p class="shwa">الدفع للحين عن طريق واتساب: ينفتح لكم طلب جاهز، نرد عليكم بطريقة الدفع، وبعدها نرسل لكم كود الألعاب تكتبونه هني.</p>':''}
+ ${!STORE&&!(typeof paddleOn==='function'&&paddleOn(b))?'<p class="shwa">«ادفع الآن» يفتح لكم طلب جاهز في واتساب، ونرسل لكم كود الألعاب تكتبونه هني.</p>':''}
  ${STORE&&!st?'<p class="timeup">الشراء يشتغل في تطبيق QAtch من App Store أو Google Play.</p>':''}
  ${STORE&&st?`<p class="shfoot"><button type="button" class="alink" data-act="pwrestore"${PW.busy?' disabled':''}>استرجعوا مشترياتكم</button> · <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a class="alink" href="${isIOSApp()?'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/':'privacy.html#terms'}" target="_blank" rel="noopener">شروط الاستخدام</a></p>`:''}
- ${!STORE&&WEB?'<p class="shfoot">الألعاب اللي تشترونها تنحفظ في حسابكم لو كنتوا داخلين، وتقدرون تلعبونها من أي جهاز.</p>':''}</div></div>`;}
+ ${!STORE&&WEB?'<p class="shfoot">لو كنتوا داخلين بحسابكم، الألعاب تنحفظ فيه وتلعبونها من أي جهاز.</p>':''}</div></div>`;}
 async function pwRedeem(code){code=String(code||'').trim().toUpperCase();if(code.length<3){PW.msg='اكتبوا الكود كامل.';PW.bad=1;render();return;}
  PW.busy='code';PW.msg='';render();let d=null;
  try{d=await sbFetch('/rest/v1/rpc/check_discount',{method:'POST',body:JSON.stringify({p_code:code})});}catch(e){d=undefined;}
