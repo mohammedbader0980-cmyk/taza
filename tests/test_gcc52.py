@@ -27,9 +27,11 @@ async def run():
                 note = ' '.join(await p.locator('.shop .anote, .shop .shwhat').all_inner_texts())
                 if sym:
                     check(sym in subs and 'تقريبًا' in subs, f'{tz}: bundles show approx {sym}')
-                    check('تقريبي' in note, f'{tz}: note says payment is in OMR')
+                    check('تقريبي' in note and 'بالدولار' in note, f'{tz}: note says prices are in USD and the local one is approximate')
                 else:
-                    check('تقريبًا' not in subs, f'{tz}: Oman shows OMR only')
+                    check('ر.ع.' in subs and 'تقريبًا' in subs and 'بالدولار' in note, f'{tz}: v91 Oman sees USD with approx OMR')
+                prices = ' '.join(await p.locator('.bund .bp').all_inner_texts())
+                check('$3.99' in prices and '$22.99' in prices, f'{tz}: v91 prices in USD match Paddle ({prices[:60]})')
                 if tz == 'Asia/Riyadh':
                     await p.locator('[data-act="pwx"]').first.click() if await p.locator('[data-act="pwx"]').count() else None
                     await p.keyboard.press('Escape'); await p.wait_for_timeout(200)
