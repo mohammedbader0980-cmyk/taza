@@ -2739,6 +2739,10 @@ main>.qnav,.qsite>.qnav{justify-self:stretch}
 .gate .aform label{display:grid;gap:6px;font-size:.9rem;color:var(--mute,#b9b3da)}
 .gate .aform .grow{text-align:center;margin:2px 0 0}
 
+/* v95 English info line in the web footer (Paddle review) */
+.qen{max-width:760px;margin:10px auto 0;text-align:center;font-size:13px;line-height:1.7;color:#BDB6E0}
+.qen a{color:#29E3FF}
+
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
 </head>
@@ -10605,7 +10609,7 @@ function qfoot(nFeud){const L=STORE?[]:BRAND.links,wa=String(BRAND.sup||SUPWA),i
  return `<footer class="qfoot"><div class="qfr"><div class="qfb"><span class="qicon sm" aria-hidden="true"><b>QA</b></span><span class="qwm"><span>QA</span>tch</span></div>
  <div class="qfc" aria-label="تواصلوا معنا"><a class="qfbtn" href="${esc(wa)}" target="_blank" rel="noopener">${icon('chat')}<span>${isWa?'واتساب الدعم':'الدعم والتواصل'}</span></a><button type="button" class="qfbtn" data-act="mailopen">${mailIc}<span>راسلونا بالإيميل</span></button></div></div>
  <nav class="qfl" aria-label="روابط">${WEB&&!PREVIEW?'<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a>'+(STORE?'':'<a href="refund.html" target="_blank" rel="noopener">سياسة الاسترجاع</a><a href="pricing.html" target="_blank" rel="noopener">الأسعار</a>'):''}${L.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')}${isOwn===true&&!STORE?'<button type="button" class="alink" data-act="toadmin">مركز التحكم</button>':''}${!STORE?`<span class="qstores">${icon('phone')}قريباً على App Store وGoogle Play</span>`:''}</nav>
- <p class="note lfoot">${NQ.toLocaleString('en')} سؤال في 4 ألعاب. أجوبة «وش قالوا الناس؟» ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p><p class="qcopy" dir="ltr">© 2026 QAtch</p></footer>`;}
+ <p class="note lfoot">${NQ.toLocaleString('en')} سؤال في 4 ألعاب. أجوبة «وش قالوا الناس؟» ونقاطها تقديرية للعب، مو من استبيان حقيقي.</p>${STORE?'':`<p class="qen" dir="ltr" lang="en">QAtch is an Arabic party trivia game for families and friends: four team games played on one shared screen. Your first game is free; game bundles from $3.99 are one-time payments processed by Paddle.com, our Merchant of Record. <a href="pricing.html">Pricing</a> · <a href="terms.html">Terms of service</a> · <a href="privacy.html">Privacy policy</a> · <a href="refund.html">Refund policy</a> · <a href="mailto:info@qatch1.app">info@qatch1.app</a></p>`}<p class="qcopy" dir="ltr">© 2026 QAtch${STORE?'':' · operated by MOAHMMED BADAR SHAABIN ALI BAIT RASHID, sole trader, Oman'}</p></footer>`;}
 function feudRounds(){const id='fdg',c=byId[id];if(!c)return '';const t=S.teams;
  return `<div class="fdrounds">${c.q.map((q,i)=>{const w=S.played[id+':'+i],m=fdMult(q),lab=`الجولة ${i+1}`;
   if(w===undefined)return `<button type="button" class="fdr" data-act="open" data-id="${id}" data-i="${i}" style="--i:${i}" aria-label="${lab}، النقاط ×${m}"><span class="fdrn">${lab}</span><b dir="ltr">×${m}</b><span class="fdrs">${m===1?'نقاط عادية':m===2?'دبل':'تربل'}</span></button>`;
