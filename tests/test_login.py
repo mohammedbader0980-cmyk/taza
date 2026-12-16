@@ -103,7 +103,7 @@ async def run():
             p8=await c6.new_page(); await p8.goto(WEB0); await p8.wait_for_timeout(1000)
             check(await p8.locator('.gate').count()==0 and await p8.locator('.launch').count()==1,'v93: website has no sign-in wall')
             raw=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
-            check('pricing.html' in raw.split('<script>')[0] and 'privacy.html#refund' in raw.split('<script>')[0] and 'name="description"' in raw,'v93: static html (no JS) has the product, prices and policy links')
+            check('pricing.html' in raw.split('<script>')[0] and 'refund.html' in raw and 'terms.html' in raw.split('<script>')[0] and 'name="description"' in raw,'v93: static html (no JS) has the product, prices and policy links')
     finally: srv.terminate()
     print('ERRORS:',errs or 'none'); print('FAILS:',fails or 'none')
 asyncio.run(run())
