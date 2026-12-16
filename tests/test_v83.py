@@ -37,7 +37,7 @@ async def run():
             c = await ctx(); p = await c.new_page(); await p.goto(BASE + '?store=1'); await p.wait_for_timeout(1200)
             await p.click('[data-act=ageset][data-v="13"]'); await p.wait_for_timeout(300)
             t = await p.inner_text('main')
-            check('Apple' in t or 'Google' in t or 'رقم' in t, '13 or older: the sign-in options appear')
+            check('Apple' in t or 'Google' in t or 'رقم' in t or 'الإيميل' in t, '13 or older: the sign-in options appear')
             await c.close()
             # website: no age question
             c = await ctx(); p = await c.new_page(); await p.goto(BASE); await p.wait_for_timeout(1200)

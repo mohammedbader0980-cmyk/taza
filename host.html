@@ -2732,6 +2732,11 @@ main>.qnav,.qsite>.qnav{justify-self:stretch}
 @media (max-width:560px){.row.mgrid>.btn:last-child:nth-child(odd){grid-column:1/-1}.row.mgrid>.btn{white-space:nowrap;font-size:.92rem;padding-inline:8px}}
 /* v86: حروف على الجوال بالعرض: الحرف على قد الخلية بدل ما يطلع منها */
 @media (orientation:landscape) and (max-height:520px){.hx{container-type:size}.hx span{font-size:clamp(13px,46cqmin,34px)}}
+/* v89: زر الدخول بالإيميل في صفحة البداية + نموذجه */
+.gmailbtn{background:rgba(41,227,255,.12);color:#29E3FF;box-shadow:inset 0 0 0 1px rgba(41,227,255,.45)}
+.gate .aform{text-align:start;display:grid;gap:10px;margin-top:6px}
+.gate .aform label{display:grid;gap:6px;font-size:.9rem;color:var(--mute,#b9b3da)}
+.gate .aform .grow{text-align:center;margin:2px 0 0}
 
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
@@ -11663,20 +11668,32 @@ async function accLoad(){if(!WEB||!SBS)return;seenSync(false);try{const p=await 
  if(ACC.prof&&ACC.prof.banned){await sbLogout();ACC.msg='هذا الحساب موقوف. تواصل مع صاحب اللعبة.';ACC.bad=1;}
  ACC.games=await sbFetch('/rest/v1/game_sessions?select=game,team0,team1,score0,score1,winner,created_at,finished,duration_s&order=created_at.desc&limit=30')||[];}catch(e){}}
 function accView(){if(!ACC.open||!WEB)return '';const g=ACC.games;
- return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="حسابي"><div class="card aed acsh"><h2>${SBS?'حسابي':'سجّل دخول'}</h2>${SBS?`
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="حسابي"><div class="card aed acsh"><h2>${ACC.newpw&&SBS?'كلمة مرور جديدة':SBS?'حسابي':'سجّل دخول'}</h2>${ACC.newpw&&SBS?newPwView():SBS?`
  <p class="anote">داخل بحساب <bdi dir="ltr"><b>${esc(SBS.email||'')}</b></bdi>. ألعابك تنحفظ في حسابك وتقدر تشوفها من أي جهاز.</p>
  <form id="accnamef" class="aform afinline"><input name="dn" class="ain" maxlength="30" value="${esc(ACC.prof&&ACC.prof.display_name||'')}" placeholder="اسمك في اللعبة" aria-label="اسمك"><button type="submit" class="btn ghost sm">احفظ الاسم</button></form>
  <h3 class="ah2">ألعابي</h3>${!g?'<p class="aempty">نحمّل…</p>':g.length?`<div class="atable">${g.map(x=>`<div class="atr"><span>${esc(admTime(Date.parse(x.created_at)))}</span><span>${GLBLS[x.game]||'طازة'}</span><span>${esc(x.team0||'')} <b class="ltr">${x.score0||0}</b> - <b class="ltr">${x.score1||0}</b> ${esc(x.team1||'')}</span><span>${Math.round((+x.duration_s||0)/60)} د</span></div>`).join('')}</div>`:'<p class="aempty">ما لعبت وانت داخل للحين.</p>'}
  ${ACC.del?`<div class="adelbox" role="alert"><h3 class="ah2">تبي تحذف حسابك نهائياً؟</h3><p>بينحذف حسابك كله: طريقة الدخول (الإيميل أو رقم الجوال)، واسمك، ورصيدك، وكل ألعابك المحفوظة. ما نقدر نرجعها بعد الحذف.</p><div class="aacts"><button type="button" class="btn danger" data-act="accdelyes"${ACC.busy?' disabled':''}>إيه، احذف حسابي</button><button type="button" class="btn ghost" data-act="accdelno">لا، خلّه</button></div></div>`:''}
  <div class="aacts"><button type="button" class="btn ghost" data-act="accout">طلّع من الحساب</button><button type="button" class="btn go" data-act="accx">تم</button></div>
  <p class="adelrow"><button type="button" class="alink adel" data-act="accdel">احذف حسابي</button> · <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>`
- :`<p class="anote">الحساب اختياري. تقدرون تلعبون بدونه، بس مع الحساب تنحفظ ألعابكم.</p>${authOptions()}${gateMsg()}<p class="gor">أو بالإيميل</p><form id="accf" class="aform"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="current-password"></label>
- <div class="aacts acin"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="accup"${ACC.busy?' disabled':''}>سوّ حساب جديد</button><button type="button" class="btn ghost" data-act="accx">إلغاء</button></div></form>`}
+ :`<p class="anote">الحساب اختياري. تقدرون تلعبون بدونه، بس مع الحساب تنحفظ ألعابكم.</p>${authOptions(1)}${gateMsg()}${provBtns().length?'<p class="gor">أو بالإيميل</p>':''}${emailForm('<button type="button" class="btn ghost" data-act="accx">إلغاء</button>')}`}
  ${ACC.msg?`<p class="${ACC.bad?'timeup':'anote'}" role="alert">${esc(ACC.msg)}</p>`:''}</div></div>`;}
-async function accAuth(kind){const f=document.getElementById('accf');if(!f)return;const email=String(f.elements.email.value||'').trim(),pw=String(f.elements.pw.value||'');if(!email||pw.length<6){ACC.msg='اكتب الإيميل وكلمة مرور 6 أحرف أو أكثر';ACC.bad=1;render();return;}
+// v89: نموذج الإيميل واحد في صفحة البداية وفي «حسابي»، ومعه «نسيت كلمة المرور؟»
+function emailForm(cancel){return `<form id="accf" class="aform" autocomplete="on"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email" value="${esc(ACC.em||'')}"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" minlength="6" autocomplete="current-password"></label>
+ <div class="aacts acin"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="accup"${ACC.busy?' disabled':''}>سوّ حساب جديد</button>${cancel}</div>
+ <p class="grow"><button type="button" class="alink" data-act="accforgot"${ACC.busy?' disabled':''}>نسيت كلمة المرور؟</button></p></form>`;}
+function newPwView(){return `<form id="newpwf" class="aform" autocomplete="on"><p class="anote">اختار كلمة مرور جديدة لحسابك <bdi dir="ltr"><b>${esc(SBS&&SBS.email||'')}</b></bdi>.</p><label>كلمة المرور الجديدة<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="new-password"></label><div class="aacts"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>احفظ كلمة المرور</button></div></form>`;}
+async function accForgot(){const f=document.getElementById('accf');const email=String(f&&f.elements.email.value||'').trim();ACC.em=email;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ACC.msg='اكتب إيميلك فوق، وبعدها اضغط «نسيت كلمة المرور؟».';ACC.bad=1;render();return;}
+ ACC.busy=1;render();let ok=false,lim=false;try{const r=await fetch(SUPA_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify({email})});ok=r.ok;lim=r.status===429;}catch(e){}
+ ACC.busy=0;ACC.bad=!ok;ACC.msg=ok?'إذا الإيميل مسجّل عندنا، بيوصلك الحين رابط تغيّر فيه كلمة المرور. شوف البريد المزعج (Spam) بعد.':lim?'طلبت رابط قبل شوي. استنى دقايق وجرّب مرة ثانية.':'ما قدرنا نرسل الرابط الحين. جرّب بعد شوي.';render();}
+async function newPwSave(f){const pw=String(f.elements.pw.value||'');if(pw.length<6){ACC.msg='كلمة المرور لازم 6 أحرف أو أكثر.';ACC.bad=1;render();return;}
+ ACC.busy=1;render();let ok=false;try{await sbRefresh();const r=await fetch(SUPA_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+(SBS&&SBS.access_token||''),'Content-Type':'application/json'},body:JSON.stringify({password:pw})});ok=r.ok;}catch(e){}
+ ACC.busy=0;if(!ok){ACC.msg='ما قدرنا نحفظ كلمة المرور. اطلب رابط جديد وجرّب مرة ثانية.';ACC.bad=1;render();return;}
+ ACC.newpw=0;ACC.msg='انحفظت كلمة المرور الجديدة. أنت الحين داخل بحسابك.';ACC.bad=0;render();}
+async function accAuth(kind){const f=document.getElementById('accf');if(!f)return;const email=String(f.elements.email.value||'').trim(),pw=String(f.elements.pw.value||'');ACC.em=email;if(!email||pw.length<6){ACC.msg='اكتب الإيميل وكلمة مرور 6 أحرف أو أكثر';ACC.bad=1;render();return;}
  ACC.busy=1;render();const r=await sbAuth(kind,email,pw);ACC.busy=0;if(r.err){ACC.msg=r.err;ACC.bad=1;render();return;}
  if(r.confirm){ACC.msg='وصلك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها سجّل دخول.';ACC.bad=0;render();return;}
- ACC.msg='';ACC.games=null;render();await accLoad();isOwn=await sbIsAdmin();render();}
+ ACC.msg='';ACC.games=null;if(GATE.on){authAfter();return;}render();await accLoad();isOwn=await sbIsAdmin();render();}
 // صفحة المستخدمين
 function admUsers(){if(!WEB)return webOnly('المستخدمين');const key='usr'+(ADM.uq||'');const d=ADMQ[key]?ADMQ[key].data:null;
  if(!ADMQ[key]||Date.now()-ADMQ[key].at>20000)admQuery(key,'/rest/v1/rpc/admin_users?p_q='+encodeURIComponent(ADM.uq||''));
@@ -11912,7 +11929,8 @@ async function authFromHash(h){const q=new URLSearchParams(String(h||'').replace
  try{const r=await fetch(SUPA_URL+'/auth/v1/user',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+at}});if(r.ok)user=await r.json();}catch(e){}
  // v66: نحفظ رمز Apple عشان نلغيه عند حذف الحساب (شرط Apple 5.1.1)
  try{const prt=q.get('provider_refresh_token')||q.get('provider_token');const prov=user&&user.app_metadata&&user.app_metadata.provider;if(prt&&prov==='apple')localStorage.setItem('qatch-apple-rt',JSON.stringify({t:prt,k:q.get('provider_refresh_token')?'refresh_token':'access_token'}));}catch(e){}
- sbSetSession({access_token:at,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,expires_at:+q.get('expires_at')||0,user});return {ok:1};}
+ sbSetSession({access_token:at,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,expires_at:+q.get('expires_at')||0,user});
+ if(q.get('type')==='recovery'){ACC.open=1;ACC.newpw=1;ACC.msg='';}return {ok:1};}
 async function authAfter(){gateDone();ACC.msg='';ACC.games=null;render();await accLoad();isOwn=await sbIsAdmin();render();}
 function authBack(r){if(r&&r.ok)authAfter();else if(r&&r.err){if(!SBS)GATE.on=true;GATE.msg=r.err;GATE.bad=1;render();}}
 // رجوع من Google أو Apple: في الموقع التوكن يجي في الرابط، وفي التطبيق يجي عن طريق رابط التطبيق
@@ -11946,11 +11964,17 @@ const PHONE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="
 const AGEK='qatch-age';
 function ageGet(){try{return localStorage.getItem(AGEK)||'';}catch(e){return '';}}
 function ageView(){return `<div class="gage" role="group" aria-labelledby="gageh"><p class="glab" id="gageh">كم عمرك؟</p><div class="gagebtns"><button type="button" class="btn ghost gbtn" data-act="ageset" data-v="u13">أقل من 13 سنة</button><button type="button" class="btn ghost gbtn" data-act="ageset" data-v="13">13 سنة أو أكثر</button></div></div>`;}
-function authOptions(){
+// v89: نعرض بس طرق الدخول المفعّلة في Supabase (من /auth/v1/settings)، والإيميل دايم موجود
+function provBtns(){const c=GATE.cfg;const all=[['apple','gapple',APPLE_SVG,'المتابعة مع Apple'],['google','ggoogle',GOOGLE_SVG,'المتابعة مع Google'],['phone','gphonebtn',PHONE_SVG,'المتابعة برقم الجوال']];
+ if(!c){if(!GATE.cfgq){GATE.cfgq=1;authCfg().then(x=>{if(x)render();});}return [];}return all.filter(a=>c[a[0]]);}
+const MAIL_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+function authOptions(inAcc){
  if(STORE&&!SBS){const ag=ageGet();if(!ag)return ageView();if(ag==='u13')return `<p class="gnote gkid">تقدرون تلعبون كل الألعاب بدون حساب. اطلبوا من أحد الكبار لو تبون تشترون شي.</p>`;}
  if(GATE.step==='phone')return `<form id="phf" class="gform" autocomplete="on"><label class="glab" for="ph">رقم جوالك</label><div class="gphone" dir="ltr"><select name="cc" class="ain" aria-label="رمز الدولة">${CCS.map(([c,n])=>`<option value="${c}"${c===GATE.cc?' selected':''}>${n} ${c}</option>`).join('')}</select><input id="ph" name="ph" class="ain" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9xxxxxxx" required value="${esc(GATE.phone?GATE.phone.replace(GATE.cc,''):'')}"></div><p class="gnote">بنرسل لك رمز من 6 أرقام في رسالة نصية.</p><button type="submit" class="btn go gbtn"${GATE.busy?' disabled':''}>${GATE.busy?'نرسل…':'أرسل الرمز'}</button><button type="button" class="alink gback" data-act="gback">رجوع</button></form>`;
  if(GATE.step==='code')return `<form id="otpf" class="gform" autocomplete="on"><label class="glab" for="otp">اكتب الرمز اللي وصلك على <bdi dir="ltr"><b>${esc(GATE.phone)}</b></bdi></label><input id="otp" name="code" class="ain gotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9٠-٩]{6}" placeholder="••••••" dir="ltr" required><button type="submit" class="btn go gbtn"${GATE.busy?' disabled':''}>${GATE.busy?'نتأكد…':'تأكيد'}</button><p class="grow"><button type="button" class="alink" data-act="gresend"${GATE.busy?' disabled':''}>أرسل الرمز مرة ثانية</button> · <button type="button" class="alink" data-act="gphone">غيّر الرقم</button></p></form>`;
- return `<div class="gopts"><button type="button" class="gbtn gapple" data-act="gapple">${APPLE_SVG}<span>المتابعة مع Apple</span></button><button type="button" class="gbtn ggoogle" data-act="ggoogle">${GOOGLE_SVG}<span>المتابعة مع Google</span></button><button type="button" class="gbtn gphonebtn" data-act="gphone">${PHONE_SVG}<span>المتابعة برقم الجوال</span></button></div>`;}
+ if(GATE.step==='email'&&!inAcc)return `${emailForm('<button type="button" class="btn ghost" data-act="gback">رجوع</button>')}${ACC.msg?`<p class="${ACC.bad?'timeup':'anote'} gmsg" role="alert">${esc(ACC.msg)}</p>`:''}`;
+ const pb=provBtns().map(([p,cls,svg,t])=>`<button type="button" class="gbtn ${cls}" data-act="${p==='phone'?'gphone':cls}">${svg}<span>${t}</span></button>`).join('');
+ return `<div class="gopts">${pb}${inAcc?'':`<button type="button" class="gbtn gmailbtn" data-act="gemail">${MAIL_SVG}<span>المتابعة بالإيميل</span></button>`}</div>`;}
 function gateMsg(){return GATE.msg?`<p class="${GATE.bad?'timeup':'anote'} gmsg" role="alert">${esc(GATE.msg)}</p>`:'';}
 function gateView(){return `<main class="gate" aria-labelledby="gth"><div class="gcard"><div class="qbrand"><span class="qicon" aria-hidden="true"><b>QA</b></span><h1 class="logo qwm" id="gth" aria-label="QAtch"><span>QA</span>tch</h1></div>
  <p class="gsub">${STORE&&ageGet()==='u13'?'أهلًا فيكم! اختاروا لعبتكم وابدأوا.':STORE?'سجّل دخولك عشان ينحفظ سجل ألعابك على كل أجهزتك. المشتريات داخل التطبيق تنحفظ في جهازك وترجع لو حدّثت التطبيق.':'سجّل دخولك عشان تنحفظ ألعابك ومشترياتك على كل أجهزتك.'}</p>${authOptions()}${gateMsg()}
@@ -12237,9 +12261,11 @@ const ACT={
  gapple(){oauthStart('apple');},
  ggoogle(){oauthStart('google');},
  async gphone(){if(await authOff('phone'))return;GATE.step='phone';GATE.msg='';render();setTimeout(()=>{const i=document.getElementById('ph');if(i)i.focus();},60);},
- gback(){GATE.step='start';GATE.msg='';render();},
+ gback(){GATE.step='start';GATE.msg='';ACC.msg='';render();},
  gresend(){phoneSend(null);},
  gskip(){gateDone();render();},
+ gemail(){GATE.step='email';GATE.msg='';ACC.msg='';render();setTimeout(()=>{const i=document.querySelector('#accf [name=email]');if(i)i.focus();},60);},
+ accforgot(){accForgot();},
  gcol(d){const el=document.getElementById('g-'+d.id),shut=el?el.classList.contains('shut'):GCOL.has(d.id);if(shut){GCOL.delete(d.id);GOPEN.add(d.id);}else{GCOL.add(d.id);GOPEN.delete(d.id);}gopenSave();render();},
  evtop(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
  evfocus(){const i=document.getElementById('evcode');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus({preventScroll:true}),350);}},
@@ -12516,6 +12542,7 @@ app.addEventListener('submit',e=>{
  if(f.id==='ownf'){ownSave(f);return;}
  if(f.id==='dcf'){const el=document.getElementById('dccode');discCheck(el?el.value:'');return;}
  if(f.id==='accf'){accAuth('in');return;}
+ if(f.id==='newpwf'){newPwSave(f);return;}
  if(f.id==='phf'){phoneSend(f);return;}
  if(f.id==='otpf'){phoneVerify(f);return;}
  if(f.id==='pwcodef'){pwRedeem(f.elements.code.value);return;}
