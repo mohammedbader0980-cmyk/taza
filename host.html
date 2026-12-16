@@ -12084,7 +12084,10 @@ function codeApply(r){let m='';if(r&&r.again&&!(Array.isArray(r.cats)&&r.cats.le
  if(+r.pass_hours>0){const t=r.until?Date.parse(r.until):Date.now()+r.pass_hours*HOUR;passSet({srv:Math.max(+passGet().srv||0,t)});m+='الباقة شغّالة لين '+passTxt(passUntil())+'.';}return m.trim();}
 // v74: الدفع بالبطاقة عن طريق Paddle (الموقع بس، مو التطبيق). الألعاب تنضاف من السيرفر (paddle-webhook) بعد ما يأكد Paddle الدفع.
 let PDL={st:'',p:null,base:null,t:0};
-const paddleOn=b=>WEB&&!STORE&&!PREVIEW&&PADDLE.on&&!!PADDLE.token&&!!(b&&PADDLE.prices[b.k]);
+// v88: نسخة التجربة (Sandbox) تشتغل بس على جهاز فتح ?paddletest=1 (وتنطفي بـ ?paddletest=0)، عشان الزوار ما يشترون ببطاقات التجربة
+function paddleTest(){try{const q=new URLSearchParams(location.search).get('paddletest');if(q==='1')localStorage.setItem('qatch-paddle-test','1');else if(q==='0')localStorage.removeItem('qatch-paddle-test');return localStorage.getItem('qatch-paddle-test')==='1';}catch(e){return false;}}
+const PTEST=paddleTest();
+const paddleOn=b=>WEB&&!STORE&&!PREVIEW&&PADDLE.on&&!!PADDLE.token&&(PADDLE.env==='production'||PTEST)&&!!(b&&PADDLE.prices[b.k]);
 function paddleLoad(){if(window.Paddle&&window.Paddle.Checkout)return Promise.resolve(window.Paddle);if(PDL.p)return PDL.p;
  PDL.p=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.paddle.com/paddle/v2/paddle.js';sc.async=true;sc.onload=()=>window.Paddle?res(window.Paddle):rej(new Error('no paddle'));sc.onerror=()=>{PDL.p=null;rej(new Error('load'));};document.head.appendChild(sc);});return PDL.p;}
 function paddleEvent(e){const n=e&&e.name;if(n==='checkout.completed'){PDL.st='wait';PW.busy='';PW.msg='تم الدفع! نضيف الألعاب لحسابكم…';PW.bad=0;render();paddleWait();}

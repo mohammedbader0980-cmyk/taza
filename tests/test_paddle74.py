@@ -35,8 +35,9 @@ async def run():
     try:
         async with async_playwright() as pw:
             b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None, args=['--no-sandbox'])
-            async def dev(signed, extra=''):
+            async def dev(signed, extra='', nontest=False):
                 s = "try{localStorage.setItem('taza-tour','1');localStorage.setItem('qatch-auth-seen','1');localStorage.setItem('qatch-free1','1');"
+                if not nontest: s += "localStorage.setItem('qatch-paddle-test','1');"
                 if signed: s += "localStorage.setItem('taza-sb-session',JSON.stringify({access_token:'%s',refresh_token:'r',expires_at:9999999999,email:'p@x.com'}));" % TOK
                 c = await b.new_context(viewport={'width': 1280, 'height': 900}); await c.add_init_script(s + extra + "}catch(e){}")
                 await c.route('https://dvquegdnwtwatfvvbtlj.supabase.co/**', handler)
@@ -47,6 +48,10 @@ async def run():
                 await p.evaluate("document.querySelector('.qbal,[data-act=pwopen]').click()"); await p.wait_for_timeout(400)
                 await p.click(f'[data-act=pwsel][data-k={k}]'); await p.wait_for_timeout(200); await p.click('[data-act=pwpay]')
             DOCS['cms/cfg'] = {'paddle': PCFG}
+            # v88: sandbox only on a device that opted in (?paddletest=1); other visitors keep the WhatsApp order
+            c, p = await dev(True, nontest=True); await shop(p, 'g5'); await p.wait_for_timeout(800)
+            check(await p.evaluate('!window.__pd||!__pd.open') and await p.locator('.shop .shwa').count() == 1, 'sandbox card payment hidden from visitors who did not open the test link')
+            await c.close(); RPC.clear()
             # signed out: asked to sign in, no checkout
             c, p = await dev(False); await shop(p, 'g5'); await p.wait_for_timeout(800)
             check('سجّلوا دخول' in await p.inner_text('body') and await p.evaluate('!window.__pd||!__pd.open'), 'without an account the shop asks to sign in first')
