@@ -24,7 +24,7 @@ async def run():
                 await p.locator('[data-act="pwopen"]').first.click(); await p.wait_for_timeout(400)
                 if await p.locator('[data-act="pwshow"]').count(): await p.locator('[data-act="pwshow"]').click(); await p.wait_for_timeout(300)
                 subs = ' '.join(await p.locator('.bund small').all_inner_texts())
-                note = ' '.join(await p.locator('.shop .anote').all_inner_texts())
+                note = ' '.join(await p.locator('.shop .anote, .shop .shwhat').all_inner_texts())
                 if sym:
                     check(sym in subs and 'تقريبًا' in subs, f'{tz}: bundles show approx {sym}')
                     check('تقريبي' in note, f'{tz}: note says payment is in OMR')

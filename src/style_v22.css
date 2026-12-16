@@ -637,3 +637,63 @@ button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm
 .shcode .btn{border-radius:999px!important;height:42px;min-width:78px;flex:0 0 auto}
 .shop .shpay{margin-top:4px}
 .shop .shwa,.shop .shfoot{margin:.55rem 0 0;font-size:.85rem;line-height:1.6;text-align:center;color:var(--mute,#9a93c0)}
+/* v86: الصفحة الرئيسية block مب grid، وكروم الجديد صار يطبّق justify-items على block فانضغط الشريط والبانر للوسط */
+.launch.qsite{justify-items:normal}
+/* v86: قسم الهدايا ومصادر الصور: نفس كرت صفحة الشراء بدل ما يطلعون عايمين بدون خلفية */
+.ov.sheetov>.sheet.shop:not(.mailsh){max-width:460px;width:calc(100% - 24px);margin:auto;padding:22px 20px 18px;border-radius:26px;background:linear-gradient(180deg,#221b47,#1A1533);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;height:auto;min-height:0;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.ov.sheetov>.sheet.shop:not(.mailsh)>.x{position:absolute;top:14px;left:14px;margin:0}
+.ov.sheetov>.sheet.shop:not(.mailsh) h2{margin-top:0;padding-inline-end:0;padding-inline-start:44px}
+.sheet.gift .bor{display:flex;align-items:center;gap:10px;margin:2px 4px;color:var(--mute,#9a93c0);font-size:.85rem}
+.sheet.gift .bor::before,.sheet.gift .bor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.sheet.gift .bund .bn b{font-weight:700}
+.sheet.gift .fld{margin-top:10px}
+/* حسابي / تسجيل الدخول: الطول على قد المحتوى */
+.ov.sheet>.card.aed.acsh{height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:auto!important;max-height:calc(100dvh - 24px);overflow:auto}
+.aacts.acin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aacts.acin>.go{grid-column:1/-1}.aacts.acin>.btn{width:100%;justify-content:center}
+.ov.sheetov>.sheet.gift .gfhead{justify-content:flex-start}.ov.sheetov>.sheet.gift .gfhead h2{text-align:start;padding:0}
+/* v86: شريط السؤال في «وش قالوا الناس؟»: المؤقت كان ينزل لحاله في سطر فاضي على الآيباد */
+@media (max-width:1000px){.band:has(.ring){gap:8px 10px}.band .ring{width:60px}.band .ring b{font-size:20px}}
+/* v86: حروف على الآيباد بالطول: اللوحة أكبر والسؤال أوضح بدل مساحة فاضية */
+@media (min-width:600px) and (max-width:860px) and (min-height:900px){
+ .hbw{width:min(100%,700px)}
+ .hqt{font-size:clamp(1.3rem,3.4vw,1.75rem)}
+ .hqa{font-size:1.2rem}
+ .hql b{width:52px;font-size:32px}
+}
+/* v86: توب 10: الأزرار بنفس طول خانة الكتابة، وعلى الآيباد بالطول القائمة أكبر */
+.tpform .row{align-items:stretch}.tpform .row .btn{min-height:50px;height:auto;display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:600px) and (max-width:1000px) and (min-height:900px){
+ .tps{min-height:70px}.tps b{font-size:1.3rem}.tpq{font-size:1.9rem}.tplist{gap:10px}
+}
+/* v86: شاشة النهاية على الجوال: النتيجتين جنب بعض، والأزرار بعرض واحد مرتب */
+@media (max-width:520px){
+ .end .fin{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
+ .end .fin>div{min-width:0;padding:12px 8px;overflow-wrap:anywhere}
+ .end .fin b{font-size:clamp(2.6rem,14vw,4rem)}
+ .end .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,360px)}
+ .end .acts>.btn{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+ .end .acts>.btn.go{grid-column:1/-1}
+}
+/* v86: رأس توب 10 على الجوال: سطرين مرتبين بدل زر «إنهاء اللعبة» لحاله */
+@media (max-width:480px){
+ .tphead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ .tphead .tpno{grid-column:1;grid-row:1}
+ .tphead [data-act=tpquit]{grid-column:2;grid-row:1}
+ .tphead .hqbtn{grid-column:1;grid-row:2;justify-self:start}
+ .tphead .qrep{grid-column:2;grid-row:2;justify-self:end}
+}
+/* خانة الكتابة في توب 10 على الجوال: خلفية على عرض الشاشة كامل بدل مستطيل داكن */
+@media (max-width:640px){.tpb .tpform{margin-inline:-16px;padding-inline:16px;background:linear-gradient(180deg,rgba(14,11,31,0),rgba(14,11,31,.92) 26%)}}
+.tpset .seg.tpg small{margin-inline-start:4px}
+@media (max-width:520px){.end .acts{grid-template-columns:1fr}.end .acts>.btn{min-height:46px;white-space:nowrap}}
+@media (max-width:640px){.tpb .tpform{background:linear-gradient(180deg,rgba(14,11,31,0),rgba(14,11,31,.9) 24%,rgba(14,11,31,.9) 70%,rgba(14,11,31,0))}}
+.shop .shwhat{margin:.2rem 0 .8rem;font-size:.88rem;line-height:1.6}
+.shop .anote+.shwhat{margin-top:0}
+/* v86: الشريط العلوي دايمًا على عرض الصفحة حتى لو الحاوية فيها justify-items:center */
+main>.qnav,.qsite>.qnav{justify-self:stretch}
+.hrf>.qnav{align-self:stretch;width:auto}
+/* v86: أزرار القائمة على الجوال في شبكة مرتبة */
+@media (max-width:560px){.row.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.mgrid>.btn{width:100%;justify-content:center;white-space:normal;text-align:center}}
+@media (max-width:560px){.row.mgrid>.btn:last-child:nth-child(odd){grid-column:1/-1}.row.mgrid>.btn{white-space:nowrap;font-size:.92rem;padding-inline:8px}}
+/* v86: حروف على الجوال بالعرض: الحرف على قد الخلية بدل ما يطلع منها */
+@media (orientation:landscape) and (max-height:520px){.hx{container-type:size}.hx span{font-size:clamp(13px,46cqmin,34px)}}

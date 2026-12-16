@@ -2672,6 +2672,66 @@ button.atm{font:inherit;color:inherit;text-align:start;cursor:pointer}button.atm
 .shcode .btn{border-radius:999px!important;height:42px;min-width:78px;flex:0 0 auto}
 .shop .shpay{margin-top:4px}
 .shop .shwa,.shop .shfoot{margin:.55rem 0 0;font-size:.85rem;line-height:1.6;text-align:center;color:var(--mute,#9a93c0)}
+/* v86: الصفحة الرئيسية block مب grid، وكروم الجديد صار يطبّق justify-items على block فانضغط الشريط والبانر للوسط */
+.launch.qsite{justify-items:normal}
+/* v86: قسم الهدايا ومصادر الصور: نفس كرت صفحة الشراء بدل ما يطلعون عايمين بدون خلفية */
+.ov.sheetov>.sheet.shop:not(.mailsh){max-width:460px;width:calc(100% - 24px);margin:auto;padding:22px 20px 18px;border-radius:26px;background:linear-gradient(180deg,#221b47,#1A1533);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;height:auto;min-height:0;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.ov.sheetov>.sheet.shop:not(.mailsh)>.x{position:absolute;top:14px;left:14px;margin:0}
+.ov.sheetov>.sheet.shop:not(.mailsh) h2{margin-top:0;padding-inline-end:0;padding-inline-start:44px}
+.sheet.gift .bor{display:flex;align-items:center;gap:10px;margin:2px 4px;color:var(--mute,#9a93c0);font-size:.85rem}
+.sheet.gift .bor::before,.sheet.gift .bor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.sheet.gift .bund .bn b{font-weight:700}
+.sheet.gift .fld{margin-top:10px}
+/* حسابي / تسجيل الدخول: الطول على قد المحتوى */
+.ov.sheet>.card.aed.acsh{height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:auto!important;max-height:calc(100dvh - 24px);overflow:auto}
+.aacts.acin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aacts.acin>.go{grid-column:1/-1}.aacts.acin>.btn{width:100%;justify-content:center}
+.ov.sheetov>.sheet.gift .gfhead{justify-content:flex-start}.ov.sheetov>.sheet.gift .gfhead h2{text-align:start;padding:0}
+/* v86: شريط السؤال في «وش قالوا الناس؟»: المؤقت كان ينزل لحاله في سطر فاضي على الآيباد */
+@media (max-width:1000px){.band:has(.ring){gap:8px 10px}.band .ring{width:60px}.band .ring b{font-size:20px}}
+/* v86: حروف على الآيباد بالطول: اللوحة أكبر والسؤال أوضح بدل مساحة فاضية */
+@media (min-width:600px) and (max-width:860px) and (min-height:900px){
+ .hbw{width:min(100%,700px)}
+ .hqt{font-size:clamp(1.3rem,3.4vw,1.75rem)}
+ .hqa{font-size:1.2rem}
+ .hql b{width:52px;font-size:32px}
+}
+/* v86: توب 10: الأزرار بنفس طول خانة الكتابة، وعلى الآيباد بالطول القائمة أكبر */
+.tpform .row{align-items:stretch}.tpform .row .btn{min-height:50px;height:auto;display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:600px) and (max-width:1000px) and (min-height:900px){
+ .tps{min-height:70px}.tps b{font-size:1.3rem}.tpq{font-size:1.9rem}.tplist{gap:10px}
+}
+/* v86: شاشة النهاية على الجوال: النتيجتين جنب بعض، والأزرار بعرض واحد مرتب */
+@media (max-width:520px){
+ .end .fin{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
+ .end .fin>div{min-width:0;padding:12px 8px;overflow-wrap:anywhere}
+ .end .fin b{font-size:clamp(2.6rem,14vw,4rem)}
+ .end .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,360px)}
+ .end .acts>.btn{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+ .end .acts>.btn.go{grid-column:1/-1}
+}
+/* v86: رأس توب 10 على الجوال: سطرين مرتبين بدل زر «إنهاء اللعبة» لحاله */
+@media (max-width:480px){
+ .tphead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ .tphead .tpno{grid-column:1;grid-row:1}
+ .tphead [data-act=tpquit]{grid-column:2;grid-row:1}
+ .tphead .hqbtn{grid-column:1;grid-row:2;justify-self:start}
+ .tphead .qrep{grid-column:2;grid-row:2;justify-self:end}
+}
+/* خانة الكتابة في توب 10 على الجوال: خلفية على عرض الشاشة كامل بدل مستطيل داكن */
+@media (max-width:640px){.tpb .tpform{margin-inline:-16px;padding-inline:16px;background:linear-gradient(180deg,rgba(14,11,31,0),rgba(14,11,31,.92) 26%)}}
+.tpset .seg.tpg small{margin-inline-start:4px}
+@media (max-width:520px){.end .acts{grid-template-columns:1fr}.end .acts>.btn{min-height:46px;white-space:nowrap}}
+@media (max-width:640px){.tpb .tpform{background:linear-gradient(180deg,rgba(14,11,31,0),rgba(14,11,31,.9) 24%,rgba(14,11,31,.9) 70%,rgba(14,11,31,0))}}
+.shop .shwhat{margin:.2rem 0 .8rem;font-size:.88rem;line-height:1.6}
+.shop .anote+.shwhat{margin-top:0}
+/* v86: الشريط العلوي دايمًا على عرض الصفحة حتى لو الحاوية فيها justify-items:center */
+main>.qnav,.qsite>.qnav{justify-self:stretch}
+.hrf>.qnav{align-self:stretch;width:auto}
+/* v86: أزرار القائمة على الجوال في شبكة مرتبة */
+@media (max-width:560px){.row.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.mgrid>.btn{width:100%;justify-content:center;white-space:normal;text-align:center}}
+@media (max-width:560px){.row.mgrid>.btn:last-child:nth-child(odd){grid-column:1/-1}.row.mgrid>.btn{white-space:nowrap;font-size:.92rem;padding-inline:8px}}
+/* v86: حروف على الجوال بالعرض: الحرف على قد الخلية بدل ما يطلع منها */
+@media (orientation:landscape) and (max-height:520px){.hx{container-type:size}.hx span{font-size:clamp(13px,46cqmin,34px)}}
 
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 </style>
@@ -9819,9 +9879,9 @@ function menu(){
  ${S.teams.map((x,i)=>`<div class="row"><b>${esc(x.name)}: <span class="ltr">${fmtSc(x.score)}</span></b><span class="adj"><button type="button" class="btn ghost" dir="ltr" data-act="adj" data-t="${i}" data-v="-100">-100</button><button type="button" class="btn ghost" dir="ltr" data-act="adj" data-t="${i}" data-v="100">+100</button></span></div>`).join('')}
  <h4 class="msec">الصوت والشاشة</h4>
  <div class="vrow"${cap('tts')}><b>المقدّم الصوتي</b><button type="button" class="tgl${S.voice?' on':''}" data-act="voice" role="switch" aria-checked="${S.voice}" aria-label="المقدّم الصوتي"><span class="knob"></span></button></div>
- <div class="row"><button type="button" class="btn ghost" data-act="snd">${S.sound?'الصوت: شغّال':'الصوت: طافي'}</button>${FSOK?`<button type="button" class="btn ghost" data-act="fs">ملء الشاشة</button>`:''}<button type="button" class="btn ghost" data-act="rminfo"${cap('room')}>${icon('phone')}جوال المقدّم</button><button type="button" class="btn ghost" data-act="tour">الشرح</button></div>
+ <div class="row mgrid"><button type="button" class="btn ghost" data-act="snd">${S.sound?'الصوت: شغّال':'الصوت: طافي'}</button>${FSOK?`<button type="button" class="btn ghost" data-act="fs">ملء الشاشة</button>`:''}<button type="button" class="btn ghost" data-act="rminfo"${cap('room')}>${icon('phone')}جوال المقدّم</button><button type="button" class="btn ghost" data-act="tour">الشرح</button></div>
  <h4 class="msec">اللعبة</h4>
- <div class="row">${S.final&&S.screen==='board'?'<button type="button" class="btn ghost" data-act="gofinal">روحوا لرهان الختام</button>':''}<button type="button" class="btn ghost" data-act="endq">إنهاء اللعبة الحين</button><button type="button" class="btn ghost" data-act="newq">لعبة جديدة</button></div>
+ <div class="row mgrid">${S.final&&S.screen==='board'?'<button type="button" class="btn ghost" data-act="gofinal">روحوا لرهان الختام</button>':''}<button type="button" class="btn ghost" data-act="endq">إنهاء اللعبة الحين</button><button type="button" class="btn ghost" data-act="newq">لعبة جديدة</button></div>
  <p class="keys">للمقدّم من الكيبورد: مسافة تُظهر الجواب، و1 أو 2 للفريق اللي جاوب، و0 إذا ما أحد جاوب، وEsc للرجوع. وفي «وش قالوا الناس»: الأرقام من 1 إلى 8 تكشف الأجوبة، وزر X للجواب الغلط، وبعد ثلاث أخطاء تروح فرصة الرد للفريق الثاني.</p></div></div></div>`;}
 function conf(){
  const cols=['#ffb020','#ff4d6d','#c6f04a','#5cc8ff','#fff4de','#e5484d'];let s='';
@@ -11363,7 +11423,7 @@ function repFrom(k){try{
  if(k==='t'&&typeof TP!=='undefined'&&TP&&TP.ids){const l=TOPL.find(x=>x.id===TP.ids[TP.ri]);if(l)return {cat:'top:'+l.id,qtext:l.t,answer:l.a.map(x=>x[0]).join('، '),g:'توب 10'};}
  const cu=S.cur,q=cu&&byId[cu.c]&&byId[cu.c].q[cu.i];if(q)return {cat:cu.c,qtext:unesc(q[1]),answer:isFeud()?fdAns(q).map(x=>x[0]).join('، '):unesc(q[2]),g:isFeud()?'وش قالوا الناس':'طازة'};}catch(e){}return null;}
 function qReportView(){if(!REPQ)return '';const done=repSeen().includes(repKey(REPQ));
- return `<div class="ov sheet qrepov" role="dialog" aria-modal="true" aria-labelledby="qreph"><div class="card aed qrepsh"><div class="shh"><h2 id="qreph">${icon('flag')}بلّغوا عن السؤال</h2><button type="button" class="btn ghost sm" data-act="qrepx" aria-label="سكّروا">✕</button></div>
+ return `<div class="ov sheet qrepov" role="dialog" aria-modal="true" aria-labelledby="qreph"><div class="card aed qrepsh acsh"><div class="shh"><h2 id="qreph">${icon('flag')}بلّغوا عن السؤال</h2><button type="button" class="btn ghost sm" data-act="qrepx" aria-label="سكّروا">✕</button></div>
  <p class="qrepq">«${esc(String(REPQ.qtext).slice(0,160))}»</p>
  ${done?'<p class="anote">بلّغتوا عن هذا السؤال قبل، وبنراجعه. شكراً لكم.</p><div class="aacts"><button type="button" class="btn go" data-act="qrepx">تمام</button></div>':`<form id="qrepf" class="aform" autocomplete="off"><fieldset class="qrepr"><legend>وش المشكلة؟</legend>${REPR.map(([v,n],i)=>`<label><input type="radio" name="reason" value="${v}"${i?'':' checked'}><span>${n}</span></label>`).join('')}</fieldset>
  <label class="fld">تبون تقولون شي؟ (اختياري)<input name="note" class="ain" maxlength="200" placeholder="مثلًا: الجواب الصح هو…"></label>
@@ -11603,7 +11663,7 @@ async function accLoad(){if(!WEB||!SBS)return;seenSync(false);try{const p=await 
  if(ACC.prof&&ACC.prof.banned){await sbLogout();ACC.msg='هذا الحساب موقوف. تواصل مع صاحب اللعبة.';ACC.bad=1;}
  ACC.games=await sbFetch('/rest/v1/game_sessions?select=game,team0,team1,score0,score1,winner,created_at,finished,duration_s&order=created_at.desc&limit=30')||[];}catch(e){}}
 function accView(){if(!ACC.open||!WEB)return '';const g=ACC.games;
- return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="حسابي"><div class="card aed"><h2>${SBS?'حسابي':'سجّل دخول'}</h2>${SBS?`
+ return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="حسابي"><div class="card aed acsh"><h2>${SBS?'حسابي':'سجّل دخول'}</h2>${SBS?`
  <p class="anote">داخل بحساب <bdi dir="ltr"><b>${esc(SBS.email||'')}</b></bdi>. ألعابك تنحفظ في حسابك وتقدر تشوفها من أي جهاز.</p>
  <form id="accnamef" class="aform afinline"><input name="dn" class="ain" maxlength="30" value="${esc(ACC.prof&&ACC.prof.display_name||'')}" placeholder="اسمك في اللعبة" aria-label="اسمك"><button type="submit" class="btn ghost sm">احفظ الاسم</button></form>
  <h3 class="ah2">ألعابي</h3>${!g?'<p class="aempty">نحمّل…</p>':g.length?`<div class="atable">${g.map(x=>`<div class="atr"><span>${esc(admTime(Date.parse(x.created_at)))}</span><span>${GLBLS[x.game]||'طازة'}</span><span>${esc(x.team0||'')} <b class="ltr">${x.score0||0}</b> - <b class="ltr">${x.score1||0}</b> ${esc(x.team1||'')}</span><span>${Math.round((+x.duration_s||0)/60)} د</span></div>`).join('')}</div>`:'<p class="aempty">ما لعبت وانت داخل للحين.</p>'}
@@ -11611,7 +11671,7 @@ function accView(){if(!ACC.open||!WEB)return '';const g=ACC.games;
  <div class="aacts"><button type="button" class="btn ghost" data-act="accout">طلّع من الحساب</button><button type="button" class="btn go" data-act="accx">تم</button></div>
  <p class="adelrow"><button type="button" class="alink adel" data-act="accdel">احذف حسابي</button> · <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>`
  :`<p class="anote">الحساب اختياري. تقدرون تلعبون بدونه، بس مع الحساب تنحفظ ألعابكم.</p>${authOptions()}${gateMsg()}<p class="gor">أو بالإيميل</p><form id="accf" class="aform"><label>الإيميل<input name="email" type="email" class="ain ltr" required autocomplete="email"></label><label>كلمة المرور<input name="pw" type="password" class="ain ltr" required minlength="6" autocomplete="current-password"></label>
- <div class="aacts"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="accup"${ACC.busy?' disabled':''}>سوّ حساب جديد</button><button type="button" class="btn ghost" data-act="accx">إلغاء</button></div></form>`}
+ <div class="aacts acin"><button type="submit" class="btn go"${ACC.busy?' disabled':''}>دخول</button><button type="button" class="btn ghost" data-act="accup"${ACC.busy?' disabled':''}>سوّ حساب جديد</button><button type="button" class="btn ghost" data-act="accx">إلغاء</button></div></form>`}
  ${ACC.msg?`<p class="${ACC.bad?'timeup':'anote'}" role="alert">${esc(ACC.msg)}</p>`:''}</div></div>`;}
 async function accAuth(kind){const f=document.getElementById('accf');if(!f)return;const email=String(f.elements.email.value||'').trim(),pw=String(f.elements.pw.value||'');if(!email||pw.length<6){ACC.msg='اكتب الإيميل وكلمة مرور 6 أحرف أو أكثر';ACC.bad=1;render();return;}
  ACC.busy=1;render();const r=await sbAuth(kind,email,pw);ACC.busy=0;if(r.err){ACC.msg=r.err;ACC.bad=1;render();return;}
@@ -11970,7 +12030,7 @@ function giftView(){if(!GF.open)return '';const L=giftList(),t=GF.tab;
  let body='';
  if(t==='give'){const b=BUNDLES.find(x=>x.k===GF.sel)||BUNDLES[2];
   body=`<p class="sub">اختاروا الهدية، واكتبوا اسم اللي بتهدونه ورسالة قصيرة لو تبون. بعد الدفع نرسل لكم <b>كود الهدية</b>، وترسلونه له؛ يكتبه في «استلموا هديتكم» وتنضاف الألعاب عنده.</p>
-  <div class="bundles gfb" role="radiogroup" aria-label="الهدية">${BUNDLES.map(x=>`<button type="button" role="radio" aria-checked="${x.k===b.k}" class="bund ${x.c}${x.k===b.k?' on':''}" data-act="gfsel" data-k="${x.k}"><span class="bn">${bName(x)}</span><b dir="rtl">${fmtOMR(PRICES[x.k]||0)} ر.ع.</b></button>`).join('')}</div>
+  <div class="bundles gfb" role="radiogroup" aria-label="الهدية">${['g1','g2','g5','g10','night'].map(k=>BUNDLES.find(x=>x.k===k)).filter(Boolean).concat(BUNDLES.filter(x=>!['g1','g2','g5','g10','night'].includes(x.k))).map(x=>(x.k==='night'?'<p class="bor" aria-hidden="true"><span>أو</span></p>':'')+`<button type="button" role="radio" aria-checked="${x.k===b.k}" class="bund ${x.c}${x.k===b.k?' on':''}" data-act="gfsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b></span><b dir="rtl">${fmtOMR(PRICES[x.k]||0)} ر.ع.</b></button>`).join('')}</div>
   <label class="fld">اسم اللي بتهدونه (اختياري)<input id="gfto" maxlength="30" autocomplete="off" placeholder="مثلًا: أم خالد"></label>
   <label class="fld">رسالة الهدية (اختياري)<input id="gfmsg" maxlength="80" autocomplete="off" placeholder="مثلًا: عيدكم مبارك، والعبوها بالعيد!"></label>
   <button type="button" class="shpay gfpay" data-act="gfbuy"${GF.busy?' disabled':''}><span>اطلبوا الهدية</span><b dir="rtl">${fmtOMR(PRICES[b.k]||0)} ر.ع.</b></button>
@@ -12001,12 +12061,13 @@ function pwView(){if(!PW.open)return '';if(PW.why){
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="خلصت لعبتكم المجانية"><div class="card aed shop trialwhy"><h2>خلصت لعبتكم المجانية</h2><p class="twl">إن شاء الله استانستوا! عشان تلعبون مرة ثانية، اختاروا باقة: لعبة وحدة، أو أكثر، أو سهرة بدون حد.</p><p class="twl">وتحدي اليوم يظل ببلاش كل يوم.</p><div class="twb"><button type="button" class="btn go" data-act="pwshow">شوفوا الباقات</button><button type="button" class="btn ghost" data-act="pwx">بعدين</button></div></div></div>`;}
 const st=iapSt(),b=BUNDLES.find(x=>x.k===PW.sel)||BUNDLES[1],tot=bTotal(b),u=passUntil(),n=credits();
  return `<div class="ov sheet" role="dialog" aria-modal="true" aria-label="اشتروا ألعاب"><div class="card aed shop"><div class="shh"><h2>اشتروا ألعاب</h2><button type="button" class="btn ghost sm" data-act="pwx" aria-label="سكّروا">✕ سكّروا</button></div>
- <p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':n?'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.':'اللعبة الوحدة = لوحة كاملة في أي لعبة من الأربع، وأسئلتها جديدة ما تكررت عليكم.'}${!STORE&&!INOM?(LOCC?' الدفع بالريال العُماني (ر.ع.)، والسعر بعملتكم تقريبي.':' الأسعار بالريال العُماني (ر.ع.).'):''}</p>
+ ${u>Date.now()||n?`<p class="anote">${u>Date.now()?'السهرة شغّالة لين '+esc(passTxt(u))+'.':'رصيدكم الحين: '+n+(n===1?' لعبة':' ألعاب')+'.'}</p>`:''}
+ <p class="shwhat">اللعبة الوحدة = لوحة كاملة في أي لعبة من الأربع، وأسئلتها جديدة ما تكررت عليكم.${!STORE&&!INOM?(LOCC?' الدفع بالريال العُماني، والسعر بعملتكم تقريبي.':' الأسعار بالريال العُماني.'):''}</p>
  <div class="bundles" role="radiogroup" aria-label="الباقات">${['g1','g2','g5','g10','night'].map(k=>BUNDLES.find(x=>x.k===k)).filter(Boolean).concat(BUNDLES.filter(x=>!['g1','g2','g5','g10','night'].includes(x.k))).map(x=>(x.k==='night'?'<p class="bor" aria-hidden="true"><span>أو</span></p>':'')+`<button type="button" class="bund ${x.c}${x.k===PW.sel?' on':''}" role="radio" aria-checked="${x.k===PW.sel}" data-act="pwsel" data-k="${x.k}"><span class="bn"><b>${bName(x)}</b><small>${bSub(x)}</small></span>${x.best?'<em>الأوفر</em>':''}<span class="bp" dir="rtl">${esc(bPrice(x))}</span></button>`).join('')}</div>
  ${STORE?'':`<form id="pwcodef" class="shcode" autocomplete="off"><input name="code" class="ain ltr" maxlength="16" placeholder="كود خصم أو كود ألعاب" aria-label="كود خصم أو كود ألعاب" autocapitalize="characters" value="${PW.disc?esc(PW.disc.code):''}"><button type="submit" class="btn ghost"${PW.busy?' disabled':''}>${PW.busy==='code'?'لحظة…':'أضف'}</button></form>${PW.disc?`<p class="shdisc">كود <b dir="ltr">${esc(PW.disc.code)}</b>: خصم ${PW.disc.kind==='percent'?fmtOMR(PW.disc.value)+'%':fmtOMR(PW.disc.value)+' ر.ع.'} <button type="button" class="alink" data-act="pwnodisc">شيلوه</button></p>`:''}`}
  ${PW.msg?`<p class="${PW.bad?'timeup':'anote'}" role="alert">${esc(PW.msg)}</p>`:''}
  <button type="button" class="shpay" data-act="pwpay"${PW.busy||(STORE&&(!st||!IAP.ready))?' disabled':''}><span>${PW.busy==='pay'?'لحظة…':'ادفع الآن'}</span><b dir="rtl">${STORE?esc(bPrice(b)||'…'):(PW.disc&&tot<(PRICES[b.k]||0)?`<s>${fmtOMR(PRICES[b.k])}</s> `:'')+fmtOMR(tot)+' ر.ع.'}</b></button>
- ${!STORE&&!(typeof paddleOn==='function'&&paddleOn(b))?'<p class="shwa">«ادفع الآن» يفتح لكم طلب جاهز في واتساب، ونرسل لكم كود الألعاب تكتبونه هني.</p>':''}
+ ${!STORE&&!paddleOn(b)?'<p class="shwa">«ادفع الآن» يفتح لكم طلب جاهز في واتساب، ونرسل لكم كود الألعاب تكتبونه هني.</p>':''}
  ${STORE&&!st?'<p class="timeup">الشراء يشتغل في تطبيق QAtch من App Store أو Google Play.</p>':''}
  ${STORE&&st?`<p class="shfoot"><button type="button" class="alink" data-act="pwrestore"${PW.busy?' disabled':''}>استرجعوا مشترياتكم</button> · <a class="alink" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a class="alink" href="${isIOSApp()?'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/':'privacy.html#terms'}" target="_blank" rel="noopener">شروط الاستخدام</a></p>`:''}
  ${!STORE&&WEB?'<p class="shfoot">لو كنتوا داخلين بحسابكم، الألعاب تنحفظ فيه وتلعبونها من أي جهاز.</p>':''}</div></div>`;}
