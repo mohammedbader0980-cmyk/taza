@@ -1,7 +1,10 @@
 // يستقبل إشعارات الدفع من Paddle (Webhook) ويضيف الألعاب لحساب اللاعب.
 //
 // السر المطلوب (Supabase → Edge Functions → Secrets):
-//   PADDLE_WEBHOOK_SECRET   «Secret key» حق وجهة الإشعار (Notification destination) في لوحة Paddle
+//   PADDLE_WEBHOOK_SECRET        «Secret key» حق وجهة الإشعار في Paddle Sandbox (التجربة)
+//   PADDLE_WEBHOOK_SECRET_LIVE   «Secret key» حق وجهة الإشعار في Paddle الحقيقي (Live)
+// v90: الإشعار ينقبل بس إذا بيئته (تجربة/حقيقي) نفس البيئة المختارة في إعدادات اللعبة (cms/cfg → paddle.env)،
+// عشان دفعة بطاقة تجربة ما تضيف ألعاب لما اللعبة على الدفع الحقيقي.
 // SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY موجودين تلقائيًا في Supabase.
 //
 // في Paddle: Developer tools → Notifications → New destination
@@ -45,19 +48,20 @@ export async function verifySig(header: string | null, body: string, secret: str
   return h1s.some((h) => safeEq(h.toLowerCase(), mac));
 }
 
-type Env = { secret: string; url: string; service: string };
+type Env = { secret: string; secretLive?: string; url: string; service: string };
 type Fetch = (u: string, o?: RequestInit) => Promise<Response>;
 
-async function priceMap(env: Env, f: Fetch): Promise<Record<string, string>> {
+async function paddleCfg(env: Env, f: Fetch): Promise<{ map: Record<string, string>; env: string }> {
   const r = await f(env.url + "/rest/v1/docs?select=data&path=eq.cms%2Fcfg", {
     headers: { apikey: env.service, Authorization: "Bearer " + env.service },
   });
-  if (!r.ok) return {};
+  if (!r.ok) return { map: {}, env: "" };
   const rows = await r.json();
-  const p = rows && rows[0] && rows[0].data && rows[0].data.paddle && rows[0].data.paddle.prices;
+  const pd = rows && rows[0] && rows[0].data && rows[0].data.paddle;
+  const p = pd && pd.prices;
   const out: Record<string, string> = {};
   if (p && typeof p === "object") for (const k of ITEMS) if (typeof p[k] === "string" && p[k]) out[p[k]] = k;
-  return out;
+  return { map: out, env: pd && pd.env === "production" ? "production" : "sandbox" };
 }
 
 // دفعة وصلت بس ما قدرنا نضيف لها ألعاب (سعر مو معروف أو بدون حساب): نسجّلها «طلب جديد» في مركز التحكم عشان ما تضيع
@@ -76,7 +80,10 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch, nowSec = 
   if (req.method !== "POST") return j({ error: "method" }, 405);
   const body = await req.text();
   if (body.length > 200000) return j({ error: "too_big" }, 413);
-  if (!(await verifySig(req.headers.get("paddle-signature"), body, env.secret, nowSec))) return j({ error: "bad_signature" }, 401);
+  const sigH = req.headers.get("paddle-signature");
+  const isLive = !!env.secretLive && (await verifySig(sigH, body, env.secretLive, nowSec));
+  const isTest = !isLive && (await verifySig(sigH, body, env.secret, nowSec));
+  if (!isLive && !isTest) return j({ error: "bad_signature" }, 401);
   let ev: any;
   try { ev = JSON.parse(body); } catch { return j({ error: "bad_json" }, 400); }
   if (ev.event_type !== "transaction.completed") return j({ ok: true, ignored: ev.event_type });
@@ -89,7 +96,11 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch, nowSec = 
     await flag(env, f, String(t.id || ""), "دفع بالبطاقة بدون حساب لاعب، راجعه في Paddle وأرسل له كود: " + String(t.id || "") + " · " + total + " " + cur);
     return j({ ok: true, ignored: "no_user" });
   }
-  const map = await priceMap(env, f);
+  const pc = await paddleCfg(env, f), map = pc.map;
+  if ((isLive ? "production" : "sandbox") !== pc.env) {
+    if (isLive) await flag(env, f, String(t.id || ""), "دفعة حقيقية وصلت واللعبة على وضع التجربة، أضف الألعاب يدويًا: " + String(t.id || "") + " · " + total + " " + cur);
+    return j({ ok: true, ignored: "env_mismatch" });
+  }
   const results: string[] = [];
   const items = Array.isArray(t.items) ? t.items : [];
   for (let i = 0; i < items.length; i++) {
@@ -117,6 +128,8 @@ if (typeof Deno !== "undefined") {
   Deno.serve((req: Request) => handle(req, {
     // @ts-ignore
     secret: Deno.env.get("PADDLE_WEBHOOK_SECRET") || "",
+    // @ts-ignore
+    secretLive: Deno.env.get("PADDLE_WEBHOOK_SECRET_LIVE") || "",
     // @ts-ignore
     url: Deno.env.get("SUPABASE_URL") || "",
     // @ts-ignore
