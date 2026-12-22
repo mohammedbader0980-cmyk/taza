@@ -14,7 +14,7 @@ const check = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail
 
 // Minimal Supabase stand-ins: roles, auth, storage.
 await db.exec(`
-create role anon; create role authenticated;
+create role anon; create role authenticated; create role service_role;
 create schema auth; create schema storage;
 create table auth.users(id uuid primary key, email text, created_at timestamptz default now(), last_sign_in_at timestamptz);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -51,7 +51,7 @@ async function as(role, ip, uid, sql, params) {
   await db.exec(`set role ${role}`);
   try { return { rows: (await db.query(sql, params || [])).rows }; } catch (e) { return { err: e.message }; } finally { await db.exec('reset role'); }
 }
-const redeem = (ip, code, uid) => as(uid ? 'authenticated' : 'anon', ip, uid, 'select public.redeem_code($1) r', [code]);
+const redeem = (ip, code, uid) => as(uid ? 'authenticated' : 'anon', ip, uid, "select public.redeem_code_v3($1)->'cats' r", [code]);
 const disc = (ip, code) => as('anon', ip, null, 'select public.check_discount($1) r', [code]);
 const paid = (ip, codes) => as('anon', ip, null, 'select public.paid_fetch($1) r', [codes]);
 
@@ -85,10 +85,11 @@ for (let i = 0; i < 8; i++) r = await v3('5.5.5.5', 'NOPE' + i);
 check(r.rows && r.rows[0].r === null, 'v3: wrong code still just returns null');
 r = await v3('5.5.5.5', 'GOOD1');
 check(r.err === 'rate_limited', 'v3: blocked after 8 wrong codes');
-r = await v2('5.5.5.5', 'GOOD1');
-check(r.err === 'rate_limited', 'v2: shares the same limit');
+// v96: the two old functions are closed for players
 r = await v2('6.6.6.6', 'GOOD1');
-check(r.rows && r.rows[0].r && JSON.stringify(r.rows[0].r.cats) === '["u_paid1"]', 'v2: other IP not affected');
+check(/permission denied/.test(r.err || ''), 'v96: redeem_code_v2 closed for players');
+r = await as('authenticated', '6.6.6.6', USER, 'select public.redeem_code($1) r', ['GOOD1']);
+check(/permission denied/.test(r.err || ''), 'v96: redeem_code closed for players');
 await db.exec(`update taza_private.attempts set at = now() - interval '16 minutes'`);
 // global cap across many IPs
 await db.exec(`insert into taza_private.attempts(key, kind) select 'ip:x' || g, 'redeem' from generate_series(1, 600) g`);
@@ -173,6 +174,29 @@ w = await as('authenticated', '8.8.8.8', ADMIN, `update public.discounts set not
 check(!w.err && w.rows.length === 1, 'discounts: admin can update');
 w = await as('authenticated', '8.8.8.8', USER, `delete from public.discounts returning code`);
 check(w.err || w.rows.length === 0, 'discounts: user cannot delete');
+
+// v96: write caps. Over the limit = silently ignored; other networks and the server are not affected.
+const rowsIn = async (t, w = 'true') => (await db.query(`select count(*)::int n from public.${t} where ${w}`)).rows[0].n;
+const ord = (ip, ref, role = 'anon', uid = null) => as(role, ip, uid, `insert into public.orders(ref, kind, item, price) values ($1, 'buy', 'g1', 3.99)`, [ref]);
+let bad = null;
+for (let i = 0; i < 45; i++) { const q = await ord('20.0.0.1', 'CAPA' + i); bad = bad || q.err; }
+check(!bad, 'cap: orders over the limit give no error ' + (bad || ''));
+check(await rowsIn('orders', `ref like 'CAPA%'`) === 40, 'cap: one network adds 40 orders at most in 10 minutes');
+await ord('20.0.0.2', 'CAPB1');
+check(await rowsIn('orders', `ref = 'CAPB1'`) === 1, 'cap: another network can still order');
+await db.exec(`select set_config('request.headers', '', false), set_config('request.jwt.claims', '', false)`);
+await db.exec(`insert into public.orders(ref, kind, item, price) select 'SRV' || g, 'buy', 'g1', 3.99 from generate_series(1, 60) g`);
+check(await rowsIn('orders', `ref like 'SRV%'`) === 60, 'cap: server side (paid card orders) is never capped');
+await db.query(`select set_config('request.headers', $1, false), set_config('request.jwt.claims', $2, false)`, ['{"cf-connecting-ip":"20.0.0.1"}', '{"role":"service_role"}']);
+await db.exec(`insert into public.orders(ref, kind, item, price) values ('SVCROLE', 'buy', 'g1', 3.99)`);
+check(await rowsIn('orders', `ref = 'SVCROLE'`) === 1, 'cap: service_role (Paddle webhook) is never capped');
+await db.exec(`select set_config('request.jwt.claims', '', false)`);
+await db.exec(`update taza_private.write_hits set n = 400 where key = '*' and kind = 'orders'`);
+await ord('20.0.0.3', 'CAPG1');
+check(await rowsIn('orders', `ref = 'CAPG1'`) === 0, 'cap: global limit stops a flood from many networks');
+check((await db.query(`select count(*)::int n from taza_private.write_hits where key like '%20.0.0%'`)).rows[0].n === 0, 'cap: keeps only a hash of the address');
+r = await as('anon', '20.0.0.1', null, 'select * from taza_private.write_hits');
+check(!!r.err, 'cap: players cannot read the counters');
 
 console.log('FAILS: ' + (fails.length ? fails.join(' | ') : 'none'));
 process.exit(fails.length ? 1 : 0);

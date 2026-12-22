@@ -6,3 +6,9 @@ android/
 ios/
 store-art/
 tests/out_*.png
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.mobileprovision
