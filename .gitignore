@@ -12,3 +12,4 @@ tests/out_*.png
 *.p12
 *.pem
 *.mobileprovision
+/look/
