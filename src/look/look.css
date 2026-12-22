@@ -156,3 +156,4 @@ h1,h2,h3{line-height:1.4!important}
 @media(max-width:640px){.tm .nm{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .sheet.gift [data-act=gfclose],.sheet.gift [aria-label*="سكّر"],.sheet.gift [aria-label*="إغلاق"]{border:0;border-radius:50%;background:#7D2740;color:#fff;width:44px;height:44px}
 @media(max-width:640px){.tm{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:none!important;column-gap:8px!important;row-gap:0!important}.tm .badge{grid-column:1!important;grid-row:1/3!important}.tm .tmi{grid-column:2!important;grid-row:1!important}.tm .sc{grid-column:2!important;grid-row:2!important;justify-self:start;line-height:1.25!important}.tm .nm{display:block!important;white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden}}
+.simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
